@@ -1,0 +1,50 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2010, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+svgfile "tank.svg";
+
+// modelo del tanque
+group tanque:
+  cont x1 = 0.1;
+  alg real Qi = controlador.n * 5.0;
+  alg real Qo = sqrt(x1);
+  equation x1' = Qi - Qo;
+
+  // solo para graficar
+  svgout id "water" attr "height" value 20 * x1;
+  svgout id "x1"     text          value fmt("x1 = %.1f", x1);
+  svgout id "Qi"    text          value fmt("Qi = %.1f", Qi);
+  svgout id "Qo"    text          value fmt("Qo = %.1f", Qo);
+end
+
+
+// modelo del controlador
+automaton controlador:
+  alg int n;
+
+  location valv_cerrada:
+    initial;
+    equation n = 0;
+    edge when tanque.x1 <= 2  goto valv_abierta;
+
+  location valv_abierta:
+    equation n = 1;
+    edge when tanque.x1 >= 10 goto valv_cerrada;
+
+  svgout id "n" attr "fill" value if n = 0: "red" else "lime" end;
+end
+
+
+
+
+

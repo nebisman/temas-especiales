@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<!--
+  Copyright (c) 2010, 2026 Contributors to the Eclipse Foundation
+
+  See the NOTICE file(s) distributed with this work for additional
+  information regarding copyright ownership.
+
+  This program and the accompanying materials are made available under the terms
+  of the MIT License which is available at https://opensource.org/licenses/MIT
+
+  SPDX-License-Identifier: MIT
+-->
+
+<svg
+   width="210mm"
+   height="297mm"
+   id="svg2"
+   version="1.0"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs4">
+    <marker
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow2Lend"
+       style="overflow:visible">
+      <path
+         id="path3199"
+         style="font-size:12px;fill-rule:evenodd;stroke-width:0.625;stroke-linejoin:round"
+         d="M 8.7185878,4.0337352 -2.2072895,0.01601326 8.7185884,-4.0017078 c -1.7454984,2.3720609 -1.7354408,5.6174519 -6e-7,8.035443 z"
+         transform="matrix(-1.1,0,0,-1.1,-1.1,0)" />
+    </marker>
+  </defs>
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     id="layer1">
+    <rect
+       style="fill:#00aad4;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.23992"
+       id="water"
+       width="170"
+       height="115.30508"
+       x="328.09293"
+       y="-403.65286"
+       transform="scale(1,-1)" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow2Lend)"
+       d="m 154.09293,111.18662 h 214.96046 v 48.14579"
+       id="path3953" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+       x="375.595"
+       y="139.48424"
+       id="Qi"><tspan
+         id="tspan2832"
+         x="375.595"
+         y="139.48424"
+         style="font-size:16px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start">Qi = ?</tspan></text>
+    <path
+       style="fill:#ff0000;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linejoin:round;stroke-miterlimit:4;stroke-dashoffset:0;stroke-opacity:1"
+       d="m 234.04171,96.660424 29.5,14.499996 29.5,-14.499996 v 28.999996 l -29.5,-14.5 -29.5,14.5 z"
+       id="n" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:4, 2;stroke-dashoffset:0;stroke-opacity:1"
+       d="M 263.59293,113.46253 V 243.42135"
+       id="path4483" />
+    <circle
+       style="opacity:1;fill:none;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path4485"
+       cx="263.59293"
+       cy="265.58557"
+       r="19.75" />
+    <path
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16px;line-height:125%;font-family:Sans;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 256.78035,271.90978 -4.45312,-11.66406 h 1.64843 l 3.69532,9.82031 3.70312,-9.82031 h 1.64063 l -4.44532,11.66406 h -1.78906 m 16.66406,-10.76563 v 1.66407 c -0.53126,-0.49479 -1.09896,-0.86458 -1.70312,-1.10938 -0.59897,-0.24478 -1.23699,-0.36718 -1.91406,-0.36719 -1.33334,10e-6 -2.35417,0.40887 -3.0625,1.22657 -0.70834,0.8125 -1.06251,1.98959 -1.0625,3.53125 -10e-6,1.53646 0.35416,2.71354 1.0625,3.53125 0.70833,0.8125 1.72916,1.21875 3.0625,1.21875 0.67707,0 1.31509,-0.1224 1.91406,-0.36719 0.60416,-0.24479 1.17186,-0.61458 1.70312,-1.10938 v 1.64844 c -0.55209,0.375 -1.13803,0.65625 -1.75781,0.84375 -0.61459,0.1875 -1.26563,0.28125 -1.95312,0.28125 -1.76563,0 -3.15626,-0.53906 -4.17188,-1.61719 -1.01563,-1.08333 -1.52344,-2.55989 -1.52344,-4.42968 0,-1.875 0.50781,-3.35156 1.52344,-4.42969 1.01562,-1.08332 2.40625,-1.62499 4.17188,-1.625 0.69791,10e-6 1.35415,0.0938 1.96875,0.28125 0.61978,0.1823 1.20051,0.45834 1.74218,0.82812"
+       id="text4487" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.76108px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 328.36155,154.17698 v 248.8976 h 169.46276 v -248.8976"
+       id="path4491" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="263.50266"
+       y="93.640892"
+       id="text4493"><tspan
+         id="tspan4495"
+         x="263.50266"
+         y="93.640892"
+         style="font-size:16px;line-height:1.25;font-family:sans-serif">n</tspan></text>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow2Lend)"
+       d="m 413.09293,403.65284 v 30 c 173,0 173,0 173,0 v 30"
+       id="path4497" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+       x="599.31934"
+       y="447.03763"
+       id="Qo"><tspan
+         id="tspan2836"
+         x="599.31934"
+         y="447.03763"
+         style="font-size:16px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start">Qo = ?</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
+       x="521.85638"
+       y="353.72144"
+       id="x1"><tspan
+         id="tspan2834"
+         x="521.85638"
+         y="353.72144"
+         style="font-size:16px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start">V = ?</tspan></text>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 263.59293,286.54267 v 92.11017 h 84.75"
+       id="path5022" />
+    <circle
+       style="opacity:1;fill:#ffffff;fill-opacity:1;fill-rule:nonzero;stroke:#000000;stroke-width:1;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path5024"
+       cx="352.5148"
+       cy="378.65286"
+       r="4" />
+  </g>
+</svg>

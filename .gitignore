@@ -1,0 +1,9 @@
+# Eclipse workspace metadata (ESCET/CIF workspace)
+modelos/.metadata/
+
+# CIF simulation trajectory data (generated)
+*.cif.trajdata
+
+# OS junk
+.DS_Store
+Thumbs.db
