@@ -1,0 +1,58 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2010, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+svgfile "semaforo.svg";
+
+// eventos compartidos entre el semaforo y el temporizador
+event ra; // rojo -> amarillo
+event ar; // amarillo -> rojo
+event av; // amarillo -> verde
+event va; // verde -> amarillo
+
+// automata que representa los estados del semaforo (ver Figura 1)
+automaton semaforo:
+  location Rojo:
+    initial;
+    edge ra goto Amarillo;
+
+  location Amarillo:
+    edge ar goto Rojo;
+    edge av goto Verde;
+
+  location Verde:
+    edge va goto Amarillo;
+
+  // animacion: color encendido/apagado de cada luz
+  svgout id "rojo"     attr "fill" value if Rojo:     "#ff0000" else "#550000" end;
+  svgout id "amarillo" attr "fill" value if Amarillo: "#ffff00" else "#555500" end;
+  svgout id "verde"    attr "fill" value if Verde:    "#00ff00" else "#005500" end;
+end
+
+// automata que genera la temporizacion y dispara los eventos del semaforo
+
+automaton temporizador:
+  cont t = 0 der 1;
+
+  location EnRojo:
+    initial;
+    edge ra when t >= 3.0 do t := 0.0 goto EnAmarilloSubiendo;
+
+  location EnAmarilloSubiendo:
+    edge av when t >= 2.0 do t := 0.0 goto EnVerde;
+
+  location EnVerde:
+    edge va when t >= 4.0 do t := 0.0 goto EnAmarilloBajando;
+
+  location EnAmarilloBajando:
+    edge ar when t >= 2.0 do t := 0.0 goto EnRojo;
+end
