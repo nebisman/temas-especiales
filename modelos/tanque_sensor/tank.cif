@@ -35,14 +35,15 @@ automaton controlador:
   location valv_cerrada:
     initial;
     equation n = 0;
-    edge when tanque.x1 <= 1  goto valv_abierta;
+    edge when tanque.x1 <= 1.0  goto valv_abierta;
 
   location valv_abierta:
     equation n = 1;
-    edge when tanque.x1 >= 10 goto valv_cerrada;
+    edge when tanque.x1 >= 9.0 goto valv_cerrada;
 
   svgout id "n" attr "fill" value if n = 0: "red" else "lime" end;
 end
+
 
 // modelo del sensor controlador
 automaton sensor:
@@ -53,33 +54,46 @@ automaton sensor:
   location nvacio:
     initial;
     equation cod_estado = 0;
-    edge when (tanque.x1 >= 2.5) and  (tanque.x1'>0)  goto nnormal;
-
+    edge when (tanque.x1 >= 2.5)  goto nnormal;
 
 
   location nnormal:
     equation cod_estado = 1;
 
-    edge when (tanque.x1 >= 5.0 and tanque.x1'> 0) goto nlleno;
-    edge when (tanque.x1 <= 5.0 and tanque.x1'< 0) goto nvacio;
+    edge when (tanque.x1 >= 5.0 and tanque.x1'>0 ) goto nlleno;
+    edge when (tanque.x1 <= 2.5 ) goto nvacio;
+
 
   location nlleno:
     equation cod_estado = 2;
-    edge when (tanque.x1 >= 7.5 and tanque.x1'> 0) goto ncritico;
-    edge when (tanque.x1 <= 7.5 and tanque.x1'< 0) goto nnormal;
+    edge when (tanque.x1 >= 7.5 )  goto ncritico;
+    edge when (tanque.x1 <= 5.0 and tanque.x1'<0) goto nnormal;
+
 
   location ncritico:
     equation cod_estado = 3;
-    edge when (tanque.x1 <= 10 and tanque.x1'< 0) goto nlleno;
+    edge when (tanque.x1 < 7.5 ) goto nlleno;
 
-  svgout id "vacio" attr "fill"  value if tanque.x1 >=0: "green" else "#decd87" end;
-  svgout id "normal" attr "fill" value if tanque.x1 >=2.5: "green" else "#decd87" end;
-  svgout id "lleno" attr "fill" value if tanque.x1 >=5.0: "green" else "#decd87" end;
-  svgout id "critico" attr "fill" value if tanque.x1>=7.5: "green" else "#decd87" end;
 
+  // animacion
+
+  //color
+  svgout id "sensor1" attr "fill"  value if tanque.x1 >=2.5: "green" else "#decd87" end;
+  svgout id "sensor2" attr "fill" value if tanque.x1 >=5.0: "green" else "#decd87" end;
+  svgout id "sensor3" attr "fill"  value if tanque.x1 >=7.5: "green" else "#decd87" end;
+
+  // eventos
+  svgout id "textS1"   text     value if tanque.x1 >=2.5: "S11" else "S10" end;
+  svgout id "textS2"   text     value if tanque.x1 >=5.0: "S21" else "S20" end;
+  svgout id "textS3"   text     value if tanque.x1 >=7.5: "S31" else "S30" end;
+
+
+  // estado
   svgout id "estado"    text          value estado[cod_estado];
 
-//  svgout id "n" attr "fill" value if n = 0: "red" else "lime" end;
+
+
+
 end
 
 

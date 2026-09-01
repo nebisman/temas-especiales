@@ -35,11 +35,11 @@ automaton controlador:
   location valv_cerrada:
     initial;
     equation n = 0;
-    edge when tanque.x1 <= 2  goto valv_abierta;
+    edge when tanque.x1 <= 1.5  goto valv_abierta;
 
   location valv_abierta:
     equation n = 1;
-    edge when tanque.x1 >= 10 goto valv_cerrada;
+    edge when tanque.x1 >= 8 goto valv_cerrada;
 
   svgout id "n" attr "fill" value if n = 0: "red" else "lime" end;
 end

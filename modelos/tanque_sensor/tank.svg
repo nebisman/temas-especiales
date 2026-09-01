@@ -14,8 +14,8 @@
 -->
 
 <svg
-   width="210mm"
-   height="297mm"
+   width="123.65276mm"
+   height="100.52826mm"
    id="svg2"
    version="1.0"
    sodipodi:docname="tank.svg"
@@ -37,10 +37,10 @@
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
-     showguides="true"
-     inkscape:zoom="1.4627806"
-     inkscape:cx="519.55844"
-     inkscape:cy="332.58577"
+     showguides="false"
+     inkscape:zoom="2.0686842"
+     inkscape:cx="595.54765"
+     inkscape:cy="293.66493"
      inkscape:window-width="1920"
      inkscape:window-height="1008"
      inkscape:window-x="0"
@@ -48,10 +48,18 @@
      inkscape:window-maximized="1"
      inkscape:current-layer="svg2">
     <sodipodi:guide
-       position="447.77734,931.10342"
+       position="293.68441,273.56454"
        orientation="0,-1"
        id="guide1"
        inkscape:locked="false" />
+    <inkscape:page
+       x="0"
+       y="0"
+       width="467.34903"
+       height="379.94934"
+       id="page2"
+       margin="0"
+       bleed="0" />
   </sodipodi:namedview>
   <defs
      id="defs4">
@@ -80,15 +88,22 @@
     </rdf:RDF>
   </metadata>
   <g
-     id="layer1">
+     id="layer1"
+     inkscape:export-filename="tank.svg"
+     inkscape:export-xdpi="96"
+     inkscape:export-ydpi="96"
+     transform="translate(-154.09293,-85.031517)">
     <rect
-       style="fill:#00aad4;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.23992"
+       style="fill:#00aad4;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:1.41701"
        id="water"
        width="170"
-       height="115.30508"
+       height="150.59322"
        x="328.09293"
        y="-403.65286"
-       transform="scale(1,-1)" />
+       transform="scale(1,-1)"
+       inkscape:export-filename="tank.svg"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
     <path
        style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#Arrow2Lend)"
        d="m 154.09293,111.18662 h 214.96046 v 48.14579"
@@ -142,23 +157,23 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
-       x="599.31934"
-       y="447.03763"
+       x="521.00867"
+       y="454.772"
        id="Qo"><tspan
          id="tspan2836"
-         x="599.31934"
-         y="447.03763"
+         x="521.00867"
+         y="454.772"
          style="font-size:16px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start">Qo = ?</tspan></text>
     <text
        xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
-       x="594.32111"
-       y="354.40506"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:16.4595px;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#ffcc00;fill-opacity:1;stroke:none;stroke-width:1.37163"
+       x="384.11362"
+       y="379.01639"
        id="x1"><tspan
          id="tspan2834"
-         x="594.32111"
-         y="354.40506"
-         style="font-size:16px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start">h = ?</tspan></text>
+         x="384.11362"
+         y="379.01639"
+         style="font-size:21.946px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start;fill:#ffcc00;stroke-width:1.37163">h = ?</tspan></text>
     <path
        style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
        d="m 263.59293,286.54267 v 92.11017 h 84.75"
@@ -172,18 +187,48 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:sans-serif;-inkscape-font-specification:Sans;text-align:center;writing-mode:lr-tb;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none"
-       x="590.90295"
-       y="278.52219"
+       x="544.49664"
+       y="185.70956"
        id="estado"><tspan
          id="tspan4"
-         x="590.90295"
-         y="278.52219"
-         style="font-size:16px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start">Estado: ? </tspan></text>
+         x="544.49664"
+         y="185.70956"
+         style="font-size:16px;line-height:1.25;font-family:sans-serif;text-align:start;text-anchor:start">Estado = ? </tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:17.3333px;font-family:'TeX Gyre Pagella';-inkscape-font-specification:'TeX Gyre Pagella';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:1.88976;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:0"
+       x="539.95679"
+       y="307.9252"
+       id="textS2"><tspan
+         sodipodi:role="line"
+         id="tspan2"
+         x="539.95679"
+         y="307.9252">S2</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:17.3333px;font-family:'TeX Gyre Pagella';-inkscape-font-specification:'TeX Gyre Pagella';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:1.88976;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:0"
+       x="539.47339"
+       y="359.6489"
+       id="textS1"><tspan
+         sodipodi:role="line"
+         id="tspan3"
+         x="539.47339"
+         y="359.6489">S1</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:17.3333px;font-family:'TeX Gyre Pagella';-inkscape-font-specification:'TeX Gyre Pagella';writing-mode:lr-tb;direction:ltr;fill:#000000;stroke-width:1.88976;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:0"
+       x="539.95679"
+       y="258.1351"
+       id="textS3"><tspan
+         sodipodi:role="line"
+         id="tspan5"
+         x="539.95679"
+         y="258.1351">S3</tspan></text>
   </g>
   <path
      sodipodi:type="star"
      style="fill:#decd87;stroke-width:1.88976;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:0"
-     id="vacio"
+     id="sensor1"
      inkscape:flatsided="true"
      sodipodi:sides="3"
      sodipodi:cx="513.40576"
@@ -197,11 +242,11 @@
      d="m 524.36518,376.01758 -25.93026,-6.94799 18.98227,-18.98226 z"
      inkscape:transform-center-x="-13.21021"
      inkscape:transform-center-y="-11.401157"
-     transform="matrix(-0.20554429,0.76710174,0.76710174,0.20554429,357.5825,-84.698607)" />
+     transform="matrix(-0.20554429,0.76710174,0.76710174,0.20554429,194.60239,-201.44013)" />
   <path
      sodipodi:type="star"
      style="fill:#decd87;stroke-width:1.88976;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:0"
-     id="critico"
+     id="sensor3"
      inkscape:flatsided="true"
      sodipodi:sides="3"
      sodipodi:cx="513.40576"
@@ -215,11 +260,11 @@
      d="m 524.36518,376.01758 -25.93026,-6.94799 18.98227,-18.98226 z"
      inkscape:transform-center-x="-13.21021"
      inkscape:transform-center-y="-11.401157"
-     transform="matrix(-0.20554429,0.76710174,0.76710174,0.20554429,357.5825,-258.34051)" />
+     transform="matrix(-0.20554429,0.76710174,0.76710174,0.20554429,194.60239,-299.44553)" />
   <path
      sodipodi:type="star"
      style="fill:#decd87;stroke-width:1.88976;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:0"
-     id="lleno"
+     id="sensor2"
      inkscape:flatsided="true"
      sodipodi:sides="3"
      sodipodi:cx="513.40576"
@@ -233,23 +278,5 @@
      d="m 524.36518,376.01758 -25.93026,-6.94799 18.98227,-18.98226 z"
      inkscape:transform-center-x="-13.21021"
      inkscape:transform-center-y="-11.401157"
-     transform="matrix(-0.20554429,0.76710174,0.76710174,0.20554429,356.89887,-200.45988)" />
-  <path
-     sodipodi:type="star"
-     style="fill:#decd87;stroke-width:1.88976;stroke-linecap:round;stroke-linejoin:bevel;stroke-miterlimit:0"
-     id="normal"
-     inkscape:flatsided="true"
-     sodipodi:sides="3"
-     sodipodi:cx="513.40576"
-     sodipodi:cy="365.05817"
-     sodipodi:r1="15.498953"
-     sodipodi:r2="7.7494769"
-     sodipodi:arg1="0.78539816"
-     sodipodi:arg2="1.8325957"
-     inkscape:rounded="0"
-     inkscape:randomized="0"
-     d="m 524.36518,376.01758 -25.93026,-6.94799 18.98227,-18.98226 z"
-     inkscape:transform-center-x="-13.21021"
-     inkscape:transform-center-y="-11.401157"
-     transform="matrix(-0.20554429,0.76710174,0.76710174,0.20554429,356.89887,-142.57924)" />
+     transform="matrix(-0.20554429,0.76710174,0.76710174,0.20554429,193.91876,-249.95943)" />
 </svg>
