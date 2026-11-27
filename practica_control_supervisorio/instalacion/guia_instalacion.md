@@ -20,8 +20,7 @@ administrador, unos 6 GB libres en `C:` e internet.
    minutos; no la cierre hasta que diga **OpenPLC Runtime v3 instalado**. Si pide reiniciar,
    responda `s`: la instalación continúa sola al iniciar sesión. Si no continúa, ejecute de nuevo el
    comando.
-3. En <http://localhost:8080>, entre con usuario `openplc` y clave `openplc`, y cambie la clave en
-   *Users*. OpenPLC v3 guarda las claves sin cifrar: no use una que use en otros sitios.
+3. En <http://localhost:8080>, entre con usuario `openplc` y clave `openplc`.
 
    <img src="imagenes/openplc_v3_login.png" alt="Página de inicio de sesión de OpenPLC v3 en http://localhost:8080" width="500">
 
@@ -33,3 +32,27 @@ corre dentro de WSL y allí esa dirección no es Windows. Vea
 [cómo conectarlo](openplc_v3_solucion_problemas.md#conectar-con-factory-io-u-open-industry).
 
 Si algo falla, vea la [solución de problemas](openplc_v3_solucion_problemas.md#solución-de-problemas).
+
+## Instalación de Factory I/O
+
+[Factory I/O](https://factoryio.com/),  es el simulador 3D de las prácticas. Las escenas
+del curso están en [`factory_io/Factory scenes`](../factory_io/Factory%20scenes) y OpenPLC se
+comunica con ellas por Modbus TCP.
+
+
+
+1. Descargue el instalador desde la [página de la prueba gratuita](https://factoryio.com/start-trial),
+   que pide nombre y correo, o directamente desde el
+   [archivo de descargas](https://factoryio.com/download-archive):
+   [`factoryio-installer-latest.exe`](https://downloads.factoryio.com/fio/factoryio-installer-latest.exe)
+   (versión 2.5.10, unos 280 MB).
+2. Ejecute el instalador, acepte la ventana de permisos y deje las opciones por defecto
+   ([instrucciones oficiales](https://docs.factoryio.com/installing/)).
+3. Abra Factory I/O. Si no hay licencia, empieza sola la prueba de 30 días (necesita internet). Si
+   tiene un número de serie o un código compartido (*share code*), actívelo en
+   *File > Options > Licensing* ([licencias](https://docs.factoryio.com/manual/licensing/)).
+4. Abra una escena del curso con doble clic en su archivo `.factoryio`.
+
+   <img src="imagenes/factoryio_small_factory.jpg" alt="Factory I/O con la escena Small_Factory del curso" width="700">
+
+
