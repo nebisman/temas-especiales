@@ -8,7 +8,7 @@ notebook y una prueba del proyecto.
 | Escena | Notebook | Programa |
 |---|---|---|
 | `banda_simple.oip` | `LCS_banda_simple_emisor_openplc.ipynb` | `Banda_simple_emisor.st` |
-| `banda_tres_cajas.oip` | `LCS_banda_simple_emisor_tres_cajas_openplc.ipynb` | `Banda_simple_emisor_tres_cajas*.st` |
+| `banda_tres_cajas.oip` | `Banda_larga3_cajas.ipynb` | `Banda_larga_tres_cajas_start.st` |
 | `banda_tres_cajas_cif.oip` | `LCS_banda_simple_emisor_tres_cajas_cif.ipynb` (CIF y Eclipse ESCET) | `Banda_simple_emisor_tres_cajas_cif.st` |
 
 La escena tiene las mismas señales que la de Factory I/O. Los sensores son retrorreflectivos y valen
@@ -22,6 +22,13 @@ La escena tiene las mismas señales que la de Factory I/O. Los sensores son retr
 | banda | `Banda` | `%QX100.0` |
 | emisor de cajas | `Emisor` | `%QX100.1` |
 | segunda banda (solo tres cajas) | `Banda0` | `%QX100.3` |
+| pulsador START (solo tres cajas) | `BotonStart` | `%IX100.2` |
+
+En `banda_tres_cajas.oip` nada arranca hasta que se pulsa START, el botón verde del poste que está
+junto al comienzo de la banda. Con la escena en marcha, selecciónelo (clic sobre él o sobre
+*Push Button* en el árbol de la escena) y pulse la tecla **C** (*Use selected part*). Un clic solo lo
+selecciona. Es un pulsador momentáneo, como el de Factory I/O: cada pulsación deja `BotonStart` en 1
+durante 0,3 s.
 
 ## Con el PLC interno, en el navegador
 
@@ -36,7 +43,7 @@ Play. El programa del notebook corre en el PLC de OIP.
 2. En OpenPLC, en *Slave Devices*, agregue un *Generic Modbus TCP Device* con la IP del computador
    donde corre OIP, el puerto 5020 y Slave ID 1. En OIP la dirección `%IXb.n` es la entrada
    discreta 8b+n y `%QXb.n` la bobina 8b+n, así que los inicios son 800:
-   * *Discrete Inputs*: inicio 800, tamaño 2.
+   * *Discrete Inputs*: inicio 800, tamaño 2 (banda simple) o 3 (tres cajas, por `BotonStart`).
    * *Coils*: inicio 800, tamaño 3 (banda simple) o 4 (tres cajas, por `Banda0`).
 
    Las dos escenas de tres cajas son la misma; cambia el programa. En el de CIF las variables se
