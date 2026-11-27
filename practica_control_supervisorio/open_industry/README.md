@@ -7,9 +7,8 @@ notebook y una prueba del proyecto.
 
 | Escena | Notebook | Programa |
 |---|---|---|
-| `banda_simple.oip` | `LCS_banda_simple_emisor_openplc.ipynb` | `Banda_simple_emisor.st` |
+| `banda_simple.oip` | `Banda_simple_emisor.ipynb`, `Banda_simple_emisor3.ipynb` | `Banda_simple_emisor.st`, `Banda_simple_emisor_3_cajas.st` |
 | `banda_tres_cajas.oip` | `Banda_larga3_cajas.ipynb` | `Banda_larga_tres_cajas_start.st` |
-| `banda_tres_cajas_cif.oip` | `LCS_banda_simple_emisor_tres_cajas_cif.ipynb` (CIF y Eclipse ESCET) | `Banda_simple_emisor_tres_cajas_cif.st` |
 
 La escena tiene las mismas señales que la de Factory I/O. Los sensores son retrorreflectivos y valen
 1 cuando no hay caja. El removedor de OIP no se cablea: retira las cajas siempre, que es lo que hace
@@ -46,8 +45,9 @@ Play. El programa del notebook corre en el PLC de OIP.
    * *Discrete Inputs*: inicio 800, tamaño 2 (banda simple) o 3 (tres cajas, por `BotonStart`).
    * *Coils*: inicio 800, tamaño 3 (banda simple) o 4 (tres cajas, por `Banda0`).
 
-   Las dos escenas de tres cajas son la misma; cambia el programa. En el de CIF las variables se
-   llaman `in_SensorInicio`, `out_Emisor`, etc., con las mismas direcciones.
+   El notebook de CIF (`CIF_projects/LCS_banda_simple_emisor_tres_cajas_cif.ipynb`) usa la escena
+   `banda_tres_cajas.oip` con su propio programa: las variables se llaman `in_SensorInicio`,
+   `out_Emisor`, etc., con las mismas direcciones.
 3. Cargue y compile el `.st` del notebook, ponga la escena en Play y pulse *Start PLC*.
 
 
