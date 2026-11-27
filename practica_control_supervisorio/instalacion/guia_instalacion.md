@@ -23,6 +23,8 @@ administrador, unos 6 GB libres en `C:` e internet.
 3. En <http://localhost:8080>, entre con usuario `openplc` y clave `openplc`, y cambie la clave en
    *Users*. OpenPLC v3 guarda las claves sin cifrar: no use una que use en otros sitios.
 
+   <img src="imagenes/openplc_v3_login.png" alt="Página de inicio de sesión de OpenPLC v3 en http://localhost:8080" width="500">
+
 Para usarlo, abra **Iniciar OpenPLC v3** y deje abierta su ventana mientras trabaja. Para apagarlo,
 use **Detener OpenPLC v3**.
 
