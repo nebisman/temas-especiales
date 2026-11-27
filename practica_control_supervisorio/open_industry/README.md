@@ -43,6 +43,4 @@ Play. El programa del notebook corre en el PLC de OIP.
    llaman `in_SensorInicio`, `out_Emisor`, etc., con las mismas direcciones.
 3. Cargue y compile el `.st` del notebook, ponga la escena en Play y pulse *Start PLC*.
 
-Las dos escenas se probaron con OpenPLC Runtime v3 (revisión `b5d4135`) consultando la escena de
-OIP corrida sin ventana: la banda simple saca una caja a la vez (12 en 60 s) y la de tres cajas
-saca tandas de tres (24 cajas en 90 s), tanto con el programa de DESlab como con el de CIF.
+
