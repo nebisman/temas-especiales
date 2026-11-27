@@ -1,0 +1,324 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+enum E = L0, L1, L2, L3;
+
+type tb = bool;
+type ti = int;
+type tr = real;
+type tE = E;
+
+automaton a:
+  controllable evt;
+
+  // Values that are not statically evaluable.
+  disc bool vtrue = true;
+  disc bool vfalse = false;
+  disc int v0 = 0;
+  disc int v1 = 1;
+  disc int v2 = 2;
+  disc int v3 = 3;
+  disc real vr0 = 0.0;
+  disc real vr1 = 1.0;
+  disc real vr2 = 2.0;
+  disc real vr3 = 3.0;
+  disc E ve0 = L0;
+  disc E ve1 = L1;
+  disc E ve2 = L2;
+  disc E ve3 = L3;
+  disc int[-3..3] vneg3 = -3;
+  disc ti vneg6 = -6;
+  disc real vrneg3 = -3.0;
+
+  // Variables.
+  disc real cast1, cast2, cast3;
+  disc int cast4;
+  disc bool if01, if02;
+  disc tb if03;
+  disc int if04, if05;
+  disc ti if06;
+  disc real if07, if08;
+  disc tr if09;
+  disc E if10, if11;
+  disc tE if12;
+  disc int if13, if14, if15, if16, if17, if18, if19;
+  disc int if20, if21, if22, if23, if24, if25;
+  disc bool switch01, switch02;
+  disc tb switch03;
+  disc int switch04, switch05;
+  disc ti switch06;
+  disc real switch07, switch08;
+  disc tr switch09;
+  disc E switch10, switch11;
+  disc tE switch12;
+  disc int switch13, switch14, switch15, switch16, switch17, switch18, switch19;
+  disc int switch20, switch21, switch22, switch23;
+  disc int switch24, switch25, switch26, switch27;
+  disc int switch28, switch29, switch30, switch31;
+  disc int switch32, switch33, switch34, switch35;
+  disc int switch36, switch37;
+  disc int switch38, switch39, switch40, switch41;
+  disc int switch42, switch43, switch44, switch45;
+  disc bool locref1, locref2;
+
+  location loc1:
+    initial;
+    edge evt do
+          // Casts (explicit/implicit).
+          cast1 := <real>vneg3,
+          cast2 := -3,
+          cast3 := <real>vrneg3,
+          cast4 := <int[-3..3]>vneg3,
+
+          // 'if' expressions.
+          if01 := if vtrue: true else false end,
+          if02 := if vfalse: true else false end,
+          if03 := if vfalse: true else false end,
+
+          if04 := if vtrue: 4 else 99 end,
+          if05 := if vfalse: 99 else 5 end,
+          if06 := if vfalse: 99 else vneg6 end,
+
+          if07 := if vtrue: 7.0 else 99.0 end,
+          if08 := if vfalse: 99.0 else 8.0 end,
+          if09 := if vfalse: 99.0 else 9.0 end,
+
+          if10 := if vtrue: L1 else L0 end,
+          if11 := if vfalse: L0 else L2 end,
+          if12 := if vfalse: L0 else L3 end,
+
+          if13 := if vtrue: 13 elif vtrue: 99 else 99 end,
+          if14 := if vfalse: 99 elif vtrue: 14 else 99 end,
+          if15 := if vfalse: 99 elif vfalse: 99 else 15 end,
+
+          if16 := if vtrue: 16 elif vtrue: 99 elif vtrue: 99 else 99 end,
+          if17 := if vfalse: 99 elif vtrue: 17 elif vtrue: 99 else 99 end,
+          if18 := if vfalse: 99 elif vfalse: 99 elif vtrue: 18 else 99 end,
+          if19 := if vfalse: 99 elif vfalse: 99 elif vfalse: 99 else 19 end,
+
+          if20 := if if vtrue: true else false end: if vtrue: 20 else 99 end
+                  elif if vtrue: true else false end: if vtrue: 99 else 99 end
+                  else if vtrue: 99 else 99 end end,
+          if21 := if if vtrue: true else false end: if vfalse: 99 else 21 end
+                  elif if vtrue: true else false end: if vtrue: 99 else 99 end
+                  else if vtrue: 99 else 99 end end,
+
+          if22 := if if vfalse: true else false end: if vtrue: 99 else 99 end
+                  elif if vtrue: true else false end: if vtrue: 22 else 99 end
+                  else if vtrue: 99 else 99 end end,
+          if23 := if if vfalse: true else false end: if vtrue: 99 else 99 end
+                  elif if vtrue: true else false end: if vfalse: 99 else 23 end
+                  else if vtrue: 99 else 99 end end,
+
+          if24 := if if vfalse: true else false end: if vtrue: 99 else 99 end
+                  elif if vfalse: true else false end: if vtrue: 99 else 99 end
+                  else if vtrue: 24 else 99 end end,
+          if25 := if if vfalse: true else false end: if vtrue: 99 else 99 end
+                  elif if vfalse: true else false end: if vtrue: 99 else 99 end
+                  else if vfalse: 99 else 25 end end,
+
+          // 'switch' expressions.
+          switch01 := switch vtrue: case true: true else false end,
+          switch02 := switch vfalse: case true: true else false end,
+          switch03 := switch vfalse: case true: true else false end,
+
+          switch04 := switch vtrue: case true: 4 else 99 end,
+          switch05 := switch vfalse: case true: 99 else 5 end,
+          switch06 := switch vfalse: case true: 99 else vneg6 end,
+
+          switch07 := switch vtrue: case true: 7.0 else 99.0 end,
+          switch08 := switch vfalse: case true: 99.0 else 8.0 end,
+          switch09 := switch vfalse: case true: 99.0 else 9.0 end,
+
+          switch10 := switch vtrue: case true: L1 else L0 end,
+          switch11 := switch vfalse: case true: L0 else L2 end,
+          switch12 := switch vfalse: case true: L0 else L3 end,
+
+          switch13 := switch vtrue: case true: 13 case vtrue: 99 else 99 end,
+          switch14 := switch vfalse: case true: 99 case vfalse: 14 else 99 end,
+          switch15 := switch vfalse: case true: 99 case vtrue: 99 else 15 end,
+
+          switch16 := switch vtrue: case true: 16 case vtrue: 99 case vtrue: 99 else 99 end,
+          switch17 := switch vfalse: case true: 99 case vfalse: 17 case vfalse: 99 else 99 end,
+          switch18 := switch vfalse: case true: 99 case vtrue: 99 case vfalse: 18 else 99 end,
+          switch19 := switch vfalse: case true: 99 case vtrue: 99 case vtrue: 99 else 19 end,
+
+          switch20 := switch switch vtrue: case true: true else false end:
+                        case switch vtrue: case true: true else false end: switch vtrue: case true: 20 else 99 end
+                        case vfalse: 99
+                        else 99
+                      end,
+          switch21 := switch switch vtrue: case true: true else false end:
+                        case switch vtrue: case true: true else false end: switch vfalse: case true: 99 else 21 end
+                        case vfalse: 99
+                        else 99
+                      end,
+          switch22 := switch switch vfalse: case true: true else false end:
+                        case switch vtrue: case true: true else false end: switch vtrue: case true: 99 else 99 end
+                        case vfalse: 22
+                        else 99
+                      end,
+          switch23 := switch switch vfalse: case true: true else false end:
+                        case switch vtrue: case true: true else false end: switch vtrue: case true: 99 else 99 end
+                        case true: 99
+                        else 23
+                      end,
+
+          switch24 := switch v0: case 0: 24 case 1: 99 case 2: 99 else 99 end,
+          switch25 := switch v1: case 0: 99 case 1: 25 case 2: 99 else 99 end,
+          switch26 := switch v2: case 0: 99 case 1: 99 case 2: 26 else 99 end,
+          switch27 := switch v3: case 0: 99 case 1: 99 case 2: 99 else 27 end,
+
+          switch28 := switch vr0: case 0.0: 28 case 1.0: 99 case 2.0: 99 else 99 end,
+          switch29 := switch vr1: case 0.0: 99 case 1.0: 29 case 2.0: 99 else 99 end,
+          switch30 := switch vr2: case 0.0: 99 case 1.0: 99 case 2.0: 30 else 99 end,
+          switch31 := switch vr3: case 0.0: 99 case 1.0: 99 case 2.0: 99 else 31 end,
+
+          switch32 := switch ve0: case L0: 32 case L1: 99 case L2: 99 else 99 end,
+          switch33 := switch ve1: case L0: 99 case L1: 33 case L2: 99 else 99 end,
+          switch34 := switch ve2: case L0: 99 case L1: 99 case L2: 34 else 99 end,
+          switch35 := switch ve3: case L0: 99 case L1: 99 case L2: 99 else 35 end,
+
+          switch36 := switch vtrue: case true: 36 case false: 99 end,
+          switch37 := switch vfalse: case true: 99 case false: 37 end,
+
+          switch38 := switch a: case loc1: 38 else 99 end,
+          switch39 := switch a: case loc2: 99 else 39 end,
+          switch40 := switch a: case loc1: 40 case loc2: 99 end,
+          switch41 := switch a: case loc2: 99 case loc1: 41 end,
+
+          switch42 := switch self: case loc1: 42 else 99 end,
+          switch43 := switch self: case loc2: 99 else 43 end,
+          switch44 := switch self: case loc1: 44 case loc2: 99 end,
+          switch45 := switch self: case loc2: 99 case loc1: 45 end,
+
+          // Location references.
+          locref1 := loc1,
+          locref2 := loc2
+
+      goto loc2;
+
+    location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - If enumerations are eliminated, the value may be a number instead of
+//   an enumeration literal. Depending on how the number is encoded, it
+//   may be displayed differently in the PLC development environment.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_cast1 = -3.0
+// a_cast2 = -3.0
+// a_cast3 = -3.0
+// a_cast4 = -3
+//
+// a_if01 = true
+// a_if02 = false
+// a_if03 = false
+// a_if04 = 4
+// a_if05 = 5
+// a_if06 = -6
+// a_if07 = 7.0
+// a_if08 = 8.0
+// a_if09 = 9.0
+// a_if10 = L1    -> '1' / '16#01'
+// a_if11 = L2    -> '2' / '16#02'
+// a_if12 = L3    -> '3' / '16#03'
+// a_if13 = 13
+// a_if14 = 14
+// a_if15 = 15
+// a_if16 = 16
+// a_if17 = 17
+// a_if18 = 18
+// a_if19 = 19
+// a_if20 = 20
+// a_if21 = 21
+// a_if22 = 22
+// a_if23 = 23
+// a_if24 = 24
+// a_if25 = 25
+//
+// a_locref1 = true
+// a_locref2 = false
+//
+// a_switch01 = true
+// a_switch02 = false
+// a_switch03 = false
+// a_switch04 = 4
+// a_switch05 = 5
+// a_switch06 = -6
+// a_switch07 = 7.0
+// a_switch08 = 8.0
+// a_switch09 = 9.0
+// a_switch10 = L1    -> '1' / '16#01'
+// a_switch11 = L2    -> '2' / '16#02'
+// a_switch12 = L3    -> '3' / '16#03'
+// a_switch13 = 13
+// a_switch14 = 14
+// a_switch15 = 15
+// a_switch16 = 16
+// a_switch17 = 17
+// a_switch18 = 18
+// a_switch19 = 19
+// a_switch20 = 20
+// a_switch21 = 21
+// a_switch22 = 22
+// a_switch23 = 23
+// a_switch24 = 24
+// a_switch25 = 25
+// a_switch26 = 26
+// a_switch27 = 27
+// a_switch28 = 28
+// a_switch29 = 29
+// a_switch30 = 30
+// a_switch31 = 31
+// a_switch32 = 32
+// a_switch33 = 33
+// a_switch34 = 34
+// a_switch35 = 35
+// a_switch36 = 36
+// a_switch37 = 37
+// a_switch38 = 38
+// a_switch39 = 39
+// a_switch40 = 40
+// a_switch41 = 41
+// a_switch42 = 42
+// a_switch43 = 43
+// a_switch44 = 44
+// a_switch45 = 45

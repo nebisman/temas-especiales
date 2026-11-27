@@ -1,0 +1,606 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        isProgress: BOOL;
+        dummyVar1: DINT;
+        dummyVar2: DINT;
+        dummyVar3: DINT;
+        dummyVar4: DINT;
+        dummyVar5: DINT;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "sync01a.count". *)
+        "DB".sync01a_count := 0;
+        (* Initialize current-location variable for automaton "sync01a". *)
+        "DB".sync01a := sync01a_loc1;
+        (* Initialize discrete variable "sync01b.count". *)
+        "DB".sync01b_count := 0;
+        (* Initialize current-location variable for automaton "sync01b". *)
+        "DB".sync01b := sync01b_loc1;
+        (* Initialize discrete variable "sync02a.count". *)
+        "DB".sync02a_count := 0;
+        (* Initialize current-location variable for automaton "sync02a". *)
+        "DB".sync02a := sync02a_loc1;
+        (* Initialize discrete variable "sync02b.count". *)
+        "DB".sync02b_count := 0;
+        (* Initialize current-location variable for automaton "sync02b". *)
+        "DB".sync02b := sync02b_loc1;
+        (* Initialize discrete variable "sync03a.count". *)
+        "DB".sync03a_count := 0;
+        (* Initialize discrete variable "sync03b.count". *)
+        "DB".sync03b_count := 0;
+        (* Initialize discrete variable "sync04a.count". *)
+        "DB".sync04a_count := 0;
+        (* Initialize discrete variable "sync05a.count". *)
+        "DB".sync05a_count := 0;
+        (* Initialize current-location variable for automaton "sync05a". *)
+        "DB".sync05a := sync05a_loc1;
+        (* Initialize discrete variable "sync05b.count". *)
+        "DB".sync05b_count := 0;
+        (* Initialize current-location variable for automaton "sync05b". *)
+        "DB".sync05b := sync05b_loc1;
+        (* Initialize discrete variable "sync06a.count1". *)
+        "DB".sync06a_count1 := 1;
+        (* Initialize discrete variable "sync06a.count2". *)
+        "DB".sync06a_count2 := 6;
+        (* Initialize discrete variable "sync06a.count3". *)
+        "DB".sync06a_count3 := 11;
+        (* Initialize discrete variable "sync06a.x". *)
+        "DB".sync06a_x := 0;
+        (* Initialize current-location variable for automaton "sync06b". *)
+        "DB".sync06b := sync06b_loc1;
+        (* Initialize discrete variable "sync07a.count1". *)
+        "DB".sync07a_count1 := 0;
+        (* Initialize discrete variable "sync07a.count2". *)
+        "DB".sync07a_count2 := 0;
+        (* Initialize discrete variable "sync07a.count3". *)
+        "DB".sync07a_count3 := 0;
+        (* Initialize current-location variable for automaton "sync07b". *)
+        "DB".sync07b := sync07b_loc1;
+        (* Initialize discrete variable "sync08a.count". *)
+        "DB".sync08a_count := 0;
+        (* Initialize discrete variable "sync08a.v1". *)
+        "DB".sync08a_v1 := 2;
+        (* Initialize current-location variable for automaton "sync08a". *)
+        "DB".sync08a := sync08a_loc1;
+        (* Initialize discrete variable "sync08b.count". *)
+        "DB".sync08b_count := 0;
+        (* Initialize discrete variable "sync08b.v2". *)
+        "DB".sync08b_v2 := 1;
+        (* Initialize current-location variable for automaton "sync08b". *)
+        "DB".sync08b := sync08b_loc1;
+        (* Initialize discrete variable "sync09a.count". *)
+        "DB".sync09a_count := 0;
+        (* Initialize discrete variable "sync09b.count1". *)
+        "DB".sync09b_count1 := 0;
+        (* Initialize discrete variable "sync09b.count2". *)
+        "DB".sync09b_count2 := 0;
+        (* Initialize discrete variable "sync10.count1". *)
+        "DB".sync10_count1 := 0;
+        (* Initialize discrete variable "sync10.count2". *)
+        "DB".sync10_count2 := 0;
+        (* Initialize discrete variable "sync10.count3". *)
+        "DB".sync10_count3 := 0;
+        (* Initialize discrete variable "sync11.count01". *)
+        "DB".sync11_count01 := 0;
+        (* Initialize discrete variable "sync11.count02". *)
+        "DB".sync11_count02 := 0;
+        (* Initialize discrete variable "sync11.count03". *)
+        "DB".sync11_count03 := 0;
+        (* Initialize discrete variable "sync11.count04". *)
+        "DB".sync11_count04 := 0;
+        (* Initialize discrete variable "sync11.count05". *)
+        "DB".sync11_count05 := 0;
+        (* Initialize discrete variable "sync11.count06". *)
+        "DB".sync11_count06 := 0;
+        (* Initialize discrete variable "sync11.count07". *)
+        "DB".sync11_count07 := 0;
+        (* Initialize discrete variable "sync11.count08". *)
+        "DB".sync11_count08 := 0;
+        (* Initialize discrete variable "sync11.count09". *)
+        "DB".sync11_count09 := 0;
+        (* Initialize discrete variable "sync11.count10". *)
+        "DB".sync11_count10 := 0;
+        (* Initialize discrete variable "sync11.count11". *)
+        "DB".sync11_count11 := 0;
+        (* Initialize discrete variable "monitor11b.count". *)
+        "DB".monitor11b_count := 0;
+        (* Initialize discrete variable "monitor11c.count". *)
+        "DB".monitor11c_count := 0;
+        (* Initialize discrete variable "monitor11d.count". *)
+        "DB".monitor11d_count := 0;
+    END_IF;
+
+    (* --- Process uncontrollable events. -------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        isProgress := tryEvent_sync02a_u_extra(isProgress);
+        isProgress := tryEvent_sync02b_u_extra(isProgress);
+        isProgress := tryEvent_u_sync05(isProgress);
+    END_WHILE;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        isProgress := tryEvent_c_sync01(isProgress);
+        isProgress := tryEvent_c_sync02a(isProgress);
+        isProgress := tryEvent_c_sync02b(isProgress);
+        isProgress := tryEvent_c_sync03(isProgress);
+        isProgress := tryEvent_c_sync04(isProgress);
+        isProgress := tryEvent_c_sync06a(isProgress);
+        isProgress := tryEvent_c_sync06b(isProgress);
+        isProgress := tryEvent_c_sync06c(isProgress);
+        isProgress := tryEvent_c_sync07a(isProgress);
+        isProgress := tryEvent_c_sync07b(isProgress);
+        isProgress := tryEvent_c_sync07c(isProgress);
+        isProgress := tryEvent_c_sync08(isProgress);
+        isProgress := tryEvent_c_sync09(isProgress);
+        isProgress := tryEvent_c_sync10a(isProgress);
+        isProgress := tryEvent_c_sync10b(isProgress);
+        isProgress := tryEvent_c_sync10c(isProgress);
+        isProgress := tryEvent_c_sync11a(isProgress);
+        isProgress := tryEvent_c_sync11b(isProgress);
+        isProgress := tryEvent_c_sync11c(isProgress);
+        isProgress := tryEvent_c_sync11d(isProgress);
+        isProgress := tryEvent_c_sync11e(isProgress);
+        isProgress := tryEvent_c_sync11f(isProgress);
+        isProgress := tryEvent_c_sync11g(isProgress);
+        isProgress := tryEvent_c_sync11h(isProgress);
+        isProgress := tryEvent_c_sync11i(isProgress);
+        isProgress := tryEvent_c_sync11j(isProgress);
+        isProgress := tryEvent_c_sync11k(isProgress);
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "StateEvtExcls":
+     *
+     * - PLC edge selection variable "edge_StateEvtExcls".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync10a".
+     * - Controllable event "c_sync10b".
+     * - Controllable event "c_sync10c".
+     *
+     * ----
+     * Automaton "monitor11a":
+     *
+     * - No variables in this component.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync11a".
+     * - Controllable event "c_sync11b".
+     * - Controllable event "c_sync11c".
+     * - Controllable event "c_sync11d".
+     * - Controllable event "c_sync11e".
+     * - Controllable event "c_sync11f".
+     * - Controllable event "c_sync11g".
+     * - Controllable event "c_sync11h".
+     * - Controllable event "c_sync11i".
+     * - Controllable event "c_sync11j".
+     * - Controllable event "c_sync11k".
+     *
+     * ----
+     * Automaton "monitor11b":
+     *
+     * - Discrete variable "monitor11b.count".
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync11a".
+     * - Controllable event "c_sync11b".
+     * - Controllable event "c_sync11c".
+     * - Controllable event "c_sync11d".
+     * - Controllable event "c_sync11e".
+     * - Controllable event "c_sync11f".
+     * - Controllable event "c_sync11g".
+     * - Controllable event "c_sync11h".
+     * - Controllable event "c_sync11i".
+     * - Controllable event "c_sync11j".
+     * - Controllable event "c_sync11k".
+     *
+     * ----
+     * Automaton "monitor11c":
+     *
+     * - Discrete variable "monitor11c.count".
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync11a".
+     * - Controllable event "c_sync11b".
+     * - Controllable event "c_sync11c".
+     * - Controllable event "c_sync11d".
+     * - Controllable event "c_sync11e".
+     * - Controllable event "c_sync11f".
+     * - Controllable event "c_sync11g".
+     * - Controllable event "c_sync11h".
+     * - Controllable event "c_sync11i".
+     * - Controllable event "c_sync11j".
+     * - Controllable event "c_sync11k".
+     *
+     * ----
+     * Automaton "monitor11d":
+     *
+     * - Discrete variable "monitor11d.count".
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync11a".
+     * - Controllable event "c_sync11b".
+     * - Controllable event "c_sync11c".
+     * - Controllable event "c_sync11d".
+     * - Controllable event "c_sync11e".
+     * - Controllable event "c_sync11f".
+     * - Controllable event "c_sync11g".
+     * - Controllable event "c_sync11h".
+     * - Controllable event "c_sync11i".
+     * - Controllable event "c_sync11j".
+     * - Controllable event "c_sync11k".
+     *
+     * ----
+     * Automaton "sync01a":
+     *
+     * - Discrete variable "sync01a.count".
+     *
+     * - PLC current-location variable for automaton "sync01a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync01a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync01".
+     *
+     * ----
+     * Automaton "sync01b":
+     *
+     * - Discrete variable "sync01b.count".
+     *
+     * - PLC current-location variable for automaton "sync01b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync01b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync01".
+     *
+     * ----
+     * Automaton "sync02a":
+     *
+     * - Discrete variable "sync02a.count".
+     *
+     * - PLC current-location variable for automaton "sync02a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync02a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "sync02a.u_extra".
+     *
+     * - Controllable event "c_sync02a".
+     * - Controllable event "c_sync02b".
+     *
+     * ----
+     * Automaton "sync02b":
+     *
+     * - Discrete variable "sync02b.count".
+     *
+     * - PLC current-location variable for automaton "sync02b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync02b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "sync02b.u_extra".
+     *
+     * - Controllable event "c_sync02a".
+     * - Controllable event "c_sync02b".
+     *
+     * ----
+     * Automaton "sync03a":
+     *
+     * - Discrete variable "sync03a.count".
+     *
+     * - PLC edge selection variable "edge_sync03a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync03".
+     *
+     * ----
+     * Automaton "sync03b":
+     *
+     * - Discrete variable "sync03b.count".
+     *
+     * - PLC edge selection variable "edge_sync03b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync03".
+     *
+     * ----
+     * Automaton "sync04a":
+     *
+     * - Discrete variable "sync04a.count".
+     *
+     * - PLC edge selection variable "edge_sync04a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync04".
+     *
+     * ----
+     * Automaton "sync04b":
+     *
+     * - No variables in this component.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync04".
+     *
+     * ----
+     * Automaton "sync05a":
+     *
+     * - Discrete variable "sync05a.count".
+     *
+     * - PLC current-location variable for automaton "sync05a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync05a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "u_sync05".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sync05b":
+     *
+     * - Discrete variable "sync05b.count".
+     *
+     * - PLC current-location variable for automaton "sync05b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync05b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "u_sync05".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sync06a":
+     *
+     * - Discrete variable "sync06a.count1".
+     * - Discrete variable "sync06a.count2".
+     * - Discrete variable "sync06a.count3".
+     * - Discrete variable "sync06a.x".
+     *
+     * - PLC edge selection variable "edge_sync06a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync06a".
+     * - Controllable event "c_sync06b".
+     * - Controllable event "c_sync06c".
+     *
+     * ----
+     * Automaton "sync06b":
+     *
+     * - PLC current-location variable for automaton "sync06b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync06b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync06a".
+     * - Controllable event "c_sync06b".
+     * - Controllable event "c_sync06c".
+     *
+     * ----
+     * Automaton "sync07a":
+     *
+     * - Discrete variable "sync07a.count1".
+     * - Discrete variable "sync07a.count2".
+     * - Discrete variable "sync07a.count3".
+     *
+     * - PLC edge selection variable "edge_sync07a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync07a".
+     * - Controllable event "c_sync07b".
+     * - Controllable event "c_sync07c".
+     *
+     * ----
+     * Automaton "sync07b":
+     *
+     * - PLC current-location variable for automaton "sync07b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync07a".
+     * - Controllable event "c_sync07b".
+     * - Controllable event "c_sync07c".
+     *
+     * ----
+     * Automaton "sync08a":
+     *
+     * - Discrete variable "sync08a.count".
+     * - Discrete variable "sync08a.v1".
+     *
+     * - PLC current-location variable for automaton "sync08a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync08a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync08".
+     *
+     * ----
+     * Automaton "sync08b":
+     *
+     * - Discrete variable "sync08b.count".
+     * - Discrete variable "sync08b.v2".
+     *
+     * - PLC current-location variable for automaton "sync08b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sync08b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync08".
+     *
+     * ----
+     * Automaton "sync09a":
+     *
+     * - Discrete variable "sync09a.count".
+     *
+     * - PLC edge selection variable "edge_sync09a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync09".
+     *
+     * ----
+     * Automaton "sync09b":
+     *
+     * - Discrete variable "sync09b.count1".
+     * - Discrete variable "sync09b.count2".
+     *
+     * - PLC edge selection variable "edge_sync09b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync09".
+     *
+     * ----
+     * Automaton "sync10":
+     *
+     * - Discrete variable "sync10.count1".
+     * - Discrete variable "sync10.count2".
+     * - Discrete variable "sync10.count3".
+     *
+     * - PLC edge selection variable "edge_sync10".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync10a".
+     * - Controllable event "c_sync10b".
+     * - Controllable event "c_sync10c".
+     *
+     * ----
+     * Automaton "sync11":
+     *
+     * - Discrete variable "sync11.count01".
+     * - Discrete variable "sync11.count02".
+     * - Discrete variable "sync11.count03".
+     * - Discrete variable "sync11.count04".
+     * - Discrete variable "sync11.count05".
+     * - Discrete variable "sync11.count06".
+     * - Discrete variable "sync11.count07".
+     * - Discrete variable "sync11.count08".
+     * - Discrete variable "sync11.count09".
+     * - Discrete variable "sync11.count10".
+     * - Discrete variable "sync11.count11".
+     *
+     * - PLC edge selection variable "edge_sync11".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "c_sync11a".
+     * - Controllable event "c_sync11b".
+     * - Controllable event "c_sync11c".
+     * - Controllable event "c_sync11d".
+     * - Controllable event "c_sync11e".
+     * - Controllable event "c_sync11f".
+     * - Controllable event "c_sync11g".
+     * - Controllable event "c_sync11h".
+     * - Controllable event "c_sync11i".
+     * - Controllable event "c_sync11j".
+     * - Controllable event "c_sync11k".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

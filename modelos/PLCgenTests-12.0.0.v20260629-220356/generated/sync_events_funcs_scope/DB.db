@@ -1,0 +1,58 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        sync01a_count: DINT;
+        sync01a: BOOL;
+        sync01b_count: DINT;
+        sync01b: BOOL;
+        sync02a_count: DINT;
+        sync02a: BYTE;
+        sync02b_count: DINT;
+        sync02b: BYTE;
+        sync03a_count: DINT;
+        sync03b_count: DINT;
+        sync04a_count: DINT;
+        sync05a_count: DINT;
+        sync05a: BYTE;
+        sync05b_count: DINT;
+        sync05b: BYTE;
+        sync06a_count1: DINT;
+        sync06a_count2: DINT;
+        sync06a_count3: DINT;
+        sync06a_x: DINT;
+        sync06b: BOOL;
+        sync07a_count1: DINT;
+        sync07a_count2: DINT;
+        sync07a_count3: DINT;
+        sync07b: BYTE;
+        sync08a_count: DINT;
+        sync08a_v1: DINT;
+        sync08a: BOOL;
+        sync08b_count: DINT;
+        sync08b_v2: DINT;
+        sync08b: BOOL;
+        sync09a_count: DINT;
+        sync09b_count1: DINT;
+        sync09b_count2: DINT;
+        sync10_count1: DINT;
+        sync10_count2: DINT;
+        sync10_count3: DINT;
+        sync11_count01: DINT;
+        sync11_count02: DINT;
+        sync11_count03: DINT;
+        sync11_count04: DINT;
+        sync11_count05: DINT;
+        sync11_count06: DINT;
+        sync11_count07: DINT;
+        sync11_count08: DINT;
+        sync11_count09: DINT;
+        sync11_count10: DINT;
+        sync11_count11: DINT;
+        monitor11b_count: DINT;
+        monitor11c_count: DINT;
+        monitor11d_count: DINT;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

@@ -1,0 +1,474 @@
+uncontrollable Caja_inicio;
+uncontrollable Caja_sale;
+controllable Emisor_ON;
+controllable Emisor_OFF;
+supervisor automaton SUP:
+  alphabet Caja_inicio, Caja_sale, Emisor_ON, Emisor_OFF;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E1")
+  location s1:
+    initial;
+    marked;
+    edge Emisor_ON goto s2;
+    edge Caja_inicio goto s3;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s2:
+    edge Caja_inicio goto s4;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E2")
+  location s3:
+    marked;
+    edge Emisor_ON goto s4;
+    edge Caja_sale goto s5;
+    edge Caja_inicio goto s6;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E2")
+  location s4:
+    edge Caja_sale goto s11;
+    edge Caja_inicio goto s7;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E2")
+  location s5:
+    marked;
+    edge Emisor_ON goto s10;
+    edge Caja_inicio goto s8;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E3")
+  location s6:
+    marked;
+    edge Emisor_ON goto s7;
+    edge Caja_sale goto s8;
+    edge Caja_inicio goto s9;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E3")
+  location s7:
+    edge Caja_sale goto s16;
+    edge Caja_inicio goto s12;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E3")
+  location s8:
+    marked;
+    edge Emisor_ON goto s14;
+    edge Caja_sale goto s15;
+    edge Caja_inicio goto s13;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s9:
+    marked;
+    edge Emisor_ON goto s12;
+    edge Caja_sale goto s13;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E2")
+  location s10:
+    edge Caja_inicio goto s14;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s11:
+    edge Caja_inicio goto s16;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E4")
+  location s12:
+    edge Emisor_OFF goto s19;
+    edge Caja_sale goto s20;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s13:
+    marked;
+    edge Emisor_ON goto s17;
+    edge Caja_sale goto s18;
+    edge Caja_inicio goto s9;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E3")
+  location s14:
+    edge Caja_sale goto s22;
+    edge Caja_inicio goto s17;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E3")
+  location s15:
+    marked;
+    edge Emisor_ON goto s21;
+    edge Caja_inicio goto s18;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E3")
+  location s16:
+    edge Caja_sale goto s23;
+    edge Caja_inicio goto s20;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E4")
+  location s17:
+    edge Emisor_OFF goto s26;
+    edge Caja_sale goto s27;
+    edge Caja_inicio goto s12;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s18:
+    marked;
+    edge Emisor_ON goto s24;
+    edge Caja_sale goto s25;
+    edge Caja_inicio goto s13;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s19:
+    marked;
+    edge Caja_sale goto s28;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E4")
+  location s20:
+    edge Emisor_OFF goto s28;
+    edge Caja_sale goto s29;
+    edge Caja_inicio goto s30;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E3")
+  location s21:
+    edge Caja_inicio goto s24;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E3")
+  location s22:
+    edge Caja_inicio goto s27;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s23:
+    edge Caja_inicio goto s29;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E4")
+  location s24:
+    edge Emisor_OFF goto s32;
+    edge Caja_sale goto s33;
+    edge Caja_inicio goto s17;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s25:
+    marked;
+    edge Emisor_ON goto s31;
+    edge Caja_inicio goto s18;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s26:
+    marked;
+    edge Caja_sale goto s34;
+    edge Caja_inicio goto s36;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E4")
+  location s27:
+    edge Emisor_OFF goto s34;
+    edge Caja_sale goto s35;
+    edge Caja_inicio goto s20;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E1")
+  location s28:
+    marked;
+    edge Caja_sale goto s39;
+    edge Caja_inicio goto s41;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E4")
+  location s29:
+    edge Emisor_OFF goto s39;
+    edge Caja_sale goto s40;
+    edge Caja_inicio goto s38;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E4")
+  location s30:
+    edge Emisor_OFF goto s37;
+    edge Caja_sale goto s38;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E4")
+  location s31:
+    edge Emisor_OFF goto s42;
+    edge Caja_inicio goto s24;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s32:
+    marked;
+    edge Caja_sale goto s43;
+    edge Caja_inicio goto s44;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E4")
+  location s33:
+    edge Emisor_OFF goto s43;
+    edge Caja_inicio goto s27;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E1")
+  location s34:
+    marked;
+    edge Caja_sale goto s45;
+    edge Caja_inicio goto s46;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E4")
+  location s35:
+    edge Emisor_OFF goto s45;
+    edge Caja_inicio goto s29;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E2")
+  location s36:
+    marked;
+    edge Caja_sale goto s46;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E1")
+  location s37:
+    marked;
+    edge Caja_sale goto s47;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E4")
+  location s38:
+    edge Emisor_OFF goto s47;
+    edge Caja_sale goto s48;
+    edge Caja_inicio goto s49;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E1")
+  location s39:
+    marked;
+    edge Caja_sale goto s1;
+    edge Caja_inicio goto s50;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s40:
+    edge Emisor_OFF goto s1;
+    edge Caja_inicio goto s48;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s41:
+    marked;
+    edge Caja_sale goto s50;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s42:
+    marked;
+    edge Caja_inicio goto s51;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E1")
+  location s43:
+    marked;
+    edge Caja_inicio goto s52;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E2")
+  location s44:
+    marked;
+    edge Caja_sale goto s52;
+    edge Caja_inicio goto s53;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E1")
+  location s45:
+    marked;
+    edge Caja_inicio goto s54;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s46:
+    marked;
+    edge Caja_sale goto s54;
+    edge Caja_inicio goto s55;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E1")
+  location s47:
+    marked;
+    edge Caja_sale goto s58;
+    edge Caja_inicio goto s59;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s48:
+    edge Emisor_OFF goto s58;
+    edge Caja_sale goto s40;
+    edge Caja_inicio goto s57;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E4")
+  location s49:
+    edge Emisor_OFF goto s56;
+    edge Caja_sale goto s57;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E2")
+  location s50:
+    marked;
+    edge Caja_sale goto s3;
+    edge Caja_inicio goto s60;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E2")
+  location s51:
+    marked;
+    edge Caja_sale goto s61;
+    edge Caja_inicio goto s62;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s52:
+    marked;
+    edge Caja_sale goto s63;
+    edge Caja_inicio goto s64;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E3")
+  location s53:
+    marked;
+    edge Caja_sale goto s64;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E2")
+  location s54:
+    marked;
+    edge Caja_sale goto s5;
+    edge Caja_inicio goto s65;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E3")
+  location s55:
+    marked;
+    edge Caja_sale goto s65;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E1")
+  location s56:
+    marked;
+    edge Caja_sale goto s66;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s57:
+    edge Emisor_OFF goto s66;
+    edge Caja_sale goto s48;
+    edge Caja_inicio goto s67;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E1")
+  location s58:
+    marked;
+    edge Emisor_ON goto s68;
+    edge Caja_sale goto s1;
+    edge Caja_inicio goto s69;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E2")
+  location s59:
+    marked;
+    edge Caja_sale goto s69;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s60:
+    marked;
+    edge Caja_sale goto s6;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s61:
+    marked;
+    edge Caja_inicio goto s70;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E3")
+  location s62:
+    marked;
+    edge Caja_sale goto s70;
+    edge Caja_inicio goto s71;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E2")
+  location s63:
+    marked;
+    edge Caja_inicio goto s72;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E3")
+  location s64:
+    marked;
+    edge Caja_sale goto s72;
+    edge Caja_inicio goto s73;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s65:
+    marked;
+    edge Caja_sale goto s8;
+    edge Caja_inicio goto s74;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E1")
+  location s66:
+    marked;
+    edge Emisor_ON goto s76;
+    edge Caja_sale goto s58;
+    edge Caja_inicio goto s77;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E4")
+  location s67:
+    edge Emisor_OFF goto s75;
+    edge Caja_sale goto s57;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s68:
+    edge Caja_sale goto s80;
+    edge Caja_inicio goto s78;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E2")
+  location s69:
+    marked;
+    edge Emisor_ON goto s78;
+    edge Caja_sale goto s3;
+    edge Caja_inicio goto s79;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E3")
+  location s70:
+    marked;
+    edge Caja_sale goto s82;
+    edge Caja_inicio goto s81;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E4")
+  location s71:
+    marked;
+    edge Caja_sale goto s81;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s72:
+    marked;
+    edge Caja_sale goto s15;
+    edge Caja_inicio goto s83;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E4")
+  location s73:
+    marked;
+    edge Caja_sale goto s83;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E4")
+  location s74:
+    marked;
+    edge Caja_sale goto s13;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E1")
+  location s75:
+    marked;
+    edge Emisor_ON goto s84;
+    edge Caja_sale goto s66;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s76:
+    edge Caja_sale goto s86;
+    edge Caja_inicio goto s85;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E2")
+  location s77:
+    marked;
+    edge Emisor_ON goto s85;
+    edge Caja_sale goto s69;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E2")
+  location s78:
+    edge Caja_sale goto s88;
+    edge Caja_inicio goto s87;
+  @state(Caja: "C3", Emisor: "Apagado", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E3")
+  location s79:
+    marked;
+    edge Emisor_ON goto s87;
+    edge Caja_sale goto s6;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E1")
+  location s80:
+    edge Caja_inicio goto s88;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E4")
+  location s81:
+    marked;
+    edge Caja_sale goto s89;
+    edge Caja_inicio goto s73;
+  @state(Caja: "C0", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s82:
+    marked;
+    edge Caja_inicio goto s89;
+  @state(Caja: "C2", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E4")
+  location s83:
+    marked;
+    edge Caja_sale goto s18;
+    edge Caja_inicio goto s74;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E1")
+  location s84:
+    edge Caja_sale goto s90;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E2")
+  location s85:
+    edge Caja_sale goto s91;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E1")
+  location s86:
+    edge Caja_sale goto s92;
+    edge Caja_inicio goto s91;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N1", ESP_tres_cajas: "E3")
+  location s87:
+    edge Caja_sale goto s93;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s88:
+    edge Caja_sale goto s94;
+    edge Caja_inicio goto s93;
+  @state(Caja: "C1", Emisor: "Apagado", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E4")
+  location s89:
+    marked;
+    edge Caja_sale goto s25;
+    edge Caja_inicio goto s83;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E1")
+  location s90:
+    edge Caja_sale goto s95;
+    edge Caja_inicio goto s96;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s91:
+    edge Caja_sale goto s97;
+    edge Caja_inicio goto s98;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E1")
+  location s92:
+    edge Caja_inicio goto s97;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E3")
+  location s93:
+    edge Caja_sale goto s99;
+    edge Caja_inicio goto s30;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E2")
+  location s94:
+    edge Caja_inicio goto s99;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E1")
+  location s95:
+    edge Caja_sale goto s101;
+    edge Caja_inicio goto s100;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E2")
+  location s96:
+    edge Caja_sale goto s100;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E2")
+  location s97:
+    edge Caja_sale goto s103;
+    edge Caja_inicio goto s102;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N2", ESP_tres_cajas: "E3")
+  location s98:
+    edge Caja_sale goto s102;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s99:
+    edge Caja_sale goto s104;
+    edge Caja_inicio goto s38;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E2")
+  location s100:
+    edge Caja_sale goto s105;
+    edge Caja_inicio goto s106;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E1")
+  location s101:
+    edge Caja_inicio goto s105;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s102:
+    edge Caja_sale goto s107;
+    edge Caja_inicio goto s49;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E2")
+  location s103:
+    edge Caja_inicio goto s107;
+  @state(Caja: "C0", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E3")
+  location s104:
+    edge Caja_inicio goto s48;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E2")
+  location s105:
+    edge Caja_sale goto s103;
+    edge Caja_inicio goto s108;
+  @state(Caja: "C3", Emisor: "Encendido", ESP_nueva_tanda: "N3", ESP_tres_cajas: "E3")
+  location s106:
+    edge Caja_sale goto s108;
+  @state(Caja: "C1", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E3")
+  location s107:
+    edge Caja_sale goto s104;
+    edge Caja_inicio goto s57;
+  @state(Caja: "C2", Emisor: "Encendido", ESP_nueva_tanda: "N0", ESP_tres_cajas: "E3")
+  location s108:
+    edge Caja_sale goto s107;
+    edge Caja_inicio goto s67;
+end

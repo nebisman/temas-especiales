@@ -1,0 +1,375 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a: BOOL;
+        current_a_boollit1: BOOL;
+        current_a_boollit2: BOOL;
+        current_a_enumlit1: BYTE;
+        current_a_enumlit2: BYTE;
+        current_a_enumlit3: BYTE;
+        current_a_intlit1: DINT;
+        current_a_intlit2: DINT;
+        current_a_intlit3: DINT;
+        current_a_intlit4: DINT;
+        current_a_reallit01: LREAL;
+        current_a_reallit02: LREAL;
+        current_a_reallit03: LREAL;
+        current_a_reallit04: LREAL;
+        current_a_reallit05: LREAL;
+        current_a_reallit06: LREAL;
+        current_a_reallit07: LREAL;
+        current_a_reallit08: LREAL;
+        current_a_reallit09: LREAL;
+        current_a_reallit10: LREAL;
+        current_a_reallit11: LREAL;
+        current_a_reallit12: LREAL;
+        current_a_reallit13: LREAL;
+        current_a_reallit14: LREAL;
+        current_a_reallit15: LREAL;
+        current_a_reallit16: LREAL;
+        current_a_reallit17: LREAL;
+        current_a_reallit18: LREAL;
+        current_a_reallit19: LREAL;
+        current_a_reallit20: LREAL;
+        current_a_reallit21: LREAL;
+        current_a_reallit22: LREAL;
+        current_a_reallit23: LREAL;
+        current_a_reallit24: LREAL;
+        current_a_reallit25: LREAL;
+        current_a_reallit26: LREAL;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.boollit1". *)
+        "DB".a_boollit1 := FALSE;
+        (* Initialize discrete variable "a.boollit2". *)
+        "DB".a_boollit2 := FALSE;
+        (* Initialize discrete variable "a.intlit1". *)
+        "DB".a_intlit1 := 0;
+        (* Initialize discrete variable "a.intlit2". *)
+        "DB".a_intlit2 := 0;
+        (* Initialize discrete variable "a.intlit3". *)
+        "DB".a_intlit3 := 0;
+        (* Initialize discrete variable "a.intlit4". *)
+        "DB".a_intlit4 := 0;
+        (* Initialize discrete variable "a.reallit01". *)
+        "DB".a_reallit01 := 0.0;
+        (* Initialize discrete variable "a.reallit02". *)
+        "DB".a_reallit02 := 0.0;
+        (* Initialize discrete variable "a.reallit03". *)
+        "DB".a_reallit03 := 0.0;
+        (* Initialize discrete variable "a.reallit04". *)
+        "DB".a_reallit04 := 0.0;
+        (* Initialize discrete variable "a.reallit05". *)
+        "DB".a_reallit05 := 0.0;
+        (* Initialize discrete variable "a.reallit06". *)
+        "DB".a_reallit06 := 0.0;
+        (* Initialize discrete variable "a.reallit07". *)
+        "DB".a_reallit07 := 0.0;
+        (* Initialize discrete variable "a.reallit08". *)
+        "DB".a_reallit08 := 0.0;
+        (* Initialize discrete variable "a.reallit09". *)
+        "DB".a_reallit09 := 0.0;
+        (* Initialize discrete variable "a.reallit10". *)
+        "DB".a_reallit10 := 0.0;
+        (* Initialize discrete variable "a.reallit11". *)
+        "DB".a_reallit11 := 0.0;
+        (* Initialize discrete variable "a.reallit12". *)
+        "DB".a_reallit12 := 0.0;
+        (* Initialize discrete variable "a.reallit13". *)
+        "DB".a_reallit13 := 0.0;
+        (* Initialize discrete variable "a.reallit14". *)
+        "DB".a_reallit14 := 0.0;
+        (* Initialize discrete variable "a.reallit15". *)
+        "DB".a_reallit15 := 0.0;
+        (* Initialize discrete variable "a.reallit16". *)
+        "DB".a_reallit16 := 0.0;
+        (* Initialize discrete variable "a.reallit17". *)
+        "DB".a_reallit17 := 0.0;
+        (* Initialize discrete variable "a.reallit18". *)
+        "DB".a_reallit18 := 0.0;
+        (* Initialize discrete variable "a.reallit19". *)
+        "DB".a_reallit19 := 0.0;
+        (* Initialize discrete variable "a.reallit20". *)
+        "DB".a_reallit20 := 0.0;
+        (* Initialize discrete variable "a.reallit21". *)
+        "DB".a_reallit21 := 0.0;
+        (* Initialize discrete variable "a.reallit22". *)
+        "DB".a_reallit22 := 0.0;
+        (* Initialize discrete variable "a.reallit23". *)
+        "DB".a_reallit23 := 0.0;
+        (* Initialize discrete variable "a.reallit24". *)
+        "DB".a_reallit24 := 0.0;
+        (* Initialize discrete variable "a.reallit25". *)
+        "DB".a_reallit25 := 0.0;
+        (* Initialize discrete variable "a.reallit26". *)
+        "DB".a_reallit26 := 0.0;
+        (* Initialize discrete variable "a.enumlit1". *)
+        "DB".a_enumlit1 := a_L1;
+        (* Initialize discrete variable "a.enumlit2". *)
+        "DB".a_enumlit2 := a_L1;
+        (* Initialize discrete variable "a.enumlit3". *)
+        "DB".a_enumlit3 := a_L1;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_boollit1 := "DB".a_boollit1;
+            current_a_boollit2 := "DB".a_boollit2;
+            current_a_enumlit1 := "DB".a_enumlit1;
+            current_a_enumlit2 := "DB".a_enumlit2;
+            current_a_enumlit3 := "DB".a_enumlit3;
+            current_a_intlit1 := "DB".a_intlit1;
+            current_a_intlit2 := "DB".a_intlit2;
+            current_a_intlit3 := "DB".a_intlit3;
+            current_a_intlit4 := "DB".a_intlit4;
+            current_a_reallit01 := "DB".a_reallit01;
+            current_a_reallit02 := "DB".a_reallit02;
+            current_a_reallit03 := "DB".a_reallit03;
+            current_a_reallit04 := "DB".a_reallit04;
+            current_a_reallit05 := "DB".a_reallit05;
+            current_a_reallit06 := "DB".a_reallit06;
+            current_a_reallit07 := "DB".a_reallit07;
+            current_a_reallit08 := "DB".a_reallit08;
+            current_a_reallit09 := "DB".a_reallit09;
+            current_a_reallit10 := "DB".a_reallit10;
+            current_a_reallit11 := "DB".a_reallit11;
+            current_a_reallit12 := "DB".a_reallit12;
+            current_a_reallit13 := "DB".a_reallit13;
+            current_a_reallit14 := "DB".a_reallit14;
+            current_a_reallit15 := "DB".a_reallit15;
+            current_a_reallit16 := "DB".a_reallit16;
+            current_a_reallit17 := "DB".a_reallit17;
+            current_a_reallit18 := "DB".a_reallit18;
+            current_a_reallit19 := "DB".a_reallit19;
+            current_a_reallit20 := "DB".a_reallit20;
+            current_a_reallit21 := "DB".a_reallit21;
+            current_a_reallit22 := "DB".a_reallit22;
+            current_a_reallit23 := "DB".a_reallit23;
+            current_a_reallit24 := "DB".a_reallit24;
+            current_a_reallit25 := "DB".a_reallit25;
+            current_a_reallit26 := "DB".a_reallit26;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.boollit1". *)
+                "DB".a_boollit1 := FALSE;
+                (* Perform update of discrete variable "a.boollit2". *)
+                "DB".a_boollit2 := TRUE;
+                (* Perform update of discrete variable "a.intlit1". *)
+                "DB".a_intlit1 := (-3);
+                (* Perform update of discrete variable "a.intlit2". *)
+                "DB".a_intlit2 := 0;
+                (* Perform update of discrete variable "a.intlit3". *)
+                "DB".a_intlit3 := 1;
+                (* Perform update of discrete variable "a.intlit4". *)
+                "DB".a_intlit4 := 123;
+                (* Perform update of discrete variable "a.reallit01". *)
+                "DB".a_reallit01 := 0.05;
+                (* Perform update of discrete variable "a.reallit02". *)
+                "DB".a_reallit02 := 1.2;
+                (* Perform update of discrete variable "a.reallit03". *)
+                "DB".a_reallit03 := 230000.0;
+                (* Perform update of discrete variable "a.reallit04". *)
+                "DB".a_reallit04 := 230000.0;
+                (* Perform update of discrete variable "a.reallit05". *)
+                "DB".a_reallit05 := 230000.0;
+                (* Perform update of discrete variable "a.reallit06". *)
+                "DB".a_reallit06 := 230000.0;
+                (* Perform update of discrete variable "a.reallit07". *)
+                "DB".a_reallit07 := 230000.0;
+                (* Perform update of discrete variable "a.reallit08". *)
+                "DB".a_reallit08 := 230000.0;
+                (* Perform update of discrete variable "a.reallit09". *)
+                "DB".a_reallit09 := 230000.0;
+                (* Perform update of discrete variable "a.reallit10". *)
+                "DB".a_reallit10 := 230000.0;
+                (* Perform update of discrete variable "a.reallit11". *)
+                "DB".a_reallit11 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit12". *)
+                "DB".a_reallit12 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit13". *)
+                "DB".a_reallit13 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit14". *)
+                "DB".a_reallit14 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit15". *)
+                "DB".a_reallit15 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit16". *)
+                "DB".a_reallit16 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit17". *)
+                "DB".a_reallit17 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit18". *)
+                "DB".a_reallit18 := 3000000.0;
+                (* Perform update of discrete variable "a.reallit19". *)
+                "DB".a_reallit19 := 4.3E-7;
+                (* Perform update of discrete variable "a.reallit20". *)
+                "DB".a_reallit20 := 4.3E-7;
+                (* Perform update of discrete variable "a.reallit21". *)
+                "DB".a_reallit21 := 4.3E-7;
+                (* Perform update of discrete variable "a.reallit22". *)
+                "DB".a_reallit22 := 4.3E-7;
+                (* Perform update of discrete variable "a.reallit23". *)
+                "DB".a_reallit23 := 5.0E-8;
+                (* Perform update of discrete variable "a.reallit24". *)
+                "DB".a_reallit24 := 5.0E-8;
+                (* Perform update of discrete variable "a.reallit25". *)
+                "DB".a_reallit25 := 5.0E-8;
+                (* Perform update of discrete variable "a.reallit26". *)
+                "DB".a_reallit26 := 5.0E-8;
+                (* Perform update of discrete variable "a.enumlit1". *)
+                "DB".a_enumlit1 := a_L1;
+                (* Perform update of discrete variable "a.enumlit2". *)
+                "DB".a_enumlit2 := a_L2;
+                (* Perform update of discrete variable "a.enumlit3". *)
+                "DB".a_enumlit3 := a_L3;
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.boollit1".
+     * - Discrete variable "a.boollit2".
+     * - Discrete variable "a.enumlit1".
+     * - Discrete variable "a.enumlit2".
+     * - Discrete variable "a.enumlit3".
+     * - Discrete variable "a.intlit1".
+     * - Discrete variable "a.intlit2".
+     * - Discrete variable "a.intlit3".
+     * - Discrete variable "a.intlit4".
+     * - Discrete variable "a.reallit01".
+     * - Discrete variable "a.reallit02".
+     * - Discrete variable "a.reallit03".
+     * - Discrete variable "a.reallit04".
+     * - Discrete variable "a.reallit05".
+     * - Discrete variable "a.reallit06".
+     * - Discrete variable "a.reallit07".
+     * - Discrete variable "a.reallit08".
+     * - Discrete variable "a.reallit09".
+     * - Discrete variable "a.reallit10".
+     * - Discrete variable "a.reallit11".
+     * - Discrete variable "a.reallit12".
+     * - Discrete variable "a.reallit13".
+     * - Discrete variable "a.reallit14".
+     * - Discrete variable "a.reallit15".
+     * - Discrete variable "a.reallit16".
+     * - Discrete variable "a.reallit17".
+     * - Discrete variable "a.reallit18".
+     * - Discrete variable "a.reallit19".
+     * - Discrete variable "a.reallit20".
+     * - Discrete variable "a.reallit21".
+     * - Discrete variable "a.reallit22".
+     * - Discrete variable "a.reallit23".
+     * - Discrete variable "a.reallit24".
+     * - Discrete variable "a.reallit25".
+     * - Discrete variable "a.reallit26".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

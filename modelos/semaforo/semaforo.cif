@@ -14,23 +14,31 @@
 svgfile "semaforo.svg";
 
 // eventos compartidos entre el semaforo y el temporizador
+
 event ra; // rojo -> amarillo
 event ar; // amarillo -> rojo
 event av; // amarillo -> verde
 event va; // verde -> amarillo
 
-// automata que representa los estados del semaforo (ver Figura 1)
+// automata que representa los estados del semaforo
+
 automaton semaforo:
+  alg int code;
+
+
   location Rojo:
     initial;
+    equation code = 1;
     edge ra goto Amarillo;
 
   location Amarillo:
+    equation code = 2;
     edge ar goto Rojo;
     edge av goto Verde;
 
   location Verde:
-    edge va goto Amarillo;
+   equation code = 3;
+   edge va goto Amarillo;
 
   // animacion: color encendido/apagado de cada luz
   svgout id "rojo"     attr "fill" value if Rojo:     "#ff0000" else "#550000" end;
@@ -38,21 +46,21 @@ automaton semaforo:
   svgout id "verde"    attr "fill" value if Verde:    "#00ff00" else "#005500" end;
 end
 
-// automata que genera la temporizacion y dispara los eventos del semaforo
 
+// automata que genera la temporizacion del semaforo
 automaton temporizador:
   cont t = 0 der 1;
 
   location EnRojo:
     initial;
-    edge ra when t >= 3.0 do t := 0.0 goto EnAmarilloSubiendo;
+    edge ra when t >= 3.0 do t := 0.0 goto Amarillo_a_Verde;
 
-  location EnAmarilloSubiendo:
+  location Amarillo_a_Verde:
     edge av when t >= 2.0 do t := 0.0 goto EnVerde;
 
   location EnVerde:
-    edge va when t >= 4.0 do t := 0.0 goto EnAmarilloBajando;
+    edge va when t >= 5.0 do t := 0.0 goto Amarillo_a_Rojo;
 
-  location EnAmarilloBajando:
+  location Amarillo_a_Rojo:
     edge ar when t >= 2.0 do t := 0.0 goto EnRojo;
 end

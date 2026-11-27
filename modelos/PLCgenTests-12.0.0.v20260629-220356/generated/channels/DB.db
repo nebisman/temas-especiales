@@ -1,0 +1,54 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        sender1: BOOL;
+        receiver1: BOOL;
+        sender2_x: BOOL;
+        receiver2a_v: BOOL;
+        receiver2a: BOOL;
+        receiver2b_v: BOOL;
+        receiver2b: BOOL;
+        receiver2c_v: BOOL;
+        receiver2c: BOOL;
+        sender3a: BOOL;
+        sender3b: BOOL;
+        receiver3a_v: DINT;
+        receiver3a: BOOL;
+        receiver3b_v: DINT;
+        receiver3b: BOOL;
+        receiver3c_v: DINT;
+        receiver3c: BOOL;
+        sender4a_x: LREAL;
+        sender4b_x: LREAL;
+        syncer4: BOOL;
+        receiver4a_v: LREAL;
+        receiver4b_v: LREAL;
+        receiver4c_v: LREAL;
+        sender5: BYTE;
+        receiver5_v: BYTE;
+        receiver5: BYTE;
+        sender6_x: DINT;
+        syncer6_c1: DINT;
+        syncer6_c2: DINT;
+        syncer6: BOOL;
+        monitor6_c: DINT;
+        receiver6a_v: DINT;
+        receiver6b_v: DINT;
+        receiver6c_v: DINT;
+        sender7_x: DINT;
+        syncer7_x: DINT;
+        monitor7_x: DINT;
+        receiver7_x: DINT;
+        sender8_x: DINT;
+        sender8_y: DINT;
+        syncer8_x: DINT;
+        syncer8_y: DINT;
+        monitor8_x: DINT;
+        monitor8_y: DINT;
+        receiver8_x: DINT;
+        receiver8_y: DINT;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

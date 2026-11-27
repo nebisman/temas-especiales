@@ -1,0 +1,1827 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a: BOOL;
+        current_a_abs1: DINT;
+        current_a_abs2: DINT;
+        current_a_abs3: DINT;
+        current_a_abs4: LREAL;
+        current_a_abs5: LREAL;
+        current_a_abs6: LREAL;
+        current_a_acos1: LREAL;
+        current_a_acos2: LREAL;
+        current_a_asin1: LREAL;
+        current_a_asin2: LREAL;
+        current_a_atan1: LREAL;
+        current_a_atan2: LREAL;
+        current_a_atan3: LREAL;
+        current_a_atan4: LREAL;
+        current_a_ceil1: DINT;
+        current_a_ceil2: DINT;
+        current_a_ceil3: DINT;
+        current_a_ceil4: DINT;
+        current_a_ceil5: DINT;
+        current_a_ceil6: DINT;
+        current_a_ceil7: DINT;
+        current_a_ceil8: DINT;
+        current_a_ceil9: DINT;
+        current_a_cos1: LREAL;
+        current_a_cos2: LREAL;
+        current_a_cos3: LREAL;
+        current_a_cos4: LREAL;
+        current_a_exp1: LREAL;
+        current_a_exp2: LREAL;
+        current_a_exp3: LREAL;
+        current_a_exp4: LREAL;
+        current_a_floor1: DINT;
+        current_a_floor2: DINT;
+        current_a_floor3: DINT;
+        current_a_floor4: DINT;
+        current_a_floor5: DINT;
+        current_a_floor6: DINT;
+        current_a_floor7: DINT;
+        current_a_floor8: DINT;
+        current_a_floor9: DINT;
+        current_a_ln1: LREAL;
+        current_a_ln2: LREAL;
+        current_a_log1: LREAL;
+        current_a_log2: LREAL;
+        current_a_max1: DINT;
+        current_a_max2: LREAL;
+        current_a_max3: LREAL;
+        current_a_max4: LREAL;
+        current_a_max5: DINT;
+        current_a_max6: LREAL;
+        current_a_max7: LREAL;
+        current_a_min1: DINT;
+        current_a_min2: LREAL;
+        current_a_min3: LREAL;
+        current_a_min4: LREAL;
+        current_a_min5: DINT;
+        current_a_min6: LREAL;
+        current_a_min7: LREAL;
+        current_a_round1: DINT;
+        current_a_round2: DINT;
+        current_a_round3: DINT;
+        current_a_round4: DINT;
+        current_a_round5: DINT;
+        current_a_round6: DINT;
+        current_a_round7: DINT;
+        current_a_round8: DINT;
+        current_a_round9: DINT;
+        current_a_scale01: LREAL;
+        current_a_scale02: LREAL;
+        current_a_scale03: LREAL;
+        current_a_scale04: LREAL;
+        current_a_scale05: LREAL;
+        current_a_scale06: LREAL;
+        current_a_scale07: LREAL;
+        current_a_scale08: LREAL;
+        current_a_scale09: LREAL;
+        current_a_scale10: LREAL;
+        current_a_scale11: LREAL;
+        current_a_scale12: LREAL;
+        current_a_scale13: LREAL;
+        current_a_scale14: LREAL;
+        current_a_scale15: LREAL;
+        current_a_scale16: LREAL;
+        current_a_scale17: LREAL;
+        current_a_scale18: LREAL;
+        current_a_scale19: LREAL;
+        current_a_scale20: LREAL;
+        current_a_scale21: LREAL;
+        current_a_scale22: LREAL;
+        current_a_scale23: LREAL;
+        current_a_scale24: LREAL;
+        current_a_scale25: LREAL;
+        current_a_scale26: LREAL;
+        current_a_scale27: LREAL;
+        current_a_scale28: LREAL;
+        current_a_scale29: LREAL;
+        current_a_scale30: LREAL;
+        current_a_scale31: LREAL;
+        current_a_scale32: LREAL;
+        current_a_scale33: LREAL;
+        current_a_scale34: LREAL;
+        current_a_scale35: LREAL;
+        current_a_scale36: LREAL;
+        current_a_scale37: LREAL;
+        current_a_scale38: LREAL;
+        current_a_scale39: LREAL;
+        current_a_scale40: LREAL;
+        current_a_scale41: LREAL;
+        current_a_scale42: LREAL;
+        current_a_scale43: LREAL;
+        current_a_scale44: LREAL;
+        current_a_scale45: LREAL;
+        current_a_scale46: LREAL;
+        current_a_sign1: DINT;
+        current_a_sign2: DINT;
+        current_a_sign3: DINT;
+        current_a_sign4: DINT;
+        current_a_sign5: DINT;
+        current_a_sign6: DINT;
+        current_a_sin1: LREAL;
+        current_a_sin2: LREAL;
+        current_a_sin3: LREAL;
+        current_a_sin4: LREAL;
+        current_a_sqrt1: LREAL;
+        current_a_sqrt2: LREAL;
+        current_a_sqrt3: LREAL;
+        current_a_tan1: LREAL;
+        current_a_tan2: LREAL;
+        current_a_tan3: LREAL;
+        current_a_tan4: LREAL;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        inMax: LREAL;
+        inMin: LREAL;
+        isProgress: BOOL;
+        outMax: LREAL;
+        outMin: LREAL;
+        trunced: DINT;
+        value: LREAL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.vneg3". *)
+        "DB".a_vneg3 := (-3);
+        (* Initialize discrete variable "a.vneg1". *)
+        "DB".a_vneg1 := (-1);
+        (* Initialize discrete variable "a.vzero". *)
+        "DB".a_vzero := 0;
+        (* Initialize discrete variable "a.vpos3". *)
+        "DB".a_vpos3 := 3;
+        (* Initialize discrete variable "a.vpos200". *)
+        "DB".a_vpos200 := 200;
+        (* Initialize discrete variable "a.vpos499". *)
+        "DB".a_vpos499 := 499;
+        (* Initialize discrete variable "a.vpos500". *)
+        "DB".a_vpos500 := 500;
+        (* Initialize discrete variable "a.vpos501". *)
+        "DB".a_vpos501 := 501;
+        (* Initialize discrete variable "a.vpos600". *)
+        "DB".a_vpos600 := 600;
+        (* Initialize discrete variable "a.vpos1000". *)
+        "DB".a_vpos1000 := 1000;
+        (* Initialize discrete variable "a.vpos1001". *)
+        "DB".a_vpos1001 := 1001;
+        (* Initialize discrete variable "a.vrneg9". *)
+        "DB".a_vrneg9 := (-9.0);
+        (* Initialize discrete variable "a.vrneg3". *)
+        "DB".a_vrneg3 := (-3.0);
+        (* Initialize discrete variable "a.vrneg1". *)
+        "DB".a_vrneg1 := (-1.0);
+        (* Initialize discrete variable "a.vrneg04". *)
+        "DB".a_vrneg04 := (-0.4);
+        (* Initialize discrete variable "a.vrneg05". *)
+        "DB".a_vrneg05 := (-0.5);
+        (* Initialize discrete variable "a.vrneg06". *)
+        "DB".a_vrneg06 := (-0.6);
+        (* Initialize discrete variable "a.vrzero". *)
+        "DB".a_vrzero := 0.0;
+        (* Initialize discrete variable "a.vrpos04". *)
+        "DB".a_vrpos04 := 0.4;
+        (* Initialize discrete variable "a.vrpos05". *)
+        "DB".a_vrpos05 := 0.5;
+        (* Initialize discrete variable "a.vrpos06". *)
+        "DB".a_vrpos06 := 0.6;
+        (* Initialize discrete variable "a.vrone". *)
+        "DB".a_vrone := 1.0;
+        (* Initialize discrete variable "a.vrpos3". *)
+        "DB".a_vrpos3 := 3.0;
+        (* Initialize discrete variable "a.vrpos9". *)
+        "DB".a_vrpos9 := 9.0;
+        (* Initialize discrete variable "a.vrpos200". *)
+        "DB".a_vrpos200 := 200.0;
+        (* Initialize discrete variable "a.vrpos499". *)
+        "DB".a_vrpos499 := 499.0;
+        (* Initialize discrete variable "a.vrpos500". *)
+        "DB".a_vrpos500 := 500.0;
+        (* Initialize discrete variable "a.vrpos501". *)
+        "DB".a_vrpos501 := 501.0;
+        (* Initialize discrete variable "a.vrpos600". *)
+        "DB".a_vrpos600 := 600.0;
+        (* Initialize discrete variable "a.vrpos1000". *)
+        "DB".a_vrpos1000 := 1000.0;
+        (* Initialize discrete variable "a.vrpos1001". *)
+        "DB".a_vrpos1001 := 1001.0;
+        (* Initialize discrete variable "a.abs1". *)
+        "DB".a_abs1 := 0;
+        (* Initialize discrete variable "a.abs2". *)
+        "DB".a_abs2 := 0;
+        (* Initialize discrete variable "a.abs3". *)
+        "DB".a_abs3 := 0;
+        (* Initialize discrete variable "a.abs4". *)
+        "DB".a_abs4 := 0.0;
+        (* Initialize discrete variable "a.abs5". *)
+        "DB".a_abs5 := 0.0;
+        (* Initialize discrete variable "a.abs6". *)
+        "DB".a_abs6 := 0.0;
+        (* Initialize discrete variable "a.exp1". *)
+        "DB".a_exp1 := 0.0;
+        (* Initialize discrete variable "a.exp2". *)
+        "DB".a_exp2 := 0.0;
+        (* Initialize discrete variable "a.exp3". *)
+        "DB".a_exp3 := 0.0;
+        (* Initialize discrete variable "a.exp4". *)
+        "DB".a_exp4 := 0.0;
+        (* Initialize discrete variable "a.ln1". *)
+        "DB".a_ln1 := 0.0;
+        (* Initialize discrete variable "a.ln2". *)
+        "DB".a_ln2 := 0.0;
+        (* Initialize discrete variable "a.log1". *)
+        "DB".a_log1 := 0.0;
+        (* Initialize discrete variable "a.log2". *)
+        "DB".a_log2 := 0.0;
+        (* Initialize discrete variable "a.max1". *)
+        "DB".a_max1 := 0;
+        (* Initialize discrete variable "a.max5". *)
+        "DB".a_max5 := 0;
+        (* Initialize discrete variable "a.max2". *)
+        "DB".a_max2 := 0.0;
+        (* Initialize discrete variable "a.max3". *)
+        "DB".a_max3 := 0.0;
+        (* Initialize discrete variable "a.max4". *)
+        "DB".a_max4 := 0.0;
+        (* Initialize discrete variable "a.max6". *)
+        "DB".a_max6 := 0.0;
+        (* Initialize discrete variable "a.max7". *)
+        "DB".a_max7 := 0.0;
+        (* Initialize discrete variable "a.min1". *)
+        "DB".a_min1 := 0;
+        (* Initialize discrete variable "a.min5". *)
+        "DB".a_min5 := 0;
+        (* Initialize discrete variable "a.min2". *)
+        "DB".a_min2 := 0.0;
+        (* Initialize discrete variable "a.min3". *)
+        "DB".a_min3 := 0.0;
+        (* Initialize discrete variable "a.min4". *)
+        "DB".a_min4 := 0.0;
+        (* Initialize discrete variable "a.min6". *)
+        "DB".a_min6 := 0.0;
+        (* Initialize discrete variable "a.min7". *)
+        "DB".a_min7 := 0.0;
+        (* Initialize discrete variable "a.sqrt1". *)
+        "DB".a_sqrt1 := 0.0;
+        (* Initialize discrete variable "a.sqrt2". *)
+        "DB".a_sqrt2 := 0.0;
+        (* Initialize discrete variable "a.sqrt3". *)
+        "DB".a_sqrt3 := 0.0;
+        (* Initialize discrete variable "a.acos1". *)
+        "DB".a_acos1 := 0.0;
+        (* Initialize discrete variable "a.acos2". *)
+        "DB".a_acos2 := 0.0;
+        (* Initialize discrete variable "a.asin1". *)
+        "DB".a_asin1 := 0.0;
+        (* Initialize discrete variable "a.asin2". *)
+        "DB".a_asin2 := 0.0;
+        (* Initialize discrete variable "a.atan1". *)
+        "DB".a_atan1 := 0.0;
+        (* Initialize discrete variable "a.atan2". *)
+        "DB".a_atan2 := 0.0;
+        (* Initialize discrete variable "a.atan3". *)
+        "DB".a_atan3 := 0.0;
+        (* Initialize discrete variable "a.atan4". *)
+        "DB".a_atan4 := 0.0;
+        (* Initialize discrete variable "a.cos1". *)
+        "DB".a_cos1 := 0.0;
+        (* Initialize discrete variable "a.cos2". *)
+        "DB".a_cos2 := 0.0;
+        (* Initialize discrete variable "a.cos3". *)
+        "DB".a_cos3 := 0.0;
+        (* Initialize discrete variable "a.cos4". *)
+        "DB".a_cos4 := 0.0;
+        (* Initialize discrete variable "a.sin1". *)
+        "DB".a_sin1 := 0.0;
+        (* Initialize discrete variable "a.sin2". *)
+        "DB".a_sin2 := 0.0;
+        (* Initialize discrete variable "a.sin3". *)
+        "DB".a_sin3 := 0.0;
+        (* Initialize discrete variable "a.sin4". *)
+        "DB".a_sin4 := 0.0;
+        (* Initialize discrete variable "a.tan1". *)
+        "DB".a_tan1 := 0.0;
+        (* Initialize discrete variable "a.tan2". *)
+        "DB".a_tan2 := 0.0;
+        (* Initialize discrete variable "a.tan3". *)
+        "DB".a_tan3 := 0.0;
+        (* Initialize discrete variable "a.tan4". *)
+        "DB".a_tan4 := 0.0;
+        (* Initialize discrete variable "a.ceil1". *)
+        "DB".a_ceil1 := 0;
+        (* Initialize discrete variable "a.ceil2". *)
+        "DB".a_ceil2 := 0;
+        (* Initialize discrete variable "a.ceil3". *)
+        "DB".a_ceil3 := 0;
+        (* Initialize discrete variable "a.ceil4". *)
+        "DB".a_ceil4 := 0;
+        (* Initialize discrete variable "a.ceil5". *)
+        "DB".a_ceil5 := 0;
+        (* Initialize discrete variable "a.ceil6". *)
+        "DB".a_ceil6 := 0;
+        (* Initialize discrete variable "a.ceil7". *)
+        "DB".a_ceil7 := 0;
+        (* Initialize discrete variable "a.ceil8". *)
+        "DB".a_ceil8 := 0;
+        (* Initialize discrete variable "a.ceil9". *)
+        "DB".a_ceil9 := 0;
+        (* Initialize discrete variable "a.floor1". *)
+        "DB".a_floor1 := 0;
+        (* Initialize discrete variable "a.floor2". *)
+        "DB".a_floor2 := 0;
+        (* Initialize discrete variable "a.floor3". *)
+        "DB".a_floor3 := 0;
+        (* Initialize discrete variable "a.floor4". *)
+        "DB".a_floor4 := 0;
+        (* Initialize discrete variable "a.floor5". *)
+        "DB".a_floor5 := 0;
+        (* Initialize discrete variable "a.floor6". *)
+        "DB".a_floor6 := 0;
+        (* Initialize discrete variable "a.floor7". *)
+        "DB".a_floor7 := 0;
+        (* Initialize discrete variable "a.floor8". *)
+        "DB".a_floor8 := 0;
+        (* Initialize discrete variable "a.floor9". *)
+        "DB".a_floor9 := 0;
+        (* Initialize discrete variable "a.round1". *)
+        "DB".a_round1 := 0;
+        (* Initialize discrete variable "a.round2". *)
+        "DB".a_round2 := 0;
+        (* Initialize discrete variable "a.round3". *)
+        "DB".a_round3 := 0;
+        (* Initialize discrete variable "a.round4". *)
+        "DB".a_round4 := 0;
+        (* Initialize discrete variable "a.round5". *)
+        "DB".a_round5 := 0;
+        (* Initialize discrete variable "a.round6". *)
+        "DB".a_round6 := 0;
+        (* Initialize discrete variable "a.round7". *)
+        "DB".a_round7 := 0;
+        (* Initialize discrete variable "a.round8". *)
+        "DB".a_round8 := 0;
+        (* Initialize discrete variable "a.round9". *)
+        "DB".a_round9 := 0;
+        (* Initialize discrete variable "a.scale01". *)
+        "DB".a_scale01 := 0.0;
+        (* Initialize discrete variable "a.scale02". *)
+        "DB".a_scale02 := 0.0;
+        (* Initialize discrete variable "a.scale03". *)
+        "DB".a_scale03 := 0.0;
+        (* Initialize discrete variable "a.scale04". *)
+        "DB".a_scale04 := 0.0;
+        (* Initialize discrete variable "a.scale05". *)
+        "DB".a_scale05 := 0.0;
+        (* Initialize discrete variable "a.scale06". *)
+        "DB".a_scale06 := 0.0;
+        (* Initialize discrete variable "a.scale07". *)
+        "DB".a_scale07 := 0.0;
+        (* Initialize discrete variable "a.scale08". *)
+        "DB".a_scale08 := 0.0;
+        (* Initialize discrete variable "a.scale09". *)
+        "DB".a_scale09 := 0.0;
+        (* Initialize discrete variable "a.scale10". *)
+        "DB".a_scale10 := 0.0;
+        (* Initialize discrete variable "a.scale11". *)
+        "DB".a_scale11 := 0.0;
+        (* Initialize discrete variable "a.scale12". *)
+        "DB".a_scale12 := 0.0;
+        (* Initialize discrete variable "a.scale13". *)
+        "DB".a_scale13 := 0.0;
+        (* Initialize discrete variable "a.scale14". *)
+        "DB".a_scale14 := 0.0;
+        (* Initialize discrete variable "a.scale15". *)
+        "DB".a_scale15 := 0.0;
+        (* Initialize discrete variable "a.scale16". *)
+        "DB".a_scale16 := 0.0;
+        (* Initialize discrete variable "a.scale17". *)
+        "DB".a_scale17 := 0.0;
+        (* Initialize discrete variable "a.scale18". *)
+        "DB".a_scale18 := 0.0;
+        (* Initialize discrete variable "a.scale19". *)
+        "DB".a_scale19 := 0.0;
+        (* Initialize discrete variable "a.scale20". *)
+        "DB".a_scale20 := 0.0;
+        (* Initialize discrete variable "a.scale21". *)
+        "DB".a_scale21 := 0.0;
+        (* Initialize discrete variable "a.scale22". *)
+        "DB".a_scale22 := 0.0;
+        (* Initialize discrete variable "a.scale23". *)
+        "DB".a_scale23 := 0.0;
+        (* Initialize discrete variable "a.scale24". *)
+        "DB".a_scale24 := 0.0;
+        (* Initialize discrete variable "a.scale25". *)
+        "DB".a_scale25 := 0.0;
+        (* Initialize discrete variable "a.scale26". *)
+        "DB".a_scale26 := 0.0;
+        (* Initialize discrete variable "a.scale27". *)
+        "DB".a_scale27 := 0.0;
+        (* Initialize discrete variable "a.scale28". *)
+        "DB".a_scale28 := 0.0;
+        (* Initialize discrete variable "a.scale29". *)
+        "DB".a_scale29 := 0.0;
+        (* Initialize discrete variable "a.scale30". *)
+        "DB".a_scale30 := 0.0;
+        (* Initialize discrete variable "a.scale31". *)
+        "DB".a_scale31 := 0.0;
+        (* Initialize discrete variable "a.scale32". *)
+        "DB".a_scale32 := 0.0;
+        (* Initialize discrete variable "a.scale33". *)
+        "DB".a_scale33 := 0.0;
+        (* Initialize discrete variable "a.scale34". *)
+        "DB".a_scale34 := 0.0;
+        (* Initialize discrete variable "a.scale35". *)
+        "DB".a_scale35 := 0.0;
+        (* Initialize discrete variable "a.scale36". *)
+        "DB".a_scale36 := 0.0;
+        (* Initialize discrete variable "a.scale37". *)
+        "DB".a_scale37 := 0.0;
+        (* Initialize discrete variable "a.scale38". *)
+        "DB".a_scale38 := 0.0;
+        (* Initialize discrete variable "a.scale39". *)
+        "DB".a_scale39 := 0.0;
+        (* Initialize discrete variable "a.scale40". *)
+        "DB".a_scale40 := 0.0;
+        (* Initialize discrete variable "a.scale41". *)
+        "DB".a_scale41 := 0.0;
+        (* Initialize discrete variable "a.scale42". *)
+        "DB".a_scale42 := 0.0;
+        (* Initialize discrete variable "a.scale43". *)
+        "DB".a_scale43 := 0.0;
+        (* Initialize discrete variable "a.scale44". *)
+        "DB".a_scale44 := 0.0;
+        (* Initialize discrete variable "a.scale45". *)
+        "DB".a_scale45 := 0.0;
+        (* Initialize discrete variable "a.scale46". *)
+        "DB".a_scale46 := 0.0;
+        (* Initialize discrete variable "a.sign1". *)
+        "DB".a_sign1 := 0;
+        (* Initialize discrete variable "a.sign2". *)
+        "DB".a_sign2 := 0;
+        (* Initialize discrete variable "a.sign3". *)
+        "DB".a_sign3 := 0;
+        (* Initialize discrete variable "a.sign4". *)
+        "DB".a_sign4 := 0;
+        (* Initialize discrete variable "a.sign5". *)
+        "DB".a_sign5 := 0;
+        (* Initialize discrete variable "a.sign6". *)
+        "DB".a_sign6 := 0;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_abs1 := "DB".a_abs1;
+            current_a_abs2 := "DB".a_abs2;
+            current_a_abs3 := "DB".a_abs3;
+            current_a_abs4 := "DB".a_abs4;
+            current_a_abs5 := "DB".a_abs5;
+            current_a_abs6 := "DB".a_abs6;
+            current_a_acos1 := "DB".a_acos1;
+            current_a_acos2 := "DB".a_acos2;
+            current_a_asin1 := "DB".a_asin1;
+            current_a_asin2 := "DB".a_asin2;
+            current_a_atan1 := "DB".a_atan1;
+            current_a_atan2 := "DB".a_atan2;
+            current_a_atan3 := "DB".a_atan3;
+            current_a_atan4 := "DB".a_atan4;
+            current_a_ceil1 := "DB".a_ceil1;
+            current_a_ceil2 := "DB".a_ceil2;
+            current_a_ceil3 := "DB".a_ceil3;
+            current_a_ceil4 := "DB".a_ceil4;
+            current_a_ceil5 := "DB".a_ceil5;
+            current_a_ceil6 := "DB".a_ceil6;
+            current_a_ceil7 := "DB".a_ceil7;
+            current_a_ceil8 := "DB".a_ceil8;
+            current_a_ceil9 := "DB".a_ceil9;
+            current_a_cos1 := "DB".a_cos1;
+            current_a_cos2 := "DB".a_cos2;
+            current_a_cos3 := "DB".a_cos3;
+            current_a_cos4 := "DB".a_cos4;
+            current_a_exp1 := "DB".a_exp1;
+            current_a_exp2 := "DB".a_exp2;
+            current_a_exp3 := "DB".a_exp3;
+            current_a_exp4 := "DB".a_exp4;
+            current_a_floor1 := "DB".a_floor1;
+            current_a_floor2 := "DB".a_floor2;
+            current_a_floor3 := "DB".a_floor3;
+            current_a_floor4 := "DB".a_floor4;
+            current_a_floor5 := "DB".a_floor5;
+            current_a_floor6 := "DB".a_floor6;
+            current_a_floor7 := "DB".a_floor7;
+            current_a_floor8 := "DB".a_floor8;
+            current_a_floor9 := "DB".a_floor9;
+            current_a_ln1 := "DB".a_ln1;
+            current_a_ln2 := "DB".a_ln2;
+            current_a_log1 := "DB".a_log1;
+            current_a_log2 := "DB".a_log2;
+            current_a_max1 := "DB".a_max1;
+            current_a_max2 := "DB".a_max2;
+            current_a_max3 := "DB".a_max3;
+            current_a_max4 := "DB".a_max4;
+            current_a_max5 := "DB".a_max5;
+            current_a_max6 := "DB".a_max6;
+            current_a_max7 := "DB".a_max7;
+            current_a_min1 := "DB".a_min1;
+            current_a_min2 := "DB".a_min2;
+            current_a_min3 := "DB".a_min3;
+            current_a_min4 := "DB".a_min4;
+            current_a_min5 := "DB".a_min5;
+            current_a_min6 := "DB".a_min6;
+            current_a_min7 := "DB".a_min7;
+            current_a_round1 := "DB".a_round1;
+            current_a_round2 := "DB".a_round2;
+            current_a_round3 := "DB".a_round3;
+            current_a_round4 := "DB".a_round4;
+            current_a_round5 := "DB".a_round5;
+            current_a_round6 := "DB".a_round6;
+            current_a_round7 := "DB".a_round7;
+            current_a_round8 := "DB".a_round8;
+            current_a_round9 := "DB".a_round9;
+            current_a_scale01 := "DB".a_scale01;
+            current_a_scale02 := "DB".a_scale02;
+            current_a_scale03 := "DB".a_scale03;
+            current_a_scale04 := "DB".a_scale04;
+            current_a_scale05 := "DB".a_scale05;
+            current_a_scale06 := "DB".a_scale06;
+            current_a_scale07 := "DB".a_scale07;
+            current_a_scale08 := "DB".a_scale08;
+            current_a_scale09 := "DB".a_scale09;
+            current_a_scale10 := "DB".a_scale10;
+            current_a_scale11 := "DB".a_scale11;
+            current_a_scale12 := "DB".a_scale12;
+            current_a_scale13 := "DB".a_scale13;
+            current_a_scale14 := "DB".a_scale14;
+            current_a_scale15 := "DB".a_scale15;
+            current_a_scale16 := "DB".a_scale16;
+            current_a_scale17 := "DB".a_scale17;
+            current_a_scale18 := "DB".a_scale18;
+            current_a_scale19 := "DB".a_scale19;
+            current_a_scale20 := "DB".a_scale20;
+            current_a_scale21 := "DB".a_scale21;
+            current_a_scale22 := "DB".a_scale22;
+            current_a_scale23 := "DB".a_scale23;
+            current_a_scale24 := "DB".a_scale24;
+            current_a_scale25 := "DB".a_scale25;
+            current_a_scale26 := "DB".a_scale26;
+            current_a_scale27 := "DB".a_scale27;
+            current_a_scale28 := "DB".a_scale28;
+            current_a_scale29 := "DB".a_scale29;
+            current_a_scale30 := "DB".a_scale30;
+            current_a_scale31 := "DB".a_scale31;
+            current_a_scale32 := "DB".a_scale32;
+            current_a_scale33 := "DB".a_scale33;
+            current_a_scale34 := "DB".a_scale34;
+            current_a_scale35 := "DB".a_scale35;
+            current_a_scale36 := "DB".a_scale36;
+            current_a_scale37 := "DB".a_scale37;
+            current_a_scale38 := "DB".a_scale38;
+            current_a_scale39 := "DB".a_scale39;
+            current_a_scale40 := "DB".a_scale40;
+            current_a_scale41 := "DB".a_scale41;
+            current_a_scale42 := "DB".a_scale42;
+            current_a_scale43 := "DB".a_scale43;
+            current_a_scale44 := "DB".a_scale44;
+            current_a_scale45 := "DB".a_scale45;
+            current_a_scale46 := "DB".a_scale46;
+            current_a_sign1 := "DB".a_sign1;
+            current_a_sign2 := "DB".a_sign2;
+            current_a_sign3 := "DB".a_sign3;
+            current_a_sign4 := "DB".a_sign4;
+            current_a_sign5 := "DB".a_sign5;
+            current_a_sign6 := "DB".a_sign6;
+            current_a_sin1 := "DB".a_sin1;
+            current_a_sin2 := "DB".a_sin2;
+            current_a_sin3 := "DB".a_sin3;
+            current_a_sin4 := "DB".a_sin4;
+            current_a_sqrt1 := "DB".a_sqrt1;
+            current_a_sqrt2 := "DB".a_sqrt2;
+            current_a_sqrt3 := "DB".a_sqrt3;
+            current_a_tan1 := "DB".a_tan1;
+            current_a_tan2 := "DB".a_tan2;
+            current_a_tan3 := "DB".a_tan3;
+            current_a_tan4 := "DB".a_tan4;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.abs1". *)
+                "DB".a_abs1 := ABS("DB".a_vneg3);
+                (* Perform update of discrete variable "a.abs2". *)
+                "DB".a_abs2 := ABS("DB".a_vzero);
+                (* Perform update of discrete variable "a.abs3". *)
+                "DB".a_abs3 := ABS("DB".a_vpos3);
+                (* Perform update of discrete variable "a.abs4". *)
+                "DB".a_abs4 := ABS("DB".a_vrneg3);
+                (* Perform update of discrete variable "a.abs5". *)
+                "DB".a_abs5 := ABS("DB".a_vrzero);
+                (* Perform update of discrete variable "a.abs6". *)
+                "DB".a_abs6 := ABS("DB".a_vrpos3);
+                (* Perform update of discrete variable "a.exp1". *)
+                "DB".a_exp1 := EXP("DB".a_vrneg9);
+                (* Perform update of discrete variable "a.exp2". *)
+                "DB".a_exp2 := EXP("DB".a_vrzero);
+                (* Perform update of discrete variable "a.exp3". *)
+                "DB".a_exp3 := EXP("DB".a_vrone);
+                (* Perform update of discrete variable "a.exp4". *)
+                "DB".a_exp4 := EXP("DB".a_vrpos9);
+                (* Perform update of discrete variable "a.ln1". *)
+                "DB".a_ln1 := LN("DB".a_vrone);
+                (* Perform update of discrete variable "a.ln2". *)
+                "DB".a_ln2 := LN("DB".a_vrpos9);
+                (* Perform update of discrete variable "a.log1". *)
+                "DB".a_log1 := LN("DB".a_vrone) / LN(10.0);
+                (* Perform update of discrete variable "a.log2". *)
+                "DB".a_log2 := LN("DB".a_vrpos9) / LN(10.0);
+                (* Perform update of discrete variable "a.max1". *)
+                "DB".a_max1 := MAX(IN1 := "DB".a_vpos3, IN2 := "DB".a_vneg3);
+                (* Perform update of discrete variable "a.max2". *)
+                "DB".a_max2 := MAX(IN1 := DINT_TO_LREAL("DB".a_vpos3), IN2 := "DB".a_vrneg3);
+                (* Perform update of discrete variable "a.max3". *)
+                "DB".a_max3 := MAX(IN1 := "DB".a_vrpos3, IN2 := DINT_TO_LREAL("DB".a_vneg3));
+                (* Perform update of discrete variable "a.max4". *)
+                "DB".a_max4 := MAX(IN1 := "DB".a_vrpos3, IN2 := "DB".a_vrneg3);
+                (* Perform update of discrete variable "a.max5". *)
+                "DB".a_max5 := MAX(IN1 := MAX(IN1 := "DB".a_vpos3, IN2 := "DB".a_vpos3), IN2 := "DB".a_vpos3);
+                (* Perform update of discrete variable "a.max6". *)
+                "DB".a_max6 := MAX(IN1 := MAX(IN1 := "DB".a_vrpos3, IN2 := "DB".a_vrpos3), IN2 := "DB".a_vrpos3);
+                (* Perform update of discrete variable "a.max7". *)
+                "DB".a_max7 := MAX(IN1 := MAX(IN1 := DINT_TO_LREAL("DB".a_vpos3), IN2 := "DB".a_vrpos3), IN2 := DINT_TO_LREAL("DB".a_vpos3));
+                (* Perform update of discrete variable "a.min1". *)
+                "DB".a_min1 := MIN(IN1 := "DB".a_vpos3, IN2 := "DB".a_vneg3);
+                (* Perform update of discrete variable "a.min2". *)
+                "DB".a_min2 := MIN(IN1 := DINT_TO_LREAL("DB".a_vpos3), IN2 := "DB".a_vrneg3);
+                (* Perform update of discrete variable "a.min3". *)
+                "DB".a_min3 := MIN(IN1 := "DB".a_vrpos3, IN2 := DINT_TO_LREAL("DB".a_vneg3));
+                (* Perform update of discrete variable "a.min4". *)
+                "DB".a_min4 := MIN(IN1 := "DB".a_vrpos3, IN2 := "DB".a_vrneg3);
+                (* Perform update of discrete variable "a.min5". *)
+                "DB".a_min5 := MIN(IN1 := MIN(IN1 := "DB".a_vpos3, IN2 := "DB".a_vpos3), IN2 := "DB".a_vpos3);
+                (* Perform update of discrete variable "a.min6". *)
+                "DB".a_min6 := MIN(IN1 := MIN(IN1 := "DB".a_vrpos3, IN2 := "DB".a_vrpos3), IN2 := "DB".a_vrpos3);
+                (* Perform update of discrete variable "a.min7". *)
+                "DB".a_min7 := MIN(IN1 := MIN(IN1 := DINT_TO_LREAL("DB".a_vpos3), IN2 := "DB".a_vrpos3), IN2 := DINT_TO_LREAL("DB".a_vpos3));
+                (* Perform update of discrete variable "a.sqrt1". *)
+                "DB".a_sqrt1 := SQRT("DB".a_vrzero);
+                (* Perform update of discrete variable "a.sqrt2". *)
+                "DB".a_sqrt2 := SQRT("DB".a_vrone);
+                (* Perform update of discrete variable "a.sqrt3". *)
+                "DB".a_sqrt3 := SQRT("DB".a_vrpos9);
+                (* Perform update of discrete variable "a.acos1". *)
+                "DB".a_acos1 := ACOS("DB".a_vrzero);
+                (* Perform update of discrete variable "a.acos2". *)
+                "DB".a_acos2 := ACOS("DB".a_vrone);
+                (* Perform update of discrete variable "a.asin1". *)
+                "DB".a_asin1 := ASIN("DB".a_vrzero);
+                (* Perform update of discrete variable "a.asin2". *)
+                "DB".a_asin2 := ASIN("DB".a_vrone);
+                (* Perform update of discrete variable "a.atan1". *)
+                "DB".a_atan1 := ATAN("DB".a_vrneg3);
+                (* Perform update of discrete variable "a.atan2". *)
+                "DB".a_atan2 := ATAN("DB".a_vrzero);
+                (* Perform update of discrete variable "a.atan3". *)
+                "DB".a_atan3 := ATAN("DB".a_vrone);
+                (* Perform update of discrete variable "a.atan4". *)
+                "DB".a_atan4 := ATAN("DB".a_vrpos3);
+                (* Perform update of discrete variable "a.cos1". *)
+                "DB".a_cos1 := COS("DB".a_vrneg3);
+                (* Perform update of discrete variable "a.cos2". *)
+                "DB".a_cos2 := COS("DB".a_vrzero);
+                (* Perform update of discrete variable "a.cos3". *)
+                "DB".a_cos3 := COS("DB".a_vrone);
+                (* Perform update of discrete variable "a.cos4". *)
+                "DB".a_cos4 := COS("DB".a_vrpos3);
+                (* Perform update of discrete variable "a.sin1". *)
+                "DB".a_sin1 := SIN("DB".a_vrneg3);
+                (* Perform update of discrete variable "a.sin2". *)
+                "DB".a_sin2 := SIN("DB".a_vrzero);
+                (* Perform update of discrete variable "a.sin3". *)
+                "DB".a_sin3 := SIN("DB".a_vrone);
+                (* Perform update of discrete variable "a.sin4". *)
+                "DB".a_sin4 := SIN("DB".a_vrpos3);
+                (* Perform update of discrete variable "a.tan1". *)
+                "DB".a_tan1 := TAN("DB".a_vrneg3);
+                (* Perform update of discrete variable "a.tan2". *)
+                "DB".a_tan2 := TAN("DB".a_vrzero);
+                (* Perform update of discrete variable "a.tan3". *)
+                "DB".a_tan3 := TAN("DB".a_vrone);
+                (* Perform update of discrete variable "a.tan4". *)
+                "DB".a_tan4 := TAN("DB".a_vrpos3);
+                (* Perform update of discrete variable "a.ceil1". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrneg3);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil1 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg3 AND "DB".a_vrneg3 > 0.0 AND "DB".a_vrneg3 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil2". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrneg06);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil2 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg06 AND "DB".a_vrneg06 > 0.0 AND "DB".a_vrneg06 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil3". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrneg05);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil3 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg05 AND "DB".a_vrneg05 > 0.0 AND "DB".a_vrneg05 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil4". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrneg04);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil4 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg04 AND "DB".a_vrneg04 > 0.0 AND "DB".a_vrneg04 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil5". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrzero);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil5 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrzero AND "DB".a_vrzero > 0.0 AND "DB".a_vrzero < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil6". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrpos04);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil6 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos04 AND "DB".a_vrpos04 > 0.0 AND "DB".a_vrpos04 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil7". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrpos05);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil7 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos05 AND "DB".a_vrpos05 > 0.0 AND "DB".a_vrpos05 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil8". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrpos06);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil8 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos06 AND "DB".a_vrpos06 > 0.0 AND "DB".a_vrpos06 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.ceil9". *)
+                (* CIFceil: Round up towards +infinity. *)
+                trunced := TRUNC("DB".a_vrpos3);
+                (*
+                 * If trunced = inputValue, the inputValue was already ceiled.
+                 * If inputValue <= 0, TRUNC already rounded towards +infinity.
+                 * If inputValue >= maximal DINT value, TRUNC already rounded towards +infinity as far as possible.
+                 *)
+                "DB".a_ceil9 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos3 AND "DB".a_vrpos3 > 0.0 AND "DB".a_vrpos3 < 2.147483647E9, IN0 := trunced, IN1 := trunced + 1);
+                (* Perform update of discrete variable "a.floor1". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg3);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor1 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg3 AND "DB".a_vrneg3 < 0.0 AND "DB".a_vrneg3 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor2". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg06);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor2 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg06 AND "DB".a_vrneg06 < 0.0 AND "DB".a_vrneg06 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor3". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg05);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor3 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg05 AND "DB".a_vrneg05 < 0.0 AND "DB".a_vrneg05 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor4". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg04);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor4 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg04 AND "DB".a_vrneg04 < 0.0 AND "DB".a_vrneg04 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor5". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrzero);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor5 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrzero AND "DB".a_vrzero < 0.0 AND "DB".a_vrzero > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor6". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos04);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor6 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos04 AND "DB".a_vrpos04 < 0.0 AND "DB".a_vrpos04 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor7". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos05);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor7 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos05 AND "DB".a_vrpos05 < 0.0 AND "DB".a_vrpos05 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor8". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos06);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor8 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos06 AND "DB".a_vrpos06 < 0.0 AND "DB".a_vrpos06 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.floor9". *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos3);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_floor9 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos3 AND "DB".a_vrpos3 < 0.0 AND "DB".a_vrpos3 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round1". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg3 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round1 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg3 + 0.5 AND "DB".a_vrneg3 + 0.5 < 0.0 AND "DB".a_vrneg3 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round2". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg06 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round2 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg06 + 0.5 AND "DB".a_vrneg06 + 0.5 < 0.0 AND "DB".a_vrneg06 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round3". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg05 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round3 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg05 + 0.5 AND "DB".a_vrneg05 + 0.5 < 0.0 AND "DB".a_vrneg05 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round4". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrneg04 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round4 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrneg04 + 0.5 AND "DB".a_vrneg04 + 0.5 < 0.0 AND "DB".a_vrneg04 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round5". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrzero + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round5 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrzero + 0.5 AND "DB".a_vrzero + 0.5 < 0.0 AND "DB".a_vrzero + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round6". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos04 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round6 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos04 + 0.5 AND "DB".a_vrpos04 + 0.5 < 0.0 AND "DB".a_vrpos04 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round7". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos05 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round7 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos05 + 0.5 AND "DB".a_vrpos05 + 0.5 < 0.0 AND "DB".a_vrpos05 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round8". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos06 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round8 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos06 + 0.5 AND "DB".a_vrpos06 + 0.5 < 0.0 AND "DB".a_vrpos06 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.round9". *)
+                (* CIFround(arg) = CIFfloor(arg + 0.5) *)
+                (* CIFfloor: Round down towards -infinity. *)
+                trunced := TRUNC("DB".a_vrpos3 + 0.5);
+                (*
+                 * If trunced = inputValue, the inputValue was already floored.
+                 * If inputValue >= 0, TRUNC already rounded towards -infinity.
+                 * If inputValue <= minimal DINT value, TRUNC already rounded towards -infinity as far as possible.
+                 *)
+                "DB".a_round9 := SEL_DINT(G := DINT_TO_LREAL(trunced) <> "DB".a_vrpos3 + 0.5 AND "DB".a_vrpos3 + 0.5 < 0.0 AND "DB".a_vrpos3 + 0.5 > -2.147483648E9, IN0 := trunced, IN1 := trunced - 1);
+                (* Perform update of discrete variable "a.scale01". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vneg1);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale01 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale02". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vzero);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale02 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale03". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos499);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale03 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale04". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale04 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale05". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos501);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale05 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale06". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos1000);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale06 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale07". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos1001);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale07 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale08". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrneg1;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos600;
+                outMax := "DB".a_vrpos200;
+                "DB".a_scale08 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale09". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrzero;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos600;
+                outMax := "DB".a_vrpos200;
+                "DB".a_scale09 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale10". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos499;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos600;
+                outMax := "DB".a_vrpos200;
+                "DB".a_scale10 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale11". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos600;
+                outMax := "DB".a_vrpos200;
+                "DB".a_scale11 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale12". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos501;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos600;
+                outMax := "DB".a_vrpos200;
+                "DB".a_scale12 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale13". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos1000;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos600;
+                outMax := "DB".a_vrpos200;
+                "DB".a_scale13 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale14". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos1001;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos600;
+                outMax := "DB".a_vrpos200;
+                "DB".a_scale14 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale15". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale15 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale16". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale16 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale17". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale17 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale18". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale18 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale19". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale19 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale20". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale20 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale21". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale21 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale22". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale22 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale23". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale23 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale24". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale24 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale25". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale25 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale26". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale26 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale27". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale27 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale28". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale28 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale29". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale29 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale30". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := DINT_TO_LREAL("DB".a_vpos500);
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale30 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale31". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale31 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale32". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale32 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale33". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale33 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale34". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale34 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale35". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale35 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale36". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale36 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale37". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale37 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale38". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := DINT_TO_LREAL("DB".a_vzero);
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale38 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale39". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale39 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale40". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale40 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale41". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale41 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale42". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := DINT_TO_LREAL("DB".a_vpos1000);
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale42 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale43". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale43 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale44". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := DINT_TO_LREAL("DB".a_vpos200);
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale44 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale45". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := DINT_TO_LREAL("DB".a_vpos600);
+                "DB".a_scale45 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.scale46". *)
+                (*
+                 * CIFscale: Input value 'inMin' is scaled to output value 'outMin'. Input value
+                 * 'inMax' is scaled to output value 'outMax'. All other values are scaled by
+                 * interpolating or extrapolating from those value pairs.
+                 *)
+                value := "DB".a_vrpos500;
+                inMin := "DB".a_vrzero;
+                inMax := "DB".a_vrpos1000;
+                outMin := "DB".a_vrpos200;
+                outMax := "DB".a_vrpos600;
+                "DB".a_scale46 := outMin + (value - inMin) / (inMax - inMin) * (outMax - outMin);
+                (* Perform update of discrete variable "a.sign1". *)
+                (*
+                 * CIFsign(x) = -1 if x < 0
+                 *               0 if x = 0
+                 *              +1 if x > 0
+                 *)
+                "DB".a_sign1 := SEL_DINT(G := "DB".a_vneg3 > 0, IN0 := SEL_DINT(G := "DB".a_vneg3 < 0, IN0 := 0, IN1 := (-1)), IN1 := 1);
+                (* Perform update of discrete variable "a.sign2". *)
+                (*
+                 * CIFsign(x) = -1 if x < 0
+                 *               0 if x = 0
+                 *              +1 if x > 0
+                 *)
+                "DB".a_sign2 := SEL_DINT(G := "DB".a_vzero > 0, IN0 := SEL_DINT(G := "DB".a_vzero < 0, IN0 := 0, IN1 := (-1)), IN1 := 1);
+                (* Perform update of discrete variable "a.sign3". *)
+                (*
+                 * CIFsign(x) = -1 if x < 0
+                 *               0 if x = 0
+                 *              +1 if x > 0
+                 *)
+                "DB".a_sign3 := SEL_DINT(G := "DB".a_vpos3 > 0, IN0 := SEL_DINT(G := "DB".a_vpos3 < 0, IN0 := 0, IN1 := (-1)), IN1 := 1);
+                (* Perform update of discrete variable "a.sign4". *)
+                (*
+                 * CIFsign(x) = -1 if x < 0
+                 *               0 if x = 0
+                 *              +1 if x > 0
+                 *)
+                "DB".a_sign4 := SEL_DINT(G := "DB".a_vrneg3 > 0.0, IN0 := SEL_DINT(G := "DB".a_vrneg3 < 0.0, IN0 := 0, IN1 := (-1)), IN1 := 1);
+                (* Perform update of discrete variable "a.sign5". *)
+                (*
+                 * CIFsign(x) = -1 if x < 0
+                 *               0 if x = 0
+                 *              +1 if x > 0
+                 *)
+                "DB".a_sign5 := SEL_DINT(G := "DB".a_vrzero > 0.0, IN0 := SEL_DINT(G := "DB".a_vrzero < 0.0, IN0 := 0, IN1 := (-1)), IN1 := 1);
+                (* Perform update of discrete variable "a.sign6". *)
+                (*
+                 * CIFsign(x) = -1 if x < 0
+                 *               0 if x = 0
+                 *              +1 if x > 0
+                 *)
+                "DB".a_sign6 := SEL_DINT(G := "DB".a_vrpos3 > 0.0, IN0 := SEL_DINT(G := "DB".a_vrpos3 < 0.0, IN0 := 0, IN1 := (-1)), IN1 := 1);
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.abs1".
+     * - Discrete variable "a.abs2".
+     * - Discrete variable "a.abs3".
+     * - Discrete variable "a.abs4".
+     * - Discrete variable "a.abs5".
+     * - Discrete variable "a.abs6".
+     * - Discrete variable "a.acos1".
+     * - Discrete variable "a.acos2".
+     * - Discrete variable "a.asin1".
+     * - Discrete variable "a.asin2".
+     * - Discrete variable "a.atan1".
+     * - Discrete variable "a.atan2".
+     * - Discrete variable "a.atan3".
+     * - Discrete variable "a.atan4".
+     * - Discrete variable "a.ceil1".
+     * - Discrete variable "a.ceil2".
+     * - Discrete variable "a.ceil3".
+     * - Discrete variable "a.ceil4".
+     * - Discrete variable "a.ceil5".
+     * - Discrete variable "a.ceil6".
+     * - Discrete variable "a.ceil7".
+     * - Discrete variable "a.ceil8".
+     * - Discrete variable "a.ceil9".
+     * - Discrete variable "a.cos1".
+     * - Discrete variable "a.cos2".
+     * - Discrete variable "a.cos3".
+     * - Discrete variable "a.cos4".
+     * - Discrete variable "a.exp1".
+     * - Discrete variable "a.exp2".
+     * - Discrete variable "a.exp3".
+     * - Discrete variable "a.exp4".
+     * - Discrete variable "a.floor1".
+     * - Discrete variable "a.floor2".
+     * - Discrete variable "a.floor3".
+     * - Discrete variable "a.floor4".
+     * - Discrete variable "a.floor5".
+     * - Discrete variable "a.floor6".
+     * - Discrete variable "a.floor7".
+     * - Discrete variable "a.floor8".
+     * - Discrete variable "a.floor9".
+     * - Discrete variable "a.ln1".
+     * - Discrete variable "a.ln2".
+     * - Discrete variable "a.log1".
+     * - Discrete variable "a.log2".
+     * - Discrete variable "a.max1".
+     * - Discrete variable "a.max2".
+     * - Discrete variable "a.max3".
+     * - Discrete variable "a.max4".
+     * - Discrete variable "a.max5".
+     * - Discrete variable "a.max6".
+     * - Discrete variable "a.max7".
+     * - Discrete variable "a.min1".
+     * - Discrete variable "a.min2".
+     * - Discrete variable "a.min3".
+     * - Discrete variable "a.min4".
+     * - Discrete variable "a.min5".
+     * - Discrete variable "a.min6".
+     * - Discrete variable "a.min7".
+     * - Discrete variable "a.round1".
+     * - Discrete variable "a.round2".
+     * - Discrete variable "a.round3".
+     * - Discrete variable "a.round4".
+     * - Discrete variable "a.round5".
+     * - Discrete variable "a.round6".
+     * - Discrete variable "a.round7".
+     * - Discrete variable "a.round8".
+     * - Discrete variable "a.round9".
+     * - Discrete variable "a.scale01".
+     * - Discrete variable "a.scale02".
+     * - Discrete variable "a.scale03".
+     * - Discrete variable "a.scale04".
+     * - Discrete variable "a.scale05".
+     * - Discrete variable "a.scale06".
+     * - Discrete variable "a.scale07".
+     * - Discrete variable "a.scale08".
+     * - Discrete variable "a.scale09".
+     * - Discrete variable "a.scale10".
+     * - Discrete variable "a.scale11".
+     * - Discrete variable "a.scale12".
+     * - Discrete variable "a.scale13".
+     * - Discrete variable "a.scale14".
+     * - Discrete variable "a.scale15".
+     * - Discrete variable "a.scale16".
+     * - Discrete variable "a.scale17".
+     * - Discrete variable "a.scale18".
+     * - Discrete variable "a.scale19".
+     * - Discrete variable "a.scale20".
+     * - Discrete variable "a.scale21".
+     * - Discrete variable "a.scale22".
+     * - Discrete variable "a.scale23".
+     * - Discrete variable "a.scale24".
+     * - Discrete variable "a.scale25".
+     * - Discrete variable "a.scale26".
+     * - Discrete variable "a.scale27".
+     * - Discrete variable "a.scale28".
+     * - Discrete variable "a.scale29".
+     * - Discrete variable "a.scale30".
+     * - Discrete variable "a.scale31".
+     * - Discrete variable "a.scale32".
+     * - Discrete variable "a.scale33".
+     * - Discrete variable "a.scale34".
+     * - Discrete variable "a.scale35".
+     * - Discrete variable "a.scale36".
+     * - Discrete variable "a.scale37".
+     * - Discrete variable "a.scale38".
+     * - Discrete variable "a.scale39".
+     * - Discrete variable "a.scale40".
+     * - Discrete variable "a.scale41".
+     * - Discrete variable "a.scale42".
+     * - Discrete variable "a.scale43".
+     * - Discrete variable "a.scale44".
+     * - Discrete variable "a.scale45".
+     * - Discrete variable "a.scale46".
+     * - Discrete variable "a.sign1".
+     * - Discrete variable "a.sign2".
+     * - Discrete variable "a.sign3".
+     * - Discrete variable "a.sign4".
+     * - Discrete variable "a.sign5".
+     * - Discrete variable "a.sign6".
+     * - Discrete variable "a.sin1".
+     * - Discrete variable "a.sin2".
+     * - Discrete variable "a.sin3".
+     * - Discrete variable "a.sin4".
+     * - Discrete variable "a.sqrt1".
+     * - Discrete variable "a.sqrt2".
+     * - Discrete variable "a.sqrt3".
+     * - Discrete variable "a.tan1".
+     * - Discrete variable "a.tan2".
+     * - Discrete variable "a.tan3".
+     * - Discrete variable "a.tan4".
+     * - Discrete variable "a.vneg1".
+     * - Discrete variable "a.vneg3".
+     * - Discrete variable "a.vpos1000".
+     * - Discrete variable "a.vpos1001".
+     * - Discrete variable "a.vpos200".
+     * - Discrete variable "a.vpos3".
+     * - Discrete variable "a.vpos499".
+     * - Discrete variable "a.vpos500".
+     * - Discrete variable "a.vpos501".
+     * - Discrete variable "a.vpos600".
+     * - Discrete variable "a.vrneg04".
+     * - Discrete variable "a.vrneg05".
+     * - Discrete variable "a.vrneg06".
+     * - Discrete variable "a.vrneg1".
+     * - Discrete variable "a.vrneg3".
+     * - Discrete variable "a.vrneg9".
+     * - Discrete variable "a.vrone".
+     * - Discrete variable "a.vrpos04".
+     * - Discrete variable "a.vrpos05".
+     * - Discrete variable "a.vrpos06".
+     * - Discrete variable "a.vrpos1000".
+     * - Discrete variable "a.vrpos1001".
+     * - Discrete variable "a.vrpos200".
+     * - Discrete variable "a.vrpos3".
+     * - Discrete variable "a.vrpos499".
+     * - Discrete variable "a.vrpos500".
+     * - Discrete variable "a.vrpos501".
+     * - Discrete variable "a.vrpos600".
+     * - Discrete variable "a.vrpos9".
+     * - Discrete variable "a.vrzero".
+     * - Discrete variable "a.vzero".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

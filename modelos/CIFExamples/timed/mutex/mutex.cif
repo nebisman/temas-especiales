@@ -1,0 +1,37 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2010, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+plant def Machine():
+  controllable c_start;
+  uncontrollable u_waiting, u_finished;
+
+  location Idle:
+    initial; marked;
+    edge c_start goto Producing;
+
+  location Producing:
+    edge u_waiting goto CoolDown;
+
+  location CoolDown:
+    edge u_finished goto Idle;
+end
+
+machine1: Machine();
+machine2: Machine();
+
+group mutual_exclusion:
+  // The machines use the same critical resource when producing, and as such
+  // must not produce at the same time. This is expressed using a mutual state
+  // exclusion constraint.
+  invariant not(machine1.Producing and machine2.Producing);
+end

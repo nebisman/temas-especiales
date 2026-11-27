@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Tagtable name='CONSTANTS'>
+    <Constant type='BOOL' remark='' value='0'>sender1_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>sender1_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver1_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver1_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver2a_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver2a_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver2b_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver2b_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver2c_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver2c_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>sender3a_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>sender3a_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>sender3b_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>sender3b_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver3a_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver3a_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver3b_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver3b_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver3c_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver3c_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>syncer4_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>syncer4_loc2</Constant>
+    <Constant type='BYTE' remark='' value='0'>sender5_loc1</Constant>
+    <Constant type='BYTE' remark='' value='1'>sender5_loc2</Constant>
+    <Constant type='BYTE' remark='' value='2'>sender5_loc3</Constant>
+    <Constant type='BYTE' remark='' value='3'>sender5_loc4</Constant>
+    <Constant type='BYTE' remark='' value='0'>L0</Constant>
+    <Constant type='BYTE' remark='' value='1'>L1</Constant>
+    <Constant type='BYTE' remark='' value='2'>L2</Constant>
+    <Constant type='BYTE' remark='' value='0'>receiver5_loc1a</Constant>
+    <Constant type='BYTE' remark='' value='1'>receiver5_loc1b</Constant>
+    <Constant type='BYTE' remark='' value='2'>receiver5_loc2a</Constant>
+    <Constant type='BYTE' remark='' value='3'>receiver5_loc2b</Constant>
+    <Constant type='BYTE' remark='' value='4'>receiver5_loc3a</Constant>
+    <Constant type='BYTE' remark='' value='5'>receiver5_loc3b</Constant>
+    <Constant type='BYTE' remark='' value='6'>receiver5_loc4</Constant>
+    <Constant type='BOOL' remark='' value='0'>syncer6_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>syncer6_loc2</Constant>
+</Tagtable>

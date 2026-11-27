@@ -1,0 +1,308 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+automaton a:
+  controllable evt;
+
+  // Variables.
+  type l2i = list[2] int;
+  type tl2i = tuple(l2i a, b);
+  type l2tl2i = list[2] tl2i;
+  type tl2tl2i = tuple(l2tl2i c, d);
+  disc tl2tl2i x = ([([1, 2], [3, 4]), ([5, 6], [7, 8])], [([9, 10], [11, 12]), ([13, 14], [15, 16])]);
+
+  disc tl2tl2i asgn01;
+  disc l2tl2i asgn02a, asgn02b;
+  disc tl2i asgn03a, asgn03b, asgn03c, asgn03d;
+  disc l2i asgn04a, asgn04b, asgn04c, asgn04d, asgn04e, asgn04f, asgn04g, asgn04h;
+  disc int asgn05a, asgn05b, asgn05c, asgn05d, asgn05e, asgn05f, asgn05g, asgn05h;
+  disc int asgn05i, asgn05j, asgn05k, asgn05l, asgn05m, asgn05n, asgn05o, asgn05p;
+  disc tl2tl2i asgn06a, asgn06b, asgn06c, asgn06d;
+
+  location loc1:
+    initial;
+    edge evt do
+          // Assign full.
+          asgn01 := x,
+
+          // Assign with RHS projection.
+          asgn02a := x[0],
+          asgn02b := x[d],
+
+          asgn03a := x[0][0],
+          asgn03b := x[c][-1],
+          asgn03c := x[1][-2],
+          asgn03d := x[d][1],
+
+          asgn04a := x[0][0][0],
+          asgn04b := x[0][-2][b],
+          asgn04c := x[c][1][a],
+          asgn04d := x[c][-1][1],
+          asgn04e := x[1][0][0],
+          asgn04f := x[1][-2][b],
+          asgn04g := x[d][1][a],
+          asgn04h := x[d][-1][1],
+
+          asgn05a := x[0][0][0][0],
+          asgn05b := x[0][-2][a][-1],
+          asgn05c := x[c][0][1][-2],
+          asgn05d := x[c][-2][b][1],
+          asgn05e := x[0][1][0][0],
+          asgn05f := x[0][-1][a][-1],
+          asgn05g := x[c][1][1][-2],
+          asgn05h := x[c][-1][b][1],
+          asgn05i := x[1][0][0][0],
+          asgn05j := x[1][-2][a][-1],
+          asgn05k := x[d][0][1][-2],
+          asgn05l := x[d][-2][b][1],
+          asgn05m := x[1][1][0][0],
+          asgn05n := x[1][-1][a][-1],
+          asgn05o := x[d][1][1][-2],
+          asgn05p := x[d][-1][b][1],
+
+          // Assign with RHS projection.
+          asgn06a[0] := [([1, 2], [3, 4]), ([5, 6], [7, 8])],
+          asgn06a[d] := [([9, 10], [11, 12]), ([13, 14], [15, 16])],
+
+          asgn06b[0][0] := ([1, 2], [3, 4]),
+          asgn06b[c][-1] := ([5, 6], [7, 8]),
+          asgn06b[1][-2] := ([9, 10], [11, 12]),
+          asgn06b[d][1] := ([13, 14], [15, 16]),
+
+          asgn06c[0][0][0] := [1, 2],
+          asgn06c[0][-2][b] := [3, 4],
+          asgn06c[c][1][a] := [5, 6],
+          asgn06c[c][-1][1] := [7, 8],
+          asgn06c[1][0][0] := [9, 10],
+          asgn06c[1][-2][b] := [11, 12],
+          asgn06c[d][1][a] := [13, 14],
+          asgn06c[d][-1][1] := [15, 16],
+
+          asgn06d[0][0][0][0] := 1,
+          asgn06d[0][-2][a][-1] := 2,
+          asgn06d[c][0][1][-2] := 3,
+          asgn06d[c][-2][b][1] := 4,
+          asgn06d[0][1][0][0] := 5,
+          asgn06d[0][-1][a][-1] := 6,
+          asgn06d[c][1][1][-2] := 7,
+          asgn06d[c][-1][b][1] := 8,
+          asgn06d[1][0][0][0] := 9,
+          asgn06d[1][-2][a][-1] := 10,
+          asgn06d[d][0][1][-2] := 11,
+          asgn06d[d][-2][b][1] := 12,
+          asgn06d[1][1][0][0] := 13,
+          asgn06d[1][-1][a][-1] := 14,
+          asgn06d[d][1][1][-2] := 15,
+          asgn06d[d][-1][b][1] := 16
+
+      goto loc2;
+
+  location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// This test is only for certain targets:
+// - If the PLC code generator doesn't support arrays for the target being
+//   tested, then this test may be ignored. Otherwise, continue reading.
+// - You can check the 'excludes' variable in the ToolDef script for your
+//   target whether this test model is excluded for your target.
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - For each variable, the expected value is given after the '=' symbol.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_asgn01.field1[0].field1[0] = 1
+// a_asgn01.field1[0].field1[1] = 2
+// a_asgn01.field1[0].field2[0] = 3
+// a_asgn01.field1[0].field2[1] = 4
+// a_asgn01.field1[1].field1[0] = 5
+// a_asgn01.field1[1].field1[1] = 6
+// a_asgn01.field1[1].field2[0] = 7
+// a_asgn01.field1[1].field2[1] = 8
+// a_asgn01.field2[0].field1[0] = 9
+// a_asgn01.field2[0].field1[1] = 10
+// a_asgn01.field2[0].field2[0] = 11
+// a_asgn01.field2[0].field2[1] = 12
+// a_asgn01.field2[1].field1[0] = 13
+// a_asgn01.field2[1].field1[1] = 14
+// a_asgn01.field2[1].field2[0] = 15
+// a_asgn01.field2[1].field2[1] = 16
+//
+// a_asgn02a[0].field1[0] = 1
+// a_asgn02a[0].field1[1] = 2
+// a_asgn02a[0].field2[0] = 3
+// a_asgn02a[0].field2[1] = 4
+// a_asgn02a[1].field1[0] = 5
+// a_asgn02a[1].field1[1] = 6
+// a_asgn02a[1].field2[0] = 7
+// a_asgn02a[1].field2[1] = 8
+// a_asgn02b[0].field1[0] = 9
+// a_asgn02b[0].field1[1] = 10
+// a_asgn02b[0].field2[0] = 11
+// a_asgn02b[0].field2[1] = 12
+// a_asgn02b[1].field1[0] = 13
+// a_asgn02b[1].field1[1] = 14
+// a_asgn02b[1].field2[0] = 15
+// a_asgn02b[1].field2[1] = 16
+//
+// a_asgn03a.field1[0] = 1
+// a_asgn03a.field1[1] = 2
+// a_asgn03a.field2[0] = 3
+// a_asgn03a.field2[1] = 4
+// a_asgn03b.field1[0] = 5
+// a_asgn03b.field1[1] = 6
+// a_asgn03b.field2[0] = 7
+// a_asgn03b.field2[1] = 8
+// a_asgn03c.field1[0] = 9
+// a_asgn03c.field1[1] = 10
+// a_asgn03c.field2[0] = 11
+// a_asgn03c.field2[1] = 12
+// a_asgn03d.field1[0] = 13
+// a_asgn03d.field1[1] = 14
+// a_asgn03d.field2[0] = 15
+// a_asgn03d.field2[1] = 16
+//
+// a_asgn04a[0] = 1
+// a_asgn04a[1] = 2
+// a_asgn04b[0] = 3
+// a_asgn04b[1] = 4
+// a_asgn04c[0] = 5
+// a_asgn04c[1] = 6
+// a_asgn04d[0] = 7
+// a_asgn04d[1] = 8
+// a_asgn04e[0] = 9
+// a_asgn04e[1] = 10
+// a_asgn04f[0] = 11
+// a_asgn04f[1] = 12
+// a_asgn04g[0] = 13
+// a_asgn04g[1] = 14
+// a_asgn04h[0] = 15
+// a_asgn04h[1] = 16
+//
+// a_asgn05a = 1
+// a_asgn05b = 2
+// a_asgn05c = 3
+// a_asgn05d = 4
+// a_asgn05e = 5
+// a_asgn05f = 6
+// a_asgn05g = 7
+// a_asgn05h = 8
+// a_asgn05i = 9
+// a_asgn05j = 10
+// a_asgn05k = 11
+// a_asgn05l = 12
+// a_asgn05m = 13
+// a_asgn05n = 14
+// a_asgn05o = 15
+// a_asgn05p = 16
+//
+// a_asgn06a.field1[0].field1[0] = 1
+// a_asgn06a.field1[0].field1[1] = 2
+// a_asgn06a.field1[0].field2[0] = 3
+// a_asgn06a.field1[0].field2[1] = 4
+// a_asgn06a.field1[1].field1[0] = 5
+// a_asgn06a.field1[1].field1[1] = 6
+// a_asgn06a.field1[1].field2[0] = 7
+// a_asgn06a.field1[1].field2[1] = 8
+// a_asgn06a.field2[0].field1[0] = 9
+// a_asgn06a.field2[0].field1[1] = 10
+// a_asgn06a.field2[0].field2[0] = 11
+// a_asgn06a.field2[0].field2[1] = 12
+// a_asgn06a.field2[1].field1[0] = 13
+// a_asgn06a.field2[1].field1[1] = 14
+// a_asgn06a.field2[1].field2[0] = 15
+// a_asgn06a.field2[1].field2[1] = 16
+// a_asgn06b.field1[0].field1[0] = 1
+// a_asgn06b.field1[0].field1[1] = 2
+// a_asgn06b.field1[0].field2[0] = 3
+// a_asgn06b.field1[0].field2[1] = 4
+// a_asgn06b.field1[1].field1[0] = 5
+// a_asgn06b.field1[1].field1[1] = 6
+// a_asgn06b.field1[1].field2[0] = 7
+// a_asgn06b.field1[1].field2[1] = 8
+// a_asgn06b.field2[0].field1[0] = 9
+// a_asgn06b.field2[0].field1[1] = 10
+// a_asgn06b.field2[0].field2[0] = 11
+// a_asgn06b.field2[0].field2[1] = 12
+// a_asgn06b.field2[1].field1[0] = 13
+// a_asgn06b.field2[1].field1[1] = 14
+// a_asgn06b.field2[1].field2[0] = 15
+// a_asgn06b.field2[1].field2[1] = 16
+// a_asgn06c.field1[0].field1[0] = 1
+// a_asgn06c.field1[0].field1[1] = 2
+// a_asgn06c.field1[0].field2[0] = 3
+// a_asgn06c.field1[0].field2[1] = 4
+// a_asgn06c.field1[1].field1[0] = 5
+// a_asgn06c.field1[1].field1[1] = 6
+// a_asgn06c.field1[1].field2[0] = 7
+// a_asgn06c.field1[1].field2[1] = 8
+// a_asgn06c.field2[0].field1[0] = 9
+// a_asgn06c.field2[0].field1[1] = 10
+// a_asgn06c.field2[0].field2[0] = 11
+// a_asgn06c.field2[0].field2[1] = 12
+// a_asgn06c.field2[1].field1[0] = 13
+// a_asgn06c.field2[1].field1[1] = 14
+// a_asgn06c.field2[1].field2[0] = 15
+// a_asgn06c.field2[1].field2[1] = 16
+// a_asgn06d.field1[0].field1[0] = 1
+// a_asgn06d.field1[0].field1[1] = 2
+// a_asgn06d.field1[0].field2[0] = 3
+// a_asgn06d.field1[0].field2[1] = 4
+// a_asgn06d.field1[1].field1[0] = 5
+// a_asgn06d.field1[1].field1[1] = 6
+// a_asgn06d.field1[1].field2[0] = 7
+// a_asgn06d.field1[1].field2[1] = 8
+// a_asgn06d.field2[0].field1[0] = 9
+// a_asgn06d.field2[0].field1[1] = 10
+// a_asgn06d.field2[0].field2[0] = 11
+// a_asgn06d.field2[0].field2[1] = 12
+// a_asgn06d.field2[1].field1[0] = 13
+// a_asgn06d.field2[1].field1[1] = 14
+// a_asgn06d.field2[1].field2[0] = 15
+// a_asgn06d.field2[1].field2[1] = 16
+//
+// a_x.field1[0].field1[0] = 1
+// a_x.field1[0].field1[1] = 2
+// a_x.field1[0].field2[0] = 3
+// a_x.field1[0].field2[1] = 4
+// a_x.field1[1].field1[0] = 5
+// a_x.field1[1].field1[1] = 6
+// a_x.field1[1].field2[0] = 7
+// a_x.field1[1].field2[1] = 8
+// a_x.field2[0].field1[0] = 9
+// a_x.field2[0].field1[1] = 10
+// a_x.field2[0].field2[0] = 11
+// a_x.field2[0].field2[1] = 12
+// a_x.field2[1].field1[0] = 13
+// a_x.field2[1].field1[1] = 14
+// a_x.field2[1].field2[0] = 15
+// a_x.field2[1].field2[1] = 16

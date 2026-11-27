@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Tagtable name='CONSTANTS'>
+    <Constant type='BOOL' remark='' value='0'>timer_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>timer_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>DB0_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>DB0_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>MW10_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>MW10_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>DATA_BLOCK_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>DATA_BLOCK_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>begin_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>begin_loc2</Constant>
+</Tagtable>

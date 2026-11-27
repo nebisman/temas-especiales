@@ -1,0 +1,17 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        a_v4: DINT;
+        a_v2: DINT;
+        a_v3: DINT;
+        a_v1: DINT;
+        a_aa: DINT;
+        a_ab: DINT;
+        a_ac: LREAL;
+        a_ad: LREAL;
+        a: BOOL;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

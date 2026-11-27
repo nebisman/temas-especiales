@@ -1,0 +1,55 @@
+// Modelo para el PLC: el modelo de eventos mas las entradas y salidas del PLC.
+import "banda_eventos.cif";
+
+// Sensores retrorreflectivos: valen true cuando el haz llega al reflector (no hay caja).
+input bool SensorInicio;
+input bool SensorFin;
+
+// Arranque: las entradas de un dispositivo esclavo Modbus valen 0 hasta su primera consulta.
+// Los sensores toman su valor real despues de Arranque_listo, que ocurre 1 s despues de encender
+// el PLC (el temporizador se agrega al supervisor despues de la sintesis).
+uncontrollable Arranque_listo;
+plant Arranque:
+  location Esperando:
+    initial;
+    edge Arranque_listo goto Listo;
+  location Listo:
+    marked;
+end
+
+// SensorInicio: Caja_inicio es la subida de la senal, cuando la caja termina de pasar.
+uncontrollable SInicio_libre0, SInicio_cortado0, SInicio_cortado;
+plant SInicio:
+  location Desconocido:
+    initial;
+    edge SInicio_libre0   when Arranque.Listo and SensorInicio     goto Libre;
+    edge SInicio_cortado0 when Arranque.Listo and not SensorInicio goto Cortado;
+  location Libre:
+    marked;
+    edge SInicio_cortado when not SensorInicio goto Cortado;
+  location Cortado:
+    marked;
+    edge Caja_inicio when SensorInicio goto Libre;
+end
+
+// SensorFin: Caja_sale es la subida de la senal, cuando la caja termina de pasar.
+uncontrollable SFin_libre0, SFin_cortado0, SFin_cortado;
+plant SFin:
+  location Desconocido:
+    initial;
+    edge SFin_libre0   when Arranque.Listo and SensorFin     goto Libre;
+    edge SFin_cortado0 when Arranque.Listo and not SensorFin goto Cortado;
+  location Libre:
+    marked;
+    edge SFin_cortado when not SensorFin goto Cortado;
+  location Cortado:
+    marked;
+    edge Caja_sale when SensorFin goto Libre;
+end
+
+// El emisor no se enciende antes de conocer el estado de los sensores.
+requirement Emisor_ON needs not SInicio.Desconocido and not SFin.Desconocido;
+
+// Salidas del PLC.
+alg bool EmisorEncendido = Emisor.Encendido;
+alg bool Siempre = true;

@@ -1,0 +1,74 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        example_count: DINT;
+        example: BOOL;
+        various_c61: DINT;
+        various_c60: DINT;
+        various_c59: DINT;
+        various_c58: DINT;
+        various_c15: DINT;
+        various_c30: DINT;
+        various_c61b: DINT;
+        various_c60b: DINT;
+        various_c60c: DINT;
+        various_c60d: DINT;
+        various_c60e: DINT;
+        various_c60f: DINT;
+        various_c60g: DINT;
+        various_c60h: DINT;
+        various_c60i: DINT;
+        various_b61c: BOOL;
+        various_c61c: DINT;
+        various_b61d: BOOL;
+        various_c61d: DINT;
+        alternating_c31: DINT;
+        alternating_c30: DINT;
+        alternating: BOOL;
+        t: LREAL;
+        preset_t: TIME;
+        example_t: LREAL;
+        preset_example_t: TIME;
+        various_t61: LREAL;
+        preset_various_t61: TIME;
+        various_t60: LREAL;
+        preset_various_t60: TIME;
+        various_t59: LREAL;
+        preset_various_t59: TIME;
+        various_t58: LREAL;
+        preset_various_t58: TIME;
+        various_t15: LREAL;
+        preset_various_t15: TIME;
+        various_t30: LREAL;
+        preset_various_t30: TIME;
+        various_t61b: LREAL;
+        preset_various_t61b: TIME;
+        various_t60b: LREAL;
+        preset_various_t60b: TIME;
+        various_t60c: LREAL;
+        preset_various_t60c: TIME;
+        various_t60d: LREAL;
+        preset_various_t60d: TIME;
+        various_t60e: LREAL;
+        preset_various_t60e: TIME;
+        various_t60f: LREAL;
+        preset_various_t60f: TIME;
+        various_t60g: LREAL;
+        preset_various_t60g: TIME;
+        various_t60h: LREAL;
+        preset_various_t60h: TIME;
+        various_t60i: LREAL;
+        preset_various_t60i: TIME;
+        various_t61c: LREAL;
+        preset_various_t61c: TIME;
+        various_t61d: LREAL;
+        preset_various_t61d: TIME;
+        alternating_t31: LREAL;
+        preset_alternating_t31: TIME;
+        alternating_t30: LREAL;
+        preset_alternating_t30: TIME;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

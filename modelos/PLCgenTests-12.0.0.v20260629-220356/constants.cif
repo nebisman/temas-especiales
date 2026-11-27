@@ -1,0 +1,136 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+enum E = L0, L1, L2;
+
+automaton a:
+  controllable evt;
+
+  // Constants.
+  const bool cbt = true;
+  const bool cbf = false;
+
+  const int cineg2 = -1 - 1;
+  const int cineg1 = -1;
+  const int ci0 = 0;
+  const int cipos1 = 1;
+  const int cipos2 = 2;
+
+  const real crneg2 = -1.0 - 1.0;
+  const real crneg1 = -1.0;
+  const real cr0 = 0;
+  const real crpos1 = 1.0;
+  const real crpos2 = 2.0;
+
+  const E ce0 = L0;
+  const E ce1 = L1;
+  const E ce2 = L2;
+
+  const int c4 = c2 * 2; // Value 4, third.
+  const int c2 = c1 + 1; // Value 2, second.
+  const int c3 = c4 - 1; // Value 3, fourth.
+  const int c1 = 1;      // Value 1, first.
+
+  // Variables.
+  disc bool vbt, vbf;
+  disc int vineg2, vineg1, vi0, vipos1, vipos2;
+  disc real vrneg2, vrneg1, vr0, vrpos1, vrpos2;
+  disc E ve0, ve1, ve2;
+  disc int v1, v2, v3, v4;
+
+  location loc1:
+    initial;
+    edge evt do
+          // Constants of various types, with various values.
+          vbt     := cbt,
+          vbf     := cbf,
+          vineg2  := cineg2,
+          vineg1  := cineg1,
+          vi0     := ci0,
+          vipos1  := cipos1,
+          vipos2  := cipos2,
+          vrneg2  := crneg2,
+          vrneg1  := crneg1,
+          vr0     := cr0,
+          vrpos1  := crpos1,
+          vrpos2  := crpos2,
+          ve0     := ce0,
+          ve1     := ce1,
+          ve2     := ce2,
+
+          // Constants order.
+          v1 := c1,
+          v2 := c2,
+          v3 := c3,
+          v4 := c4
+
+      goto loc2;
+
+    location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - If enumerations are eliminated, the value may be a number instead of
+//   an enumeration literal. Depending on how the number is encoded, it
+//   may be displayed differently in the PLC development environment.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_v1 = 1
+// a_v2 = 2
+// a_v3 = 3
+// a_v4 = 4
+//
+// a_vbf = false
+// a_vbt = true
+//
+// a_ve0 = L0    -> '0' / '16#00'
+// a_ve1 = L1    -> '1' / '16#01'
+// a_ve2 = L2    -> '2' / '16#02'
+//
+// a_vi0 = 0
+// a_vineg1 = -1
+// a_vineg2 = -2
+// a_vipos1 = 1
+// a_vipos2 = 2
+//
+// a_vr0 = 0.0
+// a_vrneg1 = -1.0
+// a_vrneg2 = -2.0
+// a_vrpos1 = 1.0
+// a_vrpos2 = 2.0

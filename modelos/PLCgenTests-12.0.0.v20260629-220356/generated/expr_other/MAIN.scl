@@ -1,0 +1,1431 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a: BOOL;
+        current_a_cast1: LREAL;
+        current_a_cast2: LREAL;
+        current_a_cast3: LREAL;
+        current_a_cast4: DINT;
+        current_a_if01: BOOL;
+        current_a_if02: BOOL;
+        current_a_if03: BOOL;
+        current_a_if04: DINT;
+        current_a_if05: DINT;
+        current_a_if06: DINT;
+        current_a_if07: LREAL;
+        current_a_if08: LREAL;
+        current_a_if09: LREAL;
+        current_a_if10: BYTE;
+        current_a_if11: BYTE;
+        current_a_if12: BYTE;
+        current_a_if13: DINT;
+        current_a_if14: DINT;
+        current_a_if15: DINT;
+        current_a_if16: DINT;
+        current_a_if17: DINT;
+        current_a_if18: DINT;
+        current_a_if19: DINT;
+        current_a_if20: DINT;
+        current_a_if21: DINT;
+        current_a_if22: DINT;
+        current_a_if23: DINT;
+        current_a_if24: DINT;
+        current_a_if25: DINT;
+        current_a_locref1: BOOL;
+        current_a_locref2: BOOL;
+        current_a_switch01: BOOL;
+        current_a_switch02: BOOL;
+        current_a_switch03: BOOL;
+        current_a_switch04: DINT;
+        current_a_switch05: DINT;
+        current_a_switch06: DINT;
+        current_a_switch07: LREAL;
+        current_a_switch08: LREAL;
+        current_a_switch09: LREAL;
+        current_a_switch10: BYTE;
+        current_a_switch11: BYTE;
+        current_a_switch12: BYTE;
+        current_a_switch13: DINT;
+        current_a_switch14: DINT;
+        current_a_switch15: DINT;
+        current_a_switch16: DINT;
+        current_a_switch17: DINT;
+        current_a_switch18: DINT;
+        current_a_switch19: DINT;
+        current_a_switch20: DINT;
+        current_a_switch21: DINT;
+        current_a_switch22: DINT;
+        current_a_switch23: DINT;
+        current_a_switch24: DINT;
+        current_a_switch25: DINT;
+        current_a_switch26: DINT;
+        current_a_switch27: DINT;
+        current_a_switch28: DINT;
+        current_a_switch29: DINT;
+        current_a_switch30: DINT;
+        current_a_switch31: DINT;
+        current_a_switch32: DINT;
+        current_a_switch33: DINT;
+        current_a_switch34: DINT;
+        current_a_switch35: DINT;
+        current_a_switch36: DINT;
+        current_a_switch37: DINT;
+        current_a_switch38: DINT;
+        current_a_switch39: DINT;
+        current_a_switch40: DINT;
+        current_a_switch41: DINT;
+        current_a_switch42: DINT;
+        current_a_switch43: DINT;
+        current_a_switch44: DINT;
+        current_a_switch45: DINT;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        ifResult: BOOL;
+        ifResult_1: DINT;
+        ifResult_2: LREAL;
+        ifResult_3: BYTE;
+        ifResult_4: DINT;
+        ifResult_5: BOOL;
+        isProgress: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.vtrue". *)
+        "DB".a_vtrue := TRUE;
+        (* Initialize discrete variable "a.vfalse". *)
+        "DB".a_vfalse := FALSE;
+        (* Initialize discrete variable "a.v0". *)
+        "DB".a_v0 := 0;
+        (* Initialize discrete variable "a.v1". *)
+        "DB".a_v1 := 1;
+        (* Initialize discrete variable "a.v2". *)
+        "DB".a_v2 := 2;
+        (* Initialize discrete variable "a.v3". *)
+        "DB".a_v3 := 3;
+        (* Initialize discrete variable "a.vr0". *)
+        "DB".a_vr0 := 0.0;
+        (* Initialize discrete variable "a.vr1". *)
+        "DB".a_vr1 := 1.0;
+        (* Initialize discrete variable "a.vr2". *)
+        "DB".a_vr2 := 2.0;
+        (* Initialize discrete variable "a.vr3". *)
+        "DB".a_vr3 := 3.0;
+        (* Initialize discrete variable "a.ve0". *)
+        "DB".a_ve0 := L0;
+        (* Initialize discrete variable "a.ve1". *)
+        "DB".a_ve1 := L1;
+        (* Initialize discrete variable "a.ve2". *)
+        "DB".a_ve2 := L2;
+        (* Initialize discrete variable "a.ve3". *)
+        "DB".a_ve3 := L3;
+        (* Initialize discrete variable "a.vneg3". *)
+        "DB".a_vneg3 := (-3);
+        (* Initialize discrete variable "a.vneg6". *)
+        "DB".a_vneg6 := (-6);
+        (* Initialize discrete variable "a.vrneg3". *)
+        "DB".a_vrneg3 := (-3.0);
+        (* Initialize discrete variable "a.cast1". *)
+        "DB".a_cast1 := 0.0;
+        (* Initialize discrete variable "a.cast2". *)
+        "DB".a_cast2 := 0.0;
+        (* Initialize discrete variable "a.cast3". *)
+        "DB".a_cast3 := 0.0;
+        (* Initialize discrete variable "a.cast4". *)
+        "DB".a_cast4 := 0;
+        (* Initialize discrete variable "a.if01". *)
+        "DB".a_if01 := FALSE;
+        (* Initialize discrete variable "a.if02". *)
+        "DB".a_if02 := FALSE;
+        (* Initialize discrete variable "a.if03". *)
+        "DB".a_if03 := FALSE;
+        (* Initialize discrete variable "a.if04". *)
+        "DB".a_if04 := 0;
+        (* Initialize discrete variable "a.if05". *)
+        "DB".a_if05 := 0;
+        (* Initialize discrete variable "a.if06". *)
+        "DB".a_if06 := 0;
+        (* Initialize discrete variable "a.if07". *)
+        "DB".a_if07 := 0.0;
+        (* Initialize discrete variable "a.if08". *)
+        "DB".a_if08 := 0.0;
+        (* Initialize discrete variable "a.if09". *)
+        "DB".a_if09 := 0.0;
+        (* Initialize discrete variable "a.if10". *)
+        "DB".a_if10 := L0;
+        (* Initialize discrete variable "a.if11". *)
+        "DB".a_if11 := L0;
+        (* Initialize discrete variable "a.if12". *)
+        "DB".a_if12 := L0;
+        (* Initialize discrete variable "a.if13". *)
+        "DB".a_if13 := 0;
+        (* Initialize discrete variable "a.if14". *)
+        "DB".a_if14 := 0;
+        (* Initialize discrete variable "a.if15". *)
+        "DB".a_if15 := 0;
+        (* Initialize discrete variable "a.if16". *)
+        "DB".a_if16 := 0;
+        (* Initialize discrete variable "a.if17". *)
+        "DB".a_if17 := 0;
+        (* Initialize discrete variable "a.if18". *)
+        "DB".a_if18 := 0;
+        (* Initialize discrete variable "a.if19". *)
+        "DB".a_if19 := 0;
+        (* Initialize discrete variable "a.if20". *)
+        "DB".a_if20 := 0;
+        (* Initialize discrete variable "a.if21". *)
+        "DB".a_if21 := 0;
+        (* Initialize discrete variable "a.if22". *)
+        "DB".a_if22 := 0;
+        (* Initialize discrete variable "a.if23". *)
+        "DB".a_if23 := 0;
+        (* Initialize discrete variable "a.if24". *)
+        "DB".a_if24 := 0;
+        (* Initialize discrete variable "a.if25". *)
+        "DB".a_if25 := 0;
+        (* Initialize discrete variable "a.switch01". *)
+        "DB".a_switch01 := FALSE;
+        (* Initialize discrete variable "a.switch02". *)
+        "DB".a_switch02 := FALSE;
+        (* Initialize discrete variable "a.switch03". *)
+        "DB".a_switch03 := FALSE;
+        (* Initialize discrete variable "a.switch04". *)
+        "DB".a_switch04 := 0;
+        (* Initialize discrete variable "a.switch05". *)
+        "DB".a_switch05 := 0;
+        (* Initialize discrete variable "a.switch06". *)
+        "DB".a_switch06 := 0;
+        (* Initialize discrete variable "a.switch07". *)
+        "DB".a_switch07 := 0.0;
+        (* Initialize discrete variable "a.switch08". *)
+        "DB".a_switch08 := 0.0;
+        (* Initialize discrete variable "a.switch09". *)
+        "DB".a_switch09 := 0.0;
+        (* Initialize discrete variable "a.switch10". *)
+        "DB".a_switch10 := L0;
+        (* Initialize discrete variable "a.switch11". *)
+        "DB".a_switch11 := L0;
+        (* Initialize discrete variable "a.switch12". *)
+        "DB".a_switch12 := L0;
+        (* Initialize discrete variable "a.switch13". *)
+        "DB".a_switch13 := 0;
+        (* Initialize discrete variable "a.switch14". *)
+        "DB".a_switch14 := 0;
+        (* Initialize discrete variable "a.switch15". *)
+        "DB".a_switch15 := 0;
+        (* Initialize discrete variable "a.switch16". *)
+        "DB".a_switch16 := 0;
+        (* Initialize discrete variable "a.switch17". *)
+        "DB".a_switch17 := 0;
+        (* Initialize discrete variable "a.switch18". *)
+        "DB".a_switch18 := 0;
+        (* Initialize discrete variable "a.switch19". *)
+        "DB".a_switch19 := 0;
+        (* Initialize discrete variable "a.switch20". *)
+        "DB".a_switch20 := 0;
+        (* Initialize discrete variable "a.switch21". *)
+        "DB".a_switch21 := 0;
+        (* Initialize discrete variable "a.switch22". *)
+        "DB".a_switch22 := 0;
+        (* Initialize discrete variable "a.switch23". *)
+        "DB".a_switch23 := 0;
+        (* Initialize discrete variable "a.switch24". *)
+        "DB".a_switch24 := 0;
+        (* Initialize discrete variable "a.switch25". *)
+        "DB".a_switch25 := 0;
+        (* Initialize discrete variable "a.switch26". *)
+        "DB".a_switch26 := 0;
+        (* Initialize discrete variable "a.switch27". *)
+        "DB".a_switch27 := 0;
+        (* Initialize discrete variable "a.switch28". *)
+        "DB".a_switch28 := 0;
+        (* Initialize discrete variable "a.switch29". *)
+        "DB".a_switch29 := 0;
+        (* Initialize discrete variable "a.switch30". *)
+        "DB".a_switch30 := 0;
+        (* Initialize discrete variable "a.switch31". *)
+        "DB".a_switch31 := 0;
+        (* Initialize discrete variable "a.switch32". *)
+        "DB".a_switch32 := 0;
+        (* Initialize discrete variable "a.switch33". *)
+        "DB".a_switch33 := 0;
+        (* Initialize discrete variable "a.switch34". *)
+        "DB".a_switch34 := 0;
+        (* Initialize discrete variable "a.switch35". *)
+        "DB".a_switch35 := 0;
+        (* Initialize discrete variable "a.switch36". *)
+        "DB".a_switch36 := 0;
+        (* Initialize discrete variable "a.switch37". *)
+        "DB".a_switch37 := 0;
+        (* Initialize discrete variable "a.switch38". *)
+        "DB".a_switch38 := 0;
+        (* Initialize discrete variable "a.switch39". *)
+        "DB".a_switch39 := 0;
+        (* Initialize discrete variable "a.switch40". *)
+        "DB".a_switch40 := 0;
+        (* Initialize discrete variable "a.switch41". *)
+        "DB".a_switch41 := 0;
+        (* Initialize discrete variable "a.switch42". *)
+        "DB".a_switch42 := 0;
+        (* Initialize discrete variable "a.switch43". *)
+        "DB".a_switch43 := 0;
+        (* Initialize discrete variable "a.switch44". *)
+        "DB".a_switch44 := 0;
+        (* Initialize discrete variable "a.switch45". *)
+        "DB".a_switch45 := 0;
+        (* Initialize discrete variable "a.locref1". *)
+        "DB".a_locref1 := FALSE;
+        (* Initialize discrete variable "a.locref2". *)
+        "DB".a_locref2 := FALSE;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_cast1 := "DB".a_cast1;
+            current_a_cast2 := "DB".a_cast2;
+            current_a_cast3 := "DB".a_cast3;
+            current_a_cast4 := "DB".a_cast4;
+            current_a_if01 := "DB".a_if01;
+            current_a_if02 := "DB".a_if02;
+            current_a_if03 := "DB".a_if03;
+            current_a_if04 := "DB".a_if04;
+            current_a_if05 := "DB".a_if05;
+            current_a_if06 := "DB".a_if06;
+            current_a_if07 := "DB".a_if07;
+            current_a_if08 := "DB".a_if08;
+            current_a_if09 := "DB".a_if09;
+            current_a_if10 := "DB".a_if10;
+            current_a_if11 := "DB".a_if11;
+            current_a_if12 := "DB".a_if12;
+            current_a_if13 := "DB".a_if13;
+            current_a_if14 := "DB".a_if14;
+            current_a_if15 := "DB".a_if15;
+            current_a_if16 := "DB".a_if16;
+            current_a_if17 := "DB".a_if17;
+            current_a_if18 := "DB".a_if18;
+            current_a_if19 := "DB".a_if19;
+            current_a_if20 := "DB".a_if20;
+            current_a_if21 := "DB".a_if21;
+            current_a_if22 := "DB".a_if22;
+            current_a_if23 := "DB".a_if23;
+            current_a_if24 := "DB".a_if24;
+            current_a_if25 := "DB".a_if25;
+            current_a_locref1 := "DB".a_locref1;
+            current_a_locref2 := "DB".a_locref2;
+            current_a_switch01 := "DB".a_switch01;
+            current_a_switch02 := "DB".a_switch02;
+            current_a_switch03 := "DB".a_switch03;
+            current_a_switch04 := "DB".a_switch04;
+            current_a_switch05 := "DB".a_switch05;
+            current_a_switch06 := "DB".a_switch06;
+            current_a_switch07 := "DB".a_switch07;
+            current_a_switch08 := "DB".a_switch08;
+            current_a_switch09 := "DB".a_switch09;
+            current_a_switch10 := "DB".a_switch10;
+            current_a_switch11 := "DB".a_switch11;
+            current_a_switch12 := "DB".a_switch12;
+            current_a_switch13 := "DB".a_switch13;
+            current_a_switch14 := "DB".a_switch14;
+            current_a_switch15 := "DB".a_switch15;
+            current_a_switch16 := "DB".a_switch16;
+            current_a_switch17 := "DB".a_switch17;
+            current_a_switch18 := "DB".a_switch18;
+            current_a_switch19 := "DB".a_switch19;
+            current_a_switch20 := "DB".a_switch20;
+            current_a_switch21 := "DB".a_switch21;
+            current_a_switch22 := "DB".a_switch22;
+            current_a_switch23 := "DB".a_switch23;
+            current_a_switch24 := "DB".a_switch24;
+            current_a_switch25 := "DB".a_switch25;
+            current_a_switch26 := "DB".a_switch26;
+            current_a_switch27 := "DB".a_switch27;
+            current_a_switch28 := "DB".a_switch28;
+            current_a_switch29 := "DB".a_switch29;
+            current_a_switch30 := "DB".a_switch30;
+            current_a_switch31 := "DB".a_switch31;
+            current_a_switch32 := "DB".a_switch32;
+            current_a_switch33 := "DB".a_switch33;
+            current_a_switch34 := "DB".a_switch34;
+            current_a_switch35 := "DB".a_switch35;
+            current_a_switch36 := "DB".a_switch36;
+            current_a_switch37 := "DB".a_switch37;
+            current_a_switch38 := "DB".a_switch38;
+            current_a_switch39 := "DB".a_switch39;
+            current_a_switch40 := "DB".a_switch40;
+            current_a_switch41 := "DB".a_switch41;
+            current_a_switch42 := "DB".a_switch42;
+            current_a_switch43 := "DB".a_switch43;
+            current_a_switch44 := "DB".a_switch44;
+            current_a_switch45 := "DB".a_switch45;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.cast1". *)
+                "DB".a_cast1 := DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.cast2". *)
+                "DB".a_cast2 := (-3.0);
+                (* Perform update of discrete variable "a.cast3". *)
+                "DB".a_cast3 := "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.cast4". *)
+                "DB".a_cast4 := "DB".a_vneg3;
+                (* Perform update of discrete variable "a.if01". *)
+                IF "DB".a_vtrue THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                "DB".a_if01 := ifResult;
+                (* Perform update of discrete variable "a.if02". *)
+                IF "DB".a_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                "DB".a_if02 := ifResult;
+                (* Perform update of discrete variable "a.if03". *)
+                IF "DB".a_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                "DB".a_if03 := ifResult;
+                (* Perform update of discrete variable "a.if04". *)
+                IF "DB".a_vtrue THEN
+                    ifResult_1 := 4;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_if04 := ifResult_1;
+                (* Perform update of discrete variable "a.if05". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 5;
+                END_IF;
+                "DB".a_if05 := ifResult_1;
+                (* Perform update of discrete variable "a.if06". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := "DB".a_vneg6;
+                END_IF;
+                "DB".a_if06 := ifResult_1;
+                (* Perform update of discrete variable "a.if07". *)
+                IF "DB".a_vtrue THEN
+                    ifResult_2 := 7.0;
+                ELSE
+                    ifResult_2 := 99.0;
+                END_IF;
+                "DB".a_if07 := ifResult_2;
+                (* Perform update of discrete variable "a.if08". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_2 := 99.0;
+                ELSE
+                    ifResult_2 := 8.0;
+                END_IF;
+                "DB".a_if08 := ifResult_2;
+                (* Perform update of discrete variable "a.if09". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_2 := 99.0;
+                ELSE
+                    ifResult_2 := 9.0;
+                END_IF;
+                "DB".a_if09 := ifResult_2;
+                (* Perform update of discrete variable "a.if10". *)
+                IF "DB".a_vtrue THEN
+                    ifResult_3 := L1;
+                ELSE
+                    ifResult_3 := L0;
+                END_IF;
+                "DB".a_if10 := ifResult_3;
+                (* Perform update of discrete variable "a.if11". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_3 := L0;
+                ELSE
+                    ifResult_3 := L2;
+                END_IF;
+                "DB".a_if11 := ifResult_3;
+                (* Perform update of discrete variable "a.if12". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_3 := L0;
+                ELSE
+                    ifResult_3 := L3;
+                END_IF;
+                "DB".a_if12 := ifResult_3;
+                (* Perform update of discrete variable "a.if13". *)
+                IF "DB".a_vtrue THEN
+                    ifResult_1 := 13;
+                ELSIF "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_if13 := ifResult_1;
+                (* Perform update of discrete variable "a.if14". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vtrue THEN
+                    ifResult_1 := 14;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_if14 := ifResult_1;
+                (* Perform update of discrete variable "a.if15". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 15;
+                END_IF;
+                "DB".a_if15 := ifResult_1;
+                (* Perform update of discrete variable "a.if16". *)
+                IF "DB".a_vtrue THEN
+                    ifResult_1 := 16;
+                ELSIF "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_if16 := ifResult_1;
+                (* Perform update of discrete variable "a.if17". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vtrue THEN
+                    ifResult_1 := 17;
+                ELSIF "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_if17 := ifResult_1;
+                (* Perform update of discrete variable "a.if18". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vtrue THEN
+                    ifResult_1 := 18;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_if18 := ifResult_1;
+                (* Perform update of discrete variable "a.if19". *)
+                IF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 19;
+                END_IF;
+                "DB".a_if19 := ifResult_1;
+                (* Perform update of discrete variable "a.if20". *)
+                IF "DB".a_vtrue THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".a_vtrue THEN
+                        ifResult_4 := 20;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    ELSE
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    END_IF;
+                END_IF;
+                "DB".a_if20 := ifResult_1;
+                (* Perform update of discrete variable "a.if21". *)
+                IF "DB".a_vtrue THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".a_vfalse THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 21;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    ELSE
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    END_IF;
+                END_IF;
+                "DB".a_if21 := ifResult_1;
+                (* Perform update of discrete variable "a.if22". *)
+                IF "DB".a_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".a_vtrue THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 22;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    ELSE
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    END_IF;
+                END_IF;
+                "DB".a_if22 := ifResult_1;
+                (* Perform update of discrete variable "a.if23". *)
+                IF "DB".a_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".a_vtrue THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".a_vfalse THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 23;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    ELSE
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    END_IF;
+                END_IF;
+                "DB".a_if23 := ifResult_1;
+                (* Perform update of discrete variable "a.if24". *)
+                IF "DB".a_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".a_vtrue THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vfalse THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    ELSE
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 24;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    END_IF;
+                END_IF;
+                "DB".a_if24 := ifResult_1;
+                (* Perform update of discrete variable "a.if25". *)
+                IF "DB".a_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".a_vtrue THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vfalse THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".a_vtrue THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 99;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    ELSE
+                        IF "DB".a_vfalse THEN
+                            ifResult_4 := 99;
+                        ELSE
+                            ifResult_4 := 25;
+                        END_IF;
+                        ifResult_1 := ifResult_4;
+                    END_IF;
+                END_IF;
+                "DB".a_if25 := ifResult_1;
+                (* Perform update of discrete variable "a.switch01". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                "DB".a_switch01 := ifResult;
+                (* Perform update of discrete variable "a.switch02". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                "DB".a_switch02 := ifResult;
+                (* Perform update of discrete variable "a.switch03". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                "DB".a_switch03 := ifResult;
+                (* Perform update of discrete variable "a.switch04". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_1 := 4;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch04 := ifResult_1;
+                (* Perform update of discrete variable "a.switch05". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 5;
+                END_IF;
+                "DB".a_switch05 := ifResult_1;
+                (* Perform update of discrete variable "a.switch06". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := "DB".a_vneg6;
+                END_IF;
+                "DB".a_switch06 := ifResult_1;
+                (* Perform update of discrete variable "a.switch07". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_2 := 7.0;
+                ELSE
+                    ifResult_2 := 99.0;
+                END_IF;
+                "DB".a_switch07 := ifResult_2;
+                (* Perform update of discrete variable "a.switch08". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_2 := 99.0;
+                ELSE
+                    ifResult_2 := 8.0;
+                END_IF;
+                "DB".a_switch08 := ifResult_2;
+                (* Perform update of discrete variable "a.switch09". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_2 := 99.0;
+                ELSE
+                    ifResult_2 := 9.0;
+                END_IF;
+                "DB".a_switch09 := ifResult_2;
+                (* Perform update of discrete variable "a.switch10". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_3 := L1;
+                ELSE
+                    ifResult_3 := L0;
+                END_IF;
+                "DB".a_switch10 := ifResult_3;
+                (* Perform update of discrete variable "a.switch11". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_3 := L0;
+                ELSE
+                    ifResult_3 := L2;
+                END_IF;
+                "DB".a_switch11 := ifResult_3;
+                (* Perform update of discrete variable "a.switch12". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_3 := L0;
+                ELSE
+                    ifResult_3 := L3;
+                END_IF;
+                "DB".a_switch12 := ifResult_3;
+                (* Perform update of discrete variable "a.switch13". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_1 := 13;
+                ELSIF "DB".a_vtrue = "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch13 := ifResult_1;
+                (* Perform update of discrete variable "a.switch14". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse = "DB".a_vfalse THEN
+                    ifResult_1 := 14;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch14 := ifResult_1;
+                (* Perform update of discrete variable "a.switch15". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse = "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 15;
+                END_IF;
+                "DB".a_switch15 := ifResult_1;
+                (* Perform update of discrete variable "a.switch16". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_1 := 16;
+                ELSIF "DB".a_vtrue = "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vtrue = "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch16 := ifResult_1;
+                (* Perform update of discrete variable "a.switch17". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse = "DB".a_vfalse THEN
+                    ifResult_1 := 17;
+                ELSIF "DB".a_vfalse = "DB".a_vfalse THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch17 := ifResult_1;
+                (* Perform update of discrete variable "a.switch18". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse = "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse = "DB".a_vfalse THEN
+                    ifResult_1 := 18;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch18 := ifResult_1;
+                (* Perform update of discrete variable "a.switch19". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse = "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vfalse = "DB".a_vtrue THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 19;
+                END_IF;
+                "DB".a_switch19 := ifResult_1;
+                (* Perform update of discrete variable "a.switch20". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_5 := TRUE;
+                ELSE
+                    ifResult_5 := FALSE;
+                END_IF;
+                IF ifResult = ifResult_5 THEN
+                    IF "DB".a_vtrue = TRUE THEN
+                        ifResult_4 := 20;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vtrue = TRUE THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult = "DB".a_vfalse THEN
+                        ifResult_1 := 99;
+                    ELSE
+                        ifResult_1 := 99;
+                    END_IF;
+                END_IF;
+                "DB".a_switch20 := ifResult_1;
+                (* Perform update of discrete variable "a.switch21". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_5 := TRUE;
+                ELSE
+                    ifResult_5 := FALSE;
+                END_IF;
+                IF ifResult = ifResult_5 THEN
+                    IF "DB".a_vfalse = TRUE THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 21;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vtrue = TRUE THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult = "DB".a_vfalse THEN
+                        ifResult_1 := 99;
+                    ELSE
+                        ifResult_1 := 99;
+                    END_IF;
+                END_IF;
+                "DB".a_switch21 := ifResult_1;
+                (* Perform update of discrete variable "a.switch22". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_5 := TRUE;
+                ELSE
+                    ifResult_5 := FALSE;
+                END_IF;
+                IF ifResult = ifResult_5 THEN
+                    IF "DB".a_vtrue = TRUE THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vfalse = TRUE THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult = "DB".a_vfalse THEN
+                        ifResult_1 := 22;
+                    ELSE
+                        ifResult_1 := 99;
+                    END_IF;
+                END_IF;
+                "DB".a_switch22 := ifResult_1;
+                (* Perform update of discrete variable "a.switch23". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_5 := TRUE;
+                ELSE
+                    ifResult_5 := FALSE;
+                END_IF;
+                IF ifResult = ifResult_5 THEN
+                    IF "DB".a_vtrue = TRUE THEN
+                        ifResult_4 := 99;
+                    ELSE
+                        ifResult_4 := 99;
+                    END_IF;
+                    ifResult_1 := ifResult_4;
+                ELSE
+                    IF "DB".a_vfalse = TRUE THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult = TRUE THEN
+                        ifResult_1 := 99;
+                    ELSE
+                        ifResult_1 := 23;
+                    END_IF;
+                END_IF;
+                "DB".a_switch23 := ifResult_1;
+                (* Perform update of discrete variable "a.switch24". *)
+                IF "DB".a_v0 = 0 THEN
+                    ifResult_1 := 24;
+                ELSIF "DB".a_v0 = 1 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_v0 = 2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch24 := ifResult_1;
+                (* Perform update of discrete variable "a.switch25". *)
+                IF "DB".a_v1 = 0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_v1 = 1 THEN
+                    ifResult_1 := 25;
+                ELSIF "DB".a_v1 = 2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch25 := ifResult_1;
+                (* Perform update of discrete variable "a.switch26". *)
+                IF "DB".a_v2 = 0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_v2 = 1 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_v2 = 2 THEN
+                    ifResult_1 := 26;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch26 := ifResult_1;
+                (* Perform update of discrete variable "a.switch27". *)
+                IF "DB".a_v3 = 0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_v3 = 1 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_v3 = 2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 27;
+                END_IF;
+                "DB".a_switch27 := ifResult_1;
+                (* Perform update of discrete variable "a.switch28". *)
+                IF "DB".a_vr0 = 0.0 THEN
+                    ifResult_1 := 28;
+                ELSIF "DB".a_vr0 = 1.0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vr0 = 2.0 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch28 := ifResult_1;
+                (* Perform update of discrete variable "a.switch29". *)
+                IF "DB".a_vr1 = 0.0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vr1 = 1.0 THEN
+                    ifResult_1 := 29;
+                ELSIF "DB".a_vr1 = 2.0 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch29 := ifResult_1;
+                (* Perform update of discrete variable "a.switch30". *)
+                IF "DB".a_vr2 = 0.0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vr2 = 1.0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vr2 = 2.0 THEN
+                    ifResult_1 := 30;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch30 := ifResult_1;
+                (* Perform update of discrete variable "a.switch31". *)
+                IF "DB".a_vr3 = 0.0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vr3 = 1.0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_vr3 = 2.0 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 31;
+                END_IF;
+                "DB".a_switch31 := ifResult_1;
+                (* Perform update of discrete variable "a.switch32". *)
+                IF "DB".a_ve0 = L0 THEN
+                    ifResult_1 := 32;
+                ELSIF "DB".a_ve0 = L1 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_ve0 = L2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch32 := ifResult_1;
+                (* Perform update of discrete variable "a.switch33". *)
+                IF "DB".a_ve1 = L0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_ve1 = L1 THEN
+                    ifResult_1 := 33;
+                ELSIF "DB".a_ve1 = L2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch33 := ifResult_1;
+                (* Perform update of discrete variable "a.switch34". *)
+                IF "DB".a_ve2 = L0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_ve2 = L1 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_ve2 = L2 THEN
+                    ifResult_1 := 34;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch34 := ifResult_1;
+                (* Perform update of discrete variable "a.switch35". *)
+                IF "DB".a_ve3 = L0 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_ve3 = L1 THEN
+                    ifResult_1 := 99;
+                ELSIF "DB".a_ve3 = L2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 35;
+                END_IF;
+                "DB".a_switch35 := ifResult_1;
+                (* Perform update of discrete variable "a.switch36". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    ifResult_1 := 36;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch36 := ifResult_1;
+                (* Perform update of discrete variable "a.switch37". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 37;
+                END_IF;
+                "DB".a_switch37 := ifResult_1;
+                (* Perform update of discrete variable "a.switch38". *)
+                IF current_a = a_loc1 THEN
+                    ifResult_1 := 38;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch38 := ifResult_1;
+                (* Perform update of discrete variable "a.switch39". *)
+                IF current_a = a_loc2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 39;
+                END_IF;
+                "DB".a_switch39 := ifResult_1;
+                (* Perform update of discrete variable "a.switch40". *)
+                IF current_a = a_loc1 THEN
+                    ifResult_1 := 40;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch40 := ifResult_1;
+                (* Perform update of discrete variable "a.switch41". *)
+                IF current_a = a_loc2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 41;
+                END_IF;
+                "DB".a_switch41 := ifResult_1;
+                (* Perform update of discrete variable "a.switch42". *)
+                IF current_a = a_loc1 THEN
+                    ifResult_1 := 42;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch42 := ifResult_1;
+                (* Perform update of discrete variable "a.switch43". *)
+                IF current_a = a_loc2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 43;
+                END_IF;
+                "DB".a_switch43 := ifResult_1;
+                (* Perform update of discrete variable "a.switch44". *)
+                IF current_a = a_loc1 THEN
+                    ifResult_1 := 44;
+                ELSE
+                    ifResult_1 := 99;
+                END_IF;
+                "DB".a_switch44 := ifResult_1;
+                (* Perform update of discrete variable "a.switch45". *)
+                IF current_a = a_loc2 THEN
+                    ifResult_1 := 99;
+                ELSE
+                    ifResult_1 := 45;
+                END_IF;
+                "DB".a_switch45 := ifResult_1;
+                (* Perform update of discrete variable "a.locref1". *)
+                "DB".a_locref1 := current_a = a_loc1;
+                (* Perform update of discrete variable "a.locref2". *)
+                "DB".a_locref2 := current_a = a_loc2;
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.cast1".
+     * - Discrete variable "a.cast2".
+     * - Discrete variable "a.cast3".
+     * - Discrete variable "a.cast4".
+     * - Discrete variable "a.if01".
+     * - Discrete variable "a.if02".
+     * - Discrete variable "a.if03".
+     * - Discrete variable "a.if04".
+     * - Discrete variable "a.if05".
+     * - Discrete variable "a.if06".
+     * - Discrete variable "a.if07".
+     * - Discrete variable "a.if08".
+     * - Discrete variable "a.if09".
+     * - Discrete variable "a.if10".
+     * - Discrete variable "a.if11".
+     * - Discrete variable "a.if12".
+     * - Discrete variable "a.if13".
+     * - Discrete variable "a.if14".
+     * - Discrete variable "a.if15".
+     * - Discrete variable "a.if16".
+     * - Discrete variable "a.if17".
+     * - Discrete variable "a.if18".
+     * - Discrete variable "a.if19".
+     * - Discrete variable "a.if20".
+     * - Discrete variable "a.if21".
+     * - Discrete variable "a.if22".
+     * - Discrete variable "a.if23".
+     * - Discrete variable "a.if24".
+     * - Discrete variable "a.if25".
+     * - Discrete variable "a.locref1".
+     * - Discrete variable "a.locref2".
+     * - Discrete variable "a.switch01".
+     * - Discrete variable "a.switch02".
+     * - Discrete variable "a.switch03".
+     * - Discrete variable "a.switch04".
+     * - Discrete variable "a.switch05".
+     * - Discrete variable "a.switch06".
+     * - Discrete variable "a.switch07".
+     * - Discrete variable "a.switch08".
+     * - Discrete variable "a.switch09".
+     * - Discrete variable "a.switch10".
+     * - Discrete variable "a.switch11".
+     * - Discrete variable "a.switch12".
+     * - Discrete variable "a.switch13".
+     * - Discrete variable "a.switch14".
+     * - Discrete variable "a.switch15".
+     * - Discrete variable "a.switch16".
+     * - Discrete variable "a.switch17".
+     * - Discrete variable "a.switch18".
+     * - Discrete variable "a.switch19".
+     * - Discrete variable "a.switch20".
+     * - Discrete variable "a.switch21".
+     * - Discrete variable "a.switch22".
+     * - Discrete variable "a.switch23".
+     * - Discrete variable "a.switch24".
+     * - Discrete variable "a.switch25".
+     * - Discrete variable "a.switch26".
+     * - Discrete variable "a.switch27".
+     * - Discrete variable "a.switch28".
+     * - Discrete variable "a.switch29".
+     * - Discrete variable "a.switch30".
+     * - Discrete variable "a.switch31".
+     * - Discrete variable "a.switch32".
+     * - Discrete variable "a.switch33".
+     * - Discrete variable "a.switch34".
+     * - Discrete variable "a.switch35".
+     * - Discrete variable "a.switch36".
+     * - Discrete variable "a.switch37".
+     * - Discrete variable "a.switch38".
+     * - Discrete variable "a.switch39".
+     * - Discrete variable "a.switch40".
+     * - Discrete variable "a.switch41".
+     * - Discrete variable "a.switch42".
+     * - Discrete variable "a.switch43".
+     * - Discrete variable "a.switch44".
+     * - Discrete variable "a.switch45".
+     * - Discrete variable "a.v0".
+     * - Discrete variable "a.v1".
+     * - Discrete variable "a.v2".
+     * - Discrete variable "a.v3".
+     * - Discrete variable "a.ve0".
+     * - Discrete variable "a.ve1".
+     * - Discrete variable "a.ve2".
+     * - Discrete variable "a.ve3".
+     * - Discrete variable "a.vfalse".
+     * - Discrete variable "a.vneg3".
+     * - Discrete variable "a.vneg6".
+     * - Discrete variable "a.vr0".
+     * - Discrete variable "a.vr1".
+     * - Discrete variable "a.vr2".
+     * - Discrete variable "a.vr3".
+     * - Discrete variable "a.vrneg3".
+     * - Discrete variable "a.vtrue".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

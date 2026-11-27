@@ -1,0 +1,2000 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        channelValue: BOOL;
+        channelValue_1: DINT;
+        channelValue_2: LREAL;
+        channelValue_3: BYTE;
+        current_monitor6_c: DINT;
+        current_monitor7_x: DINT;
+        current_monitor8_x: DINT;
+        current_monitor8_y: DINT;
+        current_receiver1: BOOL;
+        current_receiver2a: BOOL;
+        current_receiver2a_v: BOOL;
+        current_receiver2b: BOOL;
+        current_receiver2b_v: BOOL;
+        current_receiver2c: BOOL;
+        current_receiver2c_v: BOOL;
+        current_receiver3a: BOOL;
+        current_receiver3a_v: DINT;
+        current_receiver3b: BOOL;
+        current_receiver3b_v: DINT;
+        current_receiver3c: BOOL;
+        current_receiver3c_v: DINT;
+        current_receiver4a_v: LREAL;
+        current_receiver4b_v: LREAL;
+        current_receiver4c_v: LREAL;
+        current_receiver5: BYTE;
+        current_receiver5_1: BYTE;
+        current_receiver5_v: BYTE;
+        current_receiver6a_v: DINT;
+        current_receiver6b_v: DINT;
+        current_receiver6c_v: DINT;
+        current_receiver7_x: DINT;
+        current_receiver8_x: DINT;
+        current_receiver8_y: DINT;
+        current_sender1: BOOL;
+        current_sender2_x: BOOL;
+        current_sender3a: BOOL;
+        current_sender3b: BOOL;
+        current_sender4a_x: LREAL;
+        current_sender4b_x: LREAL;
+        current_sender5: BYTE;
+        current_sender6_x: DINT;
+        current_sender7_x: DINT;
+        current_sender8_x: DINT;
+        current_sender8_y: DINT;
+        current_syncer4: BOOL;
+        current_syncer6: BOOL;
+        current_syncer6_c1: DINT;
+        current_syncer6_c2: DINT;
+        current_syncer7_x: DINT;
+        current_syncer8_x: DINT;
+        current_syncer8_y: DINT;
+        edge_monitor7: BOOL;
+        edge_receiver1: BOOL;
+        edge_receiver2a: BOOL;
+        edge_receiver2b: BOOL;
+        edge_receiver2c: BOOL;
+        edge_receiver3a: BOOL;
+        edge_receiver3b: BOOL;
+        edge_receiver3c: BOOL;
+        edge_receiver4a: BOOL;
+        edge_receiver4b: BOOL;
+        edge_receiver4c: BOOL;
+        edge_receiver5: BYTE;
+        edge_receiver6a: BOOL;
+        edge_receiver6b: BOOL;
+        edge_receiver6c: BOOL;
+        edge_receiver7: BOOL;
+        edge_receiver8: BOOL;
+        edge_sender1: BOOL;
+        edge_sender2: BOOL;
+        edge_sender3a: BOOL;
+        edge_sender3b: BOOL;
+        edge_sender4a: BOOL;
+        edge_sender4b: BOOL;
+        edge_sender5: BYTE;
+        edge_sender6: BOOL;
+        edge_sender7: BOOL;
+        edge_sender8: BOOL;
+        edge_syncer4: BOOL;
+        edge_syncer6: BOOL;
+        edge_syncer7: BOOL;
+        edge_syncer8: BOOL;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+        receiverAut: DINT;
+        senderAut: DINT;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:11 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize current-location variable for automaton "sender1". *)
+        "DB".sender1 := sender1_loc1;
+        (* Initialize current-location variable for automaton "receiver1". *)
+        "DB".receiver1 := receiver1_loc1;
+        (* Initialize discrete variable "sender2.x". *)
+        "DB".sender2_x := FALSE;
+        (* Initialize discrete variable "receiver2a.v". *)
+        "DB".receiver2a_v := FALSE;
+        (* Initialize current-location variable for automaton "receiver2a". *)
+        "DB".receiver2a := receiver2a_loc1;
+        (* Initialize discrete variable "receiver2b.v". *)
+        "DB".receiver2b_v := FALSE;
+        (* Initialize current-location variable for automaton "receiver2b". *)
+        "DB".receiver2b := receiver2b_loc1;
+        (* Initialize discrete variable "receiver2c.v". *)
+        "DB".receiver2c_v := FALSE;
+        (* Initialize current-location variable for automaton "receiver2c". *)
+        "DB".receiver2c := receiver2c_loc1;
+        (* Initialize current-location variable for automaton "sender3a". *)
+        "DB".sender3a := sender3a_loc1;
+        (* Initialize current-location variable for automaton "sender3b". *)
+        "DB".sender3b := sender3b_loc1;
+        (* Initialize discrete variable "receiver3a.v". *)
+        "DB".receiver3a_v := 0;
+        (* Initialize current-location variable for automaton "receiver3a". *)
+        "DB".receiver3a := receiver3a_loc1;
+        (* Initialize discrete variable "receiver3b.v". *)
+        "DB".receiver3b_v := 0;
+        (* Initialize current-location variable for automaton "receiver3b". *)
+        "DB".receiver3b := receiver3b_loc1;
+        (* Initialize discrete variable "receiver3c.v". *)
+        "DB".receiver3c_v := 0;
+        (* Initialize current-location variable for automaton "receiver3c". *)
+        "DB".receiver3c := receiver3c_loc1;
+        (* Initialize discrete variable "sender4a.x". *)
+        "DB".sender4a_x := 10.0;
+        (* Initialize discrete variable "sender4b.x". *)
+        "DB".sender4b_x := 100.0;
+        (* Initialize current-location variable for automaton "syncer4". *)
+        "DB".syncer4 := syncer4_loc1;
+        (* Initialize discrete variable "receiver4a.v". *)
+        "DB".receiver4a_v := 0.0;
+        (* Initialize discrete variable "receiver4b.v". *)
+        "DB".receiver4b_v := 0.0;
+        (* Initialize discrete variable "receiver4c.v". *)
+        "DB".receiver4c_v := 0.0;
+        (* Initialize current-location variable for automaton "sender5". *)
+        "DB".sender5 := sender5_loc1;
+        (* Initialize discrete variable "receiver5.v". *)
+        "DB".receiver5_v := L0;
+        (* Initialize current-location variable for automaton "receiver5". *)
+        "DB".receiver5 := receiver5_loc1a;
+        (* Initialize discrete variable "sender6.x". *)
+        "DB".sender6_x := 0;
+        (* Initialize discrete variable "syncer6.c1". *)
+        "DB".syncer6_c1 := 0;
+        (* Initialize discrete variable "syncer6.c2". *)
+        "DB".syncer6_c2 := 0;
+        (* Initialize current-location variable for automaton "syncer6". *)
+        "DB".syncer6 := syncer6_loc1;
+        (* Initialize discrete variable "monitor6.c". *)
+        "DB".monitor6_c := 0;
+        (* Initialize discrete variable "receiver6a.v". *)
+        "DB".receiver6a_v := 0;
+        (* Initialize discrete variable "receiver6b.v". *)
+        "DB".receiver6b_v := 0;
+        (* Initialize discrete variable "receiver6c.v". *)
+        "DB".receiver6c_v := 0;
+        (* Initialize discrete variable "sender7.x". *)
+        "DB".sender7_x := 0;
+        (* Initialize discrete variable "syncer7.x". *)
+        "DB".syncer7_x := 0;
+        (* Initialize discrete variable "monitor7.x". *)
+        "DB".monitor7_x := 0;
+        (* Initialize discrete variable "receiver7.x". *)
+        "DB".receiver7_x := 0;
+        (* Initialize discrete variable "sender8.x". *)
+        "DB".sender8_x := 0;
+        (* Initialize discrete variable "sender8.y". *)
+        "DB".sender8_y := 0;
+        (* Initialize discrete variable "syncer8.x". *)
+        "DB".syncer8_x := 0;
+        (* Initialize discrete variable "syncer8.y". *)
+        "DB".syncer8_y := 0;
+        (* Initialize discrete variable "monitor8.x". *)
+        "DB".monitor8_x := 0;
+        (* Initialize discrete variable "monitor8.y". *)
+        "DB".monitor8_y := 0;
+        (* Initialize discrete variable "receiver8.x". *)
+        "DB".receiver8_x := 0;
+        (* Initialize discrete variable "receiver8.y". *)
+        "DB".receiver8_y := 0;
+    END_IF;
+
+    (* --- Process uncontrollable events. -------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan1".
+         *
+         * - One automaton must send a value (although no data is actually transferred).
+         *    - Automaton "sender1" may send a value.
+         *
+         * - One automaton must receive a value (although no data is actually transferred).
+         *    - Automaton "receiver1" may receive a value.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender1" to provide a value for the channel for event "chan1".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location "loc1":
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".sender1 = sender1_loc1 THEN
+                senderAut := 1;
+                edge_sender1 := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver1" to accept a value from the channel for event "chan1".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver1 = receiver1_loc1 THEN
+                    receiverAut := 1;
+                    edge_receiver1 := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan1" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_receiver1 := "DB".receiver1;
+            current_sender1 := "DB".sender1;
+            (*******************************
+             * Perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender1" was selected. *)
+                IF edge_sender1 = 0 THEN
+                    (* Perform assignments of the 1st edge in location "sender1.loc1". *)
+                    (* Perform update of current-location variable for automaton "sender1". *)
+                    "DB".sender1 := sender1_loc2;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver1" was selected. *)
+                IF edge_receiver1 = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver1.loc1". *)
+                    (* Perform update of current-location variable for automaton "receiver1". *)
+                    "DB".receiver1 := receiver1_loc2;
+                END_IF;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan2".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender2" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver2a" may receive a value.
+         *    - Automaton "receiver2b" may receive a value.
+         *    - Automaton "receiver2c" may receive a value.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender2" to provide a value for the channel for event "chan2".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location:
+             *   - 1st edge in the location
+             ***********)
+            IF TRUE THEN
+                senderAut := 1;
+                edge_sender2 := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver2a" to accept a value from the channel for event "chan2".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver2a = receiver2a_loc1 THEN
+                    receiverAut := 1;
+                    edge_receiver2a := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver2b" to accept a value from the channel for event "chan2".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver2b = receiver2b_loc1 THEN
+                    receiverAut := 2;
+                    edge_receiver2b := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver2c" to accept a value from the channel for event "chan2".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver2c = receiver2c_loc1 THEN
+                    receiverAut := 3;
+                    edge_receiver2c := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan2" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_receiver2a := "DB".receiver2a;
+            current_receiver2a_v := "DB".receiver2a_v;
+            current_receiver2b := "DB".receiver2b;
+            current_receiver2b_v := "DB".receiver2b_v;
+            current_receiver2c := "DB".receiver2c;
+            current_receiver2c_v := "DB".receiver2c_v;
+            current_sender2_x := "DB".sender2_x;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender2" was selected. *)
+                IF edge_sender2 = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue := current_sender2_x;
+                    (* Perform assignments of the 1st edge of automaton "sender2". *)
+                    (* Perform update of discrete variable "sender2.x". *)
+                    "DB".sender2_x := (NOT current_sender2_x);
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver2a" was selected. *)
+                IF edge_receiver2a = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver2a.loc1". *)
+                    (* Perform update of discrete variable "receiver2a.v". *)
+                    "DB".receiver2a_v := channelValue;
+                    (* Perform update of current-location variable for automaton "receiver2a". *)
+                    "DB".receiver2a := receiver2a_loc2;
+                END_IF;
+            ELSIF receiverAut = 2 THEN
+                (* Automaton "receiver2b" was selected. *)
+                IF edge_receiver2b = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver2b.loc1". *)
+                    (* Perform update of discrete variable "receiver2b.v". *)
+                    "DB".receiver2b_v := channelValue;
+                    (* Perform update of current-location variable for automaton "receiver2b". *)
+                    "DB".receiver2b := receiver2b_loc2;
+                END_IF;
+            ELSIF receiverAut = 3 THEN
+                (* Automaton "receiver2c" was selected. *)
+                IF edge_receiver2c = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver2c.loc1". *)
+                    (* Perform update of discrete variable "receiver2c.v". *)
+                    "DB".receiver2c_v := channelValue;
+                    (* Perform update of current-location variable for automaton "receiver2c". *)
+                    "DB".receiver2c := receiver2c_loc2;
+                END_IF;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan3".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender3a" may send a value.
+         *    - Automaton "sender3b" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver3a" may receive a value.
+         *    - Automaton "receiver3b" may receive a value.
+         *    - Automaton "receiver3c" may receive a value.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender3a" to provide a value for the channel for event "chan3".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location "loc1":
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".sender3a = sender3a_loc1 THEN
+                senderAut := 1;
+                edge_sender3a := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender3b" to provide a value for the channel for event "chan3".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location "loc1":
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".sender3b = sender3b_loc1 THEN
+                senderAut := 2;
+                edge_sender3b := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver3a" to accept a value from the channel for event "chan3".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver3a = receiver3a_loc1 THEN
+                    receiverAut := 1;
+                    edge_receiver3a := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver3b" to accept a value from the channel for event "chan3".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver3b = receiver3b_loc1 THEN
+                    receiverAut := 2;
+                    edge_receiver3b := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver3c" to accept a value from the channel for event "chan3".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver3c = receiver3c_loc1 THEN
+                    receiverAut := 3;
+                    edge_receiver3c := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan3" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_receiver3a := "DB".receiver3a;
+            current_receiver3a_v := "DB".receiver3a_v;
+            current_receiver3b := "DB".receiver3b;
+            current_receiver3b_v := "DB".receiver3b_v;
+            current_receiver3c := "DB".receiver3c;
+            current_receiver3c_v := "DB".receiver3c_v;
+            current_sender3a := "DB".sender3a;
+            current_sender3b := "DB".sender3b;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender3a" was selected. *)
+                IF edge_sender3a = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_1 := 1;
+                    (* Perform assignments of the 1st edge in location "sender3a.loc1". *)
+                    (* Perform update of current-location variable for automaton "sender3a". *)
+                    "DB".sender3a := sender3a_loc2;
+                END_IF;
+            ELSIF senderAut = 2 THEN
+                (* Automaton "sender3b" was selected. *)
+                IF edge_sender3b = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_1 := 2;
+                    (* Perform assignments of the 1st edge in location "sender3b.loc1". *)
+                    (* Perform update of current-location variable for automaton "sender3b". *)
+                    "DB".sender3b := sender3b_loc2;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver3a" was selected. *)
+                IF edge_receiver3a = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver3a.loc1". *)
+                    (* Perform update of discrete variable "receiver3a.v". *)
+                    "DB".receiver3a_v := channelValue_1;
+                    (* Perform update of current-location variable for automaton "receiver3a". *)
+                    "DB".receiver3a := receiver3a_loc2;
+                END_IF;
+            ELSIF receiverAut = 2 THEN
+                (* Automaton "receiver3b" was selected. *)
+                IF edge_receiver3b = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver3b.loc1". *)
+                    (* Perform update of discrete variable "receiver3b.v". *)
+                    "DB".receiver3b_v := channelValue_1;
+                    (* Perform update of current-location variable for automaton "receiver3b". *)
+                    "DB".receiver3b := receiver3b_loc2;
+                END_IF;
+            ELSIF receiverAut = 3 THEN
+                (* Automaton "receiver3c" was selected. *)
+                IF edge_receiver3c = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver3c.loc1". *)
+                    (* Perform update of discrete variable "receiver3c.v". *)
+                    "DB".receiver3c_v := channelValue_1;
+                    (* Perform update of current-location variable for automaton "receiver3c". *)
+                    "DB".receiver3c := receiver3c_loc2;
+                END_IF;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan4".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender4a" may send a value.
+         *    - Automaton "sender4b" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver4a" may receive a value.
+         *    - Automaton "receiver4b" may receive a value.
+         *    - Automaton "receiver4c" may receive a value.
+         *
+         * - Automaton "syncer4" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender4a" to provide a value for the channel for event "chan4".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location:
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".syncer4 = syncer4_loc1 THEN
+                senderAut := 1;
+                edge_sender4a := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender4b" to provide a value for the channel for event "chan4".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location:
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".syncer4 = syncer4_loc2 THEN
+                senderAut := 2;
+                edge_sender4b := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver4a" to accept a value from the channel for event "chan4".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver4a_v < DINT_TO_LREAL(30) THEN
+                    receiverAut := 1;
+                    edge_receiver4a := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver4b" to accept a value from the channel for event "chan4".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver4b_v < DINT_TO_LREAL(500) THEN
+                    receiverAut := 2;
+                    edge_receiver4b := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver4c" to accept a value from the channel for event "chan4".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver4c_v < DINT_TO_LREAL(2000) THEN
+                    receiverAut := 3;
+                    edge_receiver4c := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        IF eventEnabled THEN
+            (***********
+             * Test edges of automaton "syncer4" to synchronize for event "chan4".
+             * This automaton must have an edge with a true guard to allow the event.
+             *
+             * Edges being tested:
+             * - Location "loc1":
+             *   - 1st edge in the location
+             * - Location "loc2":
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".syncer4 = syncer4_loc1 THEN
+                edge_syncer4 := 0;
+            ELSIF "DB".syncer4 = syncer4_loc2 THEN
+                edge_syncer4 := 1;
+            ELSE
+                (* The automaton has no edge with a true guard. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan4" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_receiver4a_v := "DB".receiver4a_v;
+            current_receiver4b_v := "DB".receiver4b_v;
+            current_receiver4c_v := "DB".receiver4c_v;
+            current_sender4a_x := "DB".sender4a_x;
+            current_sender4b_x := "DB".sender4b_x;
+            current_syncer4 := "DB".syncer4;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender4a" was selected. *)
+                IF edge_sender4a = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_2 := current_sender4a_x;
+                    (* Perform assignments of the 1st edge of automaton "sender4a". *)
+                    (* Perform update of discrete variable "sender4a.x". *)
+                    "DB".sender4a_x := current_sender4a_x + 10.0;
+                END_IF;
+            ELSIF senderAut = 2 THEN
+                (* Automaton "sender4b" was selected. *)
+                IF edge_sender4b = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_2 := current_sender4b_x;
+                    (* Perform assignments of the 1st edge of automaton "sender4b". *)
+                    (* Perform update of discrete variable "sender4b.x". *)
+                    "DB".sender4b_x := current_sender4b_x + 100.0;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver4a" was selected. *)
+                IF edge_receiver4a = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver4a". *)
+                    (* Perform update of discrete variable "receiver4a.v". *)
+                    "DB".receiver4a_v := current_receiver4a_v + channelValue_2;
+                END_IF;
+            ELSIF receiverAut = 2 THEN
+                (* Automaton "receiver4b" was selected. *)
+                IF edge_receiver4b = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver4b". *)
+                    (* Perform update of discrete variable "receiver4b.v". *)
+                    "DB".receiver4b_v := current_receiver4b_v + channelValue_2;
+                END_IF;
+            ELSIF receiverAut = 3 THEN
+                (* Automaton "receiver4c" was selected. *)
+                IF edge_receiver4c = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver4c". *)
+                    (* Perform update of discrete variable "receiver4c.v". *)
+                    "DB".receiver4c_v := current_receiver4c_v + channelValue_2;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "syncer4". *)
+            IF edge_syncer4 = 0 THEN
+                (* Perform assignments of the 1st edge in location "syncer4.loc1". *)
+                (* Perform update of current-location variable for automaton "syncer4". *)
+                "DB".syncer4 := syncer4_loc2;
+            ELSIF edge_syncer4 = 1 THEN
+                (* Perform assignments of the 1st edge in location "syncer4.loc2". *)
+                (* Perform update of current-location variable for automaton "syncer4". *)
+                "DB".syncer4 := syncer4_loc1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan5".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender5" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver5" may receive a value.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edges of automaton "sender5" to provide a value for the channel for event "chan5".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edges being tested:
+             * - Location "loc1":
+             *   - 1st edge in the location
+             * - Location "loc2":
+             *   - 1st edge in the location
+             * - Location "loc3":
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".sender5 = sender5_loc1 THEN
+                senderAut := 1;
+                edge_sender5 := 0;
+            ELSIF "DB".sender5 = sender5_loc2 THEN
+                senderAut := 1;
+                edge_sender5 := 1;
+            ELSIF "DB".sender5 = sender5_loc3 THEN
+                senderAut := 1;
+                edge_sender5 := 2;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edges of automaton "receiver5" to accept a value from the channel for event "chan5".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edges being tested:
+                 * - Location "loc1a":
+                 *   - 1st edge in the location
+                 * - Location "loc2a":
+                 *   - 1st edge in the location
+                 * - Location "loc3a":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver5 = receiver5_loc1a THEN
+                    receiverAut := 1;
+                    edge_receiver5 := 0;
+                ELSIF "DB".receiver5 = receiver5_loc2a THEN
+                    receiverAut := 1;
+                    edge_receiver5 := 1;
+                ELSIF "DB".receiver5 = receiver5_loc3a THEN
+                    receiverAut := 1;
+                    edge_receiver5 := 2;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan5" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_receiver5 := "DB".receiver5;
+            current_receiver5_v := "DB".receiver5_v;
+            current_sender5 := "DB".sender5;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender5" was selected. *)
+                IF edge_sender5 = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_3 := L0;
+                    (* Perform assignments of the 1st edge in location "sender5.loc1". *)
+                    (* Perform update of current-location variable for automaton "sender5". *)
+                    "DB".sender5 := sender5_loc2;
+                ELSIF edge_sender5 = 1 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_3 := L1;
+                    (* Perform assignments of the 1st edge in location "sender5.loc2". *)
+                    (* Perform update of current-location variable for automaton "sender5". *)
+                    "DB".sender5 := sender5_loc3;
+                ELSIF edge_sender5 = 2 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_3 := L2;
+                    (* Perform assignments of the 1st edge in location "sender5.loc3". *)
+                    (* Perform update of current-location variable for automaton "sender5". *)
+                    "DB".sender5 := sender5_loc4;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver5" was selected. *)
+                IF edge_receiver5 = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver5.loc1a". *)
+                    (* Perform update of discrete variable "receiver5.v". *)
+                    "DB".receiver5_v := channelValue_3;
+                    (* Perform update of current-location variable for automaton "receiver5". *)
+                    "DB".receiver5 := receiver5_loc1b;
+                ELSIF edge_receiver5 = 1 THEN
+                    (* Perform assignments of the 1st edge in location "receiver5.loc2a". *)
+                    (* Perform update of discrete variable "receiver5.v". *)
+                    "DB".receiver5_v := channelValue_3;
+                    (* Perform update of current-location variable for automaton "receiver5". *)
+                    "DB".receiver5 := receiver5_loc2b;
+                ELSIF edge_receiver5 = 2 THEN
+                    (* Perform assignments of the 1st edge in location "receiver5.loc3a". *)
+                    (* Perform update of discrete variable "receiver5.v". *)
+                    "DB".receiver5_v := channelValue_3;
+                    (* Perform update of current-location variable for automaton "receiver5". *)
+                    "DB".receiver5 := receiver5_loc3b;
+                END_IF;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan6".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender6" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver6a" may receive a value.
+         *    - Automaton "receiver6b" may receive a value.
+         *    - Automaton "receiver6c" may receive a value.
+         *
+         * - Automaton "syncer6" must always synchronize.
+         *
+         * - Automaton "monitor6" may synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender6" to provide a value for the channel for event "chan6".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location:
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".sender6_x < 10 THEN
+                senderAut := 1;
+                edge_sender6 := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edges of automaton "receiver6a" to accept a value from the channel for event "chan6".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edges being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 *   - 2nd edge in the location
+                 ***********)
+                IF "DB".sender6_x MOD 3 = 0 THEN
+                    receiverAut := 1;
+                    edge_receiver6a := 0;
+                ELSIF "DB".sender6_x MOD 3 = 0 THEN
+                    receiverAut := 1;
+                    edge_receiver6a := 1;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edges of automaton "receiver6b" to accept a value from the channel for event "chan6".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edges being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 *   - 2nd edge in the location
+                 ***********)
+                IF "DB".sender6_x MOD 3 = 1 THEN
+                    receiverAut := 2;
+                    edge_receiver6b := 0;
+                ELSIF "DB".sender6_x MOD 3 = 1 THEN
+                    receiverAut := 2;
+                    edge_receiver6b := 1;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edges of automaton "receiver6c" to accept a value from the channel for event "chan6".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edges being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 *   - 2nd edge in the location
+                 ***********)
+                IF "DB".sender6_x MOD 3 = 2 THEN
+                    receiverAut := 3;
+                    edge_receiver6c := 0;
+                ELSIF "DB".sender6_x MOD 3 = 2 THEN
+                    receiverAut := 3;
+                    edge_receiver6c := 1;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        IF eventEnabled THEN
+            (***********
+             * Test edges of automaton "syncer6" to synchronize for event "chan6".
+             * This automaton must have an edge with a true guard to allow the event.
+             *
+             * Edges being tested:
+             * - Location "loc1":
+             *   - 1st edge in the location
+             * - Location "loc2":
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".syncer6 = syncer6_loc1 THEN
+                edge_syncer6 := 0;
+            ELSIF "DB".syncer6 = syncer6_loc2 THEN
+                edge_syncer6 := 1;
+            ELSE
+                (* The automaton has no edge with a true guard. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan6" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_monitor6_c := "DB".monitor6_c;
+            current_receiver6a_v := "DB".receiver6a_v;
+            current_receiver6b_v := "DB".receiver6b_v;
+            current_receiver6c_v := "DB".receiver6c_v;
+            current_sender6_x := "DB".sender6_x;
+            current_syncer6 := "DB".syncer6;
+            current_syncer6_c1 := "DB".syncer6_c1;
+            current_syncer6_c2 := "DB".syncer6_c2;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender6" was selected. *)
+                IF edge_sender6 = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_1 := current_sender6_x;
+                    (* Perform assignments of the 1st edge of automaton "sender6". *)
+                    (* Perform update of discrete variable "sender6.x". *)
+                    "DB".sender6_x := current_sender6_x + 1;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver6a" was selected. *)
+                IF edge_receiver6a = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver6a". *)
+                    (* Perform update of discrete variable "receiver6a.v". *)
+                    "DB".receiver6a_v := current_receiver6a_v + channelValue_1;
+                ELSIF edge_receiver6a = 1 THEN
+                    (* Perform assignments of the 2nd edge of automaton "receiver6a". *)
+                    (* Perform update of discrete variable "receiver6a.v". *)
+                    "DB".receiver6a_v := current_receiver6a_v + channelValue_1 + 999;
+                END_IF;
+            ELSIF receiverAut = 2 THEN
+                (* Automaton "receiver6b" was selected. *)
+                IF edge_receiver6b = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver6b". *)
+                    (* Perform update of discrete variable "receiver6b.v". *)
+                    "DB".receiver6b_v := current_receiver6b_v + channelValue_1;
+                ELSIF edge_receiver6b = 1 THEN
+                    (* Perform assignments of the 2nd edge of automaton "receiver6b". *)
+                    (* Perform update of discrete variable "receiver6b.v". *)
+                    "DB".receiver6b_v := current_receiver6b_v + channelValue_1 + 999;
+                END_IF;
+            ELSIF receiverAut = 3 THEN
+                (* Automaton "receiver6c" was selected. *)
+                IF edge_receiver6c = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver6c". *)
+                    (* Perform update of discrete variable "receiver6c.v". *)
+                    "DB".receiver6c_v := current_receiver6c_v + channelValue_1;
+                ELSIF edge_receiver6c = 1 THEN
+                    (* Perform assignments of the 2nd edge of automaton "receiver6c". *)
+                    (* Perform update of discrete variable "receiver6c.v". *)
+                    "DB".receiver6c_v := current_receiver6c_v + channelValue_1 + 999;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "syncer6". *)
+            IF edge_syncer6 = 0 THEN
+                (* Perform assignments of the 1st edge in location "syncer6.loc1". *)
+                (* Perform update of discrete variable "syncer6.c1". *)
+                "DB".syncer6_c1 := current_syncer6_c1 + 1;
+                (* Perform update of current-location variable for automaton "syncer6". *)
+                "DB".syncer6 := syncer6_loc2;
+            ELSIF edge_syncer6 = 1 THEN
+                (* Perform assignments of the 1st edge in location "syncer6.loc2". *)
+                (* Perform update of discrete variable "syncer6.c2". *)
+                "DB".syncer6_c2 := current_syncer6_c2 + 1;
+                (* Perform update of current-location variable for automaton "syncer6". *)
+                "DB".syncer6 := syncer6_loc1;
+            END_IF;
+            (*******************************
+             * Perform the assignments of each optionally synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "monitor6". *)
+            IF current_sender6_x MOD 2 = 0 THEN
+                (***********
+                 * Location:
+                 *
+                 * Perform assignments of the 1st edge of automaton "monitor6".
+                 ***********)
+                (* Perform update of discrete variable "monitor6.c". *)
+                "DB".monitor6_c := current_monitor6_c + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan7".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender7" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver7" may receive a value.
+         *
+         * - Automaton "monitor7" must always synchronize.
+         * - Automaton "syncer7" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender7" to provide a value for the channel for event "chan7".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location:
+             *   - 1st edge in the location
+             ***********)
+            IF TRUE THEN
+                senderAut := 1;
+                edge_sender7 := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver7" to accept a value from the channel for event "chan7".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 ***********)
+                IF TRUE THEN
+                    receiverAut := 1;
+                    edge_receiver7 := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        IF eventEnabled THEN
+            (***********
+             * Test edge of automaton "monitor7" to synchronize for event "chan7".
+             * This automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location:
+             *   - 1st edge in the location
+             ***********)
+            IF FALSE THEN
+                edge_monitor7 := 0;
+            ELSE
+                (* The automaton has no edge with a true guard. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        IF eventEnabled THEN
+            (***********
+             * Test edge of automaton "syncer7" to synchronize for event "chan7".
+             * This automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location:
+             *   - 1st edge in the location
+             ***********)
+            IF FALSE THEN
+                edge_syncer7 := 0;
+            ELSE
+                (* The automaton has no edge with a true guard. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan7" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_monitor7_x := "DB".monitor7_x;
+            current_receiver7_x := "DB".receiver7_x;
+            current_sender7_x := "DB".sender7_x;
+            current_syncer7_x := "DB".syncer7_x;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender7" was selected. *)
+                IF edge_sender7 = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_1 := current_sender7_x;
+                    (* Perform assignments of the 1st edge of automaton "sender7". *)
+                    (* Perform update of discrete variable "sender7.x". *)
+                    "DB".sender7_x := current_sender7_x + 1;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver7" was selected. *)
+                IF edge_receiver7 = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver7". *)
+                    (* Perform update of discrete variable "receiver7.x". *)
+                    "DB".receiver7_x := current_receiver7_x + 1;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "monitor7". *)
+            IF edge_monitor7 = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "monitor7". *)
+                (* Perform update of discrete variable "monitor7.x". *)
+                "DB".monitor7_x := current_monitor7_x + 1;
+            END_IF;
+            (* Perform assignments of automaton "syncer7". *)
+            IF edge_syncer7 = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "syncer7". *)
+                (* Perform update of discrete variable "syncer7.x". *)
+                "DB".syncer7_x := current_syncer7_x + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "chan8".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender8" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver8" may receive a value.
+         *
+         * - Automaton "syncer8" must always synchronize.
+         *
+         * - Automaton "monitor8" may synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edges of automaton "sender8" to provide a value for the channel for event "chan8".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edges being tested:
+             * - Location:
+             *   - 1st edge in the location
+             *   - 2nd edge in the location
+             ***********)
+            IF "DB".sender8_x MOD 2 = 0 AND "DB".sender8_x < 10 THEN
+                senderAut := 1;
+                edge_sender8 := 0;
+            ELSIF "DB".sender8_x MOD 2 = 1 AND "DB".sender8_x < 10 THEN
+                senderAut := 1;
+                edge_sender8 := 1;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edges of automaton "receiver8" to accept a value from the channel for event "chan8".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edges being tested:
+                 * - Location:
+                 *   - 1st edge in the location
+                 *   - 2nd edge in the location
+                 ***********)
+                IF "DB".receiver8_x MOD 2 = 1 THEN
+                    receiverAut := 1;
+                    edge_receiver8 := 0;
+                ELSIF "DB".receiver8_x MOD 2 = 0 THEN
+                    receiverAut := 1;
+                    edge_receiver8 := 1;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        IF eventEnabled THEN
+            (***********
+             * Test edges of automaton "syncer8" to synchronize for event "chan8".
+             * This automaton must have an edge with a true guard to allow the event.
+             *
+             * Edges being tested:
+             * - Location:
+             *   - 1st edge in the location
+             *   - 2nd edge in the location
+             ***********)
+            IF "DB".syncer8_x MOD 2 = 1 THEN
+                edge_syncer8 := 0;
+            ELSIF "DB".syncer8_x MOD 2 = 0 THEN
+                edge_syncer8 := 1;
+            ELSE
+                (* The automaton has no edge with a true guard. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan8" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_monitor8_x := "DB".monitor8_x;
+            current_monitor8_y := "DB".monitor8_y;
+            current_receiver8_x := "DB".receiver8_x;
+            current_receiver8_y := "DB".receiver8_y;
+            current_sender8_x := "DB".sender8_x;
+            current_sender8_y := "DB".sender8_y;
+            current_syncer8_x := "DB".syncer8_x;
+            current_syncer8_y := "DB".syncer8_y;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender8" was selected. *)
+                IF edge_sender8 = 0 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_1 := current_sender8_x;
+                    (* Perform assignments of the 1st edge of automaton "sender8". *)
+                    (* Perform update of discrete variable "sender8.x". *)
+                    "DB".sender8_x := current_sender8_x + 1;
+                    (* Perform update of discrete variable "sender8.y". *)
+                    "DB".sender8_y := current_sender8_y + 1;
+                ELSIF edge_sender8 = 1 THEN
+                    (* Compute sent channel value. *)
+                    channelValue_1 := current_sender8_x;
+                    (* Perform assignments of the 2nd edge of automaton "sender8". *)
+                    (* Perform update of discrete variable "sender8.x". *)
+                    "DB".sender8_x := current_sender8_x + 1;
+                    (* Perform update of discrete variable "sender8.y". *)
+                    "DB".sender8_y := current_sender8_y + 2;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver8" was selected. *)
+                IF edge_receiver8 = 0 THEN
+                    (* Perform assignments of the 1st edge of automaton "receiver8". *)
+                    (* Perform update of discrete variable "receiver8.x". *)
+                    "DB".receiver8_x := current_receiver8_x + 1;
+                    (* Perform update of discrete variable "receiver8.y". *)
+                    "DB".receiver8_y := current_receiver8_y + 2;
+                ELSIF edge_receiver8 = 1 THEN
+                    (* Perform assignments of the 2nd edge of automaton "receiver8". *)
+                    (* Perform update of discrete variable "receiver8.x". *)
+                    "DB".receiver8_x := current_receiver8_x + 1;
+                    (* Perform update of discrete variable "receiver8.y". *)
+                    "DB".receiver8_y := current_receiver8_y + 1;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "syncer8". *)
+            IF edge_syncer8 = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "syncer8". *)
+                (* Perform update of discrete variable "syncer8.x". *)
+                "DB".syncer8_x := current_syncer8_x + 1;
+                (* Perform update of discrete variable "syncer8.y". *)
+                "DB".syncer8_y := current_syncer8_y + 1;
+            ELSIF edge_syncer8 = 1 THEN
+                (* Perform assignments of the 2nd edge of automaton "syncer8". *)
+                (* Perform update of discrete variable "syncer8.x". *)
+                "DB".syncer8_x := current_syncer8_x + 1;
+                (* Perform update of discrete variable "syncer8.y". *)
+                "DB".syncer8_y := current_syncer8_y + 2;
+            END_IF;
+            (*******************************
+             * Perform the assignments of each optionally synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "monitor8". *)
+            IF current_monitor8_x MOD 2 = 0 THEN
+                (***********
+                 * Location:
+                 *
+                 * Perform assignments of the 1st edge of automaton "monitor8".
+                 ***********)
+                (* Perform update of discrete variable "monitor8.x". *)
+                "DB".monitor8_x := current_monitor8_x + 1;
+                (* Perform update of discrete variable "monitor8.y". *)
+                "DB".monitor8_y := current_monitor8_y + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "receiver5.e".
+         *
+         * - Automaton "receiver5" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "receiver5" to synchronize for event "receiver5.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location "loc1b":
+         *   - 1st edge in the location
+         * - Location "loc2b":
+         *   - 1st edge in the location
+         * - Location "loc3b":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".receiver5 = receiver5_loc1b AND "DB".receiver5_v = L0 THEN
+            edge_receiver5 := 0;
+        ELSIF "DB".receiver5 = receiver5_loc2b AND "DB".receiver5_v = L1 THEN
+            edge_receiver5 := 1;
+        ELSIF "DB".receiver5 = receiver5_loc3b AND "DB".receiver5_v = L2 THEN
+            edge_receiver5 := 2;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "receiver5.e" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_receiver5_1 := "DB".receiver5;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "receiver5". *)
+            IF edge_receiver5 = 0 THEN
+                (* Perform assignments of the 1st edge in location "receiver5.loc1b". *)
+                (* Perform update of current-location variable for automaton "receiver5". *)
+                "DB".receiver5 := receiver5_loc2a;
+            ELSIF edge_receiver5 = 1 THEN
+                (* Perform assignments of the 1st edge in location "receiver5.loc2b". *)
+                (* Perform update of current-location variable for automaton "receiver5". *)
+                "DB".receiver5 := receiver5_loc3a;
+            ELSIF edge_receiver5 = 2 THEN
+                (* Perform assignments of the 1st edge in location "receiver5.loc3b". *)
+                (* Perform update of current-location variable for automaton "receiver5". *)
+                "DB".receiver5 := receiver5_loc4;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "monitor6":
+     *
+     * - Discrete variable "monitor6.c".
+     *
+     * - Uncontrollable event "chan6".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "monitor7":
+     *
+     * - Discrete variable "monitor7.x".
+     *
+     * - PLC edge selection variable "edge_monitor7".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan7".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "monitor8":
+     *
+     * - Discrete variable "monitor8.x".
+     * - Discrete variable "monitor8.y".
+     *
+     * - Uncontrollable event "chan8".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver1":
+     *
+     * - PLC current-location variable for automaton "receiver1".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver1".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan1".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver2a":
+     *
+     * - Discrete variable "receiver2a.v".
+     *
+     * - PLC current-location variable for automaton "receiver2a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver2a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan2".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver2b":
+     *
+     * - Discrete variable "receiver2b.v".
+     *
+     * - PLC current-location variable for automaton "receiver2b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver2b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan2".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver2c":
+     *
+     * - Discrete variable "receiver2c.v".
+     *
+     * - PLC current-location variable for automaton "receiver2c".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver2c".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan2".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver3a":
+     *
+     * - Discrete variable "receiver3a.v".
+     *
+     * - PLC current-location variable for automaton "receiver3a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver3a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan3".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver3b":
+     *
+     * - Discrete variable "receiver3b.v".
+     *
+     * - PLC current-location variable for automaton "receiver3b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver3b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan3".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver3c":
+     *
+     * - Discrete variable "receiver3c.v".
+     *
+     * - PLC current-location variable for automaton "receiver3c".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver3c".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan3".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver4a":
+     *
+     * - Discrete variable "receiver4a.v".
+     *
+     * - PLC edge selection variable "edge_receiver4a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan4".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver4b":
+     *
+     * - Discrete variable "receiver4b.v".
+     *
+     * - PLC edge selection variable "edge_receiver4b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan4".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver4c":
+     *
+     * - Discrete variable "receiver4c.v".
+     *
+     * - PLC edge selection variable "edge_receiver4c".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan4".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver5":
+     *
+     * - Discrete variable "receiver5.v".
+     *
+     * - PLC current-location variable for automaton "receiver5".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver5".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan5".
+     * - Uncontrollable event "receiver5.e".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver6a":
+     *
+     * - Discrete variable "receiver6a.v".
+     *
+     * - PLC edge selection variable "edge_receiver6a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan6".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver6b":
+     *
+     * - Discrete variable "receiver6b.v".
+     *
+     * - PLC edge selection variable "edge_receiver6b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan6".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver6c":
+     *
+     * - Discrete variable "receiver6c.v".
+     *
+     * - PLC edge selection variable "edge_receiver6c".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan6".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver7":
+     *
+     * - Discrete variable "receiver7.x".
+     *
+     * - PLC edge selection variable "edge_receiver7".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan7".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "receiver8":
+     *
+     * - Discrete variable "receiver8.x".
+     * - Discrete variable "receiver8.y".
+     *
+     * - PLC edge selection variable "edge_receiver8".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan8".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender1":
+     *
+     * - PLC current-location variable for automaton "sender1".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sender1".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan1".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender2":
+     *
+     * - Discrete variable "sender2.x".
+     *
+     * - PLC edge selection variable "edge_sender2".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan2".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender3a":
+     *
+     * - PLC current-location variable for automaton "sender3a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sender3a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan3".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender3b":
+     *
+     * - PLC current-location variable for automaton "sender3b".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sender3b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan3".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender4a":
+     *
+     * - Discrete variable "sender4a.x".
+     *
+     * - PLC edge selection variable "edge_sender4a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan4".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender4b":
+     *
+     * - Discrete variable "sender4b.x".
+     *
+     * - PLC edge selection variable "edge_sender4b".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan4".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender5":
+     *
+     * - PLC current-location variable for automaton "sender5".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sender5".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan5".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender6":
+     *
+     * - Discrete variable "sender6.x".
+     *
+     * - PLC edge selection variable "edge_sender6".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan6".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender7":
+     *
+     * - Discrete variable "sender7.x".
+     *
+     * - PLC edge selection variable "edge_sender7".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan7".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "sender8":
+     *
+     * - Discrete variable "sender8.x".
+     * - Discrete variable "sender8.y".
+     *
+     * - PLC edge selection variable "edge_sender8".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan8".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "syncer4":
+     *
+     * - PLC current-location variable for automaton "syncer4".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_syncer4".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan4".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "syncer6":
+     *
+     * - Discrete variable "syncer6.c1".
+     * - Discrete variable "syncer6.c2".
+     *
+     * - PLC current-location variable for automaton "syncer6".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_syncer6".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan6".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "syncer7":
+     *
+     * - Discrete variable "syncer7.x".
+     *
+     * - PLC edge selection variable "edge_syncer7".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan7".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "syncer8":
+     *
+     * - Discrete variable "syncer8.x".
+     * - Discrete variable "syncer8.y".
+     *
+     * - PLC edge selection variable "edge_syncer8".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "chan8".
+     *
+     * - No use of controllable events.
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

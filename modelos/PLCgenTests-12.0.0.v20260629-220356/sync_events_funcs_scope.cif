@@ -1,0 +1,478 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+// Two automata that synchronize over a single event, and alternate between different locations.
+// Two automaton with exactly two edges per event in their alphabet.
+
+controllable c_sync01;
+
+automaton sync01a:
+  disc int count = 0;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync01 when count < 10 goto loc2;
+
+  location loc2:
+    edge c_sync01 do count := count + 1 goto loc1;
+end
+
+automaton sync01b:
+  disc int count = 0;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync01 goto loc2;
+
+  location loc2:
+    edge c_sync01 do count := count + 2 goto loc1;
+end
+
+// Two automata that synchronize over two events, and alternate between different locations.
+// Two automaton with exactly one edge per event in their alphabet.
+
+controllable c_sync02a, c_sync02b;
+
+automaton sync02a:
+  uncontrollable u_extra;
+  disc int count = 0;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync02a goto loc2;
+
+  location loc2:
+    edge u_extra goto loc3;
+
+  location loc3:
+    edge c_sync02b do count := count + 1 goto loc1;
+end
+
+automaton sync02b:
+  uncontrollable u_extra;
+  disc int count = 0;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync02a when count < 10 goto loc2;
+
+  location loc2:
+    edge u_extra goto loc3;
+
+  location loc3:
+    edge c_sync02b do count := count + 2 goto loc1;
+end
+
+// Synchronizing automata, blocked due to guard.
+// One automaton with 3 edges for same event.
+
+controllable c_sync03;
+
+automaton sync03a:
+  disc int count = 0;
+
+  location:
+    initial;
+    marked;
+    edge c_sync03 do count := count + 1;
+end
+
+automaton sync03b:
+  disc int count = 0;
+
+  location:
+    initial;
+    marked;
+    edge c_sync03 when count != 0 do count := count + 1;
+    edge c_sync03 when count = 1  do count := count + 1;
+    edge c_sync03 when false      do count := count + 1;
+end
+
+// Synchronizing automata, blocked due to alphabet.
+// One automaton with one edge per event in its alphabet, the other with no edges.
+
+controllable c_sync04;
+
+automaton sync04a:
+  disc int count = 0;
+
+  location:
+    initial;
+    marked;
+    edge c_sync04 do count := count + 1;
+end
+
+automaton sync04b:
+  alphabet c_sync04;
+
+  location:
+    initial;
+    marked;
+end
+
+// Multiple edges, first one chosen.
+
+uncontrollable u_sync05;
+
+automaton sync05a:
+  disc int count = 0;
+
+  location loc1:
+    initial;
+    marked;
+    edge u_sync05 when count < 5 goto loc2;
+
+  location loc2:
+    edge u_sync05 when count >= 0 do count := count + 1 goto loc1;
+    edge u_sync05 do count := -1 goto loc3;
+
+  location loc3;
+end
+
+automaton sync05b:
+  disc int count = 0;
+
+  location loc1:
+    initial;
+    marked;
+    edge u_sync05 goto loc2;
+    edge u_sync05 do count := -1 goto loc3;
+
+  location loc2:
+    edge u_sync05 do count := count + 2 goto loc1;
+    edge u_sync05 do count := -1 goto loc3;
+
+  location loc3;
+end
+
+// Monitors, with/without edges.
+
+controllable c_sync06a, c_sync06b, c_sync06c;
+
+automaton sync06a:
+  disc int count1 = 1;
+  disc int count2 = 6;
+  disc int count3 = 11;
+  disc int x;
+
+  location:
+    initial;
+    marked;
+    edge c_sync06a when count1 < 5 do count1 := count1 + 1, x := x + (x + count1);
+    edge c_sync06b when count2 < 10 do count2 := count2 + 1, x := x + (x + count2);
+    edge c_sync06c when count3 < 15 do count3 := count3 + 1, x := x + (x + count3);
+end
+
+automaton sync06b:
+  alphabet c_sync06a, c_sync06b, c_sync06c;
+  monitor c_sync06a, c_sync06b;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync06b, c_sync06c goto loc2;
+
+  location loc2:
+    edge c_sync06b, c_sync06c goto loc1;
+end
+
+// Monitors, some edges and guards.
+
+controllable c_sync07a, c_sync07b, c_sync07c;
+
+automaton sync07a:
+  disc int count1;
+  disc int count2;
+  disc int count3;
+
+  location:
+    initial;
+    marked;
+    edge c_sync07a when count1 < 5 do count1 := count1 + 1;
+    edge c_sync07b when count2 < 5 do count2 := count2 + 1;
+    edge c_sync07c when count3 < 5 do count3 := count3 + 1;
+end
+
+automaton sync07b:
+  monitor c_sync07a, c_sync07b, c_sync07c;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync07a when sync07a.count1 < 3, sync07a.count3 > 99 goto loc2;
+
+  location loc2:
+    edge c_sync07b when false goto loc3;
+
+  location loc3:
+    edge c_sync07c when true goto loc1;
+end
+
+// Synchronization and old vs new values. And duplicate event on edge.
+
+controllable c_sync08;
+
+automaton sync08a:
+  disc int count = 0;
+  disc int v1 = 2;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync08 do count := count + 1, v1 := sync08b.v2 goto loc2;
+
+  location loc2;
+end
+
+automaton sync08b:
+  disc int count = 0;
+  disc int v2 = 1;
+
+  location loc1:
+    initial;
+    marked;
+    edge c_sync08, c_sync08 do count := count + 1, v2 := sync08a.v1 goto loc2;
+
+  location loc2;
+end
+
+// Synchronization and guards.
+
+controllable c_sync09;
+
+automaton sync09a:
+  disc int count = 0;
+
+  location:
+    initial;
+    marked;
+    edge c_sync09 when count < 30 do count := count + 1;
+end
+
+automaton sync09b:
+  disc int count1 = 0;
+  disc int count2 = 0;
+
+  location:
+    initial;
+    marked;
+    edge c_sync09 when true, sync09a.count < 5  do count1 := count1 + 1, count2 := count2 + 1;
+    edge c_sync09 when true, sync09a.count < 10 do count1 := count1 + 1, count2 := count2 + 2;
+    edge c_sync09 when true, sync09a.count < 20 do count1 := count1 + 1, count2 := count2 + 3;
+end
+
+// State/event exclusion invariants.
+
+controllable c_sync10a, c_sync10b, c_sync10c;
+
+automaton sync10:
+  disc int count1, count2, count3;
+
+  location:
+    initial;
+    marked;
+    edge c_sync10a do count1 := count1 + 1;
+    edge c_sync10b do count2 := count2 + 1;
+    edge c_sync10c do count3 := count3 + 1;
+end
+
+invariant c_sync10a needs sync10.count1 < 5;
+invariant c_sync10b needs sync10.count2 < 11;
+invariant c_sync10b needs sync10.count2 < 10;
+invariant sync10.count3 >= 15 disables c_sync10c;
+
+// Monitors with(out) guards and updates, for multiple monitor automata.
+
+controllable c_sync11a, c_sync11b, c_sync11c, c_sync11d, c_sync11e, c_sync11f;
+controllable c_sync11g, c_sync11h, c_sync11i, c_sync11j, c_sync11k;
+
+automaton sync11:
+  disc int count01, count02, count03, count04, count05, count06, count07, count08, count09, count10, count11;
+
+  location:
+    initial;
+    edge c_sync11a when count01 < 3 do count01 := count01 + 1;
+    edge c_sync11b when count02 < 3 do count02 := count02 + 1;
+    edge c_sync11c when count03 < 3 do count03 := count03 + 1;
+    edge c_sync11d when count04 < 3 do count04 := count04 + 1;
+    edge c_sync11e when count05 < 3 do count05 := count05 + 1;
+    edge c_sync11f when count06 < 3 do count06 := count06 + 1;
+    edge c_sync11g when count07 < 3 do count07 := count07 + 1;
+    edge c_sync11h when count08 < 3 do count08 := count08 + 1;
+    edge c_sync11i when count09 < 3 do count09 := count09 + 1;
+    edge c_sync11j when count10 < 3 do count10 := count10 + 1;
+    edge c_sync11k when count11 < 3 do count11 := count11 + 1;
+end
+
+automaton monitor11a:
+  monitor;
+
+  location:
+    initial;
+    edge c_sync11a;
+    edge c_sync11b;
+    edge c_sync11c;
+    edge c_sync11d;
+    edge c_sync11e;
+    edge c_sync11f;
+    edge c_sync11g;
+    edge c_sync11h;
+    edge c_sync11i;
+    edge c_sync11j;
+    edge c_sync11k;
+end
+
+automaton monitor11b:
+  monitor;
+  disc int count;
+
+  location:
+    initial;
+    edge c_sync11a;
+    edge c_sync11b when count < 1000;
+    edge c_sync11c;
+    edge c_sync11d;
+    edge c_sync11e when count < 1000;
+    edge c_sync11f when count < 1000;
+    edge c_sync11g when count < 1000;
+    edge c_sync11h;
+    edge c_sync11i;
+    edge c_sync11j;
+    edge c_sync11k;
+    edge c_sync11k when count < 1000;
+end
+
+automaton monitor11c:
+  monitor;
+  disc int count;
+
+  location:
+    initial;
+    edge c_sync11a;
+    edge c_sync11b;
+    edge c_sync11c do count := count + 1;
+    edge c_sync11d;
+    edge c_sync11e;
+    edge c_sync11f do count := count + 10;
+    edge c_sync11g;
+    edge c_sync11h do count := count + 100;
+    edge c_sync11i do count := count + 500;
+    edge c_sync11j do count := count + 1000;
+    edge c_sync11k do count := count + 5000;
+end
+
+automaton monitor11d:
+  monitor;
+  disc int count;
+
+  location:
+    initial;
+    edge c_sync11a;
+    edge c_sync11b;
+    edge c_sync11c;
+    edge c_sync11d when count < 1000 do count := count + 1;
+    edge c_sync11e when count < 1000;
+    edge c_sync11f;
+    edge c_sync11g when count < 1000 do count := count + 10;
+    edge c_sync11h;
+    edge c_sync11i when count < 1000 do count := count + 100;
+    edge c_sync11j when count < 1000 do count := count + 500;
+    edge c_sync11k when count < 2000 do count := count + 1000;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - Large integer numbers may have '_' characters as thousand separators.
+//   These may be ignored.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// monitor11b_count = 0
+// monitor11c_count = 19833    -> '19_833'
+// monitor11d_count = 2611    -> '2_611'
+//
+// sync01a_count = 10
+// sync01b_count = 20
+//
+// sync02a_count = 5
+// sync02b_count = 10
+//
+// sync03a_count = 0
+// sync03b_count = 0
+//
+// sync04a_count = 0
+//
+// sync05a_count = 5
+// sync05b_count = 10
+//
+// sync06a_count1 = 5
+// sync06a_count2 = 10
+// sync06a_count3 = 15
+// sync06a_x = 16376    -> '16_376'
+//
+// sync07a_count1 = 5
+// sync07a_count2 = 5
+// sync07a_count3 = 5
+//
+// sync08a_count = 1
+// sync08a_v1 = 1
+// sync08b_count = 1
+// sync08b_v2 = 2
+//
+// sync09a_count = 20
+// sync09b_count1 = 20
+// sync09b_count2 = 45
+//
+// sync10_count1 = 5
+// sync10_count2 = 10
+// sync10_count3 = 15
+//
+// sync11_count01 = 3
+// sync11_count02 = 3
+// sync11_count03 = 3
+// sync11_count04 = 3
+// sync11_count05 = 3
+// sync11_count06 = 3
+// sync11_count07 = 3
+// sync11_count08 = 3
+// sync11_count09 = 3
+// sync11_count10 = 3
+// sync11_count11 = 3

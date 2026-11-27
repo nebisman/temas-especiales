@@ -1,0 +1,252 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2010, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+const real a = 1.0;
+
+plant g:
+  disc real a_x = a + 1.0;  // g_a_x clashes with g_a_X.
+
+  disc real z_ = a + 2.0;   // g_z_ clashes with g_z.
+  disc real z = a + 3.0;    // g_z clashes with g_z_.
+
+  disc real w__w = a + 4.0; // g_w__w clashes with g_w_W.
+  disc real w_W = a + 5.0;  // g_w_W clashes with g_w__w.
+
+  location:
+    initial;
+end
+
+plant g_a:
+  disc real X = a + 6.0;    // g_a_X clashes with g_a_x.
+
+  location:
+    initial;
+end
+
+plant x:                    // Can't rename '_' below to 'x', as that already exists.
+  controllable e;
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant _:                    // Empty name after removal of trailing '_'.
+  controllable e;
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant p:
+  controllable $tau;
+  disc bool $bool, $const, $disc, $event;
+  disc bool ___a, _1;
+
+  location loc1:
+    initial;
+    edge $tau do
+          $bool := switch _: case loc1: true else false end,
+          $const := g.a_x + g_a.X = 0.0,
+          $disc := g.z_ + g.z = 0.0,
+          $event := g.w__w + g.w_W = 0.0,
+          ___a := true,
+          _1 := true
+      goto loc2;
+
+  location loc2;
+end
+
+plant isProgress:           // Clashes with standard generated variable.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant ifResult:             // Clashes with standard generated variable.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant eventEnabled:         // Clashes with standard generated variable.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant current:              // Clashes with current value variable for automaton '_'.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant current_p:            // Clashes with current value variable for automaton 'p'.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant $type:                // Clashes with PLC keyword.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant $abs:                 // Clashes with PLC keyword.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant $bool:                // Clashes with PLC keyword.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant $any:                 // Clashes with PLC keyword.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant $int_to_real:         // Clashes with PLC keyword.
+  controllable e;
+
+  location loc1:
+    initial;
+    edge e goto loc2;
+
+  location loc2;
+end
+
+plant automaton_with_a_much_longer_name:
+  controllable event_with_a_much_longer_name;
+  disc bool variable_with_a_much_longer_name;
+
+  location location_with_a_much_longer_name:
+    initial;
+    edge event_with_a_much_longer_name
+        when variable_with_a_much_longer_name = false
+        do variable_with_a_much_longer_name := true
+        goto loc2;
+
+  location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - If enumerations are eliminated, the value may be a number instead of
+//   an enumeration literal. Depending on how the number is encoded, it
+//   may be displayed differently in the PLC development environment.
+// - Take special care in checking that the names of the variables given below
+//   are identical to what their names are in the PLC.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// abs_1 = abs_1_loc2    -> 'x_loc2' / '1' / 'true'
+// any_1 = any_1_loc2    -> 'x_loc2' / '1' / 'true'
+// automaton_with_a_much_longer_name = automaton_with_a_much_longer_name_loc2    -> '1' / 'true'
+// automaton_with_a_much_longer_name_variable_with_a_much_longer_name = true
+// bool_1 = bool_1_loc2    -> 'x_loc2' / '1' / 'true'
+// current = current_loc2    -> 'x_loc2' / '1' / 'true'
+// current_p = current_p_loc2    -> 'x_loc2' / '1' / 'true'
+// eventEnabled = eventEnabled_loc2    -> 'x_loc2' / '1' / 'true'
+//
+// g_a_x = 2.0
+// g_w_w = 5.0
+// g_w_W_1 = 6.0
+// g_z = 3.0
+// g_z_1 = 4.0
+// g_a_X_1 = 7.0
+//
+// ifResult = ifResult_loc2    -> 'x_loc2' / '1' / 'true'
+// int_to_real_1 = int_to_real_1_loc2    -> 'x_loc2' / '1' / 'true'
+// isProgress = isProgress_loc2    -> 'x_loc2' / '1' / 'true'
+//
+// p = p_loc2    -> 'x_loc2' / '1' / 'true'
+// p_a = true
+// p_bool = false
+// p_const = false
+// p_disc = false
+// p_event = false
+// p_x1 = true
+//
+// type_1 = type_1_loc2    -> 'x_loc2' / '1' / 'true'
+//
+// x = x_loc2    -> '1' / 'true'
+// x_1 = x_1_loc2    -> 'x_loc2' / '1' / 'true'

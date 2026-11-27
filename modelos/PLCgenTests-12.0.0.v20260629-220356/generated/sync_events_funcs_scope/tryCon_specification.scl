@@ -1,0 +1,1804 @@
+FUNCTION tryCon_specification: BOOL
+{ S7_Optimized_Access := 'true' }
+    VAR_INPUT
+        isProgress: BOOL;
+    END_VAR
+    VAR_TEMP
+        funcIsProgress: BOOL;
+        current_monitor11c_count: DINT;
+        current_monitor11c_count_1: DINT;
+        current_monitor11c_count_2: DINT;
+        current_monitor11c_count_3: DINT;
+        current_monitor11c_count_4: DINT;
+        current_monitor11c_count_5: DINT;
+        current_monitor11d_count: DINT;
+        current_monitor11d_count_1: DINT;
+        current_monitor11d_count_2: DINT;
+        current_monitor11d_count_3: DINT;
+        current_monitor11d_count_4: DINT;
+        current_sync01a: BOOL;
+        current_sync01a_count: DINT;
+        current_sync01b: BOOL;
+        current_sync01b_count: DINT;
+        current_sync02a: BYTE;
+        current_sync02a_1: BYTE;
+        current_sync02a_count: DINT;
+        current_sync02b: BYTE;
+        current_sync02b_1: BYTE;
+        current_sync02b_count: DINT;
+        current_sync03a_count: DINT;
+        current_sync03b_count: DINT;
+        current_sync04a_count: DINT;
+        current_sync06a_count1: DINT;
+        current_sync06a_count2: DINT;
+        current_sync06a_count3: DINT;
+        current_sync06a_x: DINT;
+        current_sync06a_x_1: DINT;
+        current_sync06a_x_2: DINT;
+        current_sync06b: BOOL;
+        current_sync06b_1: BOOL;
+        current_sync07a_count1: DINT;
+        current_sync07a_count2: DINT;
+        current_sync07a_count3: DINT;
+        current_sync07b: BYTE;
+        current_sync07b_1: BYTE;
+        current_sync07b_2: BYTE;
+        current_sync08a: BOOL;
+        current_sync08a_count: DINT;
+        current_sync08a_v1: DINT;
+        current_sync08b: BOOL;
+        current_sync08b_count: DINT;
+        current_sync08b_v2: DINT;
+        current_sync09a_count: DINT;
+        current_sync09b_count1: DINT;
+        current_sync09b_count2: DINT;
+        current_sync10_count1: DINT;
+        current_sync10_count2: DINT;
+        current_sync10_count3: DINT;
+        current_sync11_count01: DINT;
+        current_sync11_count02: DINT;
+        current_sync11_count03: DINT;
+        current_sync11_count04: DINT;
+        current_sync11_count05: DINT;
+        current_sync11_count06: DINT;
+        current_sync11_count07: DINT;
+        current_sync11_count08: DINT;
+        current_sync11_count09: DINT;
+        current_sync11_count10: DINT;
+        current_sync11_count11: DINT;
+        edge_StateEvtExcls: BOOL;
+        edge_sync01a: BOOL;
+        edge_sync01b: BOOL;
+        edge_sync02a: BOOL;
+        edge_sync02b: BOOL;
+        edge_sync03a: BOOL;
+        edge_sync03b: BYTE;
+        edge_sync04a: BOOL;
+        edge_sync06a: BOOL;
+        edge_sync06b: BOOL;
+        edge_sync07a: BOOL;
+        edge_sync08a: BOOL;
+        edge_sync08b: BOOL;
+        edge_sync09a: BOOL;
+        edge_sync09b: BYTE;
+        edge_sync10: BOOL;
+        edge_sync11: BOOL;
+        eventEnabled: BOOL;
+    END_VAR
+
+BEGIN
+    funcIsProgress := isProgress;
+    (*************************************************************
+     * Try to perform controllable event "c_sync01".
+     *
+     * - Automaton "sync01a" must always synchronize.
+     * - Automaton "sync01b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edges of automaton "sync01a" to synchronize for event "c_sync01".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edges being tested:
+     * - Location "loc1":
+     *   - 1st edge in the location
+     * - Location "loc2":
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync01a = sync01a_loc1 AND "DB".sync01a_count < 10 THEN
+        edge_sync01a := 0;
+    ELSIF "DB".sync01a = sync01a_loc2 THEN
+        edge_sync01a := 1;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edges of automaton "sync01b" to synchronize for event "c_sync01".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         * - Location "loc2":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".sync01b = sync01b_loc1 THEN
+            edge_sync01b := 0;
+        ELSIF "DB".sync01b = sync01b_loc2 THEN
+            edge_sync01b := 1;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync01" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync01a := "DB".sync01a;
+        current_sync01a_count := "DB".sync01a_count;
+        current_sync01b := "DB".sync01b;
+        current_sync01b_count := "DB".sync01b_count;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync01a". *)
+        IF edge_sync01a = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync01a.loc1". *)
+            (* Perform update of current-location variable for automaton "sync01a". *)
+            "DB".sync01a := sync01a_loc2;
+        ELSIF edge_sync01a = 1 THEN
+            (* Perform assignments of the 1st edge in location "sync01a.loc2". *)
+            (* Perform update of discrete variable "sync01a.count". *)
+            "DB".sync01a_count := current_sync01a_count + 1;
+            (* Perform update of current-location variable for automaton "sync01a". *)
+            "DB".sync01a := sync01a_loc1;
+        END_IF;
+        (* Perform assignments of automaton "sync01b". *)
+        IF edge_sync01b = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync01b.loc1". *)
+            (* Perform update of current-location variable for automaton "sync01b". *)
+            "DB".sync01b := sync01b_loc2;
+        ELSIF edge_sync01b = 1 THEN
+            (* Perform assignments of the 1st edge in location "sync01b.loc2". *)
+            (* Perform update of discrete variable "sync01b.count". *)
+            "DB".sync01b_count := current_sync01b_count + 2;
+            (* Perform update of current-location variable for automaton "sync01b". *)
+            "DB".sync01b := sync01b_loc1;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync02a".
+     *
+     * - Automaton "sync02a" must always synchronize.
+     * - Automaton "sync02b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync02a" to synchronize for event "c_sync02a".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location "loc1":
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync02a = sync02a_loc1 THEN
+        edge_sync02a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync02b" to synchronize for event "c_sync02a".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".sync02b = sync02b_loc1 AND "DB".sync02b_count < 10 THEN
+            edge_sync02b := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync02a" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync02a := "DB".sync02a;
+        current_sync02b := "DB".sync02b;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync02a". *)
+        IF edge_sync02a = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync02a.loc1". *)
+            (* Perform update of current-location variable for automaton "sync02a". *)
+            "DB".sync02a := sync02a_loc2;
+        END_IF;
+        (* Perform assignments of automaton "sync02b". *)
+        IF edge_sync02b = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync02b.loc1". *)
+            (* Perform update of current-location variable for automaton "sync02b". *)
+            "DB".sync02b := sync02b_loc2;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync02b".
+     *
+     * - Automaton "sync02a" must always synchronize.
+     * - Automaton "sync02b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync02a" to synchronize for event "c_sync02b".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location "loc3":
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync02a = sync02a_loc3 THEN
+        edge_sync02a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync02b" to synchronize for event "c_sync02b".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc3":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".sync02b = sync02b_loc3 THEN
+            edge_sync02b := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync02b" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync02a_1 := "DB".sync02a;
+        current_sync02a_count := "DB".sync02a_count;
+        current_sync02b_1 := "DB".sync02b;
+        current_sync02b_count := "DB".sync02b_count;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync02a". *)
+        IF edge_sync02a = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync02a.loc3". *)
+            (* Perform update of discrete variable "sync02a.count". *)
+            "DB".sync02a_count := current_sync02a_count + 1;
+            (* Perform update of current-location variable for automaton "sync02a". *)
+            "DB".sync02a := sync02a_loc1;
+        END_IF;
+        (* Perform assignments of automaton "sync02b". *)
+        IF edge_sync02b = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync02b.loc3". *)
+            (* Perform update of discrete variable "sync02b.count". *)
+            "DB".sync02b_count := current_sync02b_count + 2;
+            (* Perform update of current-location variable for automaton "sync02b". *)
+            "DB".sync02b := sync02b_loc1;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync03".
+     *
+     * - Automaton "sync03a" must always synchronize.
+     * - Automaton "sync03b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync03a" to synchronize for event "c_sync03".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF TRUE THEN
+        edge_sync03a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edges of automaton "sync03b" to synchronize for event "c_sync03".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location:
+         *   - 1st edge in the location
+         *   - 2nd edge in the location
+         *   - 3rd edge in the location
+         ***********)
+        IF "DB".sync03b_count <> 0 THEN
+            edge_sync03b := 0;
+        ELSIF "DB".sync03b_count = 1 THEN
+            edge_sync03b := 1;
+        ELSIF FALSE THEN
+            edge_sync03b := 2;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync03" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync03a_count := "DB".sync03a_count;
+        current_sync03b_count := "DB".sync03b_count;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync03a". *)
+        IF edge_sync03a = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync03a". *)
+            (* Perform update of discrete variable "sync03a.count". *)
+            "DB".sync03a_count := current_sync03a_count + 1;
+        END_IF;
+        (* Perform assignments of automaton "sync03b". *)
+        IF edge_sync03b = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync03b". *)
+            (* Perform update of discrete variable "sync03b.count". *)
+            "DB".sync03b_count := current_sync03b_count + 1;
+        ELSIF edge_sync03b = 1 THEN
+            (* Perform assignments of the 2nd edge of automaton "sync03b". *)
+            (* Perform update of discrete variable "sync03b.count". *)
+            "DB".sync03b_count := current_sync03b_count + 1;
+        ELSIF edge_sync03b = 2 THEN
+            (* Perform assignments of the 3rd edge of automaton "sync03b". *)
+            (* Perform update of discrete variable "sync03b.count". *)
+            "DB".sync03b_count := current_sync03b_count + 1;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync04".
+     *
+     * - Automaton "sync04a" must always synchronize.
+     * - Automaton "sync04b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync04a" to synchronize for event "c_sync04".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF TRUE THEN
+        edge_sync04a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edges of automaton "sync04b" to synchronize for event "c_sync04".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         *   - No edges found. Event "c_sync04" will never occur!
+         ***********)
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync04" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync04a_count := "DB".sync04a_count;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync04a". *)
+        IF edge_sync04a = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync04a". *)
+            (* Perform update of discrete variable "sync04a.count". *)
+            "DB".sync04a_count := current_sync04a_count + 1;
+        END_IF;
+        (* Automaton "sync04b" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync06a".
+     *
+     * - Automaton "sync06a" must always synchronize.
+     *
+     * - Automaton "sync06b" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync06a" to synchronize for event "c_sync06a".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync06a_count1 < 5 THEN
+        edge_sync06a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync06a" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync06a_count1 := "DB".sync06a_count1;
+        current_sync06a_x := "DB".sync06a_x;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync06a". *)
+        IF edge_sync06a = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync06a". *)
+            (* Perform update of discrete variable "sync06a.count1". *)
+            "DB".sync06a_count1 := current_sync06a_count1 + 1;
+            (* Perform update of discrete variable "sync06a.x". *)
+            "DB".sync06a_x := current_sync06a_x + current_sync06a_x + current_sync06a_count1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* There are no assignments to perform for automata that may synchronize. *)
+        (* Automaton "sync06b" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync06b".
+     *
+     * - Automaton "sync06a" must always synchronize.
+     *
+     * - Automaton "sync06b" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync06a" to synchronize for event "c_sync06b".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 2nd edge in the location
+     ***********)
+    IF "DB".sync06a_count2 < 10 THEN
+        edge_sync06a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync06b" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync06a_count2 := "DB".sync06a_count2;
+        current_sync06a_x_1 := "DB".sync06a_x;
+        current_sync06b := "DB".sync06b;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync06a". *)
+        IF edge_sync06a = 0 THEN
+            (* Perform assignments of the 2nd edge of automaton "sync06a". *)
+            (* Perform update of discrete variable "sync06a.count2". *)
+            "DB".sync06a_count2 := current_sync06a_count2 + 1;
+            (* Perform update of discrete variable "sync06a.x". *)
+            "DB".sync06a_x := current_sync06a_x_1 + current_sync06a_x_1 + current_sync06a_count2;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync06b". *)
+        IF current_sync06b = sync06b_loc1 THEN
+            (***********
+             * Location "loc1":
+             *
+             * Perform assignments of the 1st edge in location "sync06b.loc1".
+             ***********)
+            (* Perform update of current-location variable for automaton "sync06b". *)
+            "DB".sync06b := sync06b_loc2;
+        ELSIF current_sync06b = sync06b_loc2 THEN
+            (***********
+             * Location "loc2":
+             *
+             * Perform assignments of the 1st edge in location "sync06b.loc2".
+             ***********)
+            (* Perform update of current-location variable for automaton "sync06b". *)
+            "DB".sync06b := sync06b_loc1;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync06c".
+     *
+     * - Automaton "sync06a" must always synchronize.
+     * - Automaton "sync06b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync06a" to synchronize for event "c_sync06c".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 3rd edge in the location
+     ***********)
+    IF "DB".sync06a_count3 < 15 THEN
+        edge_sync06a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edges of automaton "sync06b" to synchronize for event "c_sync06c".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         * - Location "loc2":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".sync06b = sync06b_loc1 THEN
+            edge_sync06b := 0;
+        ELSIF "DB".sync06b = sync06b_loc2 THEN
+            edge_sync06b := 1;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync06c" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync06a_count3 := "DB".sync06a_count3;
+        current_sync06a_x_2 := "DB".sync06a_x;
+        current_sync06b_1 := "DB".sync06b;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync06a". *)
+        IF edge_sync06a = 0 THEN
+            (* Perform assignments of the 3rd edge of automaton "sync06a". *)
+            (* Perform update of discrete variable "sync06a.count3". *)
+            "DB".sync06a_count3 := current_sync06a_count3 + 1;
+            (* Perform update of discrete variable "sync06a.x". *)
+            "DB".sync06a_x := current_sync06a_x_2 + current_sync06a_x_2 + current_sync06a_count3;
+        END_IF;
+        (* Perform assignments of automaton "sync06b". *)
+        IF edge_sync06b = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync06b.loc1". *)
+            (* Perform update of current-location variable for automaton "sync06b". *)
+            "DB".sync06b := sync06b_loc2;
+        ELSIF edge_sync06b = 1 THEN
+            (* Perform assignments of the 1st edge in location "sync06b.loc2". *)
+            (* Perform update of current-location variable for automaton "sync06b". *)
+            "DB".sync06b := sync06b_loc1;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync07a".
+     *
+     * - Automaton "sync07a" must always synchronize.
+     *
+     * - Automaton "sync07b" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync07a" to synchronize for event "c_sync07a".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync07a_count1 < 5 THEN
+        edge_sync07a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync07a" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync07a_count1 := "DB".sync07a_count1;
+        current_sync07b := "DB".sync07b;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync07a". *)
+        IF edge_sync07a = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync07a". *)
+            (* Perform update of discrete variable "sync07a.count1". *)
+            "DB".sync07a_count1 := current_sync07a_count1 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync07b". *)
+        IF current_sync07b = sync07b_loc1 AND current_sync07a_count1 < 3 AND "DB".sync07a_count3 > 99 THEN
+            (***********
+             * Location "loc1":
+             *
+             * Perform assignments of the 1st edge in location "sync07b.loc1".
+             ***********)
+            (* Perform update of current-location variable for automaton "sync07b". *)
+            "DB".sync07b := sync07b_loc2;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync07b".
+     *
+     * - Automaton "sync07a" must always synchronize.
+     *
+     * - Automaton "sync07b" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync07a" to synchronize for event "c_sync07b".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 2nd edge in the location
+     ***********)
+    IF "DB".sync07a_count2 < 5 THEN
+        edge_sync07a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync07b" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync07a_count2 := "DB".sync07a_count2;
+        current_sync07b_1 := "DB".sync07b;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync07a". *)
+        IF edge_sync07a = 0 THEN
+            (* Perform assignments of the 2nd edge of automaton "sync07a". *)
+            (* Perform update of discrete variable "sync07a.count2". *)
+            "DB".sync07a_count2 := current_sync07a_count2 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync07b". *)
+        IF current_sync07b_1 = sync07b_loc2 AND FALSE THEN
+            (***********
+             * Location "loc2":
+             *
+             * Perform assignments of the 1st edge in location "sync07b.loc2".
+             ***********)
+            (* Perform update of current-location variable for automaton "sync07b". *)
+            "DB".sync07b := sync07b_loc3;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync07c".
+     *
+     * - Automaton "sync07a" must always synchronize.
+     *
+     * - Automaton "sync07b" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync07a" to synchronize for event "c_sync07c".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 3rd edge in the location
+     ***********)
+    IF "DB".sync07a_count3 < 5 THEN
+        edge_sync07a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync07c" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync07a_count3 := "DB".sync07a_count3;
+        current_sync07b_2 := "DB".sync07b;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync07a". *)
+        IF edge_sync07a = 0 THEN
+            (* Perform assignments of the 3rd edge of automaton "sync07a". *)
+            (* Perform update of discrete variable "sync07a.count3". *)
+            "DB".sync07a_count3 := current_sync07a_count3 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync07b". *)
+        IF current_sync07b_2 = sync07b_loc3 AND TRUE THEN
+            (***********
+             * Location "loc3":
+             *
+             * Perform assignments of the 1st edge in location "sync07b.loc3".
+             ***********)
+            (* Perform update of current-location variable for automaton "sync07b". *)
+            "DB".sync07b := sync07b_loc1;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync08".
+     *
+     * - Automaton "sync08a" must always synchronize.
+     * - Automaton "sync08b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync08a" to synchronize for event "c_sync08".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location "loc1":
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync08a = sync08a_loc1 THEN
+        edge_sync08a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync08b" to synchronize for event "c_sync08".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".sync08b = sync08b_loc1 THEN
+            edge_sync08b := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync08" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync08a := "DB".sync08a;
+        current_sync08a_count := "DB".sync08a_count;
+        current_sync08a_v1 := "DB".sync08a_v1;
+        current_sync08b := "DB".sync08b;
+        current_sync08b_count := "DB".sync08b_count;
+        current_sync08b_v2 := "DB".sync08b_v2;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync08a". *)
+        IF edge_sync08a = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync08a.loc1". *)
+            (* Perform update of discrete variable "sync08a.count". *)
+            "DB".sync08a_count := current_sync08a_count + 1;
+            (* Perform update of discrete variable "sync08a.v1". *)
+            "DB".sync08a_v1 := current_sync08b_v2;
+            (* Perform update of current-location variable for automaton "sync08a". *)
+            "DB".sync08a := sync08a_loc2;
+        END_IF;
+        (* Perform assignments of automaton "sync08b". *)
+        IF edge_sync08b = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync08b.loc1". *)
+            (* Perform update of discrete variable "sync08b.count". *)
+            "DB".sync08b_count := current_sync08b_count + 1;
+            (* Perform update of discrete variable "sync08b.v2". *)
+            "DB".sync08b_v2 := current_sync08a_v1;
+            (* Perform update of current-location variable for automaton "sync08b". *)
+            "DB".sync08b := sync08b_loc2;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync09".
+     *
+     * - Automaton "sync09a" must always synchronize.
+     * - Automaton "sync09b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync09a" to synchronize for event "c_sync09".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync09a_count < 30 THEN
+        edge_sync09a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edges of automaton "sync09b" to synchronize for event "c_sync09".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location:
+         *   - 1st edge in the location
+         *   - 2nd edge in the location
+         *   - 3rd edge in the location
+         ***********)
+        IF TRUE AND "DB".sync09a_count < 5 THEN
+            edge_sync09b := 0;
+        ELSIF TRUE AND "DB".sync09a_count < 10 THEN
+            edge_sync09b := 1;
+        ELSIF TRUE AND "DB".sync09a_count < 20 THEN
+            edge_sync09b := 2;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync09" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync09a_count := "DB".sync09a_count;
+        current_sync09b_count1 := "DB".sync09b_count1;
+        current_sync09b_count2 := "DB".sync09b_count2;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync09a". *)
+        IF edge_sync09a = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync09a". *)
+            (* Perform update of discrete variable "sync09a.count". *)
+            "DB".sync09a_count := current_sync09a_count + 1;
+        END_IF;
+        (* Perform assignments of automaton "sync09b". *)
+        IF edge_sync09b = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync09b". *)
+            (* Perform update of discrete variable "sync09b.count1". *)
+            "DB".sync09b_count1 := current_sync09b_count1 + 1;
+            (* Perform update of discrete variable "sync09b.count2". *)
+            "DB".sync09b_count2 := current_sync09b_count2 + 1;
+        ELSIF edge_sync09b = 1 THEN
+            (* Perform assignments of the 2nd edge of automaton "sync09b". *)
+            (* Perform update of discrete variable "sync09b.count1". *)
+            "DB".sync09b_count1 := current_sync09b_count1 + 1;
+            (* Perform update of discrete variable "sync09b.count2". *)
+            "DB".sync09b_count2 := current_sync09b_count2 + 2;
+        ELSIF edge_sync09b = 2 THEN
+            (* Perform assignments of the 3rd edge of automaton "sync09b". *)
+            (* Perform update of discrete variable "sync09b.count1". *)
+            "DB".sync09b_count1 := current_sync09b_count1 + 1;
+            (* Perform update of discrete variable "sync09b.count2". *)
+            "DB".sync09b_count2 := current_sync09b_count2 + 3;
+        END_IF;
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync10a".
+     *
+     * - Automaton "StateEvtExcls" must always synchronize.
+     * - Automaton "sync10" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "StateEvtExcls" to synchronize for event "c_sync10a".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync10_count1 < 5 THEN
+        edge_StateEvtExcls := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync10" to synchronize for event "c_sync10a".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 1st edge in the location
+         ***********)
+        IF TRUE THEN
+            edge_sync10 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync10a" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync10_count1 := "DB".sync10_count1;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync10". *)
+        IF edge_sync10 = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync10". *)
+            (* Perform update of discrete variable "sync10.count1". *)
+            "DB".sync10_count1 := current_sync10_count1 + 1;
+        END_IF;
+        (* Automaton "StateEvtExcls" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync10b".
+     *
+     * - Automaton "StateEvtExcls" must always synchronize.
+     * - Automaton "sync10" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "StateEvtExcls" to synchronize for event "c_sync10b".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 2nd edge in the location
+     ***********)
+    IF "DB".sync10_count2 < 11 AND "DB".sync10_count2 < 10 THEN
+        edge_StateEvtExcls := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync10" to synchronize for event "c_sync10b".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 2nd edge in the location
+         ***********)
+        IF TRUE THEN
+            edge_sync10 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync10b" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync10_count2 := "DB".sync10_count2;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync10". *)
+        IF edge_sync10 = 0 THEN
+            (* Perform assignments of the 2nd edge of automaton "sync10". *)
+            (* Perform update of discrete variable "sync10.count2". *)
+            "DB".sync10_count2 := current_sync10_count2 + 1;
+        END_IF;
+        (* Automaton "StateEvtExcls" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync10c".
+     *
+     * - Automaton "StateEvtExcls" must always synchronize.
+     * - Automaton "sync10" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "StateEvtExcls" to synchronize for event "c_sync10c".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 3rd edge in the location
+     ***********)
+    IF (NOT ("DB".sync10_count3 >= 15)) THEN
+        edge_StateEvtExcls := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync10" to synchronize for event "c_sync10c".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 3rd edge in the location
+         ***********)
+        IF TRUE THEN
+            edge_sync10 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync10c" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync10_count3 := "DB".sync10_count3;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync10". *)
+        IF edge_sync10 = 0 THEN
+            (* Perform assignments of the 3rd edge of automaton "sync10". *)
+            (* Perform update of discrete variable "sync10.count3". *)
+            "DB".sync10_count3 := current_sync10_count3 + 1;
+        END_IF;
+        (* Automaton "StateEvtExcls" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11a".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11a".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync11_count01 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11a" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync11_count01 := "DB".sync11_count01;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count01". *)
+            "DB".sync11_count01 := current_sync11_count01 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* There are no assignments to perform for automata that may synchronize. *)
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11c" has no assignments to perform. *)
+        (* Automaton "monitor11d" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11b".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11b".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 2nd edge in the location
+     ***********)
+    IF "DB".sync11_count02 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11b" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync11_count02 := "DB".sync11_count02;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 2nd edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count02". *)
+            "DB".sync11_count02 := current_sync11_count02 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* There are no assignments to perform for automata that may synchronize. *)
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11c" has no assignments to perform. *)
+        (* Automaton "monitor11d" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11c".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11c".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 3rd edge in the location
+     ***********)
+    IF "DB".sync11_count03 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11c" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11c_count := "DB".monitor11c_count;
+        current_sync11_count03 := "DB".sync11_count03;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 3rd edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count03". *)
+            "DB".sync11_count03 := current_sync11_count03 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        IF TRUE THEN
+            (***********
+             * Perform assignments of automaton "monitor11c".
+             *
+             * Location:
+             *
+             * Perform assignments of the 3rd edge of automaton "monitor11c".
+             ***********)
+            (* Perform update of discrete variable "monitor11c.count". *)
+            "DB".monitor11c_count := current_monitor11c_count + 1;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11d" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11d".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11d".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 4th edge in the location
+     ***********)
+    IF "DB".sync11_count04 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11d" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11d_count := "DB".monitor11d_count;
+        current_sync11_count04 := "DB".sync11_count04;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 4th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count04". *)
+            "DB".sync11_count04 := current_sync11_count04 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "monitor11d". *)
+        IF current_monitor11d_count < 1000 THEN
+            (***********
+             * Location:
+             *
+             * Perform assignments of the 4th edge of automaton "monitor11d".
+             ***********)
+            (* Perform update of discrete variable "monitor11d.count". *)
+            "DB".monitor11d_count := current_monitor11d_count + 1;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11c" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11e".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11e".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 5th edge in the location
+     ***********)
+    IF "DB".sync11_count05 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11e" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync11_count05 := "DB".sync11_count05;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 5th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count05". *)
+            "DB".sync11_count05 := current_sync11_count05 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* There are no assignments to perform for automata that may synchronize. *)
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11c" has no assignments to perform. *)
+        (* Automaton "monitor11d" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11f".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11f".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 6th edge in the location
+     ***********)
+    IF "DB".sync11_count06 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11f" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11c_count_1 := "DB".monitor11c_count;
+        current_sync11_count06 := "DB".sync11_count06;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 6th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count06". *)
+            "DB".sync11_count06 := current_sync11_count06 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        IF TRUE THEN
+            (***********
+             * Perform assignments of automaton "monitor11c".
+             *
+             * Location:
+             *
+             * Perform assignments of the 6th edge of automaton "monitor11c".
+             ***********)
+            (* Perform update of discrete variable "monitor11c.count". *)
+            "DB".monitor11c_count := current_monitor11c_count_1 + 10;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11d" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11g".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11g".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 7th edge in the location
+     ***********)
+    IF "DB".sync11_count07 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11g" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11d_count_1 := "DB".monitor11d_count;
+        current_sync11_count07 := "DB".sync11_count07;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 7th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count07". *)
+            "DB".sync11_count07 := current_sync11_count07 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "monitor11d". *)
+        IF current_monitor11d_count_1 < 1000 THEN
+            (***********
+             * Location:
+             *
+             * Perform assignments of the 7th edge of automaton "monitor11d".
+             ***********)
+            (* Perform update of discrete variable "monitor11d.count". *)
+            "DB".monitor11d_count := current_monitor11d_count_1 + 10;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11c" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11h".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11h".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 8th edge in the location
+     ***********)
+    IF "DB".sync11_count08 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11h" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11c_count_2 := "DB".monitor11c_count;
+        current_sync11_count08 := "DB".sync11_count08;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 8th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count08". *)
+            "DB".sync11_count08 := current_sync11_count08 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        IF TRUE THEN
+            (***********
+             * Perform assignments of automaton "monitor11c".
+             *
+             * Location:
+             *
+             * Perform assignments of the 8th edge of automaton "monitor11c".
+             ***********)
+            (* Perform update of discrete variable "monitor11c.count". *)
+            "DB".monitor11c_count := current_monitor11c_count_2 + 100;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+        (* Automaton "monitor11d" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11i".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11i".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 9th edge in the location
+     ***********)
+    IF "DB".sync11_count09 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11i" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11c_count_3 := "DB".monitor11c_count;
+        current_monitor11d_count_2 := "DB".monitor11d_count;
+        current_sync11_count09 := "DB".sync11_count09;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 9th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count09". *)
+            "DB".sync11_count09 := current_sync11_count09 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        IF TRUE THEN
+            (***********
+             * Perform assignments of automaton "monitor11c".
+             *
+             * Location:
+             *
+             * Perform assignments of the 9th edge of automaton "monitor11c".
+             ***********)
+            (* Perform update of discrete variable "monitor11c.count". *)
+            "DB".monitor11c_count := current_monitor11c_count_3 + 500;
+        END_IF;
+        (* Perform assignments of automaton "monitor11d". *)
+        IF current_monitor11d_count_2 < 1000 THEN
+            (***********
+             * Location:
+             *
+             * Perform assignments of the 9th edge of automaton "monitor11d".
+             ***********)
+            (* Perform update of discrete variable "monitor11d.count". *)
+            "DB".monitor11d_count := current_monitor11d_count_2 + 100;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11j".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11j".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 10th edge in the location
+     ***********)
+    IF "DB".sync11_count10 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11j" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11c_count_4 := "DB".monitor11c_count;
+        current_monitor11d_count_3 := "DB".monitor11d_count;
+        current_sync11_count10 := "DB".sync11_count10;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 10th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count10". *)
+            "DB".sync11_count10 := current_sync11_count10 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        IF TRUE THEN
+            (***********
+             * Perform assignments of automaton "monitor11c".
+             *
+             * Location:
+             *
+             * Perform assignments of the 10th edge of automaton "monitor11c".
+             ***********)
+            (* Perform update of discrete variable "monitor11c.count". *)
+            "DB".monitor11c_count := current_monitor11c_count_4 + 1000;
+        END_IF;
+        (* Perform assignments of automaton "monitor11d". *)
+        IF current_monitor11d_count_3 < 1000 THEN
+            (***********
+             * Location:
+             *
+             * Perform assignments of the 10th edge of automaton "monitor11d".
+             ***********)
+            (* Perform update of discrete variable "monitor11d.count". *)
+            "DB".monitor11d_count := current_monitor11d_count_3 + 500;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+    END_IF;
+
+    (*************************************************************
+     * Try to perform controllable event "c_sync11k".
+     *
+     * - Automaton "sync11" must always synchronize.
+     *
+     * - Automaton "monitor11a" may synchronize.
+     * - Automaton "monitor11b" may synchronize.
+     * - Automaton "monitor11c" may synchronize.
+     * - Automaton "monitor11d" may synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync11" to synchronize for event "c_sync11k".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 11th edge in the location
+     ***********)
+    IF "DB".sync11_count11 < 3 THEN
+        edge_sync11 := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync11k" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_monitor11c_count_5 := "DB".monitor11c_count;
+        current_monitor11d_count_4 := "DB".monitor11d_count;
+        current_sync11_count11 := "DB".sync11_count11;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync11". *)
+        IF edge_sync11 = 0 THEN
+            (* Perform assignments of the 11th edge of automaton "sync11". *)
+            (* Perform update of discrete variable "sync11.count11". *)
+            "DB".sync11_count11 := current_sync11_count11 + 1;
+        END_IF;
+        (*******************************
+         * Perform the assignments of each optionally synchronizing automaton.
+         *******************************)
+        IF TRUE THEN
+            (***********
+             * Perform assignments of automaton "monitor11c".
+             *
+             * Location:
+             *
+             * Perform assignments of the 11th edge of automaton "monitor11c".
+             ***********)
+            (* Perform update of discrete variable "monitor11c.count". *)
+            "DB".monitor11c_count := current_monitor11c_count_5 + 5000;
+        END_IF;
+        (* Perform assignments of automaton "monitor11d". *)
+        IF current_monitor11d_count_4 < 2000 THEN
+            (***********
+             * Location:
+             *
+             * Perform assignments of the 11th edge of automaton "monitor11d".
+             ***********)
+            (* Perform update of discrete variable "monitor11d.count". *)
+            "DB".monitor11d_count := current_monitor11d_count_4 + 1000;
+        END_IF;
+        (* Automaton "monitor11a" has no assignments to perform. *)
+        (* Automaton "monitor11b" has no assignments to perform. *)
+    END_IF;
+
+    (* Return event execution progress. *)
+    tryCon_specification := funcIsProgress;
+    RETURN;
+END_FUNCTION

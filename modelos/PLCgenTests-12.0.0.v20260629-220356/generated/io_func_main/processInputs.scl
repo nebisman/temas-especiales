@@ -1,0 +1,15 @@
+FUNCTION processInputs: BOOL
+{ S7_Optimized_Access := 'true' }
+    VAR_INPUT
+        dummyParam: BOOL;
+    END_VAR
+
+BEGIN
+    (* Read PLC input and write it to input variable "in_bool". *)
+    "DB".in_bool := in_in_bool;
+    (* Read PLC input and write it to input variable "in_int". *)
+    "DB".in_int := in_in_int;
+
+    processInputs := dummyParam;
+    RETURN;
+END_FUNCTION

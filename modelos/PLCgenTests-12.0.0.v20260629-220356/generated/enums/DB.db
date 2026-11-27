@@ -1,0 +1,46 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        aut_init01: BYTE;
+        aut_init02: BYTE;
+        aut_init03: BOOL;
+        aut_init04: BOOL;
+        aut_init05: BYTE;
+        aut_init06: BYTE;
+        aut_init07: BYTE;
+        aut_init08: BYTE;
+        aut_init09: BOOL;
+        aut_init10: BOOL;
+        aut_init11: BYTE;
+        aut_init12: BYTE;
+        aut_asgn01: BYTE;
+        aut_asgn02: BYTE;
+        aut_asgn05: BYTE;
+        aut_asgn06: BYTE;
+        aut_asgn03: BOOL;
+        aut_asgn04: BOOL;
+        aut_asgn07: BYTE;
+        aut_asgn08: BYTE;
+        aut_asgn11: BYTE;
+        aut_asgn12: BYTE;
+        aut_asgn09: BOOL;
+        aut_asgn10: BOOL;
+        aut_type_compat1: BYTE;
+        aut_type_compat2: BYTE;
+        aut_type_compat3: BYTE;
+        aut_type_compat4: BYTE;
+        aut_eq1: BOOL;
+        aut_eq2: BOOL;
+        aut_eq3: BOOL;
+        aut_eq4: BOOL;
+        aut_ne1: BOOL;
+        aut_ne2: BOOL;
+        aut_ne3: BOOL;
+        aut_ne4: BOOL;
+        aut_repeated_update: BYTE;
+        aut: BOOL;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

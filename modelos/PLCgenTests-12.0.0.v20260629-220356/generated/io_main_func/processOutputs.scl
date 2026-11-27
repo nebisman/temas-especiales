@@ -1,0 +1,17 @@
+FUNCTION processOutputs: BOOL
+{ S7_Optimized_Access := 'true' }
+    VAR_INPUT
+        dummyParam: BOOL;
+    END_VAR
+
+BEGIN
+    (* Write discrete variable "a.out_bool" to PLC output. *)
+    out_a_out_bool := "DB".a_out_bool;
+    (* Write algebraic variable "a.out_alg_bool" to PLC output. *)
+    out_a_out_alg_bool := (NOT "DB".a_out_bool);
+    (* Write discrete variable "a.out_int" to PLC output. *)
+    out_a_out_int := "DB".a_out_int;
+
+    processOutputs := dummyParam;
+    RETURN;
+END_FUNCTION

@@ -1,0 +1,150 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2020, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+import "ui.cif";
+svgfile "ui.svg";
+
+// Emergency stop.
+svgout id "EmergencyStop" attr "visibility" value if EmergencyStop.Active: "visible" else "hidden" end;
+
+// Vessel traffic lights.
+group def V_VTLButton(alg string n; uncontrollable u_r, u_g; alg bool redRed, red, redGreen, green, fault):
+  svgfile "ui.svg";
+
+  svgin id "VTL" + n + "_R" event if redRed: u_r2Off else u_r end;
+  svgin id "VTL" + n + "_G" event u_g;
+  svgin id "VTL" + n + "_S" event u_r2;
+
+  svgout id "VTL" + n + "_R" attr "fill" value if redRed or red or redGreen: "#ff0000" else "#999999" end;
+  svgout id "VTL" + n + "_G" attr "fill" value if redGreen or green:         "#009900" else "#999999" end;
+  svgout id "VTL" + n + "_S" attr "fill" value if redRed:                    "#ff0000" else "#999999" end;
+  svgout id "VTL" + n        attr "fill" value if fault:                     "#ff0000" else "black"   end;
+end
+
+V_ButtonVTL12: V_VTLButton("12", CommandVTL12.u_red, CommandVTL12.u_green, sup.CommandVTL12.RedRed, sup.CommandVTL12.Red, sup.CommandVTL12.RedGreen, sup.CommandVTL12.Green, VTL1.fault and VTL2.fault);
+V_ButtonVTL34: V_VTLButton("34", CommandVTL34.u_red, CommandVTL34.u_green, sup.CommandVTL34.RedRed, sup.CommandVTL34.Red, sup.CommandVTL34.RedGreen, sup.CommandVTL34.Green, VTL3.fault and VTL4.fault);
+V_ButtonVTL56: V_VTLButton("56", CommandVTL56.u_red, CommandVTL56.u_green, sup.CommandVTL56.RedRed, sup.CommandVTL56.Red, sup.CommandVTL56.RedGreen, sup.CommandVTL56.Green, VTL5.fault and VTL6.fault);
+V_ButtonVTL78: V_VTLButton("78", CommandVTL78.u_red, CommandVTL78.u_green, sup.CommandVTL78.RedRed, sup.CommandVTL78.Red, sup.CommandVTL78.RedGreen, sup.CommandVTL78.Green, VTL7.fault and VTL8.fault);
+
+// Stop signs.
+group V_StopSigns:
+  svgfile "ui.svg";
+
+  svgout id "SS1"   attr "fill" value if sup.StopSigns.Actuator.On: "#ff0000" else "#999999" end;
+  svgout id "SS4"   attr "fill" value if sup.StopSigns.Actuator.On: "#ff0000" else "#999999" end;
+  svgout id "SS123" attr "fill" value if StopSigns.fault123:        "#ff0000" else "black"   end;
+  svgout id "SS45"  attr "fill" value if StopSigns.fault45:         "#ff0000" else "black"   end;
+end
+
+// Boom barriers.
+group V_BB1:
+  svgfile "ui.svg";
+
+  svgout id "BB1"   attr "fill" value if BB1.fault: "#ff0000" elif not sup.BB1.Actuator.Idle: "#ffff00"                                       else "#ffffff" end;
+  svgout id "BB1in" attr "fill" value if BB1.fault: "#ff0000" elif not sup.BB1.Actuator.Idle: "#ffff00" elif sup.BB1.NotClosed.Off: "#ffffff" else "#999999" end;
+end
+
+group V_BB2:
+  svgfile "ui.svg";
+
+  svgout id "BB2"   attr "fill" value if BB2.fault: "#ff0000" elif not sup.BB2.Actuator.Idle: "#ffff00"                                       else "#ffffff" end;
+  svgout id "BB2in" attr "fill" value if BB2.fault: "#ff0000" elif not sup.BB2.Actuator.Idle: "#ffff00" elif sup.BB2.NotClosed.Off: "#ffffff" else "#999999" end;
+end
+
+// Bridge.
+group V_Bridge:
+  svgfile "ui.svg";
+
+  svgout id "bridge" attr "fill"      value if BD.fault: "#ff0000" elif sup.BridgeCommands.OpenB_act or sup.BridgeCommands.CloseB_act: "#ffff00" else "#ffffff" end;
+  svgout id "bridge" attr "transform" value fmt("rotate(%s,-280,565)", if sup.BD.Closed.On: 0 elif sup.BD.Open.On: 90 else 45 end);
+end
+
+// SCADA.
+group V_SCADA:
+  svgfile "ui.svg";
+
+  // Buttons.
+  svgin id "CloseLT" event BridgeCommands.u_closeLT;
+  svgin id "CloseBB" event BridgeCommands.u_closeBB;
+  svgin id "OpenLT1" event BridgeCommands.u_openLT;
+  svgin id "OpenLT2" event BridgeCommands.u_openLT;
+  svgin id "OpenB"   event BridgeCommands.u_openB;
+  svgin id "CloseB"  event BridgeCommands.u_closeB;
+  svgin id "BStop1"  event BridgeCommands.u_stop;
+  svgin id "BStop2"  event BridgeCommands.u_stop;
+  svgin id "ButtonEmergencyStop" event if EmergencyStop.Inactive: EmergencyStop.u_emerg_on else EmergencyStop.u_emerg_off end;
+
+  // Active/non-active buttons.
+  svgout id "ButtonEmergencyStop" attr "fill" value if EmergencyStop.Inactive: "green" else "red" end;
+
+  svgout id "CloseLTB" attr "fill" value if   sup.BridgeCommands.CloseLT_act: "yellow"
+                                         else                                 "#e6e6e6"
+                                         end;
+  svgout id "CloseBBB" attr "fill" value if   sup.BridgeCommands.CloseBB_act: "yellow"
+                                         else                                 "#e6e6e6"
+                                         end;
+  svgout id "OpenLT1B" attr "fill" value if   sup.BridgeCommands.OpenLT_act:  "yellow"
+                                         else                                 "#e6e6e6"
+                                         end;
+  svgout id "OpenLT2B" attr "fill" value if   sup.BridgeCommands.OpenLT_act:  "yellow"
+                                         else                                 "#e6e6e6"
+                                         end;
+  svgout id "OpenB-B"  attr "fill" value if   sup.BridgeCommands.OpenB_act:   "yellow"
+                                         else                                 "#e6e6e6"
+                                         end;
+  svgout id "CloseB-B" attr "fill" value if   sup.BridgeCommands.CloseB_act:  "yellow"
+                                         else                                 "#e6e6e6"
+                                         end;
+  svgout id "Stop1B"   attr "fill" value if   sup.BridgeCommands.Stop_act:    "red"
+                                         elif sup.BridgeCommands.Stop_obl:    "pink"
+                                         else                                 "#e6e6e6"
+                                         end;
+  svgout id "Stop2B"   attr "fill" value if   sup.BridgeCommands.Stop_act:    "red"
+                                         elif sup.BridgeCommands.Stop_obl:    "pink"
+                                         else                                 "#e6e6e6"
+                                         end;
+
+  // Operable/inoperable buttons.
+  svgout id "CloseLT" attr "opacity" value if sup.BridgeCommands.CloseLT_obl: "1.0" else "0.2" end;
+  svgout id "CloseBB" attr "opacity" value if sup.BridgeCommands.CloseBB_obl: "1.0" else "0.2" end;
+  svgout id "OpenLT1" attr "opacity" value if sup.BridgeCommands.OpenLT_obl:  "1.0" else "0.2" end;
+  svgout id "OpenLT2" attr "opacity" value if sup.BridgeCommands.OpenLT_obl:  "1.0" else "0.2" end;
+  svgout id "OpenB"   attr "opacity" value if sup.BridgeCommands.OpenB_obl:   "1.0" else "0.2" end;
+  svgout id "CloseB"  attr "opacity" value if sup.BridgeCommands.CloseB_obl:  "1.0" else "0.2" end;
+  svgout id "BStop1"  attr "opacity" value if sup.BridgeCommands.Stop_obl:    "1.0" else "0.2" end;
+  svgout id "BStop2"  attr "opacity" value if sup.BridgeCommands.Stop_obl:    "1.0" else "0.2" end;
+end
+
+// Windows.
+automaton Windows:
+  event showW1, showW2, hideW1, hideW2;
+  monitor showW1, showW2;
+  disc bool W1 = false, W2 = false;
+
+  location: initial;
+    edge showW1 when sup.BridgeCommands.Window1Visible do W1 := true;
+    edge showW2 when sup.BridgeCommands.Window2Visible do W2 := true;
+    edge hideW1                                        do W1 := false;
+    edge hideW2                                        do W2 := false;
+
+  svgfile "ui.svg";
+
+  svgout id "W1close" attr "visibility" value if sup.BridgeCommands.Window1Closeable and W1: "visible" else "hidden" end;
+  svgout id "W2close" attr "visibility" value if sup.BridgeCommands.Window2Closeable and W2: "visible" else "hidden" end;
+  svgout id "Window1" attr "visibility" value if                                         W1: "visible" else "hidden" end;
+  svgout id "Window2" attr "visibility" value if                                         W2: "visible" else "hidden" end;
+
+  svgin  id "bridge"  event if sup.BridgeCommands.Window1Visible: showW1 else showW2 end;
+  svgin  id "W1close" event hideW1;
+  svgin  id "W2close" event hideW2;
+end

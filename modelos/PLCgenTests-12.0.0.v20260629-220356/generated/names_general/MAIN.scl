@@ -1,0 +1,952 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_1: BOOL;
+        current_abs: BOOL;
+        current_any: BOOL;
+        current_automaton_with_a_much_longer_name: BOOL;
+        current_automaton_with_a_much_longer_name_variable_with_a_much_longer_name: BOOL;
+        current_bool: BOOL;
+        current_current: BOOL;
+        current_current_p: BOOL;
+        current_eventEnabled: BOOL;
+        current_ifResult: BOOL;
+        current_int_to_real: BOOL;
+        current_isProgress: BOOL;
+        current_p_1: BOOL;
+        current_p_a: BOOL;
+        current_p_bool: BOOL;
+        current_p_const: BOOL;
+        current_p_disc: BOOL;
+        current_p_event: BOOL;
+        current_p_x1: BOOL;
+        current_type: BOOL;
+        current_x: BOOL;
+        edge_abs: BOOL;
+        edge_any: BOOL;
+        edge_automaton_with_a_much_longer_name: BOOL;
+        edge_bool: BOOL;
+        edge_current: BOOL;
+        edge_current_p: BOOL;
+        edge_eventEnabled: BOOL;
+        edge_ifResult: BOOL;
+        edge_int_to_real: BOOL;
+        edge_isProgress: BOOL;
+        edge_p: BOOL;
+        edge_type: BOOL;
+        edge_x: BOOL;
+        edge_x_1: BOOL;
+        eventEnabled_1: BOOL;
+        ifResult_1: BOOL;
+        isProgress_1: BOOL;
+        dummyVar1: DINT;
+        dummyVar2: DINT;
+        dummyVar3: DINT;
+        dummyVar4: DINT;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "g.a_x". *)
+        "DB".g_a_x := a + 1.0;
+        (* Initialize discrete variable "g.z_". *)
+        "DB".g_z := a + 2.0;
+        (* Initialize discrete variable "g.z". *)
+        "DB".g_z_1 := a + 3.0;
+        (* Initialize discrete variable "g.w__w". *)
+        "DB".g_w_w := a + 4.0;
+        (* Initialize discrete variable "g.w_W". *)
+        "DB".g_w_W_1 := a + 5.0;
+        (* Initialize discrete variable "g_a.X". *)
+        "DB".g_a_X_1 := a + 6.0;
+        (* Initialize current-location variable for automaton "x". *)
+        "DB".x := x_loc1;
+        (* Initialize current-location variable for automaton "_". *)
+        "DB".x_1 := loc1;
+        (* Initialize discrete variable "p.bool". *)
+        "DB".p_bool := FALSE;
+        (* Initialize discrete variable "p.const". *)
+        "DB".p_const := FALSE;
+        (* Initialize discrete variable "p.disc". *)
+        "DB".p_disc := FALSE;
+        (* Initialize discrete variable "p.event". *)
+        "DB".p_event := FALSE;
+        (* Initialize discrete variable "p.___a". *)
+        "DB".p_a := FALSE;
+        (* Initialize discrete variable "p._1". *)
+        "DB".p_x1 := FALSE;
+        (* Initialize current-location variable for automaton "p". *)
+        "DB".p := p_loc1;
+        (* Initialize current-location variable for automaton "isProgress". *)
+        "DB".isProgress := isProgress_loc1;
+        (* Initialize current-location variable for automaton "ifResult". *)
+        "DB".ifResult := ifResult_loc1;
+        (* Initialize current-location variable for automaton "eventEnabled". *)
+        "DB".eventEnabled := eventEnabled_loc1;
+        (* Initialize current-location variable for automaton "current". *)
+        "DB".current := current_loc1;
+        (* Initialize current-location variable for automaton "current_p". *)
+        "DB".current_p := current_p_loc1;
+        (* Initialize current-location variable for automaton "type". *)
+        "DB".type_1 := type_loc1;
+        (* Initialize current-location variable for automaton "abs". *)
+        "DB".abs_1 := abs_loc1;
+        (* Initialize current-location variable for automaton "bool". *)
+        "DB".bool_1 := bool_loc1;
+        (* Initialize current-location variable for automaton "any". *)
+        "DB".any_1 := any_loc1;
+        (* Initialize current-location variable for automaton "int_to_real". *)
+        "DB".int_to_real_1 := int_to_real_loc1;
+        (* Initialize discrete variable "automaton_with_a_much_longer_name.variable_with_a_much_longer_name". *)
+        "DB".automaton_with_a_much_longer_name_variable_with_a_much_longer_name := FALSE;
+        (* Initialize current-location variable for automaton "automaton_with_a_much_longer_name". *)
+        "DB".automaton_with_a_much_longer_name := automaton_with_a_much_longer_name_location_with_a_much_longer_name;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress_1 := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress_1 DO
+        isProgress_1 := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "_.e".
+         *
+         * - Automaton "_" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "_" to synchronize for event "_.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".x_1 = loc1 THEN
+            edge_x := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "_.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_1 := "DB".x_1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "_". *)
+            IF edge_x = 0 THEN
+                (* Perform assignments of the 1st edge in location "_.loc1". *)
+                (* Perform update of current-location variable for automaton "_". *)
+                "DB".x_1 := loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "abs.e".
+         *
+         * - Automaton "abs" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "abs" to synchronize for event "abs.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".abs_1 = abs_loc1 THEN
+            edge_abs := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "abs.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_abs := "DB".abs_1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "abs". *)
+            IF edge_abs = 0 THEN
+                (* Perform assignments of the 1st edge in location "abs.loc1". *)
+                (* Perform update of current-location variable for automaton "abs". *)
+                "DB".abs_1 := abs_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "any.e".
+         *
+         * - Automaton "any" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "any" to synchronize for event "any.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".any_1 = any_loc1 THEN
+            edge_any := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "any.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_any := "DB".any_1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "any". *)
+            IF edge_any = 0 THEN
+                (* Perform assignments of the 1st edge in location "any.loc1". *)
+                (* Perform update of current-location variable for automaton "any". *)
+                "DB".any_1 := any_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "automaton_with_a_much_longer_name.event_with_a_much_longer_name".
+         *
+         * - Automaton "automaton_with_a_much_longer_name" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "automaton_with_a_much_longer_name" to synchronize for event "automaton_with_a_much_longer_name.event_with_a_much_longer_name".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "location_with_a_much_longer_name":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".automaton_with_a_much_longer_name = automaton_with_a_much_longer_name_location_with_a_much_longer_name AND "DB".automaton_with_a_much_longer_name_variable_with_a_much_longer_name = FALSE THEN
+            edge_automaton_with_a_much_longer_name := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "automaton_with_a_much_longer_name.event_with_a_much_longer_name" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_automaton_with_a_much_longer_name := "DB".automaton_with_a_much_longer_name;
+            current_automaton_with_a_much_longer_name_variable_with_a_much_longer_name := "DB".automaton_with_a_much_longer_name_variable_with_a_much_longer_name;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "automaton_with_a_much_longer_name". *)
+            IF edge_automaton_with_a_much_longer_name = 0 THEN
+                (* Perform assignments of the 1st edge in location "automaton_with_a_much_longer_name.location_with_a_much_longer_name". *)
+                (* Perform update of discrete variable "automaton_with_a_much_longer_name.variable_with_a_much_longer_name". *)
+                "DB".automaton_with_a_much_longer_name_variable_with_a_much_longer_name := TRUE;
+                (* Perform update of current-location variable for automaton "automaton_with_a_much_longer_name". *)
+                "DB".automaton_with_a_much_longer_name := automaton_with_a_much_longer_name_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "bool.e".
+         *
+         * - Automaton "bool" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "bool" to synchronize for event "bool.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".bool_1 = bool_loc1 THEN
+            edge_bool := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "bool.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_bool := "DB".bool_1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "bool". *)
+            IF edge_bool = 0 THEN
+                (* Perform assignments of the 1st edge in location "bool.loc1". *)
+                (* Perform update of current-location variable for automaton "bool". *)
+                "DB".bool_1 := bool_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "current.e".
+         *
+         * - Automaton "current" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "current" to synchronize for event "current.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".current = current_loc1 THEN
+            edge_current := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "current.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_current := "DB".current;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "current". *)
+            IF edge_current = 0 THEN
+                (* Perform assignments of the 1st edge in location "current.loc1". *)
+                (* Perform update of current-location variable for automaton "current". *)
+                "DB".current := current_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "current_p.e".
+         *
+         * - Automaton "current_p" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "current_p" to synchronize for event "current_p.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".current_p = current_p_loc1 THEN
+            edge_current_p := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "current_p.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_current_p := "DB".current_p;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "current_p". *)
+            IF edge_current_p = 0 THEN
+                (* Perform assignments of the 1st edge in location "current_p.loc1". *)
+                (* Perform update of current-location variable for automaton "current_p". *)
+                "DB".current_p := current_p_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "eventEnabled.e".
+         *
+         * - Automaton "eventEnabled" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "eventEnabled" to synchronize for event "eventEnabled.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".eventEnabled = eventEnabled_loc1 THEN
+            edge_eventEnabled := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "eventEnabled.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_eventEnabled := "DB".eventEnabled;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "eventEnabled". *)
+            IF edge_eventEnabled = 0 THEN
+                (* Perform assignments of the 1st edge in location "eventEnabled.loc1". *)
+                (* Perform update of current-location variable for automaton "eventEnabled". *)
+                "DB".eventEnabled := eventEnabled_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ifResult.e".
+         *
+         * - Automaton "ifResult" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ifResult" to synchronize for event "ifResult.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".ifResult = ifResult_loc1 THEN
+            edge_ifResult := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "ifResult.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ifResult := "DB".ifResult;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ifResult". *)
+            IF edge_ifResult = 0 THEN
+                (* Perform assignments of the 1st edge in location "ifResult.loc1". *)
+                (* Perform update of current-location variable for automaton "ifResult". *)
+                "DB".ifResult := ifResult_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "int_to_real.e".
+         *
+         * - Automaton "int_to_real" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "int_to_real" to synchronize for event "int_to_real.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".int_to_real_1 = int_to_real_loc1 THEN
+            edge_int_to_real := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "int_to_real.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_int_to_real := "DB".int_to_real_1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "int_to_real". *)
+            IF edge_int_to_real = 0 THEN
+                (* Perform assignments of the 1st edge in location "int_to_real.loc1". *)
+                (* Perform update of current-location variable for automaton "int_to_real". *)
+                "DB".int_to_real_1 := int_to_real_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "isProgress.e".
+         *
+         * - Automaton "isProgress" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "isProgress" to synchronize for event "isProgress.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".isProgress = isProgress_loc1 THEN
+            edge_isProgress := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "isProgress.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_isProgress := "DB".isProgress;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "isProgress". *)
+            IF edge_isProgress = 0 THEN
+                (* Perform assignments of the 1st edge in location "isProgress.loc1". *)
+                (* Perform update of current-location variable for automaton "isProgress". *)
+                "DB".isProgress := isProgress_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "p.tau".
+         *
+         * - Automaton "p" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "p" to synchronize for event "p.tau".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".p = p_loc1 THEN
+            edge_p := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "p.tau" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_p_1 := "DB".p;
+            current_p_x1 := "DB".p_x1;
+            current_p_a := "DB".p_a;
+            current_p_bool := "DB".p_bool;
+            current_p_const := "DB".p_const;
+            current_p_disc := "DB".p_disc;
+            current_p_event := "DB".p_event;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "p". *)
+            IF edge_p = 0 THEN
+                (* Perform assignments of the 1st edge in location "p.loc1". *)
+                (* Perform update of discrete variable "p.bool". *)
+                IF "DB".x_1 = loc1 THEN
+                    ifResult_1 := TRUE;
+                ELSE
+                    ifResult_1 := FALSE;
+                END_IF;
+                "DB".p_bool := ifResult_1;
+                (* Perform update of discrete variable "p.const". *)
+                "DB".p_const := "DB".g_a_x + "DB".g_a_X_1 = 0.0;
+                (* Perform update of discrete variable "p.disc". *)
+                "DB".p_disc := "DB".g_z + "DB".g_z_1 = 0.0;
+                (* Perform update of discrete variable "p.event". *)
+                "DB".p_event := "DB".g_w_w + "DB".g_w_W_1 = 0.0;
+                (* Perform update of discrete variable "p.___a". *)
+                "DB".p_a := TRUE;
+                (* Perform update of discrete variable "p._1". *)
+                "DB".p_x1 := TRUE;
+                (* Perform update of current-location variable for automaton "p". *)
+                "DB".p := p_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "type.e".
+         *
+         * - Automaton "type" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "type" to synchronize for event "type.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".type_1 = type_loc1 THEN
+            edge_type := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "type.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_type := "DB".type_1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "type". *)
+            IF edge_type = 0 THEN
+                (* Perform assignments of the 1st edge in location "type.loc1". *)
+                (* Perform update of current-location variable for automaton "type". *)
+                "DB".type_1 := type_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "x.e".
+         *
+         * - Automaton "x" must always synchronize.
+         *************************************************************)
+        eventEnabled_1 := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "x" to synchronize for event "x.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".x = x_loc1 THEN
+            edge_x_1 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled_1 := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled_1" still holds, event "x.e" can occur. *)
+        IF eventEnabled_1 THEN
+            isProgress_1 := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_x := "DB".x;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "x". *)
+            IF edge_x_1 = 0 THEN
+                (* Perform assignments of the 1st edge in location "x.loc1". *)
+                (* Perform update of current-location variable for automaton "x". *)
+                "DB".x := x_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "_":
+     *
+     * - PLC current-location variable for automaton "_".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_x".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "_.e".
+     *
+     * ----
+     * Automaton "abs":
+     *
+     * - PLC current-location variable for automaton "abs".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_abs".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "abs.e".
+     *
+     * ----
+     * Automaton "any":
+     *
+     * - PLC current-location variable for automaton "any".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_any".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "any.e".
+     *
+     * ----
+     * Automaton "automaton_with_a_much_longer_name":
+     *
+     * - Discrete variable "automaton_with_a_much_longer_name.variable_with_a_much_longer_name".
+     *
+     * - PLC current-location variable for automaton "automaton_with_a_much_longer_name".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_automaton_with_a_much_longer_name".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "automaton_with_a_much_longer_name.event_with_a_much_longer_name".
+     *
+     * ----
+     * Automaton "bool":
+     *
+     * - PLC current-location variable for automaton "bool".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_bool".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "bool.e".
+     *
+     * ----
+     * Automaton "current":
+     *
+     * - PLC current-location variable for automaton "current".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_current".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "current.e".
+     *
+     * ----
+     * Automaton "current_p":
+     *
+     * - PLC current-location variable for automaton "current_p".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_current_p".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "current_p.e".
+     *
+     * ----
+     * Automaton "eventEnabled":
+     *
+     * - PLC current-location variable for automaton "eventEnabled".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_eventEnabled".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "eventEnabled.e".
+     *
+     * ----
+     * Automaton "g":
+     *
+     * - Discrete variable "g.a_x".
+     * - Discrete variable "g.w_W".
+     * - Discrete variable "g.w__w".
+     * - Discrete variable "g.z".
+     * - Discrete variable "g.z_".
+     *
+     * - No use of uncontrollable events.
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "g_a":
+     *
+     * - Discrete variable "g_a.X".
+     *
+     * - No use of uncontrollable events.
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "ifResult":
+     *
+     * - PLC current-location variable for automaton "ifResult".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_ifResult".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "ifResult.e".
+     *
+     * ----
+     * Automaton "int_to_real":
+     *
+     * - PLC current-location variable for automaton "int_to_real".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_int_to_real".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "int_to_real.e".
+     *
+     * ----
+     * Automaton "isProgress":
+     *
+     * - PLC current-location variable for automaton "isProgress".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_isProgress".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "isProgress.e".
+     *
+     * ----
+     * Automaton "p":
+     *
+     * - Discrete variable "p._1".
+     * - Discrete variable "p.___a".
+     * - Discrete variable "p.bool".
+     * - Discrete variable "p.const".
+     * - Discrete variable "p.disc".
+     * - Discrete variable "p.event".
+     *
+     * - PLC current-location variable for automaton "p".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_p".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "p.tau".
+     *
+     * ----
+     * Automaton "type":
+     *
+     * - PLC current-location variable for automaton "type".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_type".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "type.e".
+     *
+     * ----
+     * Automaton "x":
+     *
+     * - PLC current-location variable for automaton "x".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_x_1".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "x.e".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

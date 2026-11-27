@@ -1,0 +1,6 @@
+TYPE TupleStruct2_4:
+    STRUCT
+        field1: LREAL;
+        field2: TupleStruct2_1;
+    END_STRUCT;
+END_TYPE

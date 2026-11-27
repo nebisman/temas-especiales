@@ -1,0 +1,3 @@
+TYPE Caja_location:
+    (Caja_C0, Caja_C1, Caja_C2, Caja_C3);
+END_TYPE

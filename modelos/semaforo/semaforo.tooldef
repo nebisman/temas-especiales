@@ -19,5 +19,9 @@ cifsim(
     "-a first",
     "--frame-rate=20",
     "--speed=1",
-    "--option-dialog=yes"
+    "--option-dialog=yes",
+    "--trajdata=on",
+    "--plotviz=1",
+    "--stateviz=1",
+
 );

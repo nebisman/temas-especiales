@@ -1,0 +1,442 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+automaton a:
+  controllable evt;
+
+  enum E = L1, L2;
+
+  // Values that are not statically evaluable.
+  disc bool vtrue = true;
+  disc bool vfalse = false;
+
+  disc int vneg7 = -7;
+  disc int vneg4 = -4;
+  disc int vneg3 = -3;
+  disc int vzero = 0;
+  disc int vpos3 = 3;
+  disc int vpos4 = 4;
+  disc int vpos7 = 7;
+  disc int vpos21 = 21;
+
+  disc real vrneg3 = -3.0;
+  disc real vrpos3 = 3.0;
+
+  disc E ve1 = L1;
+  disc E ve2 = L2;
+
+  // Variables.
+  disc bool implies1, implies2, implies3, implies4, implies5;
+  disc bool bicond1, bicond2, bicond3, bicond4, bicond5;
+  disc bool and1, and2, and3, and4, and5, and6;
+  disc bool or1, or2, or3, or4, or5, or6;
+  disc int addition1, addition5;
+  disc real addition2, addition3, addition4, addition6, addition7;
+  disc int subtract1, subtract5;
+  disc real subtract2, subtract3, subtract4, subtract6, subtract7;
+  disc int multiply1, multiply5;
+  disc real multiply2, multiply3, multiply4, multiply6, multiply7;
+  disc real divide1, divide2, divide3, divide4, divide5, divide6, divide7;
+  disc int div1, div2, div3, div4, div5;
+  disc int mod1, mod2, mod3, mod4, mod5;
+  disc bool lt01, lt02, lt03, lt04, lt05, lt06, lt07, lt08, lt09, lt10, lt11, lt12, lt13, lt14, lt15, lt16;
+  disc bool le01, le02, le03, le04, le05, le06, le07, le08, le09, le10, le11, le12, le13, le14, le15, le16;
+  disc bool gt01, gt02, gt03, gt04, gt05, gt06, gt07, gt08, gt09, gt10, gt11, gt12, gt13, gt14, gt15, gt16;
+  disc bool ge01, ge02, ge03, ge04, ge05, ge06, ge07, ge08, ge09, ge10, ge11, ge12, ge13, ge14, ge15, ge16;
+  disc bool eq01, eq02, eq03, eq04, eq05, eq06, eq07, eq08, eq09, eq10, eq11, eq12;
+  disc bool ne01, ne02, ne03, ne04, ne05, ne06, ne07, ne08, ne09, ne10, ne11, ne12;
+
+  location loc1:
+    initial;
+    edge evt do
+          // =>
+          implies1 := vfalse => vfalse,
+          implies2 := vfalse => vtrue,
+          implies3 := vtrue => vfalse,
+          implies4 := vtrue => vtrue,
+          implies5 := (vtrue => vtrue) => (vfalse => vfalse),
+
+          // <=>
+          bicond1 := vfalse <=> vfalse,
+          bicond2 := vfalse <=> vtrue,
+          bicond3 := vtrue <=> vfalse,
+          bicond4 := vtrue <=> vtrue,
+          bicond5 := (vtrue <=> vtrue) <=> (vfalse <=> vfalse),
+
+          // and
+          and1 := vfalse and vfalse,
+          and2 := vfalse and vtrue,
+          and3 := vtrue and vfalse,
+          and4 := vtrue and vtrue,
+          and5 := (vtrue and vtrue) and (vfalse and vfalse),
+          and6 := vfalse and ((vpos3 / vzero) = 0), // Short circuit.
+
+          // or
+          or1 := vfalse or vfalse,
+          or2 := vfalse or vtrue,
+          or3 := vtrue or vfalse,
+          or4 := vtrue or vtrue,
+          or5 := (vtrue or vtrue) or (vfalse or vfalse),
+          or6 := vtrue or ((vpos3 / vzero) = 0), // Short circuit.
+
+          // +
+          addition1 := vpos3 + vneg3, // int, int
+          addition2 := vpos3 + vrneg3, // int, real
+          addition3 := vrpos3 + vneg3, // real, int
+          addition4 := vrpos3 + vrneg3, // real, real
+          addition5 := vpos3 + vpos3 + vpos3, // ints
+          addition6 := vrpos3 + vrpos3 + vrpos3, // reals
+          addition7 := vpos3 + vrpos3 + vpos3, // ints and reals
+
+          // -
+          subtract1 := vpos3 - vneg3, // int, int
+          subtract2 := vpos3 - vrneg3, // int, real
+          subtract3 := vrpos3 - vneg3, // real, int
+          subtract4 := vrpos3 - vrneg3, // real, real
+          subtract5 := vpos3 - vpos3 - vpos3, // ints
+          subtract6 := vrpos3 - vrpos3 - vrpos3, // reals
+          subtract7 := vpos3 - vrpos3 - vpos3, // ints and reals
+
+          // *
+          multiply1 := vpos3 * vneg3, // int, int
+          multiply2 := vpos3 * vrneg3, // int, real
+          multiply3 := vrpos3 * vneg3, // real, int
+          multiply4 := vrpos3 * vrneg3, // real, real
+          multiply5 := vpos3 * vpos3 * vpos3, // ints
+          multiply6 := vrpos3 * vrpos3 * vrpos3, // reals
+          multiply7 := vpos3 * vrpos3 * vpos3, // ints and reals
+
+          // /
+          divide1 := vpos3 / vneg3, // int, int
+          divide2 := vpos3 / vrneg3, // int, real
+          divide3 := vrpos3 / vneg3, // real, int
+          divide4 := vrpos3 / vrneg3, // real, real
+          divide5 := vpos3 / vpos3 / vpos3, // ints
+          divide6 := vrpos3 / vrpos3 / vrpos3, // reals
+          divide7 := vpos3 / vrpos3 / vpos3, // ints and reals
+
+          // div
+          div1 := vpos7 div vpos4,
+          div2 := vpos7 div vneg4,
+          div3 := vneg7 div vpos4,
+          div4 := vneg7 div vneg4,
+          div5 := vpos21 div vpos4 div vpos4,
+
+          // mod
+          mod1 := vpos7 mod vpos4,
+          mod2 := vpos7 mod vneg4,
+          mod3 := vneg7 mod vpos4,
+          mod4 := vneg7 mod vneg4,
+          mod5 := vpos21 mod vpos4 mod vpos4,
+
+          // <
+          lt01 := vpos3 < vpos3, // int, int
+          lt02 := vpos3 < vneg3, // int, int
+          lt03 := vneg3 < vpos3, // int, int
+          lt04 := vneg3 < vneg3, // int, int
+          lt05 := vpos3 < vrpos3, // int, real
+          lt06 := vpos3 < vrneg3, // int, real
+          lt07 := vneg3 < vrpos3, // int, real
+          lt08 := vneg3 < vrneg3, // int, real
+          lt09 := vrpos3 < vpos3, // real, int
+          lt10 := vrpos3 < vneg3, // real, int
+          lt11 := vrneg3 < vpos3, // real, int
+          lt12 := vrneg3 < vneg3, // real, int
+          lt13 := vrpos3 < vrpos3, // real, real
+          lt14 := vrpos3 < vrneg3, // real, real
+          lt15 := vrneg3 < vrpos3, // real, real
+          lt16 := vrneg3 < vrneg3, // real, real
+
+          // <=
+          le01 := vpos3 <= vpos3, // int, int
+          le02 := vpos3 <= vneg3, // int, int
+          le03 := vneg3 <= vpos3, // int, int
+          le04 := vneg3 <= vneg3, // int, int
+          le05 := vpos3 <= vrpos3, // int, real
+          le06 := vpos3 <= vrneg3, // int, real
+          le07 := vneg3 <= vrpos3, // int, real
+          le08 := vneg3 <= vrneg3, // int, real
+          le09 := vrpos3 <= vpos3, // real, int
+          le10 := vrpos3 <= vneg3, // real, int
+          le11 := vrneg3 <= vpos3, // real, int
+          le12 := vrneg3 <= vneg3, // real, int
+          le13 := vrpos3 <= vrpos3, // real, real
+          le14 := vrpos3 <= vrneg3, // real, real
+          le15 := vrneg3 <= vrpos3, // real, real
+          le16 := vrneg3 <= vrneg3, // real, real
+
+          // >
+          gt01 := vpos3 > vpos3, // int, int
+          gt02 := vpos3 > vneg3, // int, int
+          gt03 := vneg3 > vpos3, // int, int
+          gt04 := vneg3 > vneg3, // int, int
+          gt05 := vpos3 > vrpos3, // int, real
+          gt06 := vpos3 > vrneg3, // int, real
+          gt07 := vneg3 > vrpos3, // int, real
+          gt08 := vneg3 > vrneg3, // int, real
+          gt09 := vrpos3 > vpos3, // real, int
+          gt10 := vrpos3 > vneg3, // real, int
+          gt11 := vrneg3 > vpos3, // real, int
+          gt12 := vrneg3 > vneg3, // real, int
+          gt13 := vrpos3 > vrpos3, // real, real
+          gt14 := vrpos3 > vrneg3, // real, real
+          gt15 := vrneg3 > vrpos3, // real, real
+          gt16 := vrneg3 > vrneg3, // real, real
+
+          // >=
+          ge01 := vpos3 >= vpos3, // int, int
+          ge02 := vpos3 >= vneg3, // int, int
+          ge03 := vneg3 >= vpos3, // int, int
+          ge04 := vneg3 >= vneg3, // int, int
+          ge05 := vpos3 >= vrpos3, // int, real
+          ge06 := vpos3 >= vrneg3, // int, real
+          ge07 := vneg3 >= vrpos3, // int, real
+          ge08 := vneg3 >= vrneg3, // int, real
+          ge09 := vrpos3 >= vpos3, // real, int
+          ge10 := vrpos3 >= vneg3, // real, int
+          ge11 := vrneg3 >= vpos3, // real, int
+          ge12 := vrneg3 >= vneg3, // real, int
+          ge13 := vrpos3 >= vrpos3, // real, real
+          ge14 := vrpos3 >= vrneg3, // real, real
+          ge15 := vrneg3 >= vrpos3, // real, real
+          ge16 := vrneg3 >= vrneg3, // real, real
+
+          // =
+          eq01 := vtrue = vtrue, // bool, bool
+          eq02 := vtrue = vfalse, // bool, bool
+          eq03 := vpos3 = vpos3, // int, int
+          eq04 := vpos3 = vneg3, // int, int
+          eq05 := 3 = vrpos3, // int, real
+          eq06 := 3 = vrneg3, // int, real
+          eq07 := vrpos3 = 3, // real, int
+          eq08 := vrpos3 = -3, // real, int
+          eq09 := vrpos3 = vrpos3, // real, real
+          eq10 := vrpos3 = vrneg3, // real, real
+          eq11 := ve1 = ve1, // enum, enum
+          eq12 := ve1 = ve2, // enum, enum
+
+          // !=
+          ne01 := vtrue != vtrue, // bool, bool
+          ne02 := vtrue != vfalse, // bool, bool
+          ne03 := vpos3 != vpos3, // int, int
+          ne04 := vpos3 != vneg3, // int, int
+          ne05 := 3 != vrpos3, // int, real
+          ne06 := 3 != vrneg3, // int, real
+          ne07 := vrpos3 != 3, // real, int
+          ne08 := vrpos3 != -3, // real, int
+          ne09 := vrpos3 != vrpos3, // real, real
+          ne10 := vrpos3 != vrneg3, // real, real
+          ne11 := ve1 != ve1, // enum, enum
+          ne12 := ve1 != ve2 // enum, enum
+
+      goto loc2;
+
+    location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - Real numbers that are not whole numbers may have different precision and
+//   rounding in the PLC. Still, their values should match, except for the
+//   differences in precision (number of digits after the decimal point) and
+//   rounding (last digit after the decimal point).
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_implies1 = true
+// a_implies2 = true
+// a_implies3 = false
+// a_implies4 = true
+// a_implies5 = true
+//
+// a_bicond1 = true
+// a_bicond2 = false
+// a_bicond3 = false
+// a_bicond4 = true
+// a_bicond5 = true
+//
+// a_and1 = false
+// a_and2 = false
+// a_and3 = false
+// a_and4 = true
+// a_and5 = false
+// a_and6 = false
+//
+// a_or1 = false
+// a_or2 = true
+// a_or3 = true
+// a_or4 = true
+// a_or5 = true
+// a_or6 = true
+//
+// a_addition1 = 0
+// a_addition2 = 0.0
+// a_addition3 = 0.0
+// a_addition4 = 0.0
+// a_addition5 = 9
+// a_addition6 = 9.0
+// a_addition7 = 9.0
+//
+// a_subtract1 = 6
+// a_subtract2 = 6.0
+// a_subtract3 = 6.0
+// a_subtract4 = 6.0
+// a_subtract5 = -3
+// a_subtract6 = -3.0
+// a_subtract7 = -3.0
+//
+// a_multiply1 = -9
+// a_multiply2 = -9.0
+// a_multiply3 = -9.0
+// a_multiply4 = -9.0
+// a_multiply5 = 27
+// a_multiply6 = 27.0
+// a_multiply7 = 27.0
+//
+// a_divide1 = -1.0
+// a_divide2 = -1.0
+// a_divide3 = -1.0
+// a_divide4 = -1.0
+// a_divide5 = 0.3333333333333333    -> '0.3333333' / '0.333333333333333'
+// a_divide6 = 0.3333333333333333    -> '0.3333333' / '0.333333333333333'
+// a_divide7 = 0.3333333333333333    -> '0.3333333' / '0.333333333333333'
+//
+// a_div1 = 1
+// a_div2 = -1
+// a_div3 = -1
+// a_div4 = 1
+// a_div5 = 1
+//
+// a_mod1 = 3
+// a_mod2 = 3
+// a_mod3 = -3
+// a_mod4 = -3
+// a_mod5 = 1
+//
+// a_lt01 = false
+// a_lt02 = false
+// a_lt03 = true
+// a_lt04 = false
+// a_lt05 = false
+// a_lt06 = false
+// a_lt07 = true
+// a_lt08 = false
+// a_lt09 = false
+// a_lt10 = false
+// a_lt11 = true
+// a_lt12 = false
+// a_lt13 = false
+// a_lt14 = false
+// a_lt15 = true
+// a_lt16 = false
+//
+// a_le01 = true
+// a_le02 = false
+// a_le03 = true
+// a_le04 = true
+// a_le05 = true
+// a_le06 = false
+// a_le07 = true
+// a_le08 = true
+// a_le09 = true
+// a_le10 = false
+// a_le11 = true
+// a_le12 = true
+// a_le13 = true
+// a_le14 = false
+// a_le15 = true
+// a_le16 = true
+//
+// a_gt01 = false
+// a_gt02 = true
+// a_gt03 = false
+// a_gt04 = false
+// a_gt05 = false
+// a_gt06 = true
+// a_gt07 = false
+// a_gt08 = false
+// a_gt09 = false
+// a_gt10 = true
+// a_gt11 = false
+// a_gt12 = false
+// a_gt13 = false
+// a_gt14 = true
+// a_gt15 = false
+// a_gt16 = false
+//
+// a_ge01 = true
+// a_ge02 = true
+// a_ge03 = false
+// a_ge04 = true
+// a_ge05 = true
+// a_ge06 = true
+// a_ge07 = false
+// a_ge08 = true
+// a_ge09 = true
+// a_ge10 = true
+// a_ge11 = false
+// a_ge12 = true
+// a_ge13 = true
+// a_ge14 = true
+// a_ge15 = false
+// a_ge16 = true
+//
+// a_eq01 = true
+// a_eq02 = false
+// a_eq03 = true
+// a_eq04 = false
+// a_eq05 = true
+// a_eq06 = false
+// a_eq07 = true
+// a_eq08 = false
+// a_eq09 = true
+// a_eq10 = false
+// a_eq11 = true
+// a_eq12 = false
+//
+// a_ne01 = false
+// a_ne02 = true
+// a_ne03 = false
+// a_ne04 = true
+// a_ne05 = false
+// a_ne06 = true
+// a_ne07 = false
+// a_ne08 = true
+// a_ne09 = false
+// a_ne10 = true
+// a_ne11 = false
+// a_ne12 = true

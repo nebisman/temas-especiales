@@ -1,0 +1,1548 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a: BOOL;
+        current_a_divide_add01: LREAL;
+        current_a_divide_add02: LREAL;
+        current_a_divide_add03: LREAL;
+        current_a_divide_add04: LREAL;
+        current_a_divide_add05: LREAL;
+        current_a_divide_add06: LREAL;
+        current_a_divide_add07: LREAL;
+        current_a_divide_add08: LREAL;
+        current_a_divide_add09: LREAL;
+        current_a_divide_add10: LREAL;
+        current_a_divide_add11: LREAL;
+        current_a_divide_add12: LREAL;
+        current_a_divide_add13: LREAL;
+        current_a_divide_add14: LREAL;
+        current_a_divide_add15: LREAL;
+        current_a_divide_add16: LREAL;
+        current_a_divide_div01: LREAL;
+        current_a_divide_div02: LREAL;
+        current_a_divide_div03: LREAL;
+        current_a_divide_div04: LREAL;
+        current_a_divide_div05: LREAL;
+        current_a_divide_div06: LREAL;
+        current_a_divide_div07: LREAL;
+        current_a_divide_div08: LREAL;
+        current_a_divide_div09: LREAL;
+        current_a_divide_div10: LREAL;
+        current_a_divide_div11: LREAL;
+        current_a_divide_div12: LREAL;
+        current_a_divide_div13: LREAL;
+        current_a_divide_div14: LREAL;
+        current_a_divide_div15: LREAL;
+        current_a_divide_div16: LREAL;
+        current_a_divide_divide01: LREAL;
+        current_a_divide_divide02: LREAL;
+        current_a_divide_divide03: LREAL;
+        current_a_divide_divide04: LREAL;
+        current_a_divide_divide05: LREAL;
+        current_a_divide_divide06: LREAL;
+        current_a_divide_divide07: LREAL;
+        current_a_divide_divide08: LREAL;
+        current_a_divide_divide09: LREAL;
+        current_a_divide_divide10: LREAL;
+        current_a_divide_divide11: LREAL;
+        current_a_divide_divide12: LREAL;
+        current_a_divide_divide13: LREAL;
+        current_a_divide_divide14: LREAL;
+        current_a_divide_divide15: LREAL;
+        current_a_divide_divide16: LREAL;
+        current_a_divide_mod01: LREAL;
+        current_a_divide_mod02: LREAL;
+        current_a_divide_mod03: LREAL;
+        current_a_divide_mod04: LREAL;
+        current_a_divide_mod05: LREAL;
+        current_a_divide_mod06: LREAL;
+        current_a_divide_mod07: LREAL;
+        current_a_divide_mod08: LREAL;
+        current_a_divide_mod09: LREAL;
+        current_a_divide_mod10: LREAL;
+        current_a_divide_mod11: LREAL;
+        current_a_divide_mod12: LREAL;
+        current_a_divide_mod13: LREAL;
+        current_a_divide_mod14: LREAL;
+        current_a_divide_mod15: LREAL;
+        current_a_divide_mod16: LREAL;
+        current_a_divide_mul01: LREAL;
+        current_a_divide_mul02: LREAL;
+        current_a_divide_mul03: LREAL;
+        current_a_divide_mul04: LREAL;
+        current_a_divide_mul05: LREAL;
+        current_a_divide_mul06: LREAL;
+        current_a_divide_mul07: LREAL;
+        current_a_divide_mul08: LREAL;
+        current_a_divide_mul09: LREAL;
+        current_a_divide_mul10: LREAL;
+        current_a_divide_mul11: LREAL;
+        current_a_divide_mul12: LREAL;
+        current_a_divide_mul13: LREAL;
+        current_a_divide_mul14: LREAL;
+        current_a_divide_mul15: LREAL;
+        current_a_divide_mul16: LREAL;
+        current_a_divide_neg1: LREAL;
+        current_a_divide_neg2: LREAL;
+        current_a_divide_neg3: LREAL;
+        current_a_divide_neg4: LREAL;
+        current_a_divide_sub01: LREAL;
+        current_a_divide_sub02: LREAL;
+        current_a_divide_sub03: LREAL;
+        current_a_divide_sub04: LREAL;
+        current_a_divide_sub05: LREAL;
+        current_a_divide_sub06: LREAL;
+        current_a_divide_sub07: LREAL;
+        current_a_divide_sub08: LREAL;
+        current_a_divide_sub09: LREAL;
+        current_a_divide_sub10: LREAL;
+        current_a_divide_sub11: LREAL;
+        current_a_divide_sub12: LREAL;
+        current_a_divide_sub13: LREAL;
+        current_a_divide_sub14: LREAL;
+        current_a_divide_sub15: LREAL;
+        current_a_divide_sub16: LREAL;
+        current_a_mul_add01: DINT;
+        current_a_mul_add02: DINT;
+        current_a_mul_add03: DINT;
+        current_a_mul_add04: DINT;
+        current_a_mul_add05: DINT;
+        current_a_mul_add06: DINT;
+        current_a_mul_add07: DINT;
+        current_a_mul_add08: DINT;
+        current_a_mul_add09: DINT;
+        current_a_mul_add10: DINT;
+        current_a_mul_add11: DINT;
+        current_a_mul_add12: DINT;
+        current_a_mul_add13: DINT;
+        current_a_mul_add14: DINT;
+        current_a_mul_add15: DINT;
+        current_a_mul_add16: DINT;
+        current_a_mul_div01: DINT;
+        current_a_mul_div02: DINT;
+        current_a_mul_div03: DINT;
+        current_a_mul_div04: DINT;
+        current_a_mul_div05: DINT;
+        current_a_mul_div06: DINT;
+        current_a_mul_div07: DINT;
+        current_a_mul_div08: DINT;
+        current_a_mul_div09: DINT;
+        current_a_mul_div10: DINT;
+        current_a_mul_div11: DINT;
+        current_a_mul_div12: DINT;
+        current_a_mul_div13: DINT;
+        current_a_mul_div14: DINT;
+        current_a_mul_div15: DINT;
+        current_a_mul_div16: DINT;
+        current_a_mul_divide01: LREAL;
+        current_a_mul_divide02: LREAL;
+        current_a_mul_divide03: LREAL;
+        current_a_mul_divide04: LREAL;
+        current_a_mul_divide05: LREAL;
+        current_a_mul_divide06: LREAL;
+        current_a_mul_divide07: LREAL;
+        current_a_mul_divide08: LREAL;
+        current_a_mul_divide09: LREAL;
+        current_a_mul_divide10: LREAL;
+        current_a_mul_divide11: LREAL;
+        current_a_mul_divide12: LREAL;
+        current_a_mul_divide13: LREAL;
+        current_a_mul_divide14: LREAL;
+        current_a_mul_divide15: LREAL;
+        current_a_mul_divide16: LREAL;
+        current_a_mul_mod01: DINT;
+        current_a_mul_mod02: DINT;
+        current_a_mul_mod03: DINT;
+        current_a_mul_mod04: DINT;
+        current_a_mul_mod05: DINT;
+        current_a_mul_mod06: DINT;
+        current_a_mul_mod07: DINT;
+        current_a_mul_mod08: DINT;
+        current_a_mul_mod09: DINT;
+        current_a_mul_mod10: DINT;
+        current_a_mul_mod11: DINT;
+        current_a_mul_mod12: DINT;
+        current_a_mul_mod13: DINT;
+        current_a_mul_mod14: DINT;
+        current_a_mul_mod15: DINT;
+        current_a_mul_mod16: DINT;
+        current_a_mul_mul01: DINT;
+        current_a_mul_mul02: DINT;
+        current_a_mul_mul03: DINT;
+        current_a_mul_mul04: DINT;
+        current_a_mul_mul05: DINT;
+        current_a_mul_mul06: DINT;
+        current_a_mul_mul07: DINT;
+        current_a_mul_mul08: DINT;
+        current_a_mul_mul09: DINT;
+        current_a_mul_mul10: DINT;
+        current_a_mul_mul11: DINT;
+        current_a_mul_mul12: DINT;
+        current_a_mul_mul13: DINT;
+        current_a_mul_mul14: DINT;
+        current_a_mul_mul15: DINT;
+        current_a_mul_mul16: DINT;
+        current_a_mul_neg1: DINT;
+        current_a_mul_neg2: DINT;
+        current_a_mul_neg3: DINT;
+        current_a_mul_neg4: DINT;
+        current_a_mul_sub01: DINT;
+        current_a_mul_sub02: DINT;
+        current_a_mul_sub03: DINT;
+        current_a_mul_sub04: DINT;
+        current_a_mul_sub05: DINT;
+        current_a_mul_sub06: DINT;
+        current_a_mul_sub07: DINT;
+        current_a_mul_sub08: DINT;
+        current_a_mul_sub09: DINT;
+        current_a_mul_sub10: DINT;
+        current_a_mul_sub11: DINT;
+        current_a_mul_sub12: DINT;
+        current_a_mul_sub13: DINT;
+        current_a_mul_sub14: DINT;
+        current_a_mul_sub15: DINT;
+        current_a_mul_sub16: DINT;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.four". *)
+        "DB".a_four := 4;
+        (* Initialize discrete variable "a.seven". *)
+        "DB".a_seven := 7;
+        (* Initialize discrete variable "a.x3". *)
+        "DB".a_x3 := 3;
+        (* Initialize discrete variable "a.x4". *)
+        "DB".a_x4 := 4;
+        (* Initialize discrete variable "a.x19". *)
+        "DB".a_x19 := 19;
+        (* Initialize discrete variable "a.x23". *)
+        "DB".a_x23 := 23;
+        (* Initialize discrete variable "a.mul_neg1". *)
+        "DB".a_mul_neg1 := 0;
+        (* Initialize discrete variable "a.mul_neg2". *)
+        "DB".a_mul_neg2 := 0;
+        (* Initialize discrete variable "a.mul_neg3". *)
+        "DB".a_mul_neg3 := 0;
+        (* Initialize discrete variable "a.mul_neg4". *)
+        "DB".a_mul_neg4 := 0;
+        (* Initialize discrete variable "a.mul_div01". *)
+        "DB".a_mul_div01 := 0;
+        (* Initialize discrete variable "a.mul_div02". *)
+        "DB".a_mul_div02 := 0;
+        (* Initialize discrete variable "a.mul_div03". *)
+        "DB".a_mul_div03 := 0;
+        (* Initialize discrete variable "a.mul_div04". *)
+        "DB".a_mul_div04 := 0;
+        (* Initialize discrete variable "a.mul_div05". *)
+        "DB".a_mul_div05 := 0;
+        (* Initialize discrete variable "a.mul_div06". *)
+        "DB".a_mul_div06 := 0;
+        (* Initialize discrete variable "a.mul_div07". *)
+        "DB".a_mul_div07 := 0;
+        (* Initialize discrete variable "a.mul_div08". *)
+        "DB".a_mul_div08 := 0;
+        (* Initialize discrete variable "a.mul_div09". *)
+        "DB".a_mul_div09 := 0;
+        (* Initialize discrete variable "a.mul_div10". *)
+        "DB".a_mul_div10 := 0;
+        (* Initialize discrete variable "a.mul_div11". *)
+        "DB".a_mul_div11 := 0;
+        (* Initialize discrete variable "a.mul_div12". *)
+        "DB".a_mul_div12 := 0;
+        (* Initialize discrete variable "a.mul_div13". *)
+        "DB".a_mul_div13 := 0;
+        (* Initialize discrete variable "a.mul_div14". *)
+        "DB".a_mul_div14 := 0;
+        (* Initialize discrete variable "a.mul_div15". *)
+        "DB".a_mul_div15 := 0;
+        (* Initialize discrete variable "a.mul_div16". *)
+        "DB".a_mul_div16 := 0;
+        (* Initialize discrete variable "a.mul_mod01". *)
+        "DB".a_mul_mod01 := 0;
+        (* Initialize discrete variable "a.mul_mod02". *)
+        "DB".a_mul_mod02 := 0;
+        (* Initialize discrete variable "a.mul_mod03". *)
+        "DB".a_mul_mod03 := 0;
+        (* Initialize discrete variable "a.mul_mod04". *)
+        "DB".a_mul_mod04 := 0;
+        (* Initialize discrete variable "a.mul_mod05". *)
+        "DB".a_mul_mod05 := 0;
+        (* Initialize discrete variable "a.mul_mod06". *)
+        "DB".a_mul_mod06 := 0;
+        (* Initialize discrete variable "a.mul_mod07". *)
+        "DB".a_mul_mod07 := 0;
+        (* Initialize discrete variable "a.mul_mod08". *)
+        "DB".a_mul_mod08 := 0;
+        (* Initialize discrete variable "a.mul_mod09". *)
+        "DB".a_mul_mod09 := 0;
+        (* Initialize discrete variable "a.mul_mod10". *)
+        "DB".a_mul_mod10 := 0;
+        (* Initialize discrete variable "a.mul_mod11". *)
+        "DB".a_mul_mod11 := 0;
+        (* Initialize discrete variable "a.mul_mod12". *)
+        "DB".a_mul_mod12 := 0;
+        (* Initialize discrete variable "a.mul_mod13". *)
+        "DB".a_mul_mod13 := 0;
+        (* Initialize discrete variable "a.mul_mod14". *)
+        "DB".a_mul_mod14 := 0;
+        (* Initialize discrete variable "a.mul_mod15". *)
+        "DB".a_mul_mod15 := 0;
+        (* Initialize discrete variable "a.mul_mod16". *)
+        "DB".a_mul_mod16 := 0;
+        (* Initialize discrete variable "a.mul_add01". *)
+        "DB".a_mul_add01 := 0;
+        (* Initialize discrete variable "a.mul_add02". *)
+        "DB".a_mul_add02 := 0;
+        (* Initialize discrete variable "a.mul_add03". *)
+        "DB".a_mul_add03 := 0;
+        (* Initialize discrete variable "a.mul_add04". *)
+        "DB".a_mul_add04 := 0;
+        (* Initialize discrete variable "a.mul_add05". *)
+        "DB".a_mul_add05 := 0;
+        (* Initialize discrete variable "a.mul_add06". *)
+        "DB".a_mul_add06 := 0;
+        (* Initialize discrete variable "a.mul_add07". *)
+        "DB".a_mul_add07 := 0;
+        (* Initialize discrete variable "a.mul_add08". *)
+        "DB".a_mul_add08 := 0;
+        (* Initialize discrete variable "a.mul_add09". *)
+        "DB".a_mul_add09 := 0;
+        (* Initialize discrete variable "a.mul_add10". *)
+        "DB".a_mul_add10 := 0;
+        (* Initialize discrete variable "a.mul_add11". *)
+        "DB".a_mul_add11 := 0;
+        (* Initialize discrete variable "a.mul_add12". *)
+        "DB".a_mul_add12 := 0;
+        (* Initialize discrete variable "a.mul_add13". *)
+        "DB".a_mul_add13 := 0;
+        (* Initialize discrete variable "a.mul_add14". *)
+        "DB".a_mul_add14 := 0;
+        (* Initialize discrete variable "a.mul_add15". *)
+        "DB".a_mul_add15 := 0;
+        (* Initialize discrete variable "a.mul_add16". *)
+        "DB".a_mul_add16 := 0;
+        (* Initialize discrete variable "a.mul_sub01". *)
+        "DB".a_mul_sub01 := 0;
+        (* Initialize discrete variable "a.mul_sub02". *)
+        "DB".a_mul_sub02 := 0;
+        (* Initialize discrete variable "a.mul_sub03". *)
+        "DB".a_mul_sub03 := 0;
+        (* Initialize discrete variable "a.mul_sub04". *)
+        "DB".a_mul_sub04 := 0;
+        (* Initialize discrete variable "a.mul_sub05". *)
+        "DB".a_mul_sub05 := 0;
+        (* Initialize discrete variable "a.mul_sub06". *)
+        "DB".a_mul_sub06 := 0;
+        (* Initialize discrete variable "a.mul_sub07". *)
+        "DB".a_mul_sub07 := 0;
+        (* Initialize discrete variable "a.mul_sub08". *)
+        "DB".a_mul_sub08 := 0;
+        (* Initialize discrete variable "a.mul_sub09". *)
+        "DB".a_mul_sub09 := 0;
+        (* Initialize discrete variable "a.mul_sub10". *)
+        "DB".a_mul_sub10 := 0;
+        (* Initialize discrete variable "a.mul_sub11". *)
+        "DB".a_mul_sub11 := 0;
+        (* Initialize discrete variable "a.mul_sub12". *)
+        "DB".a_mul_sub12 := 0;
+        (* Initialize discrete variable "a.mul_sub13". *)
+        "DB".a_mul_sub13 := 0;
+        (* Initialize discrete variable "a.mul_sub14". *)
+        "DB".a_mul_sub14 := 0;
+        (* Initialize discrete variable "a.mul_sub15". *)
+        "DB".a_mul_sub15 := 0;
+        (* Initialize discrete variable "a.mul_sub16". *)
+        "DB".a_mul_sub16 := 0;
+        (* Initialize discrete variable "a.mul_mul01". *)
+        "DB".a_mul_mul01 := 0;
+        (* Initialize discrete variable "a.mul_mul02". *)
+        "DB".a_mul_mul02 := 0;
+        (* Initialize discrete variable "a.mul_mul03". *)
+        "DB".a_mul_mul03 := 0;
+        (* Initialize discrete variable "a.mul_mul04". *)
+        "DB".a_mul_mul04 := 0;
+        (* Initialize discrete variable "a.mul_mul05". *)
+        "DB".a_mul_mul05 := 0;
+        (* Initialize discrete variable "a.mul_mul06". *)
+        "DB".a_mul_mul06 := 0;
+        (* Initialize discrete variable "a.mul_mul07". *)
+        "DB".a_mul_mul07 := 0;
+        (* Initialize discrete variable "a.mul_mul08". *)
+        "DB".a_mul_mul08 := 0;
+        (* Initialize discrete variable "a.mul_mul09". *)
+        "DB".a_mul_mul09 := 0;
+        (* Initialize discrete variable "a.mul_mul10". *)
+        "DB".a_mul_mul10 := 0;
+        (* Initialize discrete variable "a.mul_mul11". *)
+        "DB".a_mul_mul11 := 0;
+        (* Initialize discrete variable "a.mul_mul12". *)
+        "DB".a_mul_mul12 := 0;
+        (* Initialize discrete variable "a.mul_mul13". *)
+        "DB".a_mul_mul13 := 0;
+        (* Initialize discrete variable "a.mul_mul14". *)
+        "DB".a_mul_mul14 := 0;
+        (* Initialize discrete variable "a.mul_mul15". *)
+        "DB".a_mul_mul15 := 0;
+        (* Initialize discrete variable "a.mul_mul16". *)
+        "DB".a_mul_mul16 := 0;
+        (* Initialize discrete variable "a.mul_divide01". *)
+        "DB".a_mul_divide01 := 0.0;
+        (* Initialize discrete variable "a.mul_divide02". *)
+        "DB".a_mul_divide02 := 0.0;
+        (* Initialize discrete variable "a.mul_divide03". *)
+        "DB".a_mul_divide03 := 0.0;
+        (* Initialize discrete variable "a.mul_divide04". *)
+        "DB".a_mul_divide04 := 0.0;
+        (* Initialize discrete variable "a.mul_divide05". *)
+        "DB".a_mul_divide05 := 0.0;
+        (* Initialize discrete variable "a.mul_divide06". *)
+        "DB".a_mul_divide06 := 0.0;
+        (* Initialize discrete variable "a.mul_divide07". *)
+        "DB".a_mul_divide07 := 0.0;
+        (* Initialize discrete variable "a.mul_divide08". *)
+        "DB".a_mul_divide08 := 0.0;
+        (* Initialize discrete variable "a.mul_divide09". *)
+        "DB".a_mul_divide09 := 0.0;
+        (* Initialize discrete variable "a.mul_divide10". *)
+        "DB".a_mul_divide10 := 0.0;
+        (* Initialize discrete variable "a.mul_divide11". *)
+        "DB".a_mul_divide11 := 0.0;
+        (* Initialize discrete variable "a.mul_divide12". *)
+        "DB".a_mul_divide12 := 0.0;
+        (* Initialize discrete variable "a.mul_divide13". *)
+        "DB".a_mul_divide13 := 0.0;
+        (* Initialize discrete variable "a.mul_divide14". *)
+        "DB".a_mul_divide14 := 0.0;
+        (* Initialize discrete variable "a.mul_divide15". *)
+        "DB".a_mul_divide15 := 0.0;
+        (* Initialize discrete variable "a.mul_divide16". *)
+        "DB".a_mul_divide16 := 0.0;
+        (* Initialize discrete variable "a.divide_neg1". *)
+        "DB".a_divide_neg1 := 0.0;
+        (* Initialize discrete variable "a.divide_neg2". *)
+        "DB".a_divide_neg2 := 0.0;
+        (* Initialize discrete variable "a.divide_neg3". *)
+        "DB".a_divide_neg3 := 0.0;
+        (* Initialize discrete variable "a.divide_neg4". *)
+        "DB".a_divide_neg4 := 0.0;
+        (* Initialize discrete variable "a.divide_div01". *)
+        "DB".a_divide_div01 := 0.0;
+        (* Initialize discrete variable "a.divide_div02". *)
+        "DB".a_divide_div02 := 0.0;
+        (* Initialize discrete variable "a.divide_div03". *)
+        "DB".a_divide_div03 := 0.0;
+        (* Initialize discrete variable "a.divide_div04". *)
+        "DB".a_divide_div04 := 0.0;
+        (* Initialize discrete variable "a.divide_div05". *)
+        "DB".a_divide_div05 := 0.0;
+        (* Initialize discrete variable "a.divide_div06". *)
+        "DB".a_divide_div06 := 0.0;
+        (* Initialize discrete variable "a.divide_div07". *)
+        "DB".a_divide_div07 := 0.0;
+        (* Initialize discrete variable "a.divide_div08". *)
+        "DB".a_divide_div08 := 0.0;
+        (* Initialize discrete variable "a.divide_div09". *)
+        "DB".a_divide_div09 := 0.0;
+        (* Initialize discrete variable "a.divide_div10". *)
+        "DB".a_divide_div10 := 0.0;
+        (* Initialize discrete variable "a.divide_div11". *)
+        "DB".a_divide_div11 := 0.0;
+        (* Initialize discrete variable "a.divide_div12". *)
+        "DB".a_divide_div12 := 0.0;
+        (* Initialize discrete variable "a.divide_div13". *)
+        "DB".a_divide_div13 := 0.0;
+        (* Initialize discrete variable "a.divide_div14". *)
+        "DB".a_divide_div14 := 0.0;
+        (* Initialize discrete variable "a.divide_div15". *)
+        "DB".a_divide_div15 := 0.0;
+        (* Initialize discrete variable "a.divide_div16". *)
+        "DB".a_divide_div16 := 0.0;
+        (* Initialize discrete variable "a.divide_mod01". *)
+        "DB".a_divide_mod01 := 0.0;
+        (* Initialize discrete variable "a.divide_mod02". *)
+        "DB".a_divide_mod02 := 0.0;
+        (* Initialize discrete variable "a.divide_mod03". *)
+        "DB".a_divide_mod03 := 0.0;
+        (* Initialize discrete variable "a.divide_mod04". *)
+        "DB".a_divide_mod04 := 0.0;
+        (* Initialize discrete variable "a.divide_mod05". *)
+        "DB".a_divide_mod05 := 0.0;
+        (* Initialize discrete variable "a.divide_mod06". *)
+        "DB".a_divide_mod06 := 0.0;
+        (* Initialize discrete variable "a.divide_mod07". *)
+        "DB".a_divide_mod07 := 0.0;
+        (* Initialize discrete variable "a.divide_mod08". *)
+        "DB".a_divide_mod08 := 0.0;
+        (* Initialize discrete variable "a.divide_mod09". *)
+        "DB".a_divide_mod09 := 0.0;
+        (* Initialize discrete variable "a.divide_mod10". *)
+        "DB".a_divide_mod10 := 0.0;
+        (* Initialize discrete variable "a.divide_mod11". *)
+        "DB".a_divide_mod11 := 0.0;
+        (* Initialize discrete variable "a.divide_mod12". *)
+        "DB".a_divide_mod12 := 0.0;
+        (* Initialize discrete variable "a.divide_mod13". *)
+        "DB".a_divide_mod13 := 0.0;
+        (* Initialize discrete variable "a.divide_mod14". *)
+        "DB".a_divide_mod14 := 0.0;
+        (* Initialize discrete variable "a.divide_mod15". *)
+        "DB".a_divide_mod15 := 0.0;
+        (* Initialize discrete variable "a.divide_mod16". *)
+        "DB".a_divide_mod16 := 0.0;
+        (* Initialize discrete variable "a.divide_add01". *)
+        "DB".a_divide_add01 := 0.0;
+        (* Initialize discrete variable "a.divide_add02". *)
+        "DB".a_divide_add02 := 0.0;
+        (* Initialize discrete variable "a.divide_add03". *)
+        "DB".a_divide_add03 := 0.0;
+        (* Initialize discrete variable "a.divide_add04". *)
+        "DB".a_divide_add04 := 0.0;
+        (* Initialize discrete variable "a.divide_add05". *)
+        "DB".a_divide_add05 := 0.0;
+        (* Initialize discrete variable "a.divide_add06". *)
+        "DB".a_divide_add06 := 0.0;
+        (* Initialize discrete variable "a.divide_add07". *)
+        "DB".a_divide_add07 := 0.0;
+        (* Initialize discrete variable "a.divide_add08". *)
+        "DB".a_divide_add08 := 0.0;
+        (* Initialize discrete variable "a.divide_add09". *)
+        "DB".a_divide_add09 := 0.0;
+        (* Initialize discrete variable "a.divide_add10". *)
+        "DB".a_divide_add10 := 0.0;
+        (* Initialize discrete variable "a.divide_add11". *)
+        "DB".a_divide_add11 := 0.0;
+        (* Initialize discrete variable "a.divide_add12". *)
+        "DB".a_divide_add12 := 0.0;
+        (* Initialize discrete variable "a.divide_add13". *)
+        "DB".a_divide_add13 := 0.0;
+        (* Initialize discrete variable "a.divide_add14". *)
+        "DB".a_divide_add14 := 0.0;
+        (* Initialize discrete variable "a.divide_add15". *)
+        "DB".a_divide_add15 := 0.0;
+        (* Initialize discrete variable "a.divide_add16". *)
+        "DB".a_divide_add16 := 0.0;
+        (* Initialize discrete variable "a.divide_sub01". *)
+        "DB".a_divide_sub01 := 0.0;
+        (* Initialize discrete variable "a.divide_sub02". *)
+        "DB".a_divide_sub02 := 0.0;
+        (* Initialize discrete variable "a.divide_sub03". *)
+        "DB".a_divide_sub03 := 0.0;
+        (* Initialize discrete variable "a.divide_sub04". *)
+        "DB".a_divide_sub04 := 0.0;
+        (* Initialize discrete variable "a.divide_sub05". *)
+        "DB".a_divide_sub05 := 0.0;
+        (* Initialize discrete variable "a.divide_sub06". *)
+        "DB".a_divide_sub06 := 0.0;
+        (* Initialize discrete variable "a.divide_sub07". *)
+        "DB".a_divide_sub07 := 0.0;
+        (* Initialize discrete variable "a.divide_sub08". *)
+        "DB".a_divide_sub08 := 0.0;
+        (* Initialize discrete variable "a.divide_sub09". *)
+        "DB".a_divide_sub09 := 0.0;
+        (* Initialize discrete variable "a.divide_sub10". *)
+        "DB".a_divide_sub10 := 0.0;
+        (* Initialize discrete variable "a.divide_sub11". *)
+        "DB".a_divide_sub11 := 0.0;
+        (* Initialize discrete variable "a.divide_sub12". *)
+        "DB".a_divide_sub12 := 0.0;
+        (* Initialize discrete variable "a.divide_sub13". *)
+        "DB".a_divide_sub13 := 0.0;
+        (* Initialize discrete variable "a.divide_sub14". *)
+        "DB".a_divide_sub14 := 0.0;
+        (* Initialize discrete variable "a.divide_sub15". *)
+        "DB".a_divide_sub15 := 0.0;
+        (* Initialize discrete variable "a.divide_sub16". *)
+        "DB".a_divide_sub16 := 0.0;
+        (* Initialize discrete variable "a.divide_mul01". *)
+        "DB".a_divide_mul01 := 0.0;
+        (* Initialize discrete variable "a.divide_mul02". *)
+        "DB".a_divide_mul02 := 0.0;
+        (* Initialize discrete variable "a.divide_mul03". *)
+        "DB".a_divide_mul03 := 0.0;
+        (* Initialize discrete variable "a.divide_mul04". *)
+        "DB".a_divide_mul04 := 0.0;
+        (* Initialize discrete variable "a.divide_mul05". *)
+        "DB".a_divide_mul05 := 0.0;
+        (* Initialize discrete variable "a.divide_mul06". *)
+        "DB".a_divide_mul06 := 0.0;
+        (* Initialize discrete variable "a.divide_mul07". *)
+        "DB".a_divide_mul07 := 0.0;
+        (* Initialize discrete variable "a.divide_mul08". *)
+        "DB".a_divide_mul08 := 0.0;
+        (* Initialize discrete variable "a.divide_mul09". *)
+        "DB".a_divide_mul09 := 0.0;
+        (* Initialize discrete variable "a.divide_mul10". *)
+        "DB".a_divide_mul10 := 0.0;
+        (* Initialize discrete variable "a.divide_mul11". *)
+        "DB".a_divide_mul11 := 0.0;
+        (* Initialize discrete variable "a.divide_mul12". *)
+        "DB".a_divide_mul12 := 0.0;
+        (* Initialize discrete variable "a.divide_mul13". *)
+        "DB".a_divide_mul13 := 0.0;
+        (* Initialize discrete variable "a.divide_mul14". *)
+        "DB".a_divide_mul14 := 0.0;
+        (* Initialize discrete variable "a.divide_mul15". *)
+        "DB".a_divide_mul15 := 0.0;
+        (* Initialize discrete variable "a.divide_mul16". *)
+        "DB".a_divide_mul16 := 0.0;
+        (* Initialize discrete variable "a.divide_divide01". *)
+        "DB".a_divide_divide01 := 0.0;
+        (* Initialize discrete variable "a.divide_divide02". *)
+        "DB".a_divide_divide02 := 0.0;
+        (* Initialize discrete variable "a.divide_divide03". *)
+        "DB".a_divide_divide03 := 0.0;
+        (* Initialize discrete variable "a.divide_divide04". *)
+        "DB".a_divide_divide04 := 0.0;
+        (* Initialize discrete variable "a.divide_divide05". *)
+        "DB".a_divide_divide05 := 0.0;
+        (* Initialize discrete variable "a.divide_divide06". *)
+        "DB".a_divide_divide06 := 0.0;
+        (* Initialize discrete variable "a.divide_divide07". *)
+        "DB".a_divide_divide07 := 0.0;
+        (* Initialize discrete variable "a.divide_divide08". *)
+        "DB".a_divide_divide08 := 0.0;
+        (* Initialize discrete variable "a.divide_divide09". *)
+        "DB".a_divide_divide09 := 0.0;
+        (* Initialize discrete variable "a.divide_divide10". *)
+        "DB".a_divide_divide10 := 0.0;
+        (* Initialize discrete variable "a.divide_divide11". *)
+        "DB".a_divide_divide11 := 0.0;
+        (* Initialize discrete variable "a.divide_divide12". *)
+        "DB".a_divide_divide12 := 0.0;
+        (* Initialize discrete variable "a.divide_divide13". *)
+        "DB".a_divide_divide13 := 0.0;
+        (* Initialize discrete variable "a.divide_divide14". *)
+        "DB".a_divide_divide14 := 0.0;
+        (* Initialize discrete variable "a.divide_divide15". *)
+        "DB".a_divide_divide15 := 0.0;
+        (* Initialize discrete variable "a.divide_divide16". *)
+        "DB".a_divide_divide16 := 0.0;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_divide_add01 := "DB".a_divide_add01;
+            current_a_divide_add02 := "DB".a_divide_add02;
+            current_a_divide_add03 := "DB".a_divide_add03;
+            current_a_divide_add04 := "DB".a_divide_add04;
+            current_a_divide_add05 := "DB".a_divide_add05;
+            current_a_divide_add06 := "DB".a_divide_add06;
+            current_a_divide_add07 := "DB".a_divide_add07;
+            current_a_divide_add08 := "DB".a_divide_add08;
+            current_a_divide_add09 := "DB".a_divide_add09;
+            current_a_divide_add10 := "DB".a_divide_add10;
+            current_a_divide_add11 := "DB".a_divide_add11;
+            current_a_divide_add12 := "DB".a_divide_add12;
+            current_a_divide_add13 := "DB".a_divide_add13;
+            current_a_divide_add14 := "DB".a_divide_add14;
+            current_a_divide_add15 := "DB".a_divide_add15;
+            current_a_divide_add16 := "DB".a_divide_add16;
+            current_a_divide_div01 := "DB".a_divide_div01;
+            current_a_divide_div02 := "DB".a_divide_div02;
+            current_a_divide_div03 := "DB".a_divide_div03;
+            current_a_divide_div04 := "DB".a_divide_div04;
+            current_a_divide_div05 := "DB".a_divide_div05;
+            current_a_divide_div06 := "DB".a_divide_div06;
+            current_a_divide_div07 := "DB".a_divide_div07;
+            current_a_divide_div08 := "DB".a_divide_div08;
+            current_a_divide_div09 := "DB".a_divide_div09;
+            current_a_divide_div10 := "DB".a_divide_div10;
+            current_a_divide_div11 := "DB".a_divide_div11;
+            current_a_divide_div12 := "DB".a_divide_div12;
+            current_a_divide_div13 := "DB".a_divide_div13;
+            current_a_divide_div14 := "DB".a_divide_div14;
+            current_a_divide_div15 := "DB".a_divide_div15;
+            current_a_divide_div16 := "DB".a_divide_div16;
+            current_a_divide_divide01 := "DB".a_divide_divide01;
+            current_a_divide_divide02 := "DB".a_divide_divide02;
+            current_a_divide_divide03 := "DB".a_divide_divide03;
+            current_a_divide_divide04 := "DB".a_divide_divide04;
+            current_a_divide_divide05 := "DB".a_divide_divide05;
+            current_a_divide_divide06 := "DB".a_divide_divide06;
+            current_a_divide_divide07 := "DB".a_divide_divide07;
+            current_a_divide_divide08 := "DB".a_divide_divide08;
+            current_a_divide_divide09 := "DB".a_divide_divide09;
+            current_a_divide_divide10 := "DB".a_divide_divide10;
+            current_a_divide_divide11 := "DB".a_divide_divide11;
+            current_a_divide_divide12 := "DB".a_divide_divide12;
+            current_a_divide_divide13 := "DB".a_divide_divide13;
+            current_a_divide_divide14 := "DB".a_divide_divide14;
+            current_a_divide_divide15 := "DB".a_divide_divide15;
+            current_a_divide_divide16 := "DB".a_divide_divide16;
+            current_a_divide_mod01 := "DB".a_divide_mod01;
+            current_a_divide_mod02 := "DB".a_divide_mod02;
+            current_a_divide_mod03 := "DB".a_divide_mod03;
+            current_a_divide_mod04 := "DB".a_divide_mod04;
+            current_a_divide_mod05 := "DB".a_divide_mod05;
+            current_a_divide_mod06 := "DB".a_divide_mod06;
+            current_a_divide_mod07 := "DB".a_divide_mod07;
+            current_a_divide_mod08 := "DB".a_divide_mod08;
+            current_a_divide_mod09 := "DB".a_divide_mod09;
+            current_a_divide_mod10 := "DB".a_divide_mod10;
+            current_a_divide_mod11 := "DB".a_divide_mod11;
+            current_a_divide_mod12 := "DB".a_divide_mod12;
+            current_a_divide_mod13 := "DB".a_divide_mod13;
+            current_a_divide_mod14 := "DB".a_divide_mod14;
+            current_a_divide_mod15 := "DB".a_divide_mod15;
+            current_a_divide_mod16 := "DB".a_divide_mod16;
+            current_a_divide_mul01 := "DB".a_divide_mul01;
+            current_a_divide_mul02 := "DB".a_divide_mul02;
+            current_a_divide_mul03 := "DB".a_divide_mul03;
+            current_a_divide_mul04 := "DB".a_divide_mul04;
+            current_a_divide_mul05 := "DB".a_divide_mul05;
+            current_a_divide_mul06 := "DB".a_divide_mul06;
+            current_a_divide_mul07 := "DB".a_divide_mul07;
+            current_a_divide_mul08 := "DB".a_divide_mul08;
+            current_a_divide_mul09 := "DB".a_divide_mul09;
+            current_a_divide_mul10 := "DB".a_divide_mul10;
+            current_a_divide_mul11 := "DB".a_divide_mul11;
+            current_a_divide_mul12 := "DB".a_divide_mul12;
+            current_a_divide_mul13 := "DB".a_divide_mul13;
+            current_a_divide_mul14 := "DB".a_divide_mul14;
+            current_a_divide_mul15 := "DB".a_divide_mul15;
+            current_a_divide_mul16 := "DB".a_divide_mul16;
+            current_a_divide_neg1 := "DB".a_divide_neg1;
+            current_a_divide_neg2 := "DB".a_divide_neg2;
+            current_a_divide_neg3 := "DB".a_divide_neg3;
+            current_a_divide_neg4 := "DB".a_divide_neg4;
+            current_a_divide_sub01 := "DB".a_divide_sub01;
+            current_a_divide_sub02 := "DB".a_divide_sub02;
+            current_a_divide_sub03 := "DB".a_divide_sub03;
+            current_a_divide_sub04 := "DB".a_divide_sub04;
+            current_a_divide_sub05 := "DB".a_divide_sub05;
+            current_a_divide_sub06 := "DB".a_divide_sub06;
+            current_a_divide_sub07 := "DB".a_divide_sub07;
+            current_a_divide_sub08 := "DB".a_divide_sub08;
+            current_a_divide_sub09 := "DB".a_divide_sub09;
+            current_a_divide_sub10 := "DB".a_divide_sub10;
+            current_a_divide_sub11 := "DB".a_divide_sub11;
+            current_a_divide_sub12 := "DB".a_divide_sub12;
+            current_a_divide_sub13 := "DB".a_divide_sub13;
+            current_a_divide_sub14 := "DB".a_divide_sub14;
+            current_a_divide_sub15 := "DB".a_divide_sub15;
+            current_a_divide_sub16 := "DB".a_divide_sub16;
+            current_a_mul_add01 := "DB".a_mul_add01;
+            current_a_mul_add02 := "DB".a_mul_add02;
+            current_a_mul_add03 := "DB".a_mul_add03;
+            current_a_mul_add04 := "DB".a_mul_add04;
+            current_a_mul_add05 := "DB".a_mul_add05;
+            current_a_mul_add06 := "DB".a_mul_add06;
+            current_a_mul_add07 := "DB".a_mul_add07;
+            current_a_mul_add08 := "DB".a_mul_add08;
+            current_a_mul_add09 := "DB".a_mul_add09;
+            current_a_mul_add10 := "DB".a_mul_add10;
+            current_a_mul_add11 := "DB".a_mul_add11;
+            current_a_mul_add12 := "DB".a_mul_add12;
+            current_a_mul_add13 := "DB".a_mul_add13;
+            current_a_mul_add14 := "DB".a_mul_add14;
+            current_a_mul_add15 := "DB".a_mul_add15;
+            current_a_mul_add16 := "DB".a_mul_add16;
+            current_a_mul_div01 := "DB".a_mul_div01;
+            current_a_mul_div02 := "DB".a_mul_div02;
+            current_a_mul_div03 := "DB".a_mul_div03;
+            current_a_mul_div04 := "DB".a_mul_div04;
+            current_a_mul_div05 := "DB".a_mul_div05;
+            current_a_mul_div06 := "DB".a_mul_div06;
+            current_a_mul_div07 := "DB".a_mul_div07;
+            current_a_mul_div08 := "DB".a_mul_div08;
+            current_a_mul_div09 := "DB".a_mul_div09;
+            current_a_mul_div10 := "DB".a_mul_div10;
+            current_a_mul_div11 := "DB".a_mul_div11;
+            current_a_mul_div12 := "DB".a_mul_div12;
+            current_a_mul_div13 := "DB".a_mul_div13;
+            current_a_mul_div14 := "DB".a_mul_div14;
+            current_a_mul_div15 := "DB".a_mul_div15;
+            current_a_mul_div16 := "DB".a_mul_div16;
+            current_a_mul_divide01 := "DB".a_mul_divide01;
+            current_a_mul_divide02 := "DB".a_mul_divide02;
+            current_a_mul_divide03 := "DB".a_mul_divide03;
+            current_a_mul_divide04 := "DB".a_mul_divide04;
+            current_a_mul_divide05 := "DB".a_mul_divide05;
+            current_a_mul_divide06 := "DB".a_mul_divide06;
+            current_a_mul_divide07 := "DB".a_mul_divide07;
+            current_a_mul_divide08 := "DB".a_mul_divide08;
+            current_a_mul_divide09 := "DB".a_mul_divide09;
+            current_a_mul_divide10 := "DB".a_mul_divide10;
+            current_a_mul_divide11 := "DB".a_mul_divide11;
+            current_a_mul_divide12 := "DB".a_mul_divide12;
+            current_a_mul_divide13 := "DB".a_mul_divide13;
+            current_a_mul_divide14 := "DB".a_mul_divide14;
+            current_a_mul_divide15 := "DB".a_mul_divide15;
+            current_a_mul_divide16 := "DB".a_mul_divide16;
+            current_a_mul_mod01 := "DB".a_mul_mod01;
+            current_a_mul_mod02 := "DB".a_mul_mod02;
+            current_a_mul_mod03 := "DB".a_mul_mod03;
+            current_a_mul_mod04 := "DB".a_mul_mod04;
+            current_a_mul_mod05 := "DB".a_mul_mod05;
+            current_a_mul_mod06 := "DB".a_mul_mod06;
+            current_a_mul_mod07 := "DB".a_mul_mod07;
+            current_a_mul_mod08 := "DB".a_mul_mod08;
+            current_a_mul_mod09 := "DB".a_mul_mod09;
+            current_a_mul_mod10 := "DB".a_mul_mod10;
+            current_a_mul_mod11 := "DB".a_mul_mod11;
+            current_a_mul_mod12 := "DB".a_mul_mod12;
+            current_a_mul_mod13 := "DB".a_mul_mod13;
+            current_a_mul_mod14 := "DB".a_mul_mod14;
+            current_a_mul_mod15 := "DB".a_mul_mod15;
+            current_a_mul_mod16 := "DB".a_mul_mod16;
+            current_a_mul_mul01 := "DB".a_mul_mul01;
+            current_a_mul_mul02 := "DB".a_mul_mul02;
+            current_a_mul_mul03 := "DB".a_mul_mul03;
+            current_a_mul_mul04 := "DB".a_mul_mul04;
+            current_a_mul_mul05 := "DB".a_mul_mul05;
+            current_a_mul_mul06 := "DB".a_mul_mul06;
+            current_a_mul_mul07 := "DB".a_mul_mul07;
+            current_a_mul_mul08 := "DB".a_mul_mul08;
+            current_a_mul_mul09 := "DB".a_mul_mul09;
+            current_a_mul_mul10 := "DB".a_mul_mul10;
+            current_a_mul_mul11 := "DB".a_mul_mul11;
+            current_a_mul_mul12 := "DB".a_mul_mul12;
+            current_a_mul_mul13 := "DB".a_mul_mul13;
+            current_a_mul_mul14 := "DB".a_mul_mul14;
+            current_a_mul_mul15 := "DB".a_mul_mul15;
+            current_a_mul_mul16 := "DB".a_mul_mul16;
+            current_a_mul_neg1 := "DB".a_mul_neg1;
+            current_a_mul_neg2 := "DB".a_mul_neg2;
+            current_a_mul_neg3 := "DB".a_mul_neg3;
+            current_a_mul_neg4 := "DB".a_mul_neg4;
+            current_a_mul_sub01 := "DB".a_mul_sub01;
+            current_a_mul_sub02 := "DB".a_mul_sub02;
+            current_a_mul_sub03 := "DB".a_mul_sub03;
+            current_a_mul_sub04 := "DB".a_mul_sub04;
+            current_a_mul_sub05 := "DB".a_mul_sub05;
+            current_a_mul_sub06 := "DB".a_mul_sub06;
+            current_a_mul_sub07 := "DB".a_mul_sub07;
+            current_a_mul_sub08 := "DB".a_mul_sub08;
+            current_a_mul_sub09 := "DB".a_mul_sub09;
+            current_a_mul_sub10 := "DB".a_mul_sub10;
+            current_a_mul_sub11 := "DB".a_mul_sub11;
+            current_a_mul_sub12 := "DB".a_mul_sub12;
+            current_a_mul_sub13 := "DB".a_mul_sub13;
+            current_a_mul_sub14 := "DB".a_mul_sub14;
+            current_a_mul_sub15 := "DB".a_mul_sub15;
+            current_a_mul_sub16 := "DB".a_mul_sub16;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.mul_neg1". *)
+                "DB".a_mul_neg1 := "DB".a_seven * "DB".a_four;
+                (* Perform update of discrete variable "a.mul_neg2". *)
+                "DB".a_mul_neg2 := "DB".a_seven * (-"DB".a_four);
+                (* Perform update of discrete variable "a.mul_neg3". *)
+                "DB".a_mul_neg3 := (-"DB".a_seven) * "DB".a_four;
+                (* Perform update of discrete variable "a.mul_neg4". *)
+                "DB".a_mul_neg4 := (-"DB".a_seven) * (-"DB".a_four);
+                (* Perform update of discrete variable "a.mul_div01". *)
+                "DB".a_mul_div01 := "DB".a_x23 / "DB".a_x3 * ("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div02". *)
+                "DB".a_mul_div02 := "DB".a_x23 / (-"DB".a_x3) * ("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div03". *)
+                "DB".a_mul_div03 := (-"DB".a_x23) / "DB".a_x3 * ("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div04". *)
+                "DB".a_mul_div04 := (-"DB".a_x23) / (-"DB".a_x3) * ("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div05". *)
+                "DB".a_mul_div05 := "DB".a_x23 / "DB".a_x3 * ("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_div06". *)
+                "DB".a_mul_div06 := "DB".a_x23 / (-"DB".a_x3) * ("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_div07". *)
+                "DB".a_mul_div07 := (-"DB".a_x23) / "DB".a_x3 * ("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_div08". *)
+                "DB".a_mul_div08 := (-"DB".a_x23) / (-"DB".a_x3) * ("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_div09". *)
+                "DB".a_mul_div09 := "DB".a_x23 / "DB".a_x3 * ((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div10". *)
+                "DB".a_mul_div10 := "DB".a_x23 / (-"DB".a_x3) * ((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div11". *)
+                "DB".a_mul_div11 := (-"DB".a_x23) / "DB".a_x3 * ((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div12". *)
+                "DB".a_mul_div12 := (-"DB".a_x23) / (-"DB".a_x3) * ((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_div13". *)
+                "DB".a_mul_div13 := "DB".a_x23 / "DB".a_x3 * ((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_div14". *)
+                "DB".a_mul_div14 := "DB".a_x23 / (-"DB".a_x3) * ((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_div15". *)
+                "DB".a_mul_div15 := (-"DB".a_x23) / "DB".a_x3 * ((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_div16". *)
+                "DB".a_mul_div16 := (-"DB".a_x23) / (-"DB".a_x3) * ((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod01". *)
+                "DB".a_mul_mod01 := "DB".a_x23 MOD "DB".a_x3 * ("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod02". *)
+                "DB".a_mul_mod02 := "DB".a_x23 MOD (-"DB".a_x3) * ("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod03". *)
+                "DB".a_mul_mod03 := (-"DB".a_x23) MOD "DB".a_x3 * ("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod04". *)
+                "DB".a_mul_mod04 := (-"DB".a_x23) MOD (-"DB".a_x3) * ("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod05". *)
+                "DB".a_mul_mod05 := "DB".a_x23 MOD "DB".a_x3 * ("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod06". *)
+                "DB".a_mul_mod06 := "DB".a_x23 MOD (-"DB".a_x3) * ("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod07". *)
+                "DB".a_mul_mod07 := (-"DB".a_x23) MOD "DB".a_x3 * ("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod08". *)
+                "DB".a_mul_mod08 := (-"DB".a_x23) MOD (-"DB".a_x3) * ("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod09". *)
+                "DB".a_mul_mod09 := "DB".a_x23 MOD "DB".a_x3 * ((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod10". *)
+                "DB".a_mul_mod10 := "DB".a_x23 MOD (-"DB".a_x3) * ((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod11". *)
+                "DB".a_mul_mod11 := (-"DB".a_x23) MOD "DB".a_x3 * ((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod12". *)
+                "DB".a_mul_mod12 := (-"DB".a_x23) MOD (-"DB".a_x3) * ((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mod13". *)
+                "DB".a_mul_mod13 := "DB".a_x23 MOD "DB".a_x3 * ((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod14". *)
+                "DB".a_mul_mod14 := "DB".a_x23 MOD (-"DB".a_x3) * ((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod15". *)
+                "DB".a_mul_mod15 := (-"DB".a_x23) MOD "DB".a_x3 * ((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mod16". *)
+                "DB".a_mul_mod16 := (-"DB".a_x23) MOD (-"DB".a_x3) * ((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add01". *)
+                "DB".a_mul_add01 := ("DB".a_x23 + "DB".a_x3) * ("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add02". *)
+                "DB".a_mul_add02 := ("DB".a_x23 + (-"DB".a_x3)) * ("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add03". *)
+                "DB".a_mul_add03 := ((-"DB".a_x23) + "DB".a_x3) * ("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add04". *)
+                "DB".a_mul_add04 := ((-"DB".a_x23) + (-"DB".a_x3)) * ("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add05". *)
+                "DB".a_mul_add05 := ("DB".a_x23 + "DB".a_x3) * ("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add06". *)
+                "DB".a_mul_add06 := ("DB".a_x23 + (-"DB".a_x3)) * ("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add07". *)
+                "DB".a_mul_add07 := ((-"DB".a_x23) + "DB".a_x3) * ("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add08". *)
+                "DB".a_mul_add08 := ((-"DB".a_x23) + (-"DB".a_x3)) * ("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add09". *)
+                "DB".a_mul_add09 := ("DB".a_x23 + "DB".a_x3) * ((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add10". *)
+                "DB".a_mul_add10 := ("DB".a_x23 + (-"DB".a_x3)) * ((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add11". *)
+                "DB".a_mul_add11 := ((-"DB".a_x23) + "DB".a_x3) * ((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add12". *)
+                "DB".a_mul_add12 := ((-"DB".a_x23) + (-"DB".a_x3)) * ((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_add13". *)
+                "DB".a_mul_add13 := ("DB".a_x23 + "DB".a_x3) * ((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add14". *)
+                "DB".a_mul_add14 := ("DB".a_x23 + (-"DB".a_x3)) * ((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add15". *)
+                "DB".a_mul_add15 := ((-"DB".a_x23) + "DB".a_x3) * ((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_add16". *)
+                "DB".a_mul_add16 := ((-"DB".a_x23) + (-"DB".a_x3)) * ((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub01". *)
+                "DB".a_mul_sub01 := ("DB".a_x23 - "DB".a_x3) * ("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub02". *)
+                "DB".a_mul_sub02 := ("DB".a_x23 - (-"DB".a_x3)) * ("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub03". *)
+                "DB".a_mul_sub03 := ((-"DB".a_x23) - "DB".a_x3) * ("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub04". *)
+                "DB".a_mul_sub04 := ((-"DB".a_x23) - (-"DB".a_x3)) * ("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub05". *)
+                "DB".a_mul_sub05 := ("DB".a_x23 - "DB".a_x3) * ("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub06". *)
+                "DB".a_mul_sub06 := ("DB".a_x23 - (-"DB".a_x3)) * ("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub07". *)
+                "DB".a_mul_sub07 := ((-"DB".a_x23) - "DB".a_x3) * ("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub08". *)
+                "DB".a_mul_sub08 := ((-"DB".a_x23) - (-"DB".a_x3)) * ("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub09". *)
+                "DB".a_mul_sub09 := ("DB".a_x23 - "DB".a_x3) * ((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub10". *)
+                "DB".a_mul_sub10 := ("DB".a_x23 - (-"DB".a_x3)) * ((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub11". *)
+                "DB".a_mul_sub11 := ((-"DB".a_x23) - "DB".a_x3) * ((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub12". *)
+                "DB".a_mul_sub12 := ((-"DB".a_x23) - (-"DB".a_x3)) * ((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.mul_sub13". *)
+                "DB".a_mul_sub13 := ("DB".a_x23 - "DB".a_x3) * ((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub14". *)
+                "DB".a_mul_sub14 := ("DB".a_x23 - (-"DB".a_x3)) * ((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub15". *)
+                "DB".a_mul_sub15 := ((-"DB".a_x23) - "DB".a_x3) * ((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_sub16". *)
+                "DB".a_mul_sub16 := ((-"DB".a_x23) - (-"DB".a_x3)) * ((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.mul_mul01". *)
+                "DB".a_mul_mul01 := "DB".a_x23 * "DB".a_x3 * "DB".a_x19 * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul02". *)
+                "DB".a_mul_mul02 := "DB".a_x23 * (-"DB".a_x3) * "DB".a_x19 * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul03". *)
+                "DB".a_mul_mul03 := (-"DB".a_x23) * "DB".a_x3 * "DB".a_x19 * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul04". *)
+                "DB".a_mul_mul04 := (-"DB".a_x23) * (-"DB".a_x3) * "DB".a_x19 * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul05". *)
+                "DB".a_mul_mul05 := "DB".a_x23 * "DB".a_x3 * "DB".a_x19 * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mul06". *)
+                "DB".a_mul_mul06 := "DB".a_x23 * (-"DB".a_x3) * "DB".a_x19 * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mul07". *)
+                "DB".a_mul_mul07 := (-"DB".a_x23) * "DB".a_x3 * "DB".a_x19 * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mul08". *)
+                "DB".a_mul_mul08 := (-"DB".a_x23) * (-"DB".a_x3) * "DB".a_x19 * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mul09". *)
+                "DB".a_mul_mul09 := "DB".a_x23 * "DB".a_x3 * (-"DB".a_x19) * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul10". *)
+                "DB".a_mul_mul10 := "DB".a_x23 * (-"DB".a_x3) * (-"DB".a_x19) * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul11". *)
+                "DB".a_mul_mul11 := (-"DB".a_x23) * "DB".a_x3 * (-"DB".a_x19) * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul12". *)
+                "DB".a_mul_mul12 := (-"DB".a_x23) * (-"DB".a_x3) * (-"DB".a_x19) * "DB".a_x4;
+                (* Perform update of discrete variable "a.mul_mul13". *)
+                "DB".a_mul_mul13 := "DB".a_x23 * "DB".a_x3 * (-"DB".a_x19) * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mul14". *)
+                "DB".a_mul_mul14 := "DB".a_x23 * (-"DB".a_x3) * (-"DB".a_x19) * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mul15". *)
+                "DB".a_mul_mul15 := (-"DB".a_x23) * "DB".a_x3 * (-"DB".a_x19) * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_mul16". *)
+                "DB".a_mul_mul16 := (-"DB".a_x23) * (-"DB".a_x3) * (-"DB".a_x19) * (-"DB".a_x4);
+                (* Perform update of discrete variable "a.mul_divide01". *)
+                "DB".a_mul_divide01 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide02". *)
+                "DB".a_mul_divide02 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide03". *)
+                "DB".a_mul_divide03 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide04". *)
+                "DB".a_mul_divide04 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide05". *)
+                "DB".a_mul_divide05 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.mul_divide06". *)
+                "DB".a_mul_divide06 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.mul_divide07". *)
+                "DB".a_mul_divide07 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.mul_divide08". *)
+                "DB".a_mul_divide08 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.mul_divide09". *)
+                "DB".a_mul_divide09 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide10". *)
+                "DB".a_mul_divide10 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide11". *)
+                "DB".a_mul_divide11 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide12". *)
+                "DB".a_mul_divide12 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.mul_divide13". *)
+                "DB".a_mul_divide13 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.mul_divide14". *)
+                "DB".a_mul_divide14 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.mul_divide15". *)
+                "DB".a_mul_divide15 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.mul_divide16". *)
+                "DB".a_mul_divide16 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) * (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_neg1". *)
+                "DB".a_divide_neg1 := DINT_TO_LREAL("DB".a_seven) / DINT_TO_LREAL("DB".a_four);
+                (* Perform update of discrete variable "a.divide_neg2". *)
+                "DB".a_divide_neg2 := DINT_TO_LREAL("DB".a_seven) / DINT_TO_LREAL((-"DB".a_four));
+                (* Perform update of discrete variable "a.divide_neg3". *)
+                "DB".a_divide_neg3 := DINT_TO_LREAL((-"DB".a_seven)) / DINT_TO_LREAL("DB".a_four);
+                (* Perform update of discrete variable "a.divide_neg4". *)
+                "DB".a_divide_neg4 := DINT_TO_LREAL((-"DB".a_seven)) / DINT_TO_LREAL((-"DB".a_four));
+                (* Perform update of discrete variable "a.divide_div01". *)
+                "DB".a_divide_div01 := DINT_TO_LREAL("DB".a_x23 / "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div02". *)
+                "DB".a_divide_div02 := DINT_TO_LREAL("DB".a_x23 / (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div03". *)
+                "DB".a_divide_div03 := DINT_TO_LREAL((-"DB".a_x23) / "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div04". *)
+                "DB".a_divide_div04 := DINT_TO_LREAL((-"DB".a_x23) / (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div05". *)
+                "DB".a_divide_div05 := DINT_TO_LREAL("DB".a_x23 / "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_div06". *)
+                "DB".a_divide_div06 := DINT_TO_LREAL("DB".a_x23 / (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_div07". *)
+                "DB".a_divide_div07 := DINT_TO_LREAL((-"DB".a_x23) / "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_div08". *)
+                "DB".a_divide_div08 := DINT_TO_LREAL((-"DB".a_x23) / (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_div09". *)
+                "DB".a_divide_div09 := DINT_TO_LREAL("DB".a_x23 / "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div10". *)
+                "DB".a_divide_div10 := DINT_TO_LREAL("DB".a_x23 / (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div11". *)
+                "DB".a_divide_div11 := DINT_TO_LREAL((-"DB".a_x23) / "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div12". *)
+                "DB".a_divide_div12 := DINT_TO_LREAL((-"DB".a_x23) / (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) / "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_div13". *)
+                "DB".a_divide_div13 := DINT_TO_LREAL("DB".a_x23 / "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_div14". *)
+                "DB".a_divide_div14 := DINT_TO_LREAL("DB".a_x23 / (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_div15". *)
+                "DB".a_divide_div15 := DINT_TO_LREAL((-"DB".a_x23) / "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_div16". *)
+                "DB".a_divide_div16 := DINT_TO_LREAL((-"DB".a_x23) / (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) / (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod01". *)
+                "DB".a_divide_mod01 := DINT_TO_LREAL("DB".a_x23 MOD "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod02". *)
+                "DB".a_divide_mod02 := DINT_TO_LREAL("DB".a_x23 MOD (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod03". *)
+                "DB".a_divide_mod03 := DINT_TO_LREAL((-"DB".a_x23) MOD "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod04". *)
+                "DB".a_divide_mod04 := DINT_TO_LREAL((-"DB".a_x23) MOD (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod05". *)
+                "DB".a_divide_mod05 := DINT_TO_LREAL("DB".a_x23 MOD "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod06". *)
+                "DB".a_divide_mod06 := DINT_TO_LREAL("DB".a_x23 MOD (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod07". *)
+                "DB".a_divide_mod07 := DINT_TO_LREAL((-"DB".a_x23) MOD "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod08". *)
+                "DB".a_divide_mod08 := DINT_TO_LREAL((-"DB".a_x23) MOD (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod09". *)
+                "DB".a_divide_mod09 := DINT_TO_LREAL("DB".a_x23 MOD "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod10". *)
+                "DB".a_divide_mod10 := DINT_TO_LREAL("DB".a_x23 MOD (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod11". *)
+                "DB".a_divide_mod11 := DINT_TO_LREAL((-"DB".a_x23) MOD "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod12". *)
+                "DB".a_divide_mod12 := DINT_TO_LREAL((-"DB".a_x23) MOD (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) MOD "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mod13". *)
+                "DB".a_divide_mod13 := DINT_TO_LREAL("DB".a_x23 MOD "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod14". *)
+                "DB".a_divide_mod14 := DINT_TO_LREAL("DB".a_x23 MOD (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod15". *)
+                "DB".a_divide_mod15 := DINT_TO_LREAL((-"DB".a_x23) MOD "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mod16". *)
+                "DB".a_divide_mod16 := DINT_TO_LREAL((-"DB".a_x23) MOD (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) MOD (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add01". *)
+                "DB".a_divide_add01 := DINT_TO_LREAL("DB".a_x23 + "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add02". *)
+                "DB".a_divide_add02 := DINT_TO_LREAL("DB".a_x23 + (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add03". *)
+                "DB".a_divide_add03 := DINT_TO_LREAL((-"DB".a_x23) + "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add04". *)
+                "DB".a_divide_add04 := DINT_TO_LREAL((-"DB".a_x23) + (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add05". *)
+                "DB".a_divide_add05 := DINT_TO_LREAL("DB".a_x23 + "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add06". *)
+                "DB".a_divide_add06 := DINT_TO_LREAL("DB".a_x23 + (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add07". *)
+                "DB".a_divide_add07 := DINT_TO_LREAL((-"DB".a_x23) + "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add08". *)
+                "DB".a_divide_add08 := DINT_TO_LREAL((-"DB".a_x23) + (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add09". *)
+                "DB".a_divide_add09 := DINT_TO_LREAL("DB".a_x23 + "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add10". *)
+                "DB".a_divide_add10 := DINT_TO_LREAL("DB".a_x23 + (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add11". *)
+                "DB".a_divide_add11 := DINT_TO_LREAL((-"DB".a_x23) + "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add12". *)
+                "DB".a_divide_add12 := DINT_TO_LREAL((-"DB".a_x23) + (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) + "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_add13". *)
+                "DB".a_divide_add13 := DINT_TO_LREAL("DB".a_x23 + "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add14". *)
+                "DB".a_divide_add14 := DINT_TO_LREAL("DB".a_x23 + (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add15". *)
+                "DB".a_divide_add15 := DINT_TO_LREAL((-"DB".a_x23) + "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_add16". *)
+                "DB".a_divide_add16 := DINT_TO_LREAL((-"DB".a_x23) + (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) + (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub01". *)
+                "DB".a_divide_sub01 := DINT_TO_LREAL("DB".a_x23 - "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub02". *)
+                "DB".a_divide_sub02 := DINT_TO_LREAL("DB".a_x23 - (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub03". *)
+                "DB".a_divide_sub03 := DINT_TO_LREAL((-"DB".a_x23) - "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub04". *)
+                "DB".a_divide_sub04 := DINT_TO_LREAL((-"DB".a_x23) - (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub05". *)
+                "DB".a_divide_sub05 := DINT_TO_LREAL("DB".a_x23 - "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub06". *)
+                "DB".a_divide_sub06 := DINT_TO_LREAL("DB".a_x23 - (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub07". *)
+                "DB".a_divide_sub07 := DINT_TO_LREAL((-"DB".a_x23) - "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub08". *)
+                "DB".a_divide_sub08 := DINT_TO_LREAL((-"DB".a_x23) - (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub09". *)
+                "DB".a_divide_sub09 := DINT_TO_LREAL("DB".a_x23 - "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub10". *)
+                "DB".a_divide_sub10 := DINT_TO_LREAL("DB".a_x23 - (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub11". *)
+                "DB".a_divide_sub11 := DINT_TO_LREAL((-"DB".a_x23) - "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub12". *)
+                "DB".a_divide_sub12 := DINT_TO_LREAL((-"DB".a_x23) - (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) - "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_sub13". *)
+                "DB".a_divide_sub13 := DINT_TO_LREAL("DB".a_x23 - "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub14". *)
+                "DB".a_divide_sub14 := DINT_TO_LREAL("DB".a_x23 - (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub15". *)
+                "DB".a_divide_sub15 := DINT_TO_LREAL((-"DB".a_x23) - "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_sub16". *)
+                "DB".a_divide_sub16 := DINT_TO_LREAL((-"DB".a_x23) - (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) - (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul01". *)
+                "DB".a_divide_mul01 := DINT_TO_LREAL("DB".a_x23 * "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul02". *)
+                "DB".a_divide_mul02 := DINT_TO_LREAL("DB".a_x23 * (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul03". *)
+                "DB".a_divide_mul03 := DINT_TO_LREAL((-"DB".a_x23) * "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul04". *)
+                "DB".a_divide_mul04 := DINT_TO_LREAL((-"DB".a_x23) * (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul05". *)
+                "DB".a_divide_mul05 := DINT_TO_LREAL("DB".a_x23 * "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul06". *)
+                "DB".a_divide_mul06 := DINT_TO_LREAL("DB".a_x23 * (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul07". *)
+                "DB".a_divide_mul07 := DINT_TO_LREAL((-"DB".a_x23) * "DB".a_x3) / DINT_TO_LREAL("DB".a_x19 * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul08". *)
+                "DB".a_divide_mul08 := DINT_TO_LREAL((-"DB".a_x23) * (-"DB".a_x3)) / DINT_TO_LREAL("DB".a_x19 * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul09". *)
+                "DB".a_divide_mul09 := DINT_TO_LREAL("DB".a_x23 * "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul10". *)
+                "DB".a_divide_mul10 := DINT_TO_LREAL("DB".a_x23 * (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul11". *)
+                "DB".a_divide_mul11 := DINT_TO_LREAL((-"DB".a_x23) * "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul12". *)
+                "DB".a_divide_mul12 := DINT_TO_LREAL((-"DB".a_x23) * (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) * "DB".a_x4);
+                (* Perform update of discrete variable "a.divide_mul13". *)
+                "DB".a_divide_mul13 := DINT_TO_LREAL("DB".a_x23 * "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul14". *)
+                "DB".a_divide_mul14 := DINT_TO_LREAL("DB".a_x23 * (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul15". *)
+                "DB".a_divide_mul15 := DINT_TO_LREAL((-"DB".a_x23) * "DB".a_x3) / DINT_TO_LREAL((-"DB".a_x19) * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_mul16". *)
+                "DB".a_divide_mul16 := DINT_TO_LREAL((-"DB".a_x23) * (-"DB".a_x3)) / DINT_TO_LREAL((-"DB".a_x19) * (-"DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide01". *)
+                "DB".a_divide_divide01 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide02". *)
+                "DB".a_divide_divide02 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide03". *)
+                "DB".a_divide_divide03 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide04". *)
+                "DB".a_divide_divide04 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide05". *)
+                "DB".a_divide_divide05 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_divide06". *)
+                "DB".a_divide_divide06 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_divide07". *)
+                "DB".a_divide_divide07 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_divide08". *)
+                "DB".a_divide_divide08 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL("DB".a_x19) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_divide09". *)
+                "DB".a_divide_divide09 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide10". *)
+                "DB".a_divide_divide10 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide11". *)
+                "DB".a_divide_divide11 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide12". *)
+                "DB".a_divide_divide12 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL("DB".a_x4));
+                (* Perform update of discrete variable "a.divide_divide13". *)
+                "DB".a_divide_divide13 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_divide14". *)
+                "DB".a_divide_divide14 := DINT_TO_LREAL("DB".a_x23) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_divide15". *)
+                "DB".a_divide_divide15 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL("DB".a_x3) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of discrete variable "a.divide_divide16". *)
+                "DB".a_divide_divide16 := DINT_TO_LREAL((-"DB".a_x23)) / DINT_TO_LREAL((-"DB".a_x3)) / (DINT_TO_LREAL((-"DB".a_x19)) / DINT_TO_LREAL((-"DB".a_x4)));
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.divide_add01".
+     * - Discrete variable "a.divide_add02".
+     * - Discrete variable "a.divide_add03".
+     * - Discrete variable "a.divide_add04".
+     * - Discrete variable "a.divide_add05".
+     * - Discrete variable "a.divide_add06".
+     * - Discrete variable "a.divide_add07".
+     * - Discrete variable "a.divide_add08".
+     * - Discrete variable "a.divide_add09".
+     * - Discrete variable "a.divide_add10".
+     * - Discrete variable "a.divide_add11".
+     * - Discrete variable "a.divide_add12".
+     * - Discrete variable "a.divide_add13".
+     * - Discrete variable "a.divide_add14".
+     * - Discrete variable "a.divide_add15".
+     * - Discrete variable "a.divide_add16".
+     * - Discrete variable "a.divide_div01".
+     * - Discrete variable "a.divide_div02".
+     * - Discrete variable "a.divide_div03".
+     * - Discrete variable "a.divide_div04".
+     * - Discrete variable "a.divide_div05".
+     * - Discrete variable "a.divide_div06".
+     * - Discrete variable "a.divide_div07".
+     * - Discrete variable "a.divide_div08".
+     * - Discrete variable "a.divide_div09".
+     * - Discrete variable "a.divide_div10".
+     * - Discrete variable "a.divide_div11".
+     * - Discrete variable "a.divide_div12".
+     * - Discrete variable "a.divide_div13".
+     * - Discrete variable "a.divide_div14".
+     * - Discrete variable "a.divide_div15".
+     * - Discrete variable "a.divide_div16".
+     * - Discrete variable "a.divide_divide01".
+     * - Discrete variable "a.divide_divide02".
+     * - Discrete variable "a.divide_divide03".
+     * - Discrete variable "a.divide_divide04".
+     * - Discrete variable "a.divide_divide05".
+     * - Discrete variable "a.divide_divide06".
+     * - Discrete variable "a.divide_divide07".
+     * - Discrete variable "a.divide_divide08".
+     * - Discrete variable "a.divide_divide09".
+     * - Discrete variable "a.divide_divide10".
+     * - Discrete variable "a.divide_divide11".
+     * - Discrete variable "a.divide_divide12".
+     * - Discrete variable "a.divide_divide13".
+     * - Discrete variable "a.divide_divide14".
+     * - Discrete variable "a.divide_divide15".
+     * - Discrete variable "a.divide_divide16".
+     * - Discrete variable "a.divide_mod01".
+     * - Discrete variable "a.divide_mod02".
+     * - Discrete variable "a.divide_mod03".
+     * - Discrete variable "a.divide_mod04".
+     * - Discrete variable "a.divide_mod05".
+     * - Discrete variable "a.divide_mod06".
+     * - Discrete variable "a.divide_mod07".
+     * - Discrete variable "a.divide_mod08".
+     * - Discrete variable "a.divide_mod09".
+     * - Discrete variable "a.divide_mod10".
+     * - Discrete variable "a.divide_mod11".
+     * - Discrete variable "a.divide_mod12".
+     * - Discrete variable "a.divide_mod13".
+     * - Discrete variable "a.divide_mod14".
+     * - Discrete variable "a.divide_mod15".
+     * - Discrete variable "a.divide_mod16".
+     * - Discrete variable "a.divide_mul01".
+     * - Discrete variable "a.divide_mul02".
+     * - Discrete variable "a.divide_mul03".
+     * - Discrete variable "a.divide_mul04".
+     * - Discrete variable "a.divide_mul05".
+     * - Discrete variable "a.divide_mul06".
+     * - Discrete variable "a.divide_mul07".
+     * - Discrete variable "a.divide_mul08".
+     * - Discrete variable "a.divide_mul09".
+     * - Discrete variable "a.divide_mul10".
+     * - Discrete variable "a.divide_mul11".
+     * - Discrete variable "a.divide_mul12".
+     * - Discrete variable "a.divide_mul13".
+     * - Discrete variable "a.divide_mul14".
+     * - Discrete variable "a.divide_mul15".
+     * - Discrete variable "a.divide_mul16".
+     * - Discrete variable "a.divide_neg1".
+     * - Discrete variable "a.divide_neg2".
+     * - Discrete variable "a.divide_neg3".
+     * - Discrete variable "a.divide_neg4".
+     * - Discrete variable "a.divide_sub01".
+     * - Discrete variable "a.divide_sub02".
+     * - Discrete variable "a.divide_sub03".
+     * - Discrete variable "a.divide_sub04".
+     * - Discrete variable "a.divide_sub05".
+     * - Discrete variable "a.divide_sub06".
+     * - Discrete variable "a.divide_sub07".
+     * - Discrete variable "a.divide_sub08".
+     * - Discrete variable "a.divide_sub09".
+     * - Discrete variable "a.divide_sub10".
+     * - Discrete variable "a.divide_sub11".
+     * - Discrete variable "a.divide_sub12".
+     * - Discrete variable "a.divide_sub13".
+     * - Discrete variable "a.divide_sub14".
+     * - Discrete variable "a.divide_sub15".
+     * - Discrete variable "a.divide_sub16".
+     * - Discrete variable "a.four".
+     * - Discrete variable "a.mul_add01".
+     * - Discrete variable "a.mul_add02".
+     * - Discrete variable "a.mul_add03".
+     * - Discrete variable "a.mul_add04".
+     * - Discrete variable "a.mul_add05".
+     * - Discrete variable "a.mul_add06".
+     * - Discrete variable "a.mul_add07".
+     * - Discrete variable "a.mul_add08".
+     * - Discrete variable "a.mul_add09".
+     * - Discrete variable "a.mul_add10".
+     * - Discrete variable "a.mul_add11".
+     * - Discrete variable "a.mul_add12".
+     * - Discrete variable "a.mul_add13".
+     * - Discrete variable "a.mul_add14".
+     * - Discrete variable "a.mul_add15".
+     * - Discrete variable "a.mul_add16".
+     * - Discrete variable "a.mul_div01".
+     * - Discrete variable "a.mul_div02".
+     * - Discrete variable "a.mul_div03".
+     * - Discrete variable "a.mul_div04".
+     * - Discrete variable "a.mul_div05".
+     * - Discrete variable "a.mul_div06".
+     * - Discrete variable "a.mul_div07".
+     * - Discrete variable "a.mul_div08".
+     * - Discrete variable "a.mul_div09".
+     * - Discrete variable "a.mul_div10".
+     * - Discrete variable "a.mul_div11".
+     * - Discrete variable "a.mul_div12".
+     * - Discrete variable "a.mul_div13".
+     * - Discrete variable "a.mul_div14".
+     * - Discrete variable "a.mul_div15".
+     * - Discrete variable "a.mul_div16".
+     * - Discrete variable "a.mul_divide01".
+     * - Discrete variable "a.mul_divide02".
+     * - Discrete variable "a.mul_divide03".
+     * - Discrete variable "a.mul_divide04".
+     * - Discrete variable "a.mul_divide05".
+     * - Discrete variable "a.mul_divide06".
+     * - Discrete variable "a.mul_divide07".
+     * - Discrete variable "a.mul_divide08".
+     * - Discrete variable "a.mul_divide09".
+     * - Discrete variable "a.mul_divide10".
+     * - Discrete variable "a.mul_divide11".
+     * - Discrete variable "a.mul_divide12".
+     * - Discrete variable "a.mul_divide13".
+     * - Discrete variable "a.mul_divide14".
+     * - Discrete variable "a.mul_divide15".
+     * - Discrete variable "a.mul_divide16".
+     * - Discrete variable "a.mul_mod01".
+     * - Discrete variable "a.mul_mod02".
+     * - Discrete variable "a.mul_mod03".
+     * - Discrete variable "a.mul_mod04".
+     * - Discrete variable "a.mul_mod05".
+     * - Discrete variable "a.mul_mod06".
+     * - Discrete variable "a.mul_mod07".
+     * - Discrete variable "a.mul_mod08".
+     * - Discrete variable "a.mul_mod09".
+     * - Discrete variable "a.mul_mod10".
+     * - Discrete variable "a.mul_mod11".
+     * - Discrete variable "a.mul_mod12".
+     * - Discrete variable "a.mul_mod13".
+     * - Discrete variable "a.mul_mod14".
+     * - Discrete variable "a.mul_mod15".
+     * - Discrete variable "a.mul_mod16".
+     * - Discrete variable "a.mul_mul01".
+     * - Discrete variable "a.mul_mul02".
+     * - Discrete variable "a.mul_mul03".
+     * - Discrete variable "a.mul_mul04".
+     * - Discrete variable "a.mul_mul05".
+     * - Discrete variable "a.mul_mul06".
+     * - Discrete variable "a.mul_mul07".
+     * - Discrete variable "a.mul_mul08".
+     * - Discrete variable "a.mul_mul09".
+     * - Discrete variable "a.mul_mul10".
+     * - Discrete variable "a.mul_mul11".
+     * - Discrete variable "a.mul_mul12".
+     * - Discrete variable "a.mul_mul13".
+     * - Discrete variable "a.mul_mul14".
+     * - Discrete variable "a.mul_mul15".
+     * - Discrete variable "a.mul_mul16".
+     * - Discrete variable "a.mul_neg1".
+     * - Discrete variable "a.mul_neg2".
+     * - Discrete variable "a.mul_neg3".
+     * - Discrete variable "a.mul_neg4".
+     * - Discrete variable "a.mul_sub01".
+     * - Discrete variable "a.mul_sub02".
+     * - Discrete variable "a.mul_sub03".
+     * - Discrete variable "a.mul_sub04".
+     * - Discrete variable "a.mul_sub05".
+     * - Discrete variable "a.mul_sub06".
+     * - Discrete variable "a.mul_sub07".
+     * - Discrete variable "a.mul_sub08".
+     * - Discrete variable "a.mul_sub09".
+     * - Discrete variable "a.mul_sub10".
+     * - Discrete variable "a.mul_sub11".
+     * - Discrete variable "a.mul_sub12".
+     * - Discrete variable "a.mul_sub13".
+     * - Discrete variable "a.mul_sub14".
+     * - Discrete variable "a.mul_sub15".
+     * - Discrete variable "a.mul_sub16".
+     * - Discrete variable "a.seven".
+     * - Discrete variable "a.x19".
+     * - Discrete variable "a.x23".
+     * - Discrete variable "a.x3".
+     * - Discrete variable "a.x4".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

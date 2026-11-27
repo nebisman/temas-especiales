@@ -1,0 +1,13 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        timer_1: BOOL;
+        DB0_1: BOOL;
+        MW10_1: BOOL;
+        DATA_BLOCK_1: BOOL;
+        begin_1: BOOL;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

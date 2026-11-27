@@ -1,0 +1,363 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_aut: BOOL;
+        current_aut_asgn01: BYTE;
+        current_aut_asgn02: BYTE;
+        current_aut_asgn03: BOOL;
+        current_aut_asgn04: BOOL;
+        current_aut_asgn05: BYTE;
+        current_aut_asgn06: BYTE;
+        current_aut_asgn07: BYTE;
+        current_aut_asgn08: BYTE;
+        current_aut_asgn09: BOOL;
+        current_aut_asgn10: BOOL;
+        current_aut_asgn11: BYTE;
+        current_aut_asgn12: BYTE;
+        current_aut_eq1: BOOL;
+        current_aut_eq2: BOOL;
+        current_aut_eq3: BOOL;
+        current_aut_eq4: BOOL;
+        current_aut_ne1: BOOL;
+        current_aut_ne2: BOOL;
+        current_aut_ne3: BOOL;
+        current_aut_ne4: BOOL;
+        current_aut_repeated_update: BYTE;
+        current_aut_type_compat1: BYTE;
+        current_aut_type_compat2: BYTE;
+        current_aut_type_compat3: BYTE;
+        current_aut_type_compat4: BYTE;
+        edge_aut: BYTE;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+        dummyVar1: DINT;
+        dummyVar2: DINT;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "aut.init01". *)
+        "DB".aut_init01 := c01_1;
+        (* Initialize discrete variable "aut.init02". *)
+        "DB".aut_init02 := c02_1;
+        (* Initialize discrete variable "aut.init03". *)
+        "DB".aut_init03 := c03_1;
+        (* Initialize discrete variable "aut.init04". *)
+        "DB".aut_init04 := c04_1;
+        (* Initialize discrete variable "aut.init05". *)
+        "DB".aut_init05 := c05_1;
+        (* Initialize discrete variable "aut.init06". *)
+        "DB".aut_init06 := c06_1;
+        (* Initialize discrete variable "aut.init07". *)
+        "DB".aut_init07 := c07_1;
+        (* Initialize discrete variable "aut.init08". *)
+        "DB".aut_init08 := c08_1;
+        (* Initialize discrete variable "aut.init09". *)
+        "DB".aut_init09 := c09_1;
+        (* Initialize discrete variable "aut.init10". *)
+        "DB".aut_init10 := c10_1;
+        (* Initialize discrete variable "aut.init11". *)
+        "DB".aut_init11 := c11_1;
+        (* Initialize discrete variable "aut.init12". *)
+        "DB".aut_init12 := c12_1;
+        (* Initialize discrete variable "aut.asgn01". *)
+        "DB".aut_asgn01 := A;
+        (* Initialize discrete variable "aut.asgn02". *)
+        "DB".aut_asgn02 := A;
+        (* Initialize discrete variable "aut.asgn05". *)
+        "DB".aut_asgn05 := A;
+        (* Initialize discrete variable "aut.asgn06". *)
+        "DB".aut_asgn06 := A;
+        (* Initialize discrete variable "aut.asgn03". *)
+        "DB".aut_asgn03 := E;
+        (* Initialize discrete variable "aut.asgn04". *)
+        "DB".aut_asgn04 := E;
+        (* Initialize discrete variable "aut.asgn07". *)
+        "DB".aut_asgn07 := g_A;
+        (* Initialize discrete variable "aut.asgn08". *)
+        "DB".aut_asgn08 := g_A;
+        (* Initialize discrete variable "aut.asgn11". *)
+        "DB".aut_asgn11 := g_A;
+        (* Initialize discrete variable "aut.asgn12". *)
+        "DB".aut_asgn12 := g_A;
+        (* Initialize discrete variable "aut.asgn09". *)
+        "DB".aut_asgn09 := g_F;
+        (* Initialize discrete variable "aut.asgn10". *)
+        "DB".aut_asgn10 := g_F;
+        (* Initialize discrete variable "aut.type_compat1". *)
+        "DB".aut_type_compat1 := A;
+        (* Initialize discrete variable "aut.type_compat2". *)
+        "DB".aut_type_compat2 := B;
+        (* Initialize discrete variable "aut.type_compat3". *)
+        "DB".aut_type_compat3 := g_C;
+        (* Initialize discrete variable "aut.type_compat4". *)
+        "DB".aut_type_compat4 := g_D;
+        (* Initialize discrete variable "aut.eq1". *)
+        "DB".aut_eq1 := FALSE;
+        (* Initialize discrete variable "aut.eq2". *)
+        "DB".aut_eq2 := FALSE;
+        (* Initialize discrete variable "aut.eq3". *)
+        "DB".aut_eq3 := FALSE;
+        (* Initialize discrete variable "aut.eq4". *)
+        "DB".aut_eq4 := FALSE;
+        (* Initialize discrete variable "aut.ne1". *)
+        "DB".aut_ne1 := FALSE;
+        (* Initialize discrete variable "aut.ne2". *)
+        "DB".aut_ne2 := FALSE;
+        (* Initialize discrete variable "aut.ne3". *)
+        "DB".aut_ne3 := FALSE;
+        (* Initialize discrete variable "aut.ne4". *)
+        "DB".aut_ne4 := FALSE;
+        (* Initialize discrete variable "aut.repeated_update". *)
+        "DB".aut_repeated_update := A;
+        (* Initialize current-location variable for automaton "aut". *)
+        "DB".aut := aut_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "aut.evt".
+         *
+         * - Automaton "aut" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "aut" to synchronize for event "aut.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         * - Location "loc2":
+         *   - 1st edge in the location
+         *   - 2nd edge in the location
+         *   - 3rd edge in the location
+         ***********)
+        IF "DB".aut = aut_loc1 THEN
+            edge_aut := 0;
+        ELSIF "DB".aut = aut_loc2 AND "DB".aut_repeated_update = A THEN
+            edge_aut := 1;
+        ELSIF "DB".aut = aut_loc2 AND "DB".aut_repeated_update = B THEN
+            edge_aut := 2;
+        ELSIF "DB".aut = aut_loc2 AND "DB".aut_repeated_update = C THEN
+            edge_aut := 3;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "aut.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_aut := "DB".aut;
+            current_aut_asgn01 := "DB".aut_asgn01;
+            current_aut_asgn02 := "DB".aut_asgn02;
+            current_aut_asgn03 := "DB".aut_asgn03;
+            current_aut_asgn04 := "DB".aut_asgn04;
+            current_aut_asgn05 := "DB".aut_asgn05;
+            current_aut_asgn06 := "DB".aut_asgn06;
+            current_aut_asgn07 := "DB".aut_asgn07;
+            current_aut_asgn08 := "DB".aut_asgn08;
+            current_aut_asgn09 := "DB".aut_asgn09;
+            current_aut_asgn10 := "DB".aut_asgn10;
+            current_aut_asgn11 := "DB".aut_asgn11;
+            current_aut_asgn12 := "DB".aut_asgn12;
+            current_aut_eq1 := "DB".aut_eq1;
+            current_aut_eq2 := "DB".aut_eq2;
+            current_aut_eq3 := "DB".aut_eq3;
+            current_aut_eq4 := "DB".aut_eq4;
+            current_aut_ne1 := "DB".aut_ne1;
+            current_aut_ne2 := "DB".aut_ne2;
+            current_aut_ne3 := "DB".aut_ne3;
+            current_aut_ne4 := "DB".aut_ne4;
+            current_aut_repeated_update := "DB".aut_repeated_update;
+            current_aut_type_compat1 := "DB".aut_type_compat1;
+            current_aut_type_compat2 := "DB".aut_type_compat2;
+            current_aut_type_compat3 := "DB".aut_type_compat3;
+            current_aut_type_compat4 := "DB".aut_type_compat4;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "aut". *)
+            IF edge_aut = 0 THEN
+                (* Perform assignments of the 1st edge in location "aut.loc1". *)
+                (* Perform update of discrete variable "aut.asgn01". *)
+                "DB".aut_asgn01 := "DB".aut_init01;
+                (* Perform update of discrete variable "aut.asgn02". *)
+                "DB".aut_asgn02 := "DB".aut_init02;
+                (* Perform update of discrete variable "aut.asgn03". *)
+                "DB".aut_asgn03 := "DB".aut_init03;
+                (* Perform update of discrete variable "aut.asgn04". *)
+                "DB".aut_asgn04 := "DB".aut_init04;
+                (* Perform update of discrete variable "aut.asgn05". *)
+                "DB".aut_asgn05 := "DB".aut_init05;
+                (* Perform update of discrete variable "aut.asgn06". *)
+                "DB".aut_asgn06 := "DB".aut_init06;
+                (* Perform update of discrete variable "aut.asgn07". *)
+                "DB".aut_asgn07 := "DB".aut_init07;
+                (* Perform update of discrete variable "aut.asgn08". *)
+                "DB".aut_asgn08 := "DB".aut_init08;
+                (* Perform update of discrete variable "aut.asgn09". *)
+                "DB".aut_asgn09 := "DB".aut_init09;
+                (* Perform update of discrete variable "aut.asgn10". *)
+                "DB".aut_asgn10 := "DB".aut_init10;
+                (* Perform update of discrete variable "aut.asgn11". *)
+                "DB".aut_asgn11 := "DB".aut_init11;
+                (* Perform update of discrete variable "aut.asgn12". *)
+                "DB".aut_asgn12 := "DB".aut_init12;
+                (* Perform update of discrete variable "aut.type_compat1". *)
+                "DB".aut_type_compat1 := current_aut_type_compat3;
+                (* Perform update of discrete variable "aut.type_compat2". *)
+                "DB".aut_type_compat2 := current_aut_type_compat4;
+                (* Perform update of discrete variable "aut.type_compat3". *)
+                "DB".aut_type_compat3 := current_aut_type_compat2;
+                (* Perform update of discrete variable "aut.type_compat4". *)
+                "DB".aut_type_compat4 := current_aut_type_compat1;
+                (* Perform update of discrete variable "aut.eq1". *)
+                "DB".aut_eq1 := current_aut_type_compat1 = current_aut_type_compat1;
+                (* Perform update of discrete variable "aut.eq2". *)
+                "DB".aut_eq2 := current_aut_type_compat1 = current_aut_type_compat2;
+                (* Perform update of discrete variable "aut.eq3". *)
+                "DB".aut_eq3 := current_aut_type_compat1 = current_aut_type_compat3;
+                (* Perform update of discrete variable "aut.eq4". *)
+                "DB".aut_eq4 := current_aut_type_compat1 = current_aut_type_compat4;
+                (* Perform update of discrete variable "aut.ne1". *)
+                "DB".aut_ne1 := current_aut_type_compat1 <> current_aut_type_compat1;
+                (* Perform update of discrete variable "aut.ne2". *)
+                "DB".aut_ne2 := current_aut_type_compat1 <> current_aut_type_compat2;
+                (* Perform update of discrete variable "aut.ne3". *)
+                "DB".aut_ne3 := current_aut_type_compat1 <> current_aut_type_compat3;
+                (* Perform update of discrete variable "aut.ne4". *)
+                "DB".aut_ne4 := current_aut_type_compat1 <> current_aut_type_compat4;
+                (* Perform update of current-location variable for automaton "aut". *)
+                "DB".aut := aut_loc2;
+            ELSIF edge_aut = 1 THEN
+                (* Perform assignments of the 1st edge in location "aut.loc2". *)
+                (* Perform update of discrete variable "aut.repeated_update". *)
+                "DB".aut_repeated_update := B;
+            ELSIF edge_aut = 2 THEN
+                (* Perform assignments of the 2nd edge in location "aut.loc2". *)
+                (* Perform update of discrete variable "aut.repeated_update". *)
+                "DB".aut_repeated_update := C;
+            ELSIF edge_aut = 3 THEN
+                (* Perform assignments of the 3rd edge in location "aut.loc2". *)
+                (* Perform update of discrete variable "aut.repeated_update". *)
+                "DB".aut_repeated_update := D;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "aut":
+     *
+     * - Discrete variable "aut.asgn01".
+     * - Discrete variable "aut.asgn02".
+     * - Discrete variable "aut.asgn03".
+     * - Discrete variable "aut.asgn04".
+     * - Discrete variable "aut.asgn05".
+     * - Discrete variable "aut.asgn06".
+     * - Discrete variable "aut.asgn07".
+     * - Discrete variable "aut.asgn08".
+     * - Discrete variable "aut.asgn09".
+     * - Discrete variable "aut.asgn10".
+     * - Discrete variable "aut.asgn11".
+     * - Discrete variable "aut.asgn12".
+     * - Discrete variable "aut.eq1".
+     * - Discrete variable "aut.eq2".
+     * - Discrete variable "aut.eq3".
+     * - Discrete variable "aut.eq4".
+     * - Discrete variable "aut.init01".
+     * - Discrete variable "aut.init02".
+     * - Discrete variable "aut.init03".
+     * - Discrete variable "aut.init04".
+     * - Discrete variable "aut.init05".
+     * - Discrete variable "aut.init06".
+     * - Discrete variable "aut.init07".
+     * - Discrete variable "aut.init08".
+     * - Discrete variable "aut.init09".
+     * - Discrete variable "aut.init10".
+     * - Discrete variable "aut.init11".
+     * - Discrete variable "aut.init12".
+     * - Discrete variable "aut.ne1".
+     * - Discrete variable "aut.ne2".
+     * - Discrete variable "aut.ne3".
+     * - Discrete variable "aut.ne4".
+     * - Discrete variable "aut.repeated_update".
+     * - Discrete variable "aut.type_compat1".
+     * - Discrete variable "aut.type_compat2".
+     * - Discrete variable "aut.type_compat3".
+     * - Discrete variable "aut.type_compat4".
+     *
+     * - PLC current-location variable for automaton "aut".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_aut".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "aut.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

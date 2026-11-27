@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Tagtable name='CONSTANTS'>
+    <Constant type='BYTE' remark='' value='0'>c01_1</Constant>
+    <Constant type='BYTE' remark='' value='1'>c02_1</Constant>
+    <Constant type='BOOL' remark='' value='0'>c03_1</Constant>
+    <Constant type='BOOL' remark='' value='1'>c04_1</Constant>
+    <Constant type='BYTE' remark='' value='0'>c05_1</Constant>
+    <Constant type='BYTE' remark='' value='1'>c06_1</Constant>
+    <Constant type='BYTE' remark='' value='0'>c07_1</Constant>
+    <Constant type='BYTE' remark='' value='1'>c08_1</Constant>
+    <Constant type='BOOL' remark='' value='1'>c09_1</Constant>
+    <Constant type='BOOL' remark='' value='0'>c10_1</Constant>
+    <Constant type='BYTE' remark='' value='0'>c11_1</Constant>
+    <Constant type='BYTE' remark='' value='1'>c12_1</Constant>
+    <Constant type='BYTE' remark='' value='0'>A</Constant>
+    <Constant type='BYTE' remark='' value='1'>B</Constant>
+    <Constant type='BYTE' remark='' value='2'>C</Constant>
+    <Constant type='BYTE' remark='' value='3'>D</Constant>
+    <Constant type='BOOL' remark='' value='0'>E</Constant>
+    <Constant type='BOOL' remark='' value='1'>F</Constant>
+    <Constant type='BYTE' remark='' value='0'>g_A</Constant>
+    <Constant type='BYTE' remark='' value='1'>g_B</Constant>
+    <Constant type='BYTE' remark='' value='2'>g_C</Constant>
+    <Constant type='BYTE' remark='' value='3'>g_D</Constant>
+    <Constant type='BOOL' remark='' value='0'>g_F</Constant>
+    <Constant type='BOOL' remark='' value='1'>g_E</Constant>
+    <Constant type='BOOL' remark='' value='0'>aut_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>aut_loc2</Constant>
+</Tagtable>

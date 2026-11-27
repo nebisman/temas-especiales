@@ -1,0 +1,3 @@
+TYPE ESP_nueva_tanda_location:
+    (ESP_nueva_tanda_N0, ESP_nueva_tanda_N1, ESP_nueva_tanda_N2, ESP_nueva_tanda_N3);
+END_TYPE

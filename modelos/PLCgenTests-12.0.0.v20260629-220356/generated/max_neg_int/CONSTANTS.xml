@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Tagtable name='CONSTANTS'>
+    <Constant type='DINT' remark='' value='-2147483648'>c</Constant>
+</Tagtable>

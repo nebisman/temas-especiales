@@ -1,0 +1,100 @@
+FUNCTION tryEvent_c_sync08: BOOL
+{ S7_Optimized_Access := 'true' }
+    VAR_INPUT
+        isProgress: BOOL;
+    END_VAR
+    VAR_TEMP
+        funcIsProgress: BOOL;
+        current_sync08a: BOOL;
+        current_sync08a_count: DINT;
+        current_sync08a_v1: DINT;
+        current_sync08b: BOOL;
+        current_sync08b_count: DINT;
+        current_sync08b_v2: DINT;
+        edge_sync08a: BOOL;
+        edge_sync08b: BOOL;
+        eventEnabled: BOOL;
+        dummyVar1: DINT;
+    END_VAR
+
+BEGIN
+    funcIsProgress := isProgress;
+    (*************************************************************
+     * Try to perform controllable event "c_sync08".
+     *
+     * - Automaton "sync08a" must always synchronize.
+     * - Automaton "sync08b" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "sync08a" to synchronize for event "c_sync08".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location "loc1":
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync08a = sync08a_loc1 THEN
+        edge_sync08a := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync08b" to synchronize for event "c_sync08".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".sync08b = sync08b_loc1 THEN
+            edge_sync08b := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync08" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync08a := "DB".sync08a;
+        current_sync08a_count := "DB".sync08a_count;
+        current_sync08a_v1 := "DB".sync08a_v1;
+        current_sync08b := "DB".sync08b;
+        current_sync08b_count := "DB".sync08b_count;
+        current_sync08b_v2 := "DB".sync08b_v2;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync08a". *)
+        IF edge_sync08a = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync08a.loc1". *)
+            (* Perform update of discrete variable "sync08a.count". *)
+            "DB".sync08a_count := current_sync08a_count + 1;
+            (* Perform update of discrete variable "sync08a.v1". *)
+            "DB".sync08a_v1 := current_sync08b_v2;
+            (* Perform update of current-location variable for automaton "sync08a". *)
+            "DB".sync08a := sync08a_loc2;
+        END_IF;
+        (* Perform assignments of automaton "sync08b". *)
+        IF edge_sync08b = 0 THEN
+            (* Perform assignments of the 1st edge in location "sync08b.loc1". *)
+            (* Perform update of discrete variable "sync08b.count". *)
+            "DB".sync08b_count := current_sync08b_count + 1;
+            (* Perform update of discrete variable "sync08b.v2". *)
+            "DB".sync08b_v2 := current_sync08a_v1;
+            (* Perform update of current-location variable for automaton "sync08b". *)
+            "DB".sync08b := sync08b_loc2;
+        END_IF;
+    END_IF;
+
+    (* Return event execution progress. *)
+    tryEvent_c_sync08 := funcIsProgress;
+    RETURN;
+END_FUNCTION

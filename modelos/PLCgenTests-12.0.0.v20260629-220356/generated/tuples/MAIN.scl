@@ -1,0 +1,1615 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        channelValue: TupleStruct2;
+        current_a: BOOL;
+        current_a_asgn01a: g_tbb1;
+        current_a_asgn01b: g_tbb1;
+        current_a_asgn02a: g_tbb1;
+        current_a_asgn02b: g_tbb1;
+        current_a_asgn03a: g_tbi;
+        current_a_asgn03b: g_tbi;
+        current_a_asgn04a: g_trrr;
+        current_a_asgn04b: g_trrr;
+        current_a_asgn05a: g_teeee;
+        current_a_asgn05b: g_teeee;
+        current_a_asgn06a: g_ttiitrr;
+        current_a_asgn06b: g_ttiitrr;
+        current_a_asgn07a: g_tcomplex;
+        current_a_asgn07b: g_tcomplex;
+        current_a_asgn08a: TupleStruct2;
+        current_a_asgn08b: TupleStruct2;
+        current_a_asgn09a: TupleStruct2_1;
+        current_a_asgn09b: TupleStruct2_1;
+        current_a_asgn10a: DINT;
+        current_a_asgn10b: DINT;
+        current_a_asgn10c: DINT;
+        current_a_asgn10d: DINT;
+        current_a_asgn11a: LREAL;
+        current_a_asgn11b: LREAL;
+        current_a_asgn11c: LREAL;
+        current_a_asgn11d: LREAL;
+        current_a_asgn12a: g_ttiitrr;
+        current_a_asgn12b: g_ttiitrr;
+        current_a_asgn13a: g_ttiitrr;
+        current_a_asgn13b: g_ttiitrr;
+        current_a_asgn14a: DINT;
+        current_a_asgn14b: DINT;
+        current_a_asgn14c: DINT;
+        current_a_asgn14d: DINT;
+        current_a_asgn14e: DINT;
+        current_a_asgn14f: DINT;
+        current_a_asgn14g: DINT;
+        current_a_asgn15a: DINT;
+        current_a_asgn15b: DINT;
+        current_a_asgn15c: DINT;
+        current_a_asgn15d: DINT;
+        current_a_asgn15e: DINT;
+        current_a_asgn15f: DINT;
+        current_a_asgn15g: DINT;
+        current_a_asgn16a: DINT;
+        current_a_asgn16b: DINT;
+        current_a_asgn16c: DINT;
+        current_a_asgn16d: DINT;
+        current_a_asgn16e: DINT;
+        current_a_asgn17a: DINT;
+        current_a_asgn17b: DINT;
+        current_a_asgn18a: TupleStruct2_1;
+        current_a_asgn18b: TupleStruct2_1;
+        current_a_asgn18c: TupleStruct2_1;
+        current_a_asgn18d: TupleStruct2_1;
+        current_a_asgn18e: TupleStruct2_4;
+        current_a_asgn18f: TupleStruct2_4;
+        current_a_asgn19: DINT;
+        current_a_asgn20a: TupleStruct2_1;
+        current_a_asgn20b: TupleStruct2_1;
+        current_a_asgn21a: DINT;
+        current_a_asgn21b: DINT;
+        current_a_asgn21c: DINT;
+        current_a_asgn22: TupleStruct2;
+        current_a_asgn23: TupleStruct2;
+        current_a_asgn24: TupleStruct2;
+        current_a_asgn25a: TupleStruct2_1;
+        current_a_asgn25b: TupleStruct2_1;
+        current_a_asgn25c: TupleStruct2_1;
+        current_a_asgn25d: TupleStruct2_1;
+        current_a_asgn25e: TupleStruct2_4;
+        current_a_asgn25f: TupleStruct2_4;
+        current_a_asgn26a: DINT;
+        current_a_asgn26b: DINT;
+        current_a_asgn26c: DINT;
+        current_a_lit1: g_tbb1;
+        current_a_lit2: g_tbb1;
+        current_a_lit3: g_tbi;
+        current_a_lit4: g_trrr;
+        current_a_lit5: g_teeee;
+        current_a_lit6: g_ttiitrr;
+        current_a_lit7: g_tcomplex;
+        current_a_proj01: BOOL;
+        current_a_proj02: BOOL;
+        current_a_proj03: BOOL;
+        current_a_proj04: BOOL;
+        current_a_proj05: BOOL;
+        current_a_proj06: BOOL;
+        current_a_proj07: BOOL;
+        current_a_proj08: BOOL;
+        current_a_proj09: DINT;
+        current_a_proj10: LREAL;
+        current_a_proj11: BYTE;
+        current_a_proj12: LREAL;
+        current_a_proj13: LREAL;
+        current_a_proj14: LREAL;
+        current_a_proj15: LREAL;
+        current_a_proj16: LREAL;
+        current_a_proj17: LREAL;
+        current_a_proj18: LREAL;
+        current_a_proj19: LREAL;
+        current_a_proj20: LREAL;
+        current_a_proj21: LREAL;
+        current_receiver: BOOL;
+        current_receiver_v: TupleStruct2;
+        current_sender: BOOL;
+        edge_a: BOOL;
+        edge_receiver: BOOL;
+        edge_sender: BOOL;
+        eventEnabled: BOOL;
+        ifResult: TupleStruct2_1;
+        ifResult_1: TupleStruct2_4;
+        ifResult_2: DINT;
+        isProgress: BOOL;
+        litStruct: g_tbb1;
+        litStruct_1: g_tbi;
+        litStruct_10: TupleStruct2_2;
+        litStruct_11: TupleStruct2_3;
+        litStruct_12: TupleStruct4_1;
+        litStruct_13: TupleStruct3_1;
+        litStruct_14: TupleStruct2_4;
+        litStruct_15: TupleStruct2_5;
+        litStruct_16: g_tbb1;
+        litStruct_2: g_trrr;
+        litStruct_3: g_teeee;
+        litStruct_4: g_ttiitrr;
+        litStruct_5: TupleStruct2;
+        litStruct_6: TupleStruct2_1;
+        litStruct_7: g_tcomplex;
+        litStruct_8: TupleStruct4;
+        litStruct_9: TupleStruct3;
+        receiverAut: DINT;
+        rightValue: TupleStruct2;
+        rightValue_1: TupleStruct2_3;
+        rightValue_2: TupleStruct3_1;
+        senderAut: DINT;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.vtrue". *)
+        "DB".a_vtrue := TRUE;
+        (* Initialize discrete variable "a.vfalse". *)
+        "DB".a_vfalse := FALSE;
+        (* Initialize discrete variable "a.init1". *)
+        litStruct.field1 := TRUE;
+        litStruct.field2 := FALSE;
+        "DB".a_init1 := litStruct;
+        (* Initialize discrete variable "a.init2". *)
+        litStruct.field1 := FALSE;
+        litStruct.field2 := TRUE;
+        "DB".a_init2 := litStruct;
+        (* Initialize discrete variable "a.init3". *)
+        litStruct_1.field1 := TRUE;
+        litStruct_1.field2 := 3;
+        "DB".a_init3 := litStruct_1;
+        (* Initialize discrete variable "a.init4". *)
+        litStruct_2.field1 := 1.0;
+        litStruct_2.field2 := (-2.0);
+        litStruct_2.field3 := 3.0E9;
+        "DB".a_init4 := litStruct_2;
+        (* Initialize discrete variable "a.init5". *)
+        litStruct_3.field1 := L1;
+        litStruct_3.field2 := L2;
+        litStruct_3.field3 := L3;
+        litStruct_3.field4 := L1;
+        "DB".a_init5 := litStruct_3;
+        (* Initialize discrete variable "a.init6". *)
+        litStruct_5.field1 := 1;
+        litStruct_5.field2 := 2;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 3.0;
+        litStruct_6.field2 := 4.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_init6 := litStruct_4;
+        (* Initialize discrete variable "a.init7". *)
+        litStruct_8.field1 := TRUE;
+        litStruct_8.field2 := FALSE;
+        litStruct_8.field3 := 98;
+        litStruct_8.field4 := 99;
+        litStruct_7.field1 := litStruct_8;
+        litStruct_9.field1 := 55.67;
+        litStruct_9.field2 := 66.78;
+        litStruct_9.field3 := L1;
+        litStruct_7.field2 := litStruct_9;
+        litStruct_2.field1 := 1.1;
+        litStruct_2.field2 := 1.2;
+        litStruct_2.field3 := 1.3;
+        litStruct_10.field1 := litStruct_2;
+        litStruct_2.field1 := 2.1;
+        litStruct_2.field2 := 2.2;
+        litStruct_2.field3 := 2.3;
+        litStruct_10.field2 := litStruct_2;
+        litStruct_7.field3 := litStruct_10;
+        "DB".a_init7 := litStruct_7;
+        (* Initialize discrete variable "a.lit1". *)
+        litStruct.field1 := FALSE;
+        litStruct.field2 := FALSE;
+        "DB".a_lit1 := litStruct;
+        (* Initialize discrete variable "a.lit2". *)
+        litStruct.field1 := FALSE;
+        litStruct.field2 := FALSE;
+        "DB".a_lit2 := litStruct;
+        (* Initialize discrete variable "a.lit3". *)
+        litStruct_1.field1 := FALSE;
+        litStruct_1.field2 := 0;
+        "DB".a_lit3 := litStruct_1;
+        (* Initialize discrete variable "a.lit4". *)
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        "DB".a_lit4 := litStruct_2;
+        (* Initialize discrete variable "a.lit5". *)
+        litStruct_3.field1 := L1;
+        litStruct_3.field2 := L1;
+        litStruct_3.field3 := L1;
+        litStruct_3.field4 := L1;
+        "DB".a_lit5 := litStruct_3;
+        (* Initialize discrete variable "a.lit6". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_lit6 := litStruct_4;
+        (* Initialize discrete variable "a.lit7". *)
+        litStruct_8.field1 := FALSE;
+        litStruct_8.field2 := FALSE;
+        litStruct_8.field3 := 0;
+        litStruct_8.field4 := 0;
+        litStruct_7.field1 := litStruct_8;
+        litStruct_9.field1 := 0.0;
+        litStruct_9.field2 := 0.0;
+        litStruct_9.field3 := L1;
+        litStruct_7.field2 := litStruct_9;
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        litStruct_10.field1 := litStruct_2;
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        litStruct_10.field2 := litStruct_2;
+        litStruct_7.field3 := litStruct_10;
+        "DB".a_lit7 := litStruct_7;
+        (* Initialize discrete variable "a.proj01". *)
+        "DB".a_proj01 := FALSE;
+        (* Initialize discrete variable "a.proj02". *)
+        "DB".a_proj02 := FALSE;
+        (* Initialize discrete variable "a.proj03". *)
+        "DB".a_proj03 := FALSE;
+        (* Initialize discrete variable "a.proj04". *)
+        "DB".a_proj04 := FALSE;
+        (* Initialize discrete variable "a.proj05". *)
+        "DB".a_proj05 := FALSE;
+        (* Initialize discrete variable "a.proj06". *)
+        "DB".a_proj06 := FALSE;
+        (* Initialize discrete variable "a.proj07". *)
+        "DB".a_proj07 := FALSE;
+        (* Initialize discrete variable "a.proj08". *)
+        "DB".a_proj08 := FALSE;
+        (* Initialize discrete variable "a.proj09". *)
+        "DB".a_proj09 := 0;
+        (* Initialize discrete variable "a.proj10". *)
+        "DB".a_proj10 := 0.0;
+        (* Initialize discrete variable "a.proj11". *)
+        "DB".a_proj11 := L1;
+        (* Initialize discrete variable "a.proj12". *)
+        "DB".a_proj12 := 0.0;
+        (* Initialize discrete variable "a.proj13". *)
+        "DB".a_proj13 := 0.0;
+        (* Initialize discrete variable "a.proj14". *)
+        "DB".a_proj14 := 0.0;
+        (* Initialize discrete variable "a.proj15". *)
+        "DB".a_proj15 := 0.0;
+        (* Initialize discrete variable "a.proj16". *)
+        "DB".a_proj16 := 0.0;
+        (* Initialize discrete variable "a.proj17". *)
+        "DB".a_proj17 := 0.0;
+        (* Initialize discrete variable "a.proj18". *)
+        "DB".a_proj18 := 0.0;
+        (* Initialize discrete variable "a.proj19". *)
+        "DB".a_proj19 := 0.0;
+        (* Initialize discrete variable "a.proj20". *)
+        "DB".a_proj20 := 0.0;
+        (* Initialize discrete variable "a.proj21". *)
+        "DB".a_proj21 := 0.0;
+        (* Initialize discrete variable "a.asgn01a". *)
+        litStruct.field1 := FALSE;
+        litStruct.field2 := FALSE;
+        "DB".a_asgn01a := litStruct;
+        (* Initialize discrete variable "a.asgn01b". *)
+        litStruct.field1 := FALSE;
+        litStruct.field2 := FALSE;
+        "DB".a_asgn01b := litStruct;
+        (* Initialize discrete variable "a.asgn02a". *)
+        litStruct.field1 := FALSE;
+        litStruct.field2 := FALSE;
+        "DB".a_asgn02a := litStruct;
+        (* Initialize discrete variable "a.asgn02b". *)
+        litStruct.field1 := FALSE;
+        litStruct.field2 := FALSE;
+        "DB".a_asgn02b := litStruct;
+        (* Initialize discrete variable "a.asgn03a". *)
+        litStruct_1.field1 := FALSE;
+        litStruct_1.field2 := 0;
+        "DB".a_asgn03a := litStruct_1;
+        (* Initialize discrete variable "a.asgn03b". *)
+        litStruct_1.field1 := FALSE;
+        litStruct_1.field2 := 0;
+        "DB".a_asgn03b := litStruct_1;
+        (* Initialize discrete variable "a.asgn04a". *)
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        "DB".a_asgn04a := litStruct_2;
+        (* Initialize discrete variable "a.asgn04b". *)
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        "DB".a_asgn04b := litStruct_2;
+        (* Initialize discrete variable "a.asgn05a". *)
+        litStruct_3.field1 := L1;
+        litStruct_3.field2 := L1;
+        litStruct_3.field3 := L1;
+        litStruct_3.field4 := L1;
+        "DB".a_asgn05a := litStruct_3;
+        (* Initialize discrete variable "a.asgn05b". *)
+        litStruct_3.field1 := L1;
+        litStruct_3.field2 := L1;
+        litStruct_3.field3 := L1;
+        litStruct_3.field4 := L1;
+        "DB".a_asgn05b := litStruct_3;
+        (* Initialize discrete variable "a.asgn06a". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_asgn06a := litStruct_4;
+        (* Initialize discrete variable "a.asgn06b". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_asgn06b := litStruct_4;
+        (* Initialize discrete variable "a.asgn07a". *)
+        litStruct_8.field1 := FALSE;
+        litStruct_8.field2 := FALSE;
+        litStruct_8.field3 := 0;
+        litStruct_8.field4 := 0;
+        litStruct_7.field1 := litStruct_8;
+        litStruct_9.field1 := 0.0;
+        litStruct_9.field2 := 0.0;
+        litStruct_9.field3 := L1;
+        litStruct_7.field2 := litStruct_9;
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        litStruct_10.field1 := litStruct_2;
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        litStruct_10.field2 := litStruct_2;
+        litStruct_7.field3 := litStruct_10;
+        "DB".a_asgn07a := litStruct_7;
+        (* Initialize discrete variable "a.asgn07b". *)
+        litStruct_8.field1 := FALSE;
+        litStruct_8.field2 := FALSE;
+        litStruct_8.field3 := 0;
+        litStruct_8.field4 := 0;
+        litStruct_7.field1 := litStruct_8;
+        litStruct_9.field1 := 0.0;
+        litStruct_9.field2 := 0.0;
+        litStruct_9.field3 := L1;
+        litStruct_7.field2 := litStruct_9;
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        litStruct_10.field1 := litStruct_2;
+        litStruct_2.field1 := 0.0;
+        litStruct_2.field2 := 0.0;
+        litStruct_2.field3 := 0.0;
+        litStruct_10.field2 := litStruct_2;
+        litStruct_7.field3 := litStruct_10;
+        "DB".a_asgn07b := litStruct_7;
+        (* Initialize discrete variable "a.asgn08a". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        "DB".a_asgn08a := litStruct_5;
+        (* Initialize discrete variable "a.asgn08b". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        "DB".a_asgn08b := litStruct_5;
+        (* Initialize discrete variable "a.asgn09a". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn09a := litStruct_6;
+        (* Initialize discrete variable "a.asgn09b". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn09b := litStruct_6;
+        (* Initialize discrete variable "a.asgn10a". *)
+        "DB".a_asgn10a := 0;
+        (* Initialize discrete variable "a.asgn10b". *)
+        "DB".a_asgn10b := 0;
+        (* Initialize discrete variable "a.asgn10c". *)
+        "DB".a_asgn10c := 0;
+        (* Initialize discrete variable "a.asgn10d". *)
+        "DB".a_asgn10d := 0;
+        (* Initialize discrete variable "a.asgn11a". *)
+        "DB".a_asgn11a := 0.0;
+        (* Initialize discrete variable "a.asgn11b". *)
+        "DB".a_asgn11b := 0.0;
+        (* Initialize discrete variable "a.asgn11c". *)
+        "DB".a_asgn11c := 0.0;
+        (* Initialize discrete variable "a.asgn11d". *)
+        "DB".a_asgn11d := 0.0;
+        (* Initialize discrete variable "a.asgn12a". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_asgn12a := litStruct_4;
+        (* Initialize discrete variable "a.asgn12b". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_asgn12b := litStruct_4;
+        (* Initialize discrete variable "a.asgn13a". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_asgn13a := litStruct_4;
+        (* Initialize discrete variable "a.asgn13b". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        litStruct_4.field1 := litStruct_5;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_4.field2 := litStruct_6;
+        "DB".a_asgn13b := litStruct_4;
+        (* Initialize discrete variable "a.asgn14a". *)
+        "DB".a_asgn14a := 0;
+        (* Initialize discrete variable "a.asgn14b". *)
+        "DB".a_asgn14b := 0;
+        (* Initialize discrete variable "a.asgn14c". *)
+        "DB".a_asgn14c := 0;
+        (* Initialize discrete variable "a.asgn14d". *)
+        "DB".a_asgn14d := 0;
+        (* Initialize discrete variable "a.asgn14e". *)
+        "DB".a_asgn14e := 0;
+        (* Initialize discrete variable "a.asgn14f". *)
+        "DB".a_asgn14f := 0;
+        (* Initialize discrete variable "a.asgn14g". *)
+        "DB".a_asgn14g := 0;
+        (* Initialize discrete variable "a.asgn14h". *)
+        litStruct_5.field1 := 8;
+        litStruct_5.field2 := 9;
+        "DB".a_asgn14h := litStruct_5;
+        (* Initialize discrete variable "a.asgn15a". *)
+        "DB".a_asgn15a := 0;
+        (* Initialize discrete variable "a.asgn15b". *)
+        "DB".a_asgn15b := 0;
+        (* Initialize discrete variable "a.asgn15c". *)
+        "DB".a_asgn15c := 0;
+        (* Initialize discrete variable "a.asgn15d". *)
+        "DB".a_asgn15d := 0;
+        (* Initialize discrete variable "a.asgn15e". *)
+        "DB".a_asgn15e := 0;
+        (* Initialize discrete variable "a.asgn15f". *)
+        "DB".a_asgn15f := 0;
+        (* Initialize discrete variable "a.asgn15g". *)
+        "DB".a_asgn15g := 0;
+        (* Initialize discrete variable "a.asgn15h". *)
+        litStruct_11.field1 := 17;
+        litStruct_12.field1 := 18;
+        litStruct_12.field2 := 19;
+        litStruct_5.field1 := 20;
+        litStruct_5.field2 := 21;
+        litStruct_12.field3 := litStruct_5;
+        litStruct_5.field1 := 22;
+        litStruct_5.field2 := 23;
+        litStruct_12.field4 := litStruct_5;
+        litStruct_11.field2 := litStruct_12;
+        "DB".a_asgn15h := litStruct_11;
+        (* Initialize discrete variable "a.asgn16a". *)
+        "DB".a_asgn16a := 0;
+        (* Initialize discrete variable "a.asgn16b". *)
+        "DB".a_asgn16b := 0;
+        (* Initialize discrete variable "a.asgn16c". *)
+        "DB".a_asgn16c := 0;
+        (* Initialize discrete variable "a.asgn16d". *)
+        "DB".a_asgn16d := 0;
+        (* Initialize discrete variable "a.asgn16e". *)
+        "DB".a_asgn16e := 0;
+        (* Initialize discrete variable "a.asgn16f". *)
+        litStruct_13.field1 := 22;
+        litStruct_13.field2 := 23;
+        litStruct_5.field1 := 24;
+        litStruct_5.field2 := 25;
+        litStruct_13.field3 := litStruct_5;
+        "DB".a_asgn16f := litStruct_13;
+        (* Initialize discrete variable "a.asgn17a". *)
+        "DB".a_asgn17a := 0;
+        (* Initialize discrete variable "a.asgn17b". *)
+        "DB".a_asgn17b := 0;
+        (* Initialize discrete variable "a.asgn17c". *)
+        litStruct_5.field1 := 31;
+        litStruct_5.field2 := 32;
+        "DB".a_asgn17c := litStruct_5;
+        (* Initialize discrete variable "a.asgn18a". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn18a := litStruct_6;
+        (* Initialize discrete variable "a.asgn18b". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn18b := litStruct_6;
+        (* Initialize discrete variable "a.asgn18c". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn18c := litStruct_6;
+        (* Initialize discrete variable "a.asgn18d". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn18d := litStruct_6;
+        (* Initialize discrete variable "a.asgn18e". *)
+        litStruct_14.field1 := 0.0;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_14.field2 := litStruct_6;
+        "DB".a_asgn18e := litStruct_14;
+        (* Initialize discrete variable "a.asgn18f". *)
+        litStruct_14.field1 := 0.0;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_14.field2 := litStruct_6;
+        "DB".a_asgn18f := litStruct_14;
+        (* Initialize discrete variable "a.asgn19". *)
+        "DB".a_asgn19 := 0;
+        (* Initialize discrete variable "a.asgn20a". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn20a := litStruct_6;
+        (* Initialize discrete variable "a.asgn20b". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn20b := litStruct_6;
+        (* Initialize discrete variable "a.asgn21a". *)
+        "DB".a_asgn21a := 0;
+        (* Initialize discrete variable "a.asgn21b". *)
+        "DB".a_asgn21b := 0;
+        (* Initialize discrete variable "a.asgn21c". *)
+        "DB".a_asgn21c := 0;
+        (* Initialize discrete variable "a.asgn22". *)
+        litStruct_5.field1 := 221;
+        litStruct_5.field2 := 220;
+        "DB".a_asgn22 := litStruct_5;
+        (* Initialize discrete variable "a.asgn23". *)
+        litStruct_5.field1 := 240;
+        litStruct_5.field2 := 241;
+        "DB".a_asgn23 := litStruct_5;
+        (* Initialize discrete variable "a.asgn24". *)
+        litStruct_5.field1 := 230;
+        litStruct_5.field2 := 231;
+        "DB".a_asgn24 := litStruct_5;
+        (* Initialize discrete variable "a.asgn25a". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn25a := litStruct_6;
+        (* Initialize discrete variable "a.asgn25b". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn25b := litStruct_6;
+        (* Initialize discrete variable "a.asgn25c". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn25c := litStruct_6;
+        (* Initialize discrete variable "a.asgn25d". *)
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        "DB".a_asgn25d := litStruct_6;
+        (* Initialize discrete variable "a.asgn25e". *)
+        litStruct_14.field1 := 0.0;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_14.field2 := litStruct_6;
+        "DB".a_asgn25e := litStruct_14;
+        (* Initialize discrete variable "a.asgn25f". *)
+        litStruct_14.field1 := 0.0;
+        litStruct_6.field1 := 0.0;
+        litStruct_6.field2 := 0.0;
+        litStruct_14.field2 := litStruct_6;
+        "DB".a_asgn25f := litStruct_14;
+        (* Initialize discrete variable "a.asgn26a". *)
+        "DB".a_asgn26a := 0;
+        (* Initialize discrete variable "a.asgn26b". *)
+        "DB".a_asgn26b := 0;
+        (* Initialize discrete variable "a.asgn26c". *)
+        "DB".a_asgn26c := 26;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+        (* Initialize current-location variable for automaton "sender". *)
+        "DB".sender := sender_loc1;
+        (* Initialize discrete variable "receiver.v". *)
+        litStruct_5.field1 := 0;
+        litStruct_5.field2 := 0;
+        "DB".receiver_v := litStruct_5;
+        (* Initialize current-location variable for automaton "receiver". *)
+        "DB".receiver := receiver_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_asgn01a := "DB".a_asgn01a;
+            current_a_asgn01b := "DB".a_asgn01b;
+            current_a_asgn02a := "DB".a_asgn02a;
+            current_a_asgn02b := "DB".a_asgn02b;
+            current_a_asgn03a := "DB".a_asgn03a;
+            current_a_asgn03b := "DB".a_asgn03b;
+            current_a_asgn04a := "DB".a_asgn04a;
+            current_a_asgn04b := "DB".a_asgn04b;
+            current_a_asgn05a := "DB".a_asgn05a;
+            current_a_asgn05b := "DB".a_asgn05b;
+            current_a_asgn06a := "DB".a_asgn06a;
+            current_a_asgn06b := "DB".a_asgn06b;
+            current_a_asgn07a := "DB".a_asgn07a;
+            current_a_asgn07b := "DB".a_asgn07b;
+            current_a_asgn08a := "DB".a_asgn08a;
+            current_a_asgn08b := "DB".a_asgn08b;
+            current_a_asgn09a := "DB".a_asgn09a;
+            current_a_asgn09b := "DB".a_asgn09b;
+            current_a_asgn10a := "DB".a_asgn10a;
+            current_a_asgn10b := "DB".a_asgn10b;
+            current_a_asgn10c := "DB".a_asgn10c;
+            current_a_asgn10d := "DB".a_asgn10d;
+            current_a_asgn11a := "DB".a_asgn11a;
+            current_a_asgn11b := "DB".a_asgn11b;
+            current_a_asgn11c := "DB".a_asgn11c;
+            current_a_asgn11d := "DB".a_asgn11d;
+            current_a_asgn12a := "DB".a_asgn12a;
+            current_a_asgn12b := "DB".a_asgn12b;
+            current_a_asgn13a := "DB".a_asgn13a;
+            current_a_asgn13b := "DB".a_asgn13b;
+            current_a_asgn14a := "DB".a_asgn14a;
+            current_a_asgn14b := "DB".a_asgn14b;
+            current_a_asgn14c := "DB".a_asgn14c;
+            current_a_asgn14d := "DB".a_asgn14d;
+            current_a_asgn14e := "DB".a_asgn14e;
+            current_a_asgn14f := "DB".a_asgn14f;
+            current_a_asgn14g := "DB".a_asgn14g;
+            current_a_asgn15a := "DB".a_asgn15a;
+            current_a_asgn15b := "DB".a_asgn15b;
+            current_a_asgn15c := "DB".a_asgn15c;
+            current_a_asgn15d := "DB".a_asgn15d;
+            current_a_asgn15e := "DB".a_asgn15e;
+            current_a_asgn15f := "DB".a_asgn15f;
+            current_a_asgn15g := "DB".a_asgn15g;
+            current_a_asgn16a := "DB".a_asgn16a;
+            current_a_asgn16b := "DB".a_asgn16b;
+            current_a_asgn16c := "DB".a_asgn16c;
+            current_a_asgn16d := "DB".a_asgn16d;
+            current_a_asgn16e := "DB".a_asgn16e;
+            current_a_asgn17a := "DB".a_asgn17a;
+            current_a_asgn17b := "DB".a_asgn17b;
+            current_a_asgn18a := "DB".a_asgn18a;
+            current_a_asgn18b := "DB".a_asgn18b;
+            current_a_asgn18c := "DB".a_asgn18c;
+            current_a_asgn18d := "DB".a_asgn18d;
+            current_a_asgn18e := "DB".a_asgn18e;
+            current_a_asgn18f := "DB".a_asgn18f;
+            current_a_asgn19 := "DB".a_asgn19;
+            current_a_asgn20a := "DB".a_asgn20a;
+            current_a_asgn20b := "DB".a_asgn20b;
+            current_a_asgn21a := "DB".a_asgn21a;
+            current_a_asgn21b := "DB".a_asgn21b;
+            current_a_asgn21c := "DB".a_asgn21c;
+            current_a_asgn22 := "DB".a_asgn22;
+            current_a_asgn23 := "DB".a_asgn23;
+            current_a_asgn24 := "DB".a_asgn24;
+            current_a_asgn25a := "DB".a_asgn25a;
+            current_a_asgn25b := "DB".a_asgn25b;
+            current_a_asgn25c := "DB".a_asgn25c;
+            current_a_asgn25d := "DB".a_asgn25d;
+            current_a_asgn25e := "DB".a_asgn25e;
+            current_a_asgn25f := "DB".a_asgn25f;
+            current_a_asgn26a := "DB".a_asgn26a;
+            current_a_asgn26b := "DB".a_asgn26b;
+            current_a_asgn26c := "DB".a_asgn26c;
+            current_a_lit1 := "DB".a_lit1;
+            current_a_lit2 := "DB".a_lit2;
+            current_a_lit3 := "DB".a_lit3;
+            current_a_lit4 := "DB".a_lit4;
+            current_a_lit5 := "DB".a_lit5;
+            current_a_lit6 := "DB".a_lit6;
+            current_a_lit7 := "DB".a_lit7;
+            current_a_proj01 := "DB".a_proj01;
+            current_a_proj02 := "DB".a_proj02;
+            current_a_proj03 := "DB".a_proj03;
+            current_a_proj04 := "DB".a_proj04;
+            current_a_proj05 := "DB".a_proj05;
+            current_a_proj06 := "DB".a_proj06;
+            current_a_proj07 := "DB".a_proj07;
+            current_a_proj08 := "DB".a_proj08;
+            current_a_proj09 := "DB".a_proj09;
+            current_a_proj10 := "DB".a_proj10;
+            current_a_proj11 := "DB".a_proj11;
+            current_a_proj12 := "DB".a_proj12;
+            current_a_proj13 := "DB".a_proj13;
+            current_a_proj14 := "DB".a_proj14;
+            current_a_proj15 := "DB".a_proj15;
+            current_a_proj16 := "DB".a_proj16;
+            current_a_proj17 := "DB".a_proj17;
+            current_a_proj18 := "DB".a_proj18;
+            current_a_proj19 := "DB".a_proj19;
+            current_a_proj20 := "DB".a_proj20;
+            current_a_proj21 := "DB".a_proj21;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.lit1". *)
+                litStruct.field1 := TRUE;
+                litStruct.field2 := FALSE;
+                "DB".a_lit1 := litStruct;
+                (* Perform update of discrete variable "a.lit2". *)
+                litStruct.field1 := TRUE;
+                litStruct.field2 := TRUE;
+                "DB".a_lit2 := litStruct;
+                (* Perform update of discrete variable "a.lit3". *)
+                litStruct_1.field1 := TRUE;
+                litStruct_1.field2 := 9;
+                "DB".a_lit3 := litStruct_1;
+                (* Perform update of discrete variable "a.lit4". *)
+                litStruct_2.field1 := (-1.23);
+                litStruct_2.field2 := 2.34;
+                litStruct_2.field3 := 4.0E12;
+                "DB".a_lit4 := litStruct_2;
+                (* Perform update of discrete variable "a.lit5". *)
+                litStruct_3.field1 := L1;
+                litStruct_3.field2 := L3;
+                litStruct_3.field3 := L2;
+                litStruct_3.field4 := L2;
+                "DB".a_lit5 := litStruct_3;
+                (* Perform update of discrete variable "a.lit6". *)
+                litStruct_5.field1 := 5;
+                litStruct_5.field2 := 7;
+                litStruct_4.field1 := litStruct_5;
+                litStruct_6.field1 := 12.34;
+                litStruct_6.field2 := 56.78;
+                litStruct_4.field2 := litStruct_6;
+                "DB".a_lit6 := litStruct_4;
+                (* Perform update of discrete variable "a.lit7". *)
+                litStruct_8.field1 := TRUE;
+                litStruct_8.field2 := FALSE;
+                litStruct_8.field3 := 5;
+                litStruct_8.field4 := 6;
+                litStruct_7.field1 := litStruct_8;
+                litStruct_9.field1 := 11.22;
+                litStruct_9.field2 := 22.33;
+                litStruct_9.field3 := L3;
+                litStruct_7.field2 := litStruct_9;
+                litStruct_2.field1 := 1.2;
+                litStruct_2.field2 := 2.3;
+                litStruct_2.field3 := 3.4;
+                litStruct_10.field1 := litStruct_2;
+                litStruct_2.field1 := 4.5;
+                litStruct_2.field2 := 5.6;
+                litStruct_2.field3 := 6.7;
+                litStruct_10.field2 := litStruct_2;
+                litStruct_7.field3 := litStruct_10;
+                "DB".a_lit7 := litStruct_7;
+                (* Perform update of discrete variable "a.proj01". *)
+                "DB".a_proj01 := "DB".a_init1.field1;
+                (* Perform update of discrete variable "a.proj02". *)
+                "DB".a_proj02 := "DB".a_init1.field2;
+                (* Perform update of discrete variable "a.proj03". *)
+                "DB".a_proj03 := "DB".a_init2.field1;
+                (* Perform update of discrete variable "a.proj04". *)
+                "DB".a_proj04 := "DB".a_init2.field2;
+                (* Perform update of discrete variable "a.proj05". *)
+                "DB".a_proj05 := "DB".a_init1.field1;
+                (* Perform update of discrete variable "a.proj06". *)
+                "DB".a_proj06 := "DB".a_init1.field2;
+                (* Perform update of discrete variable "a.proj07". *)
+                "DB".a_proj07 := "DB".a_init2.field1;
+                (* Perform update of discrete variable "a.proj08". *)
+                "DB".a_proj08 := "DB".a_init2.field2;
+                (* Perform update of discrete variable "a.proj09". *)
+                "DB".a_proj09 := "DB".a_init3.field2;
+                (* Perform update of discrete variable "a.proj10". *)
+                "DB".a_proj10 := "DB".a_init4.field2;
+                (* Perform update of discrete variable "a.proj11". *)
+                "DB".a_proj11 := "DB".a_init5.field4;
+                (* Perform update of discrete variable "a.proj12". *)
+                "DB".a_proj12 := "DB".a_init7.field3.field1.field2;
+                (* Perform update of discrete variable "a.proj13". *)
+                "DB".a_proj13 := "DB".a_init7.field3.field1.field1;
+                (* Perform update of discrete variable "a.proj14". *)
+                "DB".a_proj14 := "DB".a_init7.field3.field1.field2;
+                (* Perform update of discrete variable "a.proj15". *)
+                "DB".a_proj15 := "DB".a_init7.field3.field1.field1;
+                (* Perform update of discrete variable "a.proj16". *)
+                "DB".a_proj16 := "DB".a_init7.field3.field1.field2;
+                (* Perform update of discrete variable "a.proj17". *)
+                "DB".a_proj17 := "DB".a_init7.field3.field1.field1;
+                (* Perform update of discrete variable "a.proj18". *)
+                "DB".a_proj18 := "DB".a_init7.field3.field1.field2;
+                (* Perform update of discrete variable "a.proj19". *)
+                "DB".a_proj19 := "DB".a_init7.field3.field1.field1;
+                (* Perform update of discrete variable "a.proj20". *)
+                litStruct_2.field1 := 3.3;
+                litStruct_2.field2 := 4.4;
+                litStruct_2.field3 := 5.5;
+                "DB".a_proj20 := litStruct_2.field3;
+                (* Perform update of discrete variable "a.proj21". *)
+                litStruct_2.field1 := 6.6;
+                litStruct_2.field2 := 7.7;
+                litStruct_2.field3 := 8.8;
+                "DB".a_proj21 := litStruct_2.field1;
+                (* Perform update of discrete variable "a.asgn01a". *)
+                "DB".a_asgn01a := "DB".a_init1;
+                (* Perform update of discrete variable "a.asgn01b". *)
+                "DB".a_asgn01b := "DB".a_init1;
+                (* Perform update of discrete variable "a.asgn02a". *)
+                "DB".a_asgn02a := "DB".a_init2;
+                (* Perform update of discrete variable "a.asgn02b". *)
+                "DB".a_asgn02b := "DB".a_init2;
+                (* Perform update of discrete variable "a.asgn03a". *)
+                "DB".a_asgn03a := "DB".a_init3;
+                (* Perform update of discrete variable "a.asgn03b". *)
+                "DB".a_asgn03b := "DB".a_init3;
+                (* Perform update of discrete variable "a.asgn04a". *)
+                "DB".a_asgn04a := "DB".a_init4;
+                (* Perform update of discrete variable "a.asgn04b". *)
+                "DB".a_asgn04b := "DB".a_init4;
+                (* Perform update of discrete variable "a.asgn05a". *)
+                "DB".a_asgn05a := "DB".a_init5;
+                (* Perform update of discrete variable "a.asgn05b". *)
+                "DB".a_asgn05b := "DB".a_init5;
+                (* Perform update of discrete variable "a.asgn06a". *)
+                "DB".a_asgn06a := "DB".a_init6;
+                (* Perform update of discrete variable "a.asgn06b". *)
+                "DB".a_asgn06b := "DB".a_init6;
+                (* Perform update of discrete variable "a.asgn07a". *)
+                "DB".a_asgn07a := "DB".a_init7;
+                (* Perform update of discrete variable "a.asgn07b". *)
+                "DB".a_asgn07b := "DB".a_init7;
+                (* Perform update of discrete variable "a.asgn08a". *)
+                "DB".a_asgn08a := "DB".a_init6.field1;
+                (* Perform update of discrete variable "a.asgn08b". *)
+                "DB".a_asgn08b := "DB".a_init6.field1;
+                (* Perform update of discrete variable "a.asgn09a". *)
+                "DB".a_asgn09a := "DB".a_init6.field2;
+                (* Perform update of discrete variable "a.asgn09b". *)
+                "DB".a_asgn09b := "DB".a_init6.field2;
+                (* Perform update of discrete variable "a.asgn10a". *)
+                "DB".a_asgn10a := "DB".a_init6.field1.field1;
+                (* Perform update of discrete variable "a.asgn10b". *)
+                "DB".a_asgn10b := "DB".a_init6.field1.field1;
+                (* Perform update of discrete variable "a.asgn10c". *)
+                "DB".a_asgn10c := "DB".a_init6.field1.field2;
+                (* Perform update of discrete variable "a.asgn10d". *)
+                "DB".a_asgn10d := "DB".a_init6.field1.field2;
+                (* Perform update of discrete variable "a.asgn11a". *)
+                "DB".a_asgn11a := "DB".a_init6.field2.field1;
+                (* Perform update of discrete variable "a.asgn11b". *)
+                "DB".a_asgn11b := "DB".a_init6.field2.field1;
+                (* Perform update of discrete variable "a.asgn11c". *)
+                "DB".a_asgn11c := "DB".a_init6.field2.field2;
+                (* Perform update of discrete variable "a.asgn11d". *)
+                "DB".a_asgn11d := "DB".a_init6.field2.field2;
+                (* Perform update of discrete variable "a.asgn12a". *)
+                "DB".a_asgn12a.field1.field1 := 1;
+                (* Perform update of discrete variable "a.asgn12a". *)
+                "DB".a_asgn12a.field1.field2 := 2;
+                (* Perform update of discrete variable "a.asgn12a". *)
+                "DB".a_asgn12a.field2.field1 := 3.0;
+                (* Perform update of discrete variable "a.asgn12a". *)
+                "DB".a_asgn12a.field2.field2 := 4.0;
+                (* Perform update of discrete variable "a.asgn12b". *)
+                "DB".a_asgn12b.field1.field1 := 1;
+                (* Perform update of discrete variable "a.asgn12b". *)
+                "DB".a_asgn12b.field1.field2 := 2;
+                (* Perform update of discrete variable "a.asgn12b". *)
+                "DB".a_asgn12b.field2.field1 := 3.0;
+                (* Perform update of discrete variable "a.asgn12b". *)
+                "DB".a_asgn12b.field2.field2 := 4.0;
+                (* Perform update of discrete variable "a.asgn13a". *)
+                litStruct_5.field1 := 1;
+                litStruct_5.field2 := 2;
+                "DB".a_asgn13a.field1 := litStruct_5;
+                (* Perform update of discrete variable "a.asgn13a". *)
+                litStruct_6.field1 := 3.0;
+                litStruct_6.field2 := 4.0;
+                "DB".a_asgn13a.field2 := litStruct_6;
+                (* Perform update of discrete variable "a.asgn13b". *)
+                litStruct_5.field1 := 1;
+                litStruct_5.field2 := 2;
+                "DB".a_asgn13b.field1 := litStruct_5;
+                (* Perform update of discrete variable "a.asgn13b". *)
+                litStruct_6.field1 := 3.0;
+                litStruct_6.field2 := 4.0;
+                "DB".a_asgn13b.field2 := litStruct_6;
+                (* Perform update of discrete variable "a.asgn14a". *)
+                "DB".a_asgn14a := 5;
+                (* Perform update of discrete variable "a.asgn14b". *)
+                "DB".a_asgn14b := 6;
+                (* Perform update of discrete variable "a.asgn14c". *)
+                "DB".a_asgn14c := 7;
+                rightValue := "DB".a_asgn14h;
+                (* Perform update of discrete variable "a.asgn14d". *)
+                "DB".a_asgn14d := rightValue.field1;
+                (* Perform update of discrete variable "a.asgn14e". *)
+                "DB".a_asgn14e := rightValue.field2;
+                (* Perform update of discrete variable "a.asgn14f". *)
+                "DB".a_asgn14f := 10;
+                (* Perform update of discrete variable "a.asgn14g". *)
+                "DB".a_asgn14g := 11;
+                rightValue_1 := "DB".a_asgn15h;
+                (* Perform update of discrete variable "a.asgn15a". *)
+                "DB".a_asgn15a := rightValue_1.field1;
+                (* Perform update of discrete variable "a.asgn15b". *)
+                "DB".a_asgn15b := rightValue_1.field2.field1;
+                (* Perform update of discrete variable "a.asgn15c". *)
+                "DB".a_asgn15c := rightValue_1.field2.field2;
+                (* Perform update of discrete variable "a.asgn15d". *)
+                "DB".a_asgn15d := rightValue_1.field2.field3.field1;
+                (* Perform update of discrete variable "a.asgn15e". *)
+                "DB".a_asgn15e := rightValue_1.field2.field3.field2;
+                (* Perform update of discrete variable "a.asgn15f". *)
+                "DB".a_asgn15f := rightValue_1.field2.field4.field1;
+                (* Perform update of discrete variable "a.asgn15g". *)
+                "DB".a_asgn15g := rightValue_1.field2.field4.field2;
+                (* Perform update of discrete variable "a.asgn16a". *)
+                "DB".a_asgn16a := 21;
+                rightValue_2 := "DB".a_asgn16f;
+                (* Perform update of discrete variable "a.asgn16b". *)
+                "DB".a_asgn16b := rightValue_2.field1;
+                (* Perform update of discrete variable "a.asgn16c". *)
+                "DB".a_asgn16c := rightValue_2.field2;
+                (* Perform update of discrete variable "a.asgn16d". *)
+                "DB".a_asgn16d := rightValue_2.field3.field1;
+                (* Perform update of discrete variable "a.asgn16e". *)
+                "DB".a_asgn16e := rightValue_2.field3.field2;
+                (* Perform update of discrete variable "a.asgn17a". *)
+                "DB".a_asgn17a := "DB".a_asgn17c.field2;
+                (* Perform update of discrete variable "a.asgn17b". *)
+                "DB".a_asgn17b := "DB".a_asgn17c.field1;
+                (* Perform update of discrete variable "a.asgn18a". *)
+                IF "DB".a_vtrue THEN
+                    litStruct_6.field1 := 18.0;
+                    litStruct_6.field2 := 18.1;
+                    ifResult := litStruct_6;
+                ELSE
+                    litStruct_6.field1 := 18.2;
+                    litStruct_6.field2 := 18.3;
+                    ifResult := litStruct_6;
+                END_IF;
+                "DB".a_asgn18a := ifResult;
+                (* Perform update of discrete variable "a.asgn18b". *)
+                IF "DB".a_vfalse THEN
+                    litStruct_6.field1 := 18.0;
+                    litStruct_6.field2 := 18.1;
+                    ifResult := litStruct_6;
+                ELSE
+                    litStruct_6.field1 := 18.2;
+                    litStruct_6.field2 := 18.3;
+                    ifResult := litStruct_6;
+                END_IF;
+                "DB".a_asgn18b := ifResult;
+                (* Perform update of discrete variable "a.asgn18c". *)
+                IF "DB".a_vtrue THEN
+                    litStruct_6.field1 := 18.0;
+                    litStruct_6.field2 := 18.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 18.2;
+                    litStruct_6.field2 := 18.3;
+                    litStruct_15.field2 := litStruct_6;
+                    ifResult := litStruct_15.field1;
+                ELSE
+                    litStruct_6.field1 := 18.0;
+                    litStruct_6.field2 := 18.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 18.2;
+                    litStruct_6.field2 := 18.3;
+                    litStruct_15.field2 := litStruct_6;
+                    ifResult := litStruct_15.field2;
+                END_IF;
+                "DB".a_asgn18c := ifResult;
+                (* Perform update of discrete variable "a.asgn18d". *)
+                IF "DB".a_vfalse THEN
+                    litStruct_6.field1 := 18.0;
+                    litStruct_6.field2 := 18.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 18.2;
+                    litStruct_6.field2 := 18.3;
+                    litStruct_15.field2 := litStruct_6;
+                    ifResult := litStruct_15.field1;
+                ELSE
+                    litStruct_6.field1 := 18.0;
+                    litStruct_6.field2 := 18.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 18.2;
+                    litStruct_6.field2 := 18.3;
+                    litStruct_15.field2 := litStruct_6;
+                    ifResult := litStruct_15.field2;
+                END_IF;
+                "DB".a_asgn18d := ifResult;
+                (* Perform update of discrete variable "a.asgn18e". *)
+                IF "DB".a_vtrue THEN
+                    litStruct_14.field1 := 18.0;
+                    litStruct_6.field1 := 18.1;
+                    litStruct_6.field2 := 18.2;
+                    litStruct_14.field2 := litStruct_6;
+                    ifResult_1 := litStruct_14;
+                ELSE
+                    litStruct_14.field1 := 18.3;
+                    litStruct_6.field1 := 18.4;
+                    litStruct_6.field2 := 18.5;
+                    litStruct_14.field2 := litStruct_6;
+                    ifResult_1 := litStruct_14;
+                END_IF;
+                "DB".a_asgn18e := ifResult_1;
+                (* Perform update of discrete variable "a.asgn18f". *)
+                IF "DB".a_vfalse THEN
+                    litStruct_14.field1 := 18.0;
+                    litStruct_6.field1 := 18.1;
+                    litStruct_6.field2 := 18.2;
+                    litStruct_14.field2 := litStruct_6;
+                    ifResult_1 := litStruct_14;
+                ELSE
+                    litStruct_14.field1 := 18.3;
+                    litStruct_6.field1 := 18.4;
+                    litStruct_6.field2 := 18.5;
+                    litStruct_14.field2 := litStruct_6;
+                    ifResult_1 := litStruct_14;
+                END_IF;
+                "DB".a_asgn18f := ifResult_1;
+                (* Perform update of discrete variable "a.asgn19". *)
+                litStruct.field1 := "DB".a_vtrue;
+                litStruct.field2 := "DB".a_vfalse;
+                IF litStruct.field1 THEN
+                    litStruct_5.field1 := 19;
+                    litStruct_5.field2 := 99;
+                    ifResult_2 := litStruct_5.field1;
+                ELSE
+                    ifResult_2 := 99;
+                END_IF;
+                "DB".a_asgn19 := ifResult_2;
+                (* Perform update of discrete variable "a.asgn20a". *)
+                IF "DB".a_vtrue = TRUE THEN
+                    litStruct_6.field1 := 20.0;
+                    litStruct_6.field2 := 20.1;
+                    ifResult := litStruct_6;
+                ELSE
+                    litStruct_6.field1 := 20.2;
+                    litStruct_6.field2 := 20.3;
+                    ifResult := litStruct_6;
+                END_IF;
+                "DB".a_asgn20a := ifResult;
+                (* Perform update of discrete variable "a.asgn20b". *)
+                IF "DB".a_vfalse = TRUE THEN
+                    litStruct_6.field1 := 20.0;
+                    litStruct_6.field2 := 20.1;
+                    ifResult := litStruct_6;
+                ELSE
+                    litStruct_6.field1 := 20.2;
+                    litStruct_6.field2 := 20.3;
+                    ifResult := litStruct_6;
+                END_IF;
+                "DB".a_asgn20b := ifResult;
+                (* Perform update of discrete variable "a.asgn21a". *)
+                litStruct.field1 := "DB".a_vtrue;
+                litStruct.field2 := "DB".a_vfalse;
+                litStruct_16.field1 := "DB".a_vtrue;
+                litStruct_16.field2 := "DB".a_vfalse;
+                IF litStruct.field1 = litStruct_16.field1 THEN
+                    ifResult_2 := 21;
+                ELSE
+                    litStruct.field1 := "DB".a_vtrue;
+                    litStruct.field2 := "DB".a_vfalse;
+                    IF litStruct.field1 = FALSE THEN
+                        ifResult_2 := 99;
+                    ELSE
+                        ifResult_2 := 99;
+                    END_IF;
+                END_IF;
+                "DB".a_asgn21a := ifResult_2;
+                (* Perform update of discrete variable "a.asgn21b". *)
+                litStruct.field1 := "DB".a_vtrue;
+                litStruct.field2 := "DB".a_vfalse;
+                litStruct_16.field1 := "DB".a_vtrue;
+                litStruct_16.field2 := "DB".a_vfalse;
+                IF litStruct.field2 = litStruct_16.field1 THEN
+                    ifResult_2 := 99;
+                ELSE
+                    litStruct.field1 := "DB".a_vtrue;
+                    litStruct.field2 := "DB".a_vfalse;
+                    IF litStruct.field2 = FALSE THEN
+                        ifResult_2 := 21;
+                    ELSE
+                        ifResult_2 := 99;
+                    END_IF;
+                END_IF;
+                "DB".a_asgn21b := ifResult_2;
+                (* Perform update of discrete variable "a.asgn21c". *)
+                litStruct.field1 := "DB".a_vtrue;
+                litStruct.field2 := "DB".a_vfalse;
+                litStruct_16.field1 := "DB".a_vtrue;
+                litStruct_16.field2 := "DB".a_vfalse;
+                IF litStruct.field2 = litStruct_16.field1 THEN
+                    ifResult_2 := 99;
+                ELSE
+                    litStruct.field1 := "DB".a_vtrue;
+                    litStruct.field2 := "DB".a_vfalse;
+                    IF litStruct.field2 = TRUE THEN
+                        ifResult_2 := 99;
+                    ELSE
+                        ifResult_2 := 21;
+                    END_IF;
+                END_IF;
+                "DB".a_asgn21c := ifResult_2;
+                (* Perform update of discrete variable "a.asgn22". *)
+                litStruct_5.field1 := current_a_asgn22.field2;
+                litStruct_5.field2 := current_a_asgn22.field1;
+                "DB".a_asgn22 := litStruct_5;
+                (* Perform update of discrete variable "a.asgn24". *)
+                "DB".a_asgn24 := current_a_asgn23;
+                (* Perform update of discrete variable "a.asgn23". *)
+                "DB".a_asgn23 := current_a_asgn24;
+                IF "DB".a_vtrue THEN
+                    (* Perform update of discrete variable "a.asgn25a". *)
+                    litStruct_6.field1 := 25.0;
+                    litStruct_6.field2 := 25.1;
+                    "DB".a_asgn25a := litStruct_6;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn25a". *)
+                    litStruct_6.field1 := 25.2;
+                    litStruct_6.field2 := 25.3;
+                    "DB".a_asgn25a := litStruct_6;
+                END_IF;
+                IF "DB".a_vfalse THEN
+                    (* Perform update of discrete variable "a.asgn25b". *)
+                    litStruct_6.field1 := 25.0;
+                    litStruct_6.field2 := 25.1;
+                    "DB".a_asgn25b := litStruct_6;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn25b". *)
+                    litStruct_6.field1 := 25.2;
+                    litStruct_6.field2 := 25.3;
+                    "DB".a_asgn25b := litStruct_6;
+                END_IF;
+                IF "DB".a_vtrue THEN
+                    (* Perform update of discrete variable "a.asgn25c". *)
+                    litStruct_6.field1 := 25.0;
+                    litStruct_6.field2 := 25.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 25.2;
+                    litStruct_6.field2 := 25.3;
+                    litStruct_15.field2 := litStruct_6;
+                    "DB".a_asgn25c := litStruct_15.field1;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn25c". *)
+                    litStruct_6.field1 := 25.0;
+                    litStruct_6.field2 := 25.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 25.2;
+                    litStruct_6.field2 := 25.3;
+                    litStruct_15.field2 := litStruct_6;
+                    "DB".a_asgn25c := litStruct_15.field2;
+                END_IF;
+                IF "DB".a_vfalse THEN
+                    (* Perform update of discrete variable "a.asgn25d". *)
+                    litStruct_6.field1 := 25.0;
+                    litStruct_6.field2 := 25.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 25.2;
+                    litStruct_6.field2 := 25.3;
+                    litStruct_15.field2 := litStruct_6;
+                    "DB".a_asgn25d := litStruct_15.field1;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn25d". *)
+                    litStruct_6.field1 := 25.0;
+                    litStruct_6.field2 := 25.1;
+                    litStruct_15.field1 := litStruct_6;
+                    litStruct_6.field1 := 25.2;
+                    litStruct_6.field2 := 25.3;
+                    litStruct_15.field2 := litStruct_6;
+                    "DB".a_asgn25d := litStruct_15.field2;
+                END_IF;
+                IF "DB".a_vtrue THEN
+                    (* Perform update of discrete variable "a.asgn25e". *)
+                    litStruct_14.field1 := 25.0;
+                    litStruct_6.field1 := 25.1;
+                    litStruct_6.field2 := 25.2;
+                    litStruct_14.field2 := litStruct_6;
+                    "DB".a_asgn25e := litStruct_14;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn25e". *)
+                    litStruct_14.field1 := 25.3;
+                    litStruct_6.field1 := 25.4;
+                    litStruct_6.field2 := 25.5;
+                    litStruct_14.field2 := litStruct_6;
+                    "DB".a_asgn25e := litStruct_14;
+                END_IF;
+                IF "DB".a_vfalse THEN
+                    (* Perform update of discrete variable "a.asgn25f". *)
+                    litStruct_14.field1 := 25.0;
+                    litStruct_6.field1 := 25.1;
+                    litStruct_6.field2 := 25.2;
+                    litStruct_14.field2 := litStruct_6;
+                    "DB".a_asgn25f := litStruct_14;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn25f". *)
+                    litStruct_14.field1 := 25.3;
+                    litStruct_6.field1 := 25.4;
+                    litStruct_6.field2 := 25.5;
+                    litStruct_14.field2 := litStruct_6;
+                    "DB".a_asgn25f := litStruct_14;
+                END_IF;
+                litStruct.field1 := "DB".a_vtrue;
+                litStruct.field2 := "DB".a_vfalse;
+                IF litStruct.field1 THEN
+                    (* Perform update of discrete variable "a.asgn26a". *)
+                    litStruct_5.field1 := 26;
+                    litStruct_5.field2 := 99;
+                    "DB".a_asgn26a := litStruct_5.field1;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn26a". *)
+                    "DB".a_asgn26a := 99;
+                END_IF;
+                litStruct.field1 := "DB".a_vtrue;
+                litStruct.field2 := "DB".a_vfalse;
+                IF litStruct.field2 THEN
+                    (* Perform update of discrete variable "a.asgn26b". *)
+                    litStruct_5.field1 := 99;
+                    litStruct_5.field2 := 99;
+                    "DB".a_asgn26b := litStruct_5.field1;
+                ELSE
+                    (* Perform update of discrete variable "a.asgn26b". *)
+                    "DB".a_asgn26b := 26;
+                END_IF;
+                litStruct.field1 := "DB".a_vtrue;
+                litStruct.field2 := "DB".a_vfalse;
+                IF litStruct.field2 THEN
+                    (* Perform update of discrete variable "a.asgn26c". *)
+                    litStruct_5.field1 := 99;
+                    litStruct_5.field2 := 99;
+                    "DB".a_asgn26c := litStruct_5.field1;
+                END_IF;
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "chan".
+         *
+         * - One automaton must send a value.
+         *    - Automaton "sender" may send a value.
+         *
+         * - One automaton must receive a value.
+         *    - Automaton "receiver" may receive a value.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Try to find a sender automaton that provides a value.
+         *******************************)
+        senderAut := 0;
+        IF senderAut = 0 THEN
+            (***********
+             * Test edge of automaton "sender" to provide a value for the channel for event "chan".
+             * At least one sending automaton must have an edge with a true guard to allow the event.
+             *
+             * Edge being tested:
+             * - Location "loc1":
+             *   - 1st edge in the location
+             ***********)
+            IF "DB".sender = sender_loc1 THEN
+                senderAut := 1;
+                edge_sender := 0;
+            END_IF;
+        END_IF;
+        IF senderAut = 0 THEN
+            (* Failed to find an automaton that provides a value. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (*******************************
+         * Try to find a receiver automaton that accepts a value.
+         *******************************)
+        IF eventEnabled THEN
+            receiverAut := 0;
+            IF receiverAut = 0 THEN
+                (***********
+                 * Test edge of automaton "receiver" to accept a value from the channel for event "chan".
+                 * At least one receiving automaton must have an edge with a true guard to allow the event.
+                 *
+                 * Edge being tested:
+                 * - Location "loc1":
+                 *   - 1st edge in the location
+                 ***********)
+                IF "DB".receiver = receiver_loc1 THEN
+                    receiverAut := 1;
+                    edge_receiver := 0;
+                END_IF;
+            END_IF;
+            IF receiverAut = 0 THEN
+                (* Failed to find an automaton that accepts a value. Skip to the next event. *)
+                eventEnabled := FALSE;
+            END_IF;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "chan" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_receiver := "DB".receiver;
+            current_receiver_v := "DB".receiver_v;
+            current_sender := "DB".sender;
+            (*******************************
+             * Store the provided value and perform assignments of the selected providing automaton.
+             *******************************)
+            IF senderAut = 1 THEN
+                (* Automaton "sender" was selected. *)
+                IF edge_sender = 0 THEN
+                    (* Compute sent channel value. *)
+                    litStruct_5.field1 := 1;
+                    litStruct_5.field2 := 2;
+                    channelValue := litStruct_5;
+                    (* Perform assignments of the 1st edge in location "sender.loc1". *)
+                    (* Perform update of current-location variable for automaton "sender". *)
+                    "DB".sender := sender_loc2;
+                END_IF;
+            END_IF;
+            (*******************************
+             * Deliver the provided value and perform assignments of the selected accepting automaton.
+             *******************************)
+            IF receiverAut = 1 THEN
+                (* Automaton "receiver" was selected. *)
+                IF edge_receiver = 0 THEN
+                    (* Perform assignments of the 1st edge in location "receiver.loc1". *)
+                    (* Perform update of discrete variable "receiver.v". *)
+                    "DB".receiver_v := channelValue;
+                    (* Perform update of current-location variable for automaton "receiver". *)
+                    "DB".receiver := receiver_loc2;
+                END_IF;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.asgn01a".
+     * - Discrete variable "a.asgn01b".
+     * - Discrete variable "a.asgn02a".
+     * - Discrete variable "a.asgn02b".
+     * - Discrete variable "a.asgn03a".
+     * - Discrete variable "a.asgn03b".
+     * - Discrete variable "a.asgn04a".
+     * - Discrete variable "a.asgn04b".
+     * - Discrete variable "a.asgn05a".
+     * - Discrete variable "a.asgn05b".
+     * - Discrete variable "a.asgn06a".
+     * - Discrete variable "a.asgn06b".
+     * - Discrete variable "a.asgn07a".
+     * - Discrete variable "a.asgn07b".
+     * - Discrete variable "a.asgn08a".
+     * - Discrete variable "a.asgn08b".
+     * - Discrete variable "a.asgn09a".
+     * - Discrete variable "a.asgn09b".
+     * - Discrete variable "a.asgn10a".
+     * - Discrete variable "a.asgn10b".
+     * - Discrete variable "a.asgn10c".
+     * - Discrete variable "a.asgn10d".
+     * - Discrete variable "a.asgn11a".
+     * - Discrete variable "a.asgn11b".
+     * - Discrete variable "a.asgn11c".
+     * - Discrete variable "a.asgn11d".
+     * - Discrete variable "a.asgn12a".
+     * - Discrete variable "a.asgn12b".
+     * - Discrete variable "a.asgn13a".
+     * - Discrete variable "a.asgn13b".
+     * - Discrete variable "a.asgn14a".
+     * - Discrete variable "a.asgn14b".
+     * - Discrete variable "a.asgn14c".
+     * - Discrete variable "a.asgn14d".
+     * - Discrete variable "a.asgn14e".
+     * - Discrete variable "a.asgn14f".
+     * - Discrete variable "a.asgn14g".
+     * - Discrete variable "a.asgn14h".
+     * - Discrete variable "a.asgn15a".
+     * - Discrete variable "a.asgn15b".
+     * - Discrete variable "a.asgn15c".
+     * - Discrete variable "a.asgn15d".
+     * - Discrete variable "a.asgn15e".
+     * - Discrete variable "a.asgn15f".
+     * - Discrete variable "a.asgn15g".
+     * - Discrete variable "a.asgn15h".
+     * - Discrete variable "a.asgn16a".
+     * - Discrete variable "a.asgn16b".
+     * - Discrete variable "a.asgn16c".
+     * - Discrete variable "a.asgn16d".
+     * - Discrete variable "a.asgn16e".
+     * - Discrete variable "a.asgn16f".
+     * - Discrete variable "a.asgn17a".
+     * - Discrete variable "a.asgn17b".
+     * - Discrete variable "a.asgn17c".
+     * - Discrete variable "a.asgn18a".
+     * - Discrete variable "a.asgn18b".
+     * - Discrete variable "a.asgn18c".
+     * - Discrete variable "a.asgn18d".
+     * - Discrete variable "a.asgn18e".
+     * - Discrete variable "a.asgn18f".
+     * - Discrete variable "a.asgn19".
+     * - Discrete variable "a.asgn20a".
+     * - Discrete variable "a.asgn20b".
+     * - Discrete variable "a.asgn21a".
+     * - Discrete variable "a.asgn21b".
+     * - Discrete variable "a.asgn21c".
+     * - Discrete variable "a.asgn22".
+     * - Discrete variable "a.asgn23".
+     * - Discrete variable "a.asgn24".
+     * - Discrete variable "a.asgn25a".
+     * - Discrete variable "a.asgn25b".
+     * - Discrete variable "a.asgn25c".
+     * - Discrete variable "a.asgn25d".
+     * - Discrete variable "a.asgn25e".
+     * - Discrete variable "a.asgn25f".
+     * - Discrete variable "a.asgn26a".
+     * - Discrete variable "a.asgn26b".
+     * - Discrete variable "a.asgn26c".
+     * - Discrete variable "a.init1".
+     * - Discrete variable "a.init2".
+     * - Discrete variable "a.init3".
+     * - Discrete variable "a.init4".
+     * - Discrete variable "a.init5".
+     * - Discrete variable "a.init6".
+     * - Discrete variable "a.init7".
+     * - Discrete variable "a.lit1".
+     * - Discrete variable "a.lit2".
+     * - Discrete variable "a.lit3".
+     * - Discrete variable "a.lit4".
+     * - Discrete variable "a.lit5".
+     * - Discrete variable "a.lit6".
+     * - Discrete variable "a.lit7".
+     * - Discrete variable "a.proj01".
+     * - Discrete variable "a.proj02".
+     * - Discrete variable "a.proj03".
+     * - Discrete variable "a.proj04".
+     * - Discrete variable "a.proj05".
+     * - Discrete variable "a.proj06".
+     * - Discrete variable "a.proj07".
+     * - Discrete variable "a.proj08".
+     * - Discrete variable "a.proj09".
+     * - Discrete variable "a.proj10".
+     * - Discrete variable "a.proj11".
+     * - Discrete variable "a.proj12".
+     * - Discrete variable "a.proj13".
+     * - Discrete variable "a.proj14".
+     * - Discrete variable "a.proj15".
+     * - Discrete variable "a.proj16".
+     * - Discrete variable "a.proj17".
+     * - Discrete variable "a.proj18".
+     * - Discrete variable "a.proj19".
+     * - Discrete variable "a.proj20".
+     * - Discrete variable "a.proj21".
+     * - Discrete variable "a.vfalse".
+     * - Discrete variable "a.vtrue".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *
+     * ----
+     * Automaton "receiver":
+     *
+     * - Discrete variable "receiver.v".
+     *
+     * - PLC current-location variable for automaton "receiver".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_receiver".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "chan".
+     *
+     * ----
+     * Automaton "sender":
+     *
+     * - PLC current-location variable for automaton "sender".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_sender".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "chan".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

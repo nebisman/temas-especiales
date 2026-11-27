@@ -1,0 +1,8 @@
+TYPE g_teeee:
+    STRUCT
+        field1: BYTE;
+        field2: BYTE;
+        field3: BYTE;
+        field4: BYTE;
+    END_STRUCT;
+END_TYPE

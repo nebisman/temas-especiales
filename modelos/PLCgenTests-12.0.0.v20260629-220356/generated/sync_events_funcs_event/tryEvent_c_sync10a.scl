@@ -1,0 +1,80 @@
+FUNCTION tryEvent_c_sync10a: BOOL
+{ S7_Optimized_Access := 'true' }
+    VAR_INPUT
+        isProgress: BOOL;
+    END_VAR
+    VAR_TEMP
+        funcIsProgress: BOOL;
+        current_sync10_count1: DINT;
+        edge_StateEvtExcls: BOOL;
+        edge_sync10: BOOL;
+        eventEnabled: BOOL;
+        dummyVar1: DINT;
+        dummyVar2: DINT;
+        dummyVar3: DINT;
+        dummyVar4: DINT;
+    END_VAR
+
+BEGIN
+    funcIsProgress := isProgress;
+    (*************************************************************
+     * Try to perform controllable event "c_sync10a".
+     *
+     * - Automaton "StateEvtExcls" must always synchronize.
+     * - Automaton "sync10" must always synchronize.
+     *************************************************************)
+    eventEnabled := TRUE;
+    (*******************************
+     * Check each synchronizing automaton for having an edge with a true guard.
+     *******************************)
+    (***********
+     * Test edge of automaton "StateEvtExcls" to synchronize for event "c_sync10a".
+     * This automaton must have an edge with a true guard to allow the event.
+     *
+     * Edge being tested:
+     * - Location:
+     *   - 1st edge in the location
+     ***********)
+    IF "DB".sync10_count1 < 5 THEN
+        edge_StateEvtExcls := 0;
+    ELSE
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+    END_IF;
+    IF eventEnabled THEN
+        (***********
+         * Test edge of automaton "sync10" to synchronize for event "c_sync10a".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 1st edge in the location
+         ***********)
+        IF TRUE THEN
+            edge_sync10 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+    END_IF;
+    (* All checks have been done. If variable "eventEnabled" still holds, event "c_sync10a" can occur. *)
+    IF eventEnabled THEN
+        funcIsProgress := TRUE;
+        (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+        current_sync10_count1 := "DB".sync10_count1;
+        (*******************************
+         * Perform the assignments of each synchronizing automaton.
+         *******************************)
+        (* Perform assignments of automaton "sync10". *)
+        IF edge_sync10 = 0 THEN
+            (* Perform assignments of the 1st edge of automaton "sync10". *)
+            (* Perform update of discrete variable "sync10.count1". *)
+            "DB".sync10_count1 := current_sync10_count1 + 1;
+        END_IF;
+        (* Automaton "StateEvtExcls" has no assignments to perform. *)
+    END_IF;
+
+    (* Return event execution progress. *)
+    tryEvent_c_sync10a := funcIsProgress;
+    RETURN;
+END_FUNCTION

@@ -1,0 +1,6 @@
+TYPE TupleStruct2_2:
+    STRUCT
+        field1: g_trrr;
+        field2: g_trrr;
+    END_STRUCT;
+END_TYPE

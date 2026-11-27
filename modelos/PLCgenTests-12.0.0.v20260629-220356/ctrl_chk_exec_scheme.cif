@@ -1,0 +1,302 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+// Test whether the CIF controller properties checker's execution scheme is adhered to.
+
+// Edge order.
+
+plant edge_order:
+  uncontrollable e;
+  disc int[0..50] v;
+
+  location:
+    initial;
+    marked;
+    edge e when v <= 0 do v := v + v + 1; // 0 -> 1
+    edge e when v <= 1 do v := v + v + 2; // 1 -> 4
+    edge e when v <= 4 do v := v + v + 4; // 4 -> 12
+end
+
+// Event order.
+
+group event_order_abs1:
+  controllable a;
+end
+
+group event_order_abs3:
+  controllable a;
+end
+
+plant event_order_abs2:
+  controllable a;
+  disc int[0..50] v;
+
+  location:
+    initial;
+    marked;
+    edge event_order_abs3.a when v <= 4 do v := v + v + 4; // 4 -> 12
+    edge event_order_abs1.a when v <= 0 do v := v + v + 1; // 0 -> 1
+    edge                  a when v <= 1 do v := v + v + 2; // 1 -> 4
+end
+
+plant event_order_sort:
+  controllable a, c, b;
+  disc int[0..50] v;
+
+  location:
+    initial;
+    marked;
+    edge c when v <= 4 do v := v + v + 4; // 4 -> 12
+    edge a when v <= 0 do v := v + v + 1; // 0 -> 1
+    edge b when v <= 1 do v := v + v + 2; // 1 -> 4
+end
+
+plant event_order_casing:
+  controllable aaa, aAa, aaA;
+  disc int[0..50] v;
+
+  location:
+    initial;
+    marked;
+    edge aaa when v <= 4 do v := v + v + 4; // 4 -> 12
+    edge aAa when v <= 0 do v := v + v + 1; // 0 -> 1
+    edge aaA when v <= 1 do v := v + v + 2; // 1 -> 4
+end
+
+plant event_order_prefix:
+  controllable x2, x2b, x;
+  disc int[0..50] v;
+
+  location:
+    initial;
+    marked;
+    edge x2  when v <= 1 do v := v + v + 2; // 1 -> 4
+    edge x2b when v <= 4 do v := v + v + 4; // 4 -> 12
+    edge x   when v <= 0 do v := v + v + 1; // 0 -> 1
+end
+
+plant event_order_escaping:
+  controllable tim, $time, timer;
+  disc int[0..50] v;
+
+  location:
+    initial;
+    marked;
+    edge tim   when v <= 0 do v := v + v + 1; // 0 -> 1
+    edge $time when v <= 1 do v := v + v + 2; // 1 -> 4
+    edge timer when v <= 4 do v := v + v + 4; // 4 -> 12
+end
+
+// One transition per event per iteration of an event loop.
+
+plant one_trans_per_evt1:
+  uncontrollable a, b;
+  disc int[0..50] v;
+
+  location:
+    initial;
+    marked;                                // Iteration 1      Iteration 2
+    edge a when v <= 0  do v := v + v + 1; // 0 -> 1
+    edge a when v <= 4  do v := v + v + 4; //                  4  -> 12
+    edge b when v <= 12 do v := v + v + 2; // 1 -> 4           12 -> 26
+end
+
+group one_trans_per_evt2:
+  uncontrollable e;
+
+  // We get 4 transitions for automata 'one_trans_per_evt2a' and 'one_trans_per_evt2b':
+  // 1) 2a 1st edge + 2b 1st edge, v: 0 -> 1, 2a w: 0 -> 1,  2b w: 0 -> 1
+  // 2) 2a 1st edge + 2b 2nd edge, v: 1 -> 2, 2a w: 1 -> 3,  2b w: 1 -> 4
+  // 3) 2a 2nd edge + 2b 1st edge, v: 2 -> 3, 2a w: 3 -> 8,  2b w: 4 -> 9
+  // 4) 2a 2nd edge + 2b 2nd edge, v: 3 -> 4, 2a w: 8 -> 18, 2b w: 9 -> 20
+end
+
+plant one_trans_per_evt2a:
+  disc int[0..5] v;
+  disc int[0..50] w;
+
+  location:
+    initial;
+    marked;
+    edge one_trans_per_evt2.e when v <= 1 do v := v + 1, w := w + w + 1;
+    edge one_trans_per_evt2.e when v <= 3 do v := v + 1, w := w + w + 2;
+end
+
+plant one_trans_per_evt2b:
+  disc int[0..50] w;
+
+  location:
+    initial;
+    marked;
+    edge one_trans_per_evt2.e when one_trans_per_evt2a.v mod 2 = 0 do w := w + w + 1;
+    edge one_trans_per_evt2.e when one_trans_per_evt2a.v mod 2 = 1 do w := w + w + 2;
+end
+
+plant one_trans_per_evt3:
+  uncontrollable a, b, c, d;
+  disc int[0..5] v, x;
+  disc int[0..40] w;
+
+  location:
+    initial;
+    marked;
+    edge a when v = 1 do v := v + 1, w := w + w + 1;
+    edge b when v = 2 do v := v + 1, w := w + w + 2;
+    edge c when v = 0 do v := v + 1, w := w + w + 4;
+    edge d when v < 3 do x := x + 1;
+
+    // First iteration:
+    // - c, v: 0 -> 1, w: 0 -> 4,  x: 0
+    // - d, v:      1, w:      4,  x: 0 -> 1
+    //
+    // Second iteration:
+    // - a, v: 1 -> 2, w: 4 -> 9,  x: 1
+    // - b, v: 2 -> 3, w: 9 -> 20, x: 1
+end
+
+// Uncontrollables before controllables in different loops.
+
+plant unctrl_vs_ctrl:
+  uncontrollable u1, u2;
+  controllable c1, c2;
+  disc int[0..2000] v;
+
+  location:
+    initial;
+    marked;
+    edge u1 when v < 500 and v mod 2 = 0 do v := v + v + 1;
+    edge c1 when v < 500 and v mod 2 = 1 do v := v + v + 4;
+    edge u2 when v < 10                  do v := v + v + 2;
+    edge c2 when v < 100                 do v := v + v + 8;
+
+    // Uncontrollables iteration 1.1:
+    // - u1, v: 0 -> 1
+    // - u2, v: 1 -> 4
+    // Uncontrollables iteration 1.2:
+    // - u1, v: 4 -> 9
+    // - u2, v: 9 -> 20
+    // Uncontrollables iteration 1.3:
+    // - u1, v: 20 -> 41
+    // Controllables iteration 1.1:
+    // - c1, v: 41 -> 86
+    // - c2, v: 86 -> 180
+    //
+    // Uncontrollables iteration 2.1:
+    // - u1, v: 180 -> 361
+    // Controllables iteration 2.1:
+    // - c1, v: 361 -> 726
+end
+
+// Automaton order (for channels).
+
+uncontrollable int[0..5] chan;
+
+plant chan_send2:
+  location:
+    initial;
+    marked;
+    edge chan!2;
+end
+
+plant chan_send1:
+  location:
+    initial;
+    marked;
+    edge chan!1;
+end
+
+plant chan_rcv2:
+  disc int[0..5] x;
+
+  location:
+    initial;
+    marked;
+    edge chan? when x = 0 do x := ?;
+end
+
+plant chan_rcv1:
+  disc int[0..5] x;
+
+  location:
+    initial;
+    marked;
+    edge chan? when x = 0 do x := ?;
+end
+
+plant chan_sync1:
+  disc int[0..2000] v;
+  location:
+    initial;
+    marked;
+    edge chan when chan_rcv1.x = 0 and chan_rcv2.x = 0 do v := v + v + 1;
+    edge chan when chan_rcv1.x = 0 and chan_rcv2.x = 1 do v := v + v + 2;
+    edge chan when chan_rcv1.x = 0 and chan_rcv2.x = 2 do v := v + v + 4;
+    edge chan when chan_rcv1.x = 1 and chan_rcv2.x = 0 do v := v + v + 8;
+    edge chan when chan_rcv1.x = 1 and chan_rcv2.x = 1 do v := v + v + 16;
+    edge chan when chan_rcv1.x = 1 and chan_rcv2.x = 2 do v := v + v + 32;
+    edge chan when chan_rcv1.x = 2 and chan_rcv2.x = 0 do v := v + v + 64;
+    edge chan when chan_rcv1.x = 2 and chan_rcv2.x = 1 do v := v + v + 128;
+    edge chan when chan_rcv1.x = 2 and chan_rcv2.x = 2 do v := v + v + 256;
+    edge chan when chan_rcv1.x > 2 or  chan_rcv2.x > 2 do v := 999;
+
+    // snd1 + rcv1, v: 0 -> 1
+    // snd1 + rcv2, v: 1 -> 10
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// chan_rcv1_x = 1
+// chan_rcv2_x = 1
+// chan_sync1_v = 10
+//
+// edge_order_v = 12
+//
+// event_order_abs2_v = 12
+// event_order_casing_v = 12
+// event_order_escaping_v = 12
+// event_order_prefix_v = 12
+// event_order_sort_v = 12
+//
+// one_trans_per_evt1_v = 26
+// one_trans_per_evt2a_v = 4
+// one_trans_per_evt2a_w = 18
+// one_trans_per_evt2b_w = 20
+// one_trans_per_evt3_v = 3
+// one_trans_per_evt3_w = 20
+// one_trans_per_evt3_x = 1
+//
+// unctrl_vs_ctrl_v = 726

@@ -1,0 +1,151 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+automaton a:
+  controllable evt;
+
+  enum E = L1, L2, L3;
+
+  // Variables.
+  disc bool boollit1, boollit2;
+  disc int intlit1, intlit2, intlit3, intlit4;
+  disc real reallit01, reallit02, reallit03, reallit04, reallit05, reallit06, reallit07, reallit08, reallit09, reallit10;
+  disc real reallit11, reallit12, reallit13, reallit14, reallit15, reallit16, reallit17, reallit18, reallit19, reallit20;
+  disc real reallit21, reallit22, reallit23, reallit24, reallit25, reallit26;
+  disc E enumlit1, enumlit2, enumlit3;
+
+  location loc1:
+    initial;
+    edge evt do
+          // bool
+          boollit1 := false,
+          boollit2 := true,
+
+          // int
+          intlit1 := -3,
+          intlit2 := 0,
+          intlit3 := 1,
+          intlit4 := 123,
+
+          // real
+          reallit01 := 0.05,
+          reallit02 := 1.2,
+          reallit03 := 2.3e5,
+          reallit04 := 2.3E5,
+          reallit05 := 2.3e+5,
+          reallit06 := 2.3E+5,
+          reallit07 := 2.3e05,
+          reallit08 := 2.3E05,
+          reallit09 := 2.3e+05,
+          reallit10 := 2.3E+05,
+          reallit11 := 3e6,
+          reallit12 := 3E6,
+          reallit13 := 3e+6,
+          reallit14 := 3E+6,
+          reallit15 := 3e06,
+          reallit16 := 3E06,
+          reallit17 := 3e+06,
+          reallit18 := 3E+06,
+          reallit19 := 4.3e-7,
+          reallit20 := 4.3E-7,
+          reallit21 := 4.3e-07,
+          reallit22 := 4.3E-07,
+          reallit23 := 5e-8,
+          reallit24 := 5E-8,
+          reallit25 := 5e-08,
+          reallit26 := 5E-08,
+
+          // enum
+          enumlit1 := L1,
+          enumlit2 := L2,
+          enumlit3 := L3
+
+      goto loc2;
+
+    location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - If enumerations are eliminated, the value may be a number instead of
+//   an enumeration literal. Depending on how the number is encoded, it
+//   may be displayed differently in the PLC development environment.
+// - Real numbers that are not whole numbers may have different precision and
+//   rounding in the PLC. Still, their values should match, except for the
+//   differences in precision (number of digits after the decimal point) and
+//   rounding (last digit after the decimal point).
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_boollit1 = false
+// a_boollit2 = true
+//
+// a_intlit1 = -3
+// a_intlit2 = 0
+// a_intlit3 = 1
+// a_intlit4 = 123
+//
+// a_reallit01 = 0.05
+// a_reallit02 = 1.2
+// a_reallit03 = 230000.0
+// a_reallit04 = 230000.0
+// a_reallit05 = 230000.0
+// a_reallit06 = 230000.0
+// a_reallit07 = 230000.0
+// a_reallit08 = 230000.0
+// a_reallit09 = 230000.0
+// a_reallit10 = 230000.0
+// a_reallit11 = 3000000.0
+// a_reallit12 = 3000000.0
+// a_reallit13 = 3000000.0
+// a_reallit14 = 3000000.0
+// a_reallit15 = 3000000.0
+// a_reallit16 = 3000000.0
+// a_reallit17 = 3000000.0
+// a_reallit18 = 3000000.0
+// a_reallit19 = 4.3e-7    -> '4.3e-07'
+// a_reallit20 = 4.3e-7    -> '4.3e-07'
+// a_reallit21 = 4.3e-7    -> '4.3e-07'
+// a_reallit22 = 4.3e-7    -> '4.3e-07'
+// a_reallit23 = 5.0e-8    -> '5.0e-08'
+// a_reallit24 = 5.0e-8    -> '5.0e-08'
+// a_reallit25 = 5.0e-8    -> '5.0e-08'
+// a_reallit26 = 5.0e-8    -> '5.0e-08'
+//
+// a_enumlit1 = a_L1    -> '0' / '16#00'
+// a_enumlit2 = a_L2    -> '1' / '16#01'
+// a_enumlit3 = a_L3    -> '2' / '16#02'

@@ -1,0 +1,2024 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+automaton a:
+  controllable evt;
+
+  // Fixed values.
+  disc bool vf = false;
+  disc bool vt = true;
+  disc int one = 1;
+  disc int two = 2;
+  disc real rone = 1.0;
+  disc real rtwo = 2.0;
+
+  // Variables.
+  disc bool not_not;
+  disc bool not_lt1, not_lt2, not_lt3, not_lt4;
+  disc bool not_le1, not_le2, not_le3, not_le4;
+  disc bool not_gt1, not_gt2, not_gt3, not_gt4;
+  disc bool not_ge1, not_ge2, not_ge3, not_ge4;
+  disc bool not_eqb1, not_eqb2, not_eqb3, not_eqb4;
+  disc bool not_eqi1, not_eqi2, not_eqi3, not_eqi4;
+  disc bool not_eqr1, not_eqr2, not_eqr3, not_eqr4;
+  disc bool not_neb1, not_neb2, not_neb3, not_neb4;
+  disc bool not_nei1, not_nei2, not_nei3, not_nei4;
+  disc bool not_ner1, not_ner2, not_ner3, not_ner4;
+  disc bool not_and1, not_and2, not_and3, not_and4;
+  disc bool not_or1, not_or2, not_or3, not_or4;
+  disc bool not_impl1, not_impl2, not_impl3, not_impl4;
+
+  disc bool eq_not1, eq_not2, eq_not3, eq_not4;
+  disc bool eq_lt01, eq_lt02, eq_lt03, eq_lt04, eq_lt05, eq_lt06, eq_lt07, eq_lt08;
+  disc bool eq_lt09, eq_lt10, eq_lt11, eq_lt12, eq_lt13, eq_lt14, eq_lt15, eq_lt16;
+  disc bool eq_le01, eq_le02, eq_le03, eq_le04, eq_le05, eq_le06, eq_le07, eq_le08;
+  disc bool eq_le09, eq_le10, eq_le11, eq_le12, eq_le13, eq_le14, eq_le15, eq_le16;
+  disc bool eq_gt01, eq_gt02, eq_gt03, eq_gt04, eq_gt05, eq_gt06, eq_gt07, eq_gt08;
+  disc bool eq_gt09, eq_gt10, eq_gt11, eq_gt12, eq_gt13, eq_gt14, eq_gt15, eq_gt16;
+  disc bool eq_ge01, eq_ge02, eq_ge03, eq_ge04, eq_ge05, eq_ge06, eq_ge07, eq_ge08;
+  disc bool eq_ge09, eq_ge10, eq_ge11, eq_ge12, eq_ge13, eq_ge14, eq_ge15, eq_ge16;
+  disc bool eq_eq01, eq_eq02, eq_eq03, eq_eq04, eq_eq05, eq_eq06, eq_eq07, eq_eq08;
+  disc bool eq_eq09, eq_eq10, eq_eq11, eq_eq12, eq_eq13, eq_eq14, eq_eq15, eq_eq16;
+  disc bool eq_ne01, eq_ne02, eq_ne03, eq_ne04, eq_ne05, eq_ne06, eq_ne07, eq_ne08;
+  disc bool eq_ne09, eq_ne10, eq_ne11, eq_ne12, eq_ne13, eq_ne14, eq_ne15, eq_ne16;
+  disc bool eq_and01, eq_and02, eq_and03, eq_and04, eq_and05, eq_and06, eq_and07, eq_and08;
+  disc bool eq_and09, eq_and10, eq_and11, eq_and12, eq_and13, eq_and14, eq_and15, eq_and16;
+  disc bool eq_or01, eq_or02, eq_or03, eq_or04, eq_or05, eq_or06, eq_or07, eq_or08;
+  disc bool eq_or09, eq_or10, eq_or11, eq_or12, eq_or13, eq_or14, eq_or15, eq_or16;
+  disc bool eq_impl01, eq_impl02, eq_impl03, eq_impl04, eq_impl05, eq_impl06, eq_impl07, eq_impl08;
+  disc bool eq_impl09, eq_impl10, eq_impl11, eq_impl12, eq_impl13, eq_impl14, eq_impl15, eq_impl16;
+
+  disc bool ne_not1, ne_not2, ne_not3, ne_not4;
+  disc bool ne_lt01, ne_lt02, ne_lt03, ne_lt04, ne_lt05, ne_lt06, ne_lt07, ne_lt08;
+  disc bool ne_lt09, ne_lt10, ne_lt11, ne_lt12, ne_lt13, ne_lt14, ne_lt15, ne_lt16;
+  disc bool ne_le01, ne_le02, ne_le03, ne_le04, ne_le05, ne_le06, ne_le07, ne_le08;
+  disc bool ne_le09, ne_le10, ne_le11, ne_le12, ne_le13, ne_le14, ne_le15, ne_le16;
+  disc bool ne_gt01, ne_gt02, ne_gt03, ne_gt04, ne_gt05, ne_gt06, ne_gt07, ne_gt08;
+  disc bool ne_gt09, ne_gt10, ne_gt11, ne_gt12, ne_gt13, ne_gt14, ne_gt15, ne_gt16;
+  disc bool ne_ge01, ne_ge02, ne_ge03, ne_ge04, ne_ge05, ne_ge06, ne_ge07, ne_ge08;
+  disc bool ne_ge09, ne_ge10, ne_ge11, ne_ge12, ne_ge13, ne_ge14, ne_ge15, ne_ge16;
+  disc bool ne_eq01, ne_eq02, ne_eq03, ne_eq04, ne_eq05, ne_eq06, ne_eq07, ne_eq08;
+  disc bool ne_eq09, ne_eq10, ne_eq11, ne_eq12, ne_eq13, ne_eq14, ne_eq15, ne_eq16;
+  disc bool ne_ne01, ne_ne02, ne_ne03, ne_ne04, ne_ne05, ne_ne06, ne_ne07, ne_ne08;
+  disc bool ne_ne09, ne_ne10, ne_ne11, ne_ne12, ne_ne13, ne_ne14, ne_ne15, ne_ne16;
+  disc bool ne_and01, ne_and02, ne_and03, ne_and04, ne_and05, ne_and06, ne_and07, ne_and08;
+  disc bool ne_and09, ne_and10, ne_and11, ne_and12, ne_and13, ne_and14, ne_and15, ne_and16;
+  disc bool ne_or01, ne_or02, ne_or03, ne_or04, ne_or05, ne_or06, ne_or07, ne_or08;
+  disc bool ne_or09, ne_or10, ne_or11, ne_or12, ne_or13, ne_or14, ne_or15, ne_or16;
+  disc bool ne_impl01, ne_impl02, ne_impl03, ne_impl04, ne_impl05, ne_impl06, ne_impl07, ne_impl08;
+  disc bool ne_impl09, ne_impl10, ne_impl11, ne_impl12, ne_impl13, ne_impl14, ne_impl15, ne_impl16;
+
+  disc bool and_not1, and_not2, and_not3, and_not4;
+  disc bool and_lt01, and_lt02, and_lt03, and_lt04, and_lt05, and_lt06, and_lt07, and_lt08;
+  disc bool and_lt09, and_lt10, and_lt11, and_lt12, and_lt13, and_lt14, and_lt15, and_lt16;
+  disc bool and_le01, and_le02, and_le03, and_le04, and_le05, and_le06, and_le07, and_le08;
+  disc bool and_le09, and_le10, and_le11, and_le12, and_le13, and_le14, and_le15, and_le16;
+  disc bool and_gt01, and_gt02, and_gt03, and_gt04, and_gt05, and_gt06, and_gt07, and_gt08;
+  disc bool and_gt09, and_gt10, and_gt11, and_gt12, and_gt13, and_gt14, and_gt15, and_gt16;
+  disc bool and_ge01, and_ge02, and_ge03, and_ge04, and_ge05, and_ge06, and_ge07, and_ge08;
+  disc bool and_ge09, and_ge10, and_ge11, and_ge12, and_ge13, and_ge14, and_ge15, and_ge16;
+  disc bool and_eq01, and_eq02, and_eq03, and_eq04, and_eq05, and_eq06, and_eq07, and_eq08;
+  disc bool and_eq09, and_eq10, and_eq11, and_eq12, and_eq13, and_eq14, and_eq15, and_eq16;
+  disc bool and_ne01, and_ne02, and_ne03, and_ne04, and_ne05, and_ne06, and_ne07, and_ne08;
+  disc bool and_ne09, and_ne10, and_ne11, and_ne12, and_ne13, and_ne14, and_ne15, and_ne16;
+  disc bool and_and01, and_and02, and_and03, and_and04, and_and05, and_and06, and_and07, and_and08;
+  disc bool and_and09, and_and10, and_and11, and_and12, and_and13, and_and14, and_and15, and_and16;
+  disc bool and_or01, and_or02, and_or03, and_or04, and_or05, and_or06, and_or07, and_or08;
+  disc bool and_or09, and_or10, and_or11, and_or12, and_or13, and_or14, and_or15, and_or16;
+  disc bool and_impl01, and_impl02, and_impl03, and_impl04, and_impl05, and_impl06, and_impl07, and_impl08;
+  disc bool and_impl09, and_impl10, and_impl11, and_impl12, and_impl13, and_impl14, and_impl15, and_impl16;
+
+  disc bool or_not1, or_not2, or_not3, or_not4;
+  disc bool or_lt01, or_lt02, or_lt03, or_lt04, or_lt05, or_lt06, or_lt07, or_lt08;
+  disc bool or_lt09, or_lt10, or_lt11, or_lt12, or_lt13, or_lt14, or_lt15, or_lt16;
+  disc bool or_le01, or_le02, or_le03, or_le04, or_le05, or_le06, or_le07, or_le08;
+  disc bool or_le09, or_le10, or_le11, or_le12, or_le13, or_le14, or_le15, or_le16;
+  disc bool or_gt01, or_gt02, or_gt03, or_gt04, or_gt05, or_gt06, or_gt07, or_gt08;
+  disc bool or_gt09, or_gt10, or_gt11, or_gt12, or_gt13, or_gt14, or_gt15, or_gt16;
+  disc bool or_ge01, or_ge02, or_ge03, or_ge04, or_ge05, or_ge06, or_ge07, or_ge08;
+  disc bool or_ge09, or_ge10, or_ge11, or_ge12, or_ge13, or_ge14, or_ge15, or_ge16;
+  disc bool or_eq01, or_eq02, or_eq03, or_eq04, or_eq05, or_eq06, or_eq07, or_eq08;
+  disc bool or_eq09, or_eq10, or_eq11, or_eq12, or_eq13, or_eq14, or_eq15, or_eq16;
+  disc bool or_ne01, or_ne02, or_ne03, or_ne04, or_ne05, or_ne06, or_ne07, or_ne08;
+  disc bool or_ne09, or_ne10, or_ne11, or_ne12, or_ne13, or_ne14, or_ne15, or_ne16;
+  disc bool or_and01, or_and02, or_and03, or_and04, or_and05, or_and06, or_and07, or_and08;
+  disc bool or_and09, or_and10, or_and11, or_and12, or_and13, or_and14, or_and15, or_and16;
+  disc bool or_or01, or_or02, or_or03, or_or04, or_or05, or_or06, or_or07, or_or08;
+  disc bool or_or09, or_or10, or_or11, or_or12, or_or13, or_or14, or_or15, or_or16;
+  disc bool or_impl01, or_impl02, or_impl03, or_impl04, or_impl05, or_impl06, or_impl07, or_impl08;
+  disc bool or_impl09, or_impl10, or_impl11, or_impl12, or_impl13, or_impl14, or_impl15, or_impl16;
+
+  disc bool impl_not1, impl_not2, impl_not3, impl_not4;
+  disc bool impl_lt01, impl_lt02, impl_lt03, impl_lt04, impl_lt05, impl_lt06, impl_lt07, impl_lt08;
+  disc bool impl_lt09, impl_lt10, impl_lt11, impl_lt12, impl_lt13, impl_lt14, impl_lt15, impl_lt16;
+  disc bool impl_le01, impl_le02, impl_le03, impl_le04, impl_le05, impl_le06, impl_le07, impl_le08;
+  disc bool impl_le09, impl_le10, impl_le11, impl_le12, impl_le13, impl_le14, impl_le15, impl_le16;
+  disc bool impl_gt01, impl_gt02, impl_gt03, impl_gt04, impl_gt05, impl_gt06, impl_gt07, impl_gt08;
+  disc bool impl_gt09, impl_gt10, impl_gt11, impl_gt12, impl_gt13, impl_gt14, impl_gt15, impl_gt16;
+  disc bool impl_ge01, impl_ge02, impl_ge03, impl_ge04, impl_ge05, impl_ge06, impl_ge07, impl_ge08;
+  disc bool impl_ge09, impl_ge10, impl_ge11, impl_ge12, impl_ge13, impl_ge14, impl_ge15, impl_ge16;
+  disc bool impl_eq01, impl_eq02, impl_eq03, impl_eq04, impl_eq05, impl_eq06, impl_eq07, impl_eq08;
+  disc bool impl_eq09, impl_eq10, impl_eq11, impl_eq12, impl_eq13, impl_eq14, impl_eq15, impl_eq16;
+  disc bool impl_ne01, impl_ne02, impl_ne03, impl_ne04, impl_ne05, impl_ne06, impl_ne07, impl_ne08;
+  disc bool impl_ne09, impl_ne10, impl_ne11, impl_ne12, impl_ne13, impl_ne14, impl_ne15, impl_ne16;
+  disc bool impl_and01, impl_and02, impl_and03, impl_and04, impl_and05, impl_and06, impl_and07, impl_and08;
+  disc bool impl_and09, impl_and10, impl_and11, impl_and12, impl_and13, impl_and14, impl_and15, impl_and16;
+  disc bool impl_or01, impl_or02, impl_or03, impl_or04, impl_or05, impl_or06, impl_or07, impl_or08;
+  disc bool impl_or09, impl_or10, impl_or11, impl_or12, impl_or13, impl_or14, impl_or15, impl_or16;
+  disc bool impl_impl01, impl_impl02, impl_impl03, impl_impl04, impl_impl05, impl_impl06, impl_impl07, impl_impl08;
+  disc bool impl_impl09, impl_impl10, impl_impl11, impl_impl12, impl_impl13, impl_impl14, impl_impl15, impl_impl16;
+
+  location loc1:
+    initial;
+    edge evt do
+          // 'not' / 'not'
+          not_not := not not true,
+
+          // 'not' / '<'
+          not_lt1 := not (one < one),
+          not_lt2 := not (one < two),
+          not_lt3 := not (two < one),
+          not_lt4 := not (two < two),
+
+          // 'not' / '<='
+          not_le1 := not (one <= one),
+          not_le2 := not (one <= two),
+          not_le3 := not (two <= one),
+          not_le4 := not (two <= two),
+
+          // 'not' / '>'
+          not_gt1 := not (one > one),
+          not_gt2 := not (one > two),
+          not_gt3 := not (two > one),
+          not_gt4 := not (two > two),
+
+          // 'not' / '>='
+          not_ge1 := not (one >= one),
+          not_ge2 := not (one >= two),
+          not_ge3 := not (two >= one),
+          not_ge4 := not (two >= two),
+
+          // 'not' / '='
+          not_eqb1 := not (vf = vf),
+          not_eqb2 := not (vf = vt),
+          not_eqb3 := not (vt = vf),
+          not_eqb4 := not (vt = vt),
+
+          not_eqi1 := not (one = one),
+          not_eqi2 := not (one = two),
+          not_eqi3 := not (two = one),
+          not_eqi4 := not (two = two),
+
+          not_eqr1 := not (rone = rone),
+          not_eqr2 := not (rone = rtwo),
+          not_eqr3 := not (rtwo = rone),
+          not_eqr4 := not (rtwo = rtwo),
+
+          // 'not' / '!='
+          not_neb1 := not (vf != vf),
+          not_neb2 := not (vf != vt),
+          not_neb3 := not (vt != vf),
+          not_neb4 := not (vt != vt),
+
+          not_nei1 := not (one != one),
+          not_nei2 := not (one != two),
+          not_nei3 := not (two != one),
+          not_nei4 := not (two != two),
+
+          not_ner1 := not (rone != rone),
+          not_ner2 := not (rone != rtwo),
+          not_ner3 := not (rtwo != rone),
+          not_ner4 := not (rtwo != rtwo),
+
+          // 'not' / 'and'
+          not_and1 := not (vf and vf),
+          not_and2 := not (vf and vt),
+          not_and3 := not (vt and vf),
+          not_and4 := not (vt and vt),
+
+          // 'not' / 'and'
+          not_or1 := not (vf or vf),
+          not_or2 := not (vf or vt),
+          not_or3 := not (vt or vf),
+          not_or4 := not (vt or vt),
+
+          // 'not' / '=>'
+          not_impl1 := not (vf => vf),
+          not_impl2 := not (vf => vt),
+          not_impl3 := not (vt => vf),
+          not_impl4 := not (vt => vt),
+
+          // '=' / 'not'
+          eq_not1 := (not vf) = (not vf),
+          eq_not2 := (not vf) = (not vt),
+          eq_not3 := (not vt) = (not vf),
+          eq_not4 := (not vt) = (not vt),
+
+          // '=' / '<'
+          eq_lt01 := (one < one) = (one < one),
+          eq_lt02 := (one < two) = (one < one),
+          eq_lt03 := (two < one) = (one < one),
+          eq_lt04 := (two < two) = (one < one),
+
+          eq_lt05 := (one < one) = (one < two),
+          eq_lt06 := (one < two) = (one < two),
+          eq_lt07 := (two < one) = (one < two),
+          eq_lt08 := (two < two) = (one < two),
+
+          eq_lt09 := (one < one) = (two < one),
+          eq_lt10 := (one < two) = (two < one),
+          eq_lt11 := (two < one) = (two < one),
+          eq_lt12 := (two < two) = (two < one),
+
+          eq_lt13 := (one < one) = (two < two),
+          eq_lt14 := (one < two) = (two < two),
+          eq_lt15 := (two < one) = (two < two),
+          eq_lt16 := (two < two) = (two < two),
+
+          // '=' / '<='
+          eq_le01 := (one <= one) = (one <= one),
+          eq_le02 := (one <= two) = (one <= one),
+          eq_le03 := (two <= one) = (one <= one),
+          eq_le04 := (two <= two) = (one <= one),
+
+          eq_le05 := (one <= one) = (one <= two),
+          eq_le06 := (one <= two) = (one <= two),
+          eq_le07 := (two <= one) = (one <= two),
+          eq_le08 := (two <= two) = (one <= two),
+
+          eq_le09 := (one <= one) = (two <= one),
+          eq_le10 := (one <= two) = (two <= one),
+          eq_le11 := (two <= one) = (two <= one),
+          eq_le12 := (two <= two) = (two <= one),
+
+          eq_le13 := (one <= one) = (two <= two),
+          eq_le14 := (one <= two) = (two <= two),
+          eq_le15 := (two <= one) = (two <= two),
+          eq_le16 := (two <= two) = (two <= two),
+
+          // '=' / '>'
+          eq_gt01 := (one > one) = (one > one),
+          eq_gt02 := (one > two) = (one > one),
+          eq_gt03 := (two > one) = (one > one),
+          eq_gt04 := (two > two) = (one > one),
+
+          eq_gt05 := (one > one) = (one > two),
+          eq_gt06 := (one > two) = (one > two),
+          eq_gt07 := (two > one) = (one > two),
+          eq_gt08 := (two > two) = (one > two),
+
+          eq_gt09 := (one > one) = (two > one),
+          eq_gt10 := (one > two) = (two > one),
+          eq_gt11 := (two > one) = (two > one),
+          eq_gt12 := (two > two) = (two > one),
+
+          eq_gt13 := (one > one) = (two > two),
+          eq_gt14 := (one > two) = (two > two),
+          eq_gt15 := (two > one) = (two > two),
+          eq_gt16 := (two > two) = (two > two),
+
+          // '=' / '>='
+          eq_ge01 := (one >= one) = (one >= one),
+          eq_ge02 := (one >= two) = (one >= one),
+          eq_ge03 := (two >= one) = (one >= one),
+          eq_ge04 := (two >= two) = (one >= one),
+
+          eq_ge05 := (one >= one) = (one >= two),
+          eq_ge06 := (one >= two) = (one >= two),
+          eq_ge07 := (two >= one) = (one >= two),
+          eq_ge08 := (two >= two) = (one >= two),
+
+          eq_ge09 := (one >= one) = (two >= one),
+          eq_ge10 := (one >= two) = (two >= one),
+          eq_ge11 := (two >= one) = (two >= one),
+          eq_ge12 := (two >= two) = (two >= one),
+
+          eq_ge13 := (one >= one) = (two >= two),
+          eq_ge14 := (one >= two) = (two >= two),
+          eq_ge15 := (two >= one) = (two >= two),
+          eq_ge16 := (two >= two) = (two >= two),
+
+          // '=' / '='
+          eq_eq01 := (one = one) = (one = one),
+          eq_eq02 := (one = two) = (one = one),
+          eq_eq03 := (two = one) = (one = one),
+          eq_eq04 := (two = two) = (one = one),
+
+          eq_eq05 := (one = one) = (one = two),
+          eq_eq06 := (one = two) = (one = two),
+          eq_eq07 := (two = one) = (one = two),
+          eq_eq08 := (two = two) = (one = two),
+
+          eq_eq09 := (one = one) = (two = one),
+          eq_eq10 := (one = two) = (two = one),
+          eq_eq11 := (two = one) = (two = one),
+          eq_eq12 := (two = two) = (two = one),
+
+          eq_eq13 := (one = one) = (two = two),
+          eq_eq14 := (one = two) = (two = two),
+          eq_eq15 := (two = one) = (two = two),
+          eq_eq16 := (two = two) = (two = two),
+
+          // '=' / '!='
+          eq_ne01 := (one != one) = (one != one),
+          eq_ne02 := (one != two) = (one != one),
+          eq_ne03 := (two != one) = (one != one),
+          eq_ne04 := (two != two) = (one != one),
+
+          eq_ne05 := (one != one) = (one != two),
+          eq_ne06 := (one != two) = (one != two),
+          eq_ne07 := (two != one) = (one != two),
+          eq_ne08 := (two != two) = (one != two),
+
+          eq_ne09 := (one != one) = (two != one),
+          eq_ne10 := (one != two) = (two != one),
+          eq_ne11 := (two != one) = (two != one),
+          eq_ne12 := (two != two) = (two != one),
+
+          eq_ne13 := (one != one) = (two != two),
+          eq_ne14 := (one != two) = (two != two),
+          eq_ne15 := (two != one) = (two != two),
+          eq_ne16 := (two != two) = (two != two),
+
+          // '=' / 'and'
+          eq_and01 := (vf and vf) = (vf and vf),
+          eq_and02 := (vf and vt) = (vf and vf),
+          eq_and03 := (vt and vf) = (vf and vf),
+          eq_and04 := (vt and vt) = (vf and vf),
+
+          eq_and05 := (vf and vf) = (vf and vt),
+          eq_and06 := (vf and vt) = (vf and vt),
+          eq_and07 := (vt and vf) = (vf and vt),
+          eq_and08 := (vt and vt) = (vf and vt),
+
+          eq_and09 := (vf and vf) = (vt and vf),
+          eq_and10 := (vf and vt) = (vt and vf),
+          eq_and11 := (vt and vf) = (vt and vf),
+          eq_and12 := (vt and vt) = (vt and vf),
+
+          eq_and13 := (vf and vf) = (vt and vt),
+          eq_and14 := (vf and vt) = (vt and vt),
+          eq_and15 := (vt and vf) = (vt and vt),
+          eq_and16 := (vt and vt) = (vt and vt),
+
+          // '=' / 'or'
+          eq_or01 := (vf or vf) = (vf or vf),
+          eq_or02 := (vf or vt) = (vf or vf),
+          eq_or03 := (vt or vf) = (vf or vf),
+          eq_or04 := (vt or vt) = (vf or vf),
+
+          eq_or05 := (vf or vf) = (vf or vt),
+          eq_or06 := (vf or vt) = (vf or vt),
+          eq_or07 := (vt or vf) = (vf or vt),
+          eq_or08 := (vt or vt) = (vf or vt),
+
+          eq_or09 := (vf or vf) = (vt or vf),
+          eq_or10 := (vf or vt) = (vt or vf),
+          eq_or11 := (vt or vf) = (vt or vf),
+          eq_or12 := (vt or vt) = (vt or vf),
+
+          eq_or13 := (vf or vf) = (vt or vt),
+          eq_or14 := (vf or vt) = (vt or vt),
+          eq_or15 := (vt or vf) = (vt or vt),
+          eq_or16 := (vt or vt) = (vt or vt),
+
+          // '=' / '=>'
+          eq_impl01 := (vf => vf) = (vf => vf),
+          eq_impl02 := (vf => vt) = (vf => vf),
+          eq_impl03 := (vt => vf) = (vf => vf),
+          eq_impl04 := (vt => vt) = (vf => vf),
+
+          eq_impl05 := (vf => vf) = (vf => vt),
+          eq_impl06 := (vf => vt) = (vf => vt),
+          eq_impl07 := (vt => vf) = (vf => vt),
+          eq_impl08 := (vt => vt) = (vf => vt),
+
+          eq_impl09 := (vf => vf) = (vt => vf),
+          eq_impl10 := (vf => vt) = (vt => vf),
+          eq_impl11 := (vt => vf) = (vt => vf),
+          eq_impl12 := (vt => vt) = (vt => vf),
+
+          eq_impl13 := (vf => vf) = (vt => vt),
+          eq_impl14 := (vf => vt) = (vt => vt),
+          eq_impl15 := (vt => vf) = (vt => vt),
+          eq_impl16 := (vt => vt) = (vt => vt),
+
+          // '!=' / 'not'
+          ne_not1 := (not vf) != (not vf),
+          ne_not2 := (not vf) != (not vt),
+          ne_not3 := (not vt) != (not vf),
+          ne_not4 := (not vt) != (not vt),
+
+          // '!=' / '<'
+          ne_lt01 := (one < one) != (one < one),
+          ne_lt02 := (one < two) != (one < one),
+          ne_lt03 := (two < one) != (one < one),
+          ne_lt04 := (two < two) != (one < one),
+
+          ne_lt05 := (one < one) != (one < two),
+          ne_lt06 := (one < two) != (one < two),
+          ne_lt07 := (two < one) != (one < two),
+          ne_lt08 := (two < two) != (one < two),
+
+          ne_lt09 := (one < one) != (two < one),
+          ne_lt10 := (one < two) != (two < one),
+          ne_lt11 := (two < one) != (two < one),
+          ne_lt12 := (two < two) != (two < one),
+
+          ne_lt13 := (one < one) != (two < two),
+          ne_lt14 := (one < two) != (two < two),
+          ne_lt15 := (two < one) != (two < two),
+          ne_lt16 := (two < two) != (two < two),
+
+          // '!=' / '<='
+          ne_le01 := (one <= one) != (one <= one),
+          ne_le02 := (one <= two) != (one <= one),
+          ne_le03 := (two <= one) != (one <= one),
+          ne_le04 := (two <= two) != (one <= one),
+
+          ne_le05 := (one <= one) != (one <= two),
+          ne_le06 := (one <= two) != (one <= two),
+          ne_le07 := (two <= one) != (one <= two),
+          ne_le08 := (two <= two) != (one <= two),
+
+          ne_le09 := (one <= one) != (two <= one),
+          ne_le10 := (one <= two) != (two <= one),
+          ne_le11 := (two <= one) != (two <= one),
+          ne_le12 := (two <= two) != (two <= one),
+
+          ne_le13 := (one <= one) != (two <= two),
+          ne_le14 := (one <= two) != (two <= two),
+          ne_le15 := (two <= one) != (two <= two),
+          ne_le16 := (two <= two) != (two <= two),
+
+          // '!=' / '>'
+          ne_gt01 := (one > one) != (one > one),
+          ne_gt02 := (one > two) != (one > one),
+          ne_gt03 := (two > one) != (one > one),
+          ne_gt04 := (two > two) != (one > one),
+
+          ne_gt05 := (one > one) != (one > two),
+          ne_gt06 := (one > two) != (one > two),
+          ne_gt07 := (two > one) != (one > two),
+          ne_gt08 := (two > two) != (one > two),
+
+          ne_gt09 := (one > one) != (two > one),
+          ne_gt10 := (one > two) != (two > one),
+          ne_gt11 := (two > one) != (two > one),
+          ne_gt12 := (two > two) != (two > one),
+
+          ne_gt13 := (one > one) != (two > two),
+          ne_gt14 := (one > two) != (two > two),
+          ne_gt15 := (two > one) != (two > two),
+          ne_gt16 := (two > two) != (two > two),
+
+          // '!=' / '>='
+          ne_ge01 := (one >= one) != (one >= one),
+          ne_ge02 := (one >= two) != (one >= one),
+          ne_ge03 := (two >= one) != (one >= one),
+          ne_ge04 := (two >= two) != (one >= one),
+
+          ne_ge05 := (one >= one) != (one >= two),
+          ne_ge06 := (one >= two) != (one >= two),
+          ne_ge07 := (two >= one) != (one >= two),
+          ne_ge08 := (two >= two) != (one >= two),
+
+          ne_ge09 := (one >= one) != (two >= one),
+          ne_ge10 := (one >= two) != (two >= one),
+          ne_ge11 := (two >= one) != (two >= one),
+          ne_ge12 := (two >= two) != (two >= one),
+
+          ne_ge13 := (one >= one) != (two >= two),
+          ne_ge14 := (one >= two) != (two >= two),
+          ne_ge15 := (two >= one) != (two >= two),
+          ne_ge16 := (two >= two) != (two >= two),
+
+          // '!=' / '='
+          ne_eq01 := (one = one) != (one = one),
+          ne_eq02 := (one = two) != (one = one),
+          ne_eq03 := (two = one) != (one = one),
+          ne_eq04 := (two = two) != (one = one),
+
+          ne_eq05 := (one = one) != (one = two),
+          ne_eq06 := (one = two) != (one = two),
+          ne_eq07 := (two = one) != (one = two),
+          ne_eq08 := (two = two) != (one = two),
+
+          ne_eq09 := (one = one) != (two = one),
+          ne_eq10 := (one = two) != (two = one),
+          ne_eq11 := (two = one) != (two = one),
+          ne_eq12 := (two = two) != (two = one),
+
+          ne_eq13 := (one = one) != (two = two),
+          ne_eq14 := (one = two) != (two = two),
+          ne_eq15 := (two = one) != (two = two),
+          ne_eq16 := (two = two) != (two = two),
+
+          // '!=' / '!='
+          ne_ne01 := (one != one) != (one != one),
+          ne_ne02 := (one != two) != (one != one),
+          ne_ne03 := (two != one) != (one != one),
+          ne_ne04 := (two != two) != (one != one),
+
+          ne_ne05 := (one != one) != (one != two),
+          ne_ne06 := (one != two) != (one != two),
+          ne_ne07 := (two != one) != (one != two),
+          ne_ne08 := (two != two) != (one != two),
+
+          ne_ne09 := (one != one) != (two != one),
+          ne_ne10 := (one != two) != (two != one),
+          ne_ne11 := (two != one) != (two != one),
+          ne_ne12 := (two != two) != (two != one),
+
+          ne_ne13 := (one != one) != (two != two),
+          ne_ne14 := (one != two) != (two != two),
+          ne_ne15 := (two != one) != (two != two),
+          ne_ne16 := (two != two) != (two != two),
+
+          // '!=' / 'and'
+          ne_and01 := (vf and vf) != (vf and vf),
+          ne_and02 := (vf and vt) != (vf and vf),
+          ne_and03 := (vt and vf) != (vf and vf),
+          ne_and04 := (vt and vt) != (vf and vf),
+
+          ne_and05 := (vf and vf) != (vf and vt),
+          ne_and06 := (vf and vt) != (vf and vt),
+          ne_and07 := (vt and vf) != (vf and vt),
+          ne_and08 := (vt and vt) != (vf and vt),
+
+          ne_and09 := (vf and vf) != (vt and vf),
+          ne_and10 := (vf and vt) != (vt and vf),
+          ne_and11 := (vt and vf) != (vt and vf),
+          ne_and12 := (vt and vt) != (vt and vf),
+
+          ne_and13 := (vf and vf) != (vt and vt),
+          ne_and14 := (vf and vt) != (vt and vt),
+          ne_and15 := (vt and vf) != (vt and vt),
+          ne_and16 := (vt and vt) != (vt and vt),
+
+          // '!=' / 'or'
+          ne_or01 := (vf or vf) != (vf or vf),
+          ne_or02 := (vf or vt) != (vf or vf),
+          ne_or03 := (vt or vf) != (vf or vf),
+          ne_or04 := (vt or vt) != (vf or vf),
+
+          ne_or05 := (vf or vf) != (vf or vt),
+          ne_or06 := (vf or vt) != (vf or vt),
+          ne_or07 := (vt or vf) != (vf or vt),
+          ne_or08 := (vt or vt) != (vf or vt),
+
+          ne_or09 := (vf or vf) != (vt or vf),
+          ne_or10 := (vf or vt) != (vt or vf),
+          ne_or11 := (vt or vf) != (vt or vf),
+          ne_or12 := (vt or vt) != (vt or vf),
+
+          ne_or13 := (vf or vf) != (vt or vt),
+          ne_or14 := (vf or vt) != (vt or vt),
+          ne_or15 := (vt or vf) != (vt or vt),
+          ne_or16 := (vt or vt) != (vt or vt),
+
+          // '!=' / '=>'
+          ne_impl01 := (vf => vf) != (vf => vf),
+          ne_impl02 := (vf => vt) != (vf => vf),
+          ne_impl03 := (vt => vf) != (vf => vf),
+          ne_impl04 := (vt => vt) != (vf => vf),
+
+          ne_impl05 := (vf => vf) != (vf => vt),
+          ne_impl06 := (vf => vt) != (vf => vt),
+          ne_impl07 := (vt => vf) != (vf => vt),
+          ne_impl08 := (vt => vt) != (vf => vt),
+
+          ne_impl09 := (vf => vf) != (vt => vf),
+          ne_impl10 := (vf => vt) != (vt => vf),
+          ne_impl11 := (vt => vf) != (vt => vf),
+          ne_impl12 := (vt => vt) != (vt => vf),
+
+          ne_impl13 := (vf => vf) != (vt => vt),
+          ne_impl14 := (vf => vt) != (vt => vt),
+          ne_impl15 := (vt => vf) != (vt => vt),
+          ne_impl16 := (vt => vt) != (vt => vt),
+
+          // 'and' / 'not'
+          and_not1 := (not vf) and (not vf),
+          and_not2 := (not vf) and (not vt),
+          and_not3 := (not vt) and (not vf),
+          and_not4 := (not vt) and (not vt),
+
+          // 'and' / '<'
+          and_lt01 := (one < one) and (one < one),
+          and_lt02 := (one < two) and (one < one),
+          and_lt03 := (two < one) and (one < one),
+          and_lt04 := (two < two) and (one < one),
+
+          and_lt05 := (one < one) and (one < two),
+          and_lt06 := (one < two) and (one < two),
+          and_lt07 := (two < one) and (one < two),
+          and_lt08 := (two < two) and (one < two),
+
+          and_lt09 := (one < one) and (two < one),
+          and_lt10 := (one < two) and (two < one),
+          and_lt11 := (two < one) and (two < one),
+          and_lt12 := (two < two) and (two < one),
+
+          and_lt13 := (one < one) and (two < two),
+          and_lt14 := (one < two) and (two < two),
+          and_lt15 := (two < one) and (two < two),
+          and_lt16 := (two < two) and (two < two),
+
+          // 'and' / '<='
+          and_le01 := (one <= one) and (one <= one),
+          and_le02 := (one <= two) and (one <= one),
+          and_le03 := (two <= one) and (one <= one),
+          and_le04 := (two <= two) and (one <= one),
+
+          and_le05 := (one <= one) and (one <= two),
+          and_le06 := (one <= two) and (one <= two),
+          and_le07 := (two <= one) and (one <= two),
+          and_le08 := (two <= two) and (one <= two),
+
+          and_le09 := (one <= one) and (two <= one),
+          and_le10 := (one <= two) and (two <= one),
+          and_le11 := (two <= one) and (two <= one),
+          and_le12 := (two <= two) and (two <= one),
+
+          and_le13 := (one <= one) and (two <= two),
+          and_le14 := (one <= two) and (two <= two),
+          and_le15 := (two <= one) and (two <= two),
+          and_le16 := (two <= two) and (two <= two),
+
+          // 'and' / '>'
+          and_gt01 := (one > one) and (one > one),
+          and_gt02 := (one > two) and (one > one),
+          and_gt03 := (two > one) and (one > one),
+          and_gt04 := (two > two) and (one > one),
+
+          and_gt05 := (one > one) and (one > two),
+          and_gt06 := (one > two) and (one > two),
+          and_gt07 := (two > one) and (one > two),
+          and_gt08 := (two > two) and (one > two),
+
+          and_gt09 := (one > one) and (two > one),
+          and_gt10 := (one > two) and (two > one),
+          and_gt11 := (two > one) and (two > one),
+          and_gt12 := (two > two) and (two > one),
+
+          and_gt13 := (one > one) and (two > two),
+          and_gt14 := (one > two) and (two > two),
+          and_gt15 := (two > one) and (two > two),
+          and_gt16 := (two > two) and (two > two),
+
+          // 'and' / '>='
+          and_ge01 := (one >= one) and (one >= one),
+          and_ge02 := (one >= two) and (one >= one),
+          and_ge03 := (two >= one) and (one >= one),
+          and_ge04 := (two >= two) and (one >= one),
+
+          and_ge05 := (one >= one) and (one >= two),
+          and_ge06 := (one >= two) and (one >= two),
+          and_ge07 := (two >= one) and (one >= two),
+          and_ge08 := (two >= two) and (one >= two),
+
+          and_ge09 := (one >= one) and (two >= one),
+          and_ge10 := (one >= two) and (two >= one),
+          and_ge11 := (two >= one) and (two >= one),
+          and_ge12 := (two >= two) and (two >= one),
+
+          and_ge13 := (one >= one) and (two >= two),
+          and_ge14 := (one >= two) and (two >= two),
+          and_ge15 := (two >= one) and (two >= two),
+          and_ge16 := (two >= two) and (two >= two),
+
+          // 'and' / '='
+          and_eq01 := (one = one) and (one = one),
+          and_eq02 := (one = two) and (one = one),
+          and_eq03 := (two = one) and (one = one),
+          and_eq04 := (two = two) and (one = one),
+
+          and_eq05 := (one = one) and (one = two),
+          and_eq06 := (one = two) and (one = two),
+          and_eq07 := (two = one) and (one = two),
+          and_eq08 := (two = two) and (one = two),
+
+          and_eq09 := (one = one) and (two = one),
+          and_eq10 := (one = two) and (two = one),
+          and_eq11 := (two = one) and (two = one),
+          and_eq12 := (two = two) and (two = one),
+
+          and_eq13 := (one = one) and (two = two),
+          and_eq14 := (one = two) and (two = two),
+          and_eq15 := (two = one) and (two = two),
+          and_eq16 := (two = two) and (two = two),
+
+          // 'and' / '!='
+          and_ne01 := (one != one) and (one != one),
+          and_ne02 := (one != two) and (one != one),
+          and_ne03 := (two != one) and (one != one),
+          and_ne04 := (two != two) and (one != one),
+
+          and_ne05 := (one != one) and (one != two),
+          and_ne06 := (one != two) and (one != two),
+          and_ne07 := (two != one) and (one != two),
+          and_ne08 := (two != two) and (one != two),
+
+          and_ne09 := (one != one) and (two != one),
+          and_ne10 := (one != two) and (two != one),
+          and_ne11 := (two != one) and (two != one),
+          and_ne12 := (two != two) and (two != one),
+
+          and_ne13 := (one != one) and (two != two),
+          and_ne14 := (one != two) and (two != two),
+          and_ne15 := (two != one) and (two != two),
+          and_ne16 := (two != two) and (two != two),
+
+          // 'and' / 'and'
+          and_and01 := (vf and vf) and (vf and vf),
+          and_and02 := (vf and vt) and (vf and vf),
+          and_and03 := (vt and vf) and (vf and vf),
+          and_and04 := (vt and vt) and (vf and vf),
+
+          and_and05 := (vf and vf) and (vf and vt),
+          and_and06 := (vf and vt) and (vf and vt),
+          and_and07 := (vt and vf) and (vf and vt),
+          and_and08 := (vt and vt) and (vf and vt),
+
+          and_and09 := (vf and vf) and (vt and vf),
+          and_and10 := (vf and vt) and (vt and vf),
+          and_and11 := (vt and vf) and (vt and vf),
+          and_and12 := (vt and vt) and (vt and vf),
+
+          and_and13 := (vf and vf) and (vt and vt),
+          and_and14 := (vf and vt) and (vt and vt),
+          and_and15 := (vt and vf) and (vt and vt),
+          and_and16 := (vt and vt) and (vt and vt),
+
+          // 'and' / 'or'
+          and_or01 := (vf or vf) and (vf or vf),
+          and_or02 := (vf or vt) and (vf or vf),
+          and_or03 := (vt or vf) and (vf or vf),
+          and_or04 := (vt or vt) and (vf or vf),
+
+          and_or05 := (vf or vf) and (vf or vt),
+          and_or06 := (vf or vt) and (vf or vt),
+          and_or07 := (vt or vf) and (vf or vt),
+          and_or08 := (vt or vt) and (vf or vt),
+
+          and_or09 := (vf or vf) and (vt or vf),
+          and_or10 := (vf or vt) and (vt or vf),
+          and_or11 := (vt or vf) and (vt or vf),
+          and_or12 := (vt or vt) and (vt or vf),
+
+          and_or13 := (vf or vf) and (vt or vt),
+          and_or14 := (vf or vt) and (vt or vt),
+          and_or15 := (vt or vf) and (vt or vt),
+          and_or16 := (vt or vt) and (vt or vt),
+
+          // 'and' / '=>'
+          and_impl01 := (vf => vf) and (vf => vf),
+          and_impl02 := (vf => vt) and (vf => vf),
+          and_impl03 := (vt => vf) and (vf => vf),
+          and_impl04 := (vt => vt) and (vf => vf),
+
+          and_impl05 := (vf => vf) and (vf => vt),
+          and_impl06 := (vf => vt) and (vf => vt),
+          and_impl07 := (vt => vf) and (vf => vt),
+          and_impl08 := (vt => vt) and (vf => vt),
+
+          and_impl09 := (vf => vf) and (vt => vf),
+          and_impl10 := (vf => vt) and (vt => vf),
+          and_impl11 := (vt => vf) and (vt => vf),
+          and_impl12 := (vt => vt) and (vt => vf),
+
+          and_impl13 := (vf => vf) and (vt => vt),
+          and_impl14 := (vf => vt) and (vt => vt),
+          and_impl15 := (vt => vf) and (vt => vt),
+          and_impl16 := (vt => vt) and (vt => vt),
+
+          // 'or' / 'not'
+          or_not1 := (not vf) or (not vf),
+          or_not2 := (not vf) or (not vt),
+          or_not3 := (not vt) or (not vf),
+          or_not4 := (not vt) or (not vt),
+
+          // 'or' / '<'
+          or_lt01 := (one < one) or (one < one),
+          or_lt02 := (one < two) or (one < one),
+          or_lt03 := (two < one) or (one < one),
+          or_lt04 := (two < two) or (one < one),
+
+          or_lt05 := (one < one) or (one < two),
+          or_lt06 := (one < two) or (one < two),
+          or_lt07 := (two < one) or (one < two),
+          or_lt08 := (two < two) or (one < two),
+
+          or_lt09 := (one < one) or (two < one),
+          or_lt10 := (one < two) or (two < one),
+          or_lt11 := (two < one) or (two < one),
+          or_lt12 := (two < two) or (two < one),
+
+          or_lt13 := (one < one) or (two < two),
+          or_lt14 := (one < two) or (two < two),
+          or_lt15 := (two < one) or (two < two),
+          or_lt16 := (two < two) or (two < two),
+
+          // 'or' / '<='
+          or_le01 := (one <= one) or (one <= one),
+          or_le02 := (one <= two) or (one <= one),
+          or_le03 := (two <= one) or (one <= one),
+          or_le04 := (two <= two) or (one <= one),
+
+          or_le05 := (one <= one) or (one <= two),
+          or_le06 := (one <= two) or (one <= two),
+          or_le07 := (two <= one) or (one <= two),
+          or_le08 := (two <= two) or (one <= two),
+
+          or_le09 := (one <= one) or (two <= one),
+          or_le10 := (one <= two) or (two <= one),
+          or_le11 := (two <= one) or (two <= one),
+          or_le12 := (two <= two) or (two <= one),
+
+          or_le13 := (one <= one) or (two <= two),
+          or_le14 := (one <= two) or (two <= two),
+          or_le15 := (two <= one) or (two <= two),
+          or_le16 := (two <= two) or (two <= two),
+
+          // 'or' / '>'
+          or_gt01 := (one > one) or (one > one),
+          or_gt02 := (one > two) or (one > one),
+          or_gt03 := (two > one) or (one > one),
+          or_gt04 := (two > two) or (one > one),
+
+          or_gt05 := (one > one) or (one > two),
+          or_gt06 := (one > two) or (one > two),
+          or_gt07 := (two > one) or (one > two),
+          or_gt08 := (two > two) or (one > two),
+
+          or_gt09 := (one > one) or (two > one),
+          or_gt10 := (one > two) or (two > one),
+          or_gt11 := (two > one) or (two > one),
+          or_gt12 := (two > two) or (two > one),
+
+          or_gt13 := (one > one) or (two > two),
+          or_gt14 := (one > two) or (two > two),
+          or_gt15 := (two > one) or (two > two),
+          or_gt16 := (two > two) or (two > two),
+
+          // 'or' / '>='
+          or_ge01 := (one >= one) or (one >= one),
+          or_ge02 := (one >= two) or (one >= one),
+          or_ge03 := (two >= one) or (one >= one),
+          or_ge04 := (two >= two) or (one >= one),
+
+          or_ge05 := (one >= one) or (one >= two),
+          or_ge06 := (one >= two) or (one >= two),
+          or_ge07 := (two >= one) or (one >= two),
+          or_ge08 := (two >= two) or (one >= two),
+
+          or_ge09 := (one >= one) or (two >= one),
+          or_ge10 := (one >= two) or (two >= one),
+          or_ge11 := (two >= one) or (two >= one),
+          or_ge12 := (two >= two) or (two >= one),
+
+          or_ge13 := (one >= one) or (two >= two),
+          or_ge14 := (one >= two) or (two >= two),
+          or_ge15 := (two >= one) or (two >= two),
+          or_ge16 := (two >= two) or (two >= two),
+
+          // 'or' / '='
+          or_eq01 := (one = one) or (one = one),
+          or_eq02 := (one = two) or (one = one),
+          or_eq03 := (two = one) or (one = one),
+          or_eq04 := (two = two) or (one = one),
+
+          or_eq05 := (one = one) or (one = two),
+          or_eq06 := (one = two) or (one = two),
+          or_eq07 := (two = one) or (one = two),
+          or_eq08 := (two = two) or (one = two),
+
+          or_eq09 := (one = one) or (two = one),
+          or_eq10 := (one = two) or (two = one),
+          or_eq11 := (two = one) or (two = one),
+          or_eq12 := (two = two) or (two = one),
+
+          or_eq13 := (one = one) or (two = two),
+          or_eq14 := (one = two) or (two = two),
+          or_eq15 := (two = one) or (two = two),
+          or_eq16 := (two = two) or (two = two),
+
+          // 'or' / '!='
+          or_ne01 := (one != one) or (one != one),
+          or_ne02 := (one != two) or (one != one),
+          or_ne03 := (two != one) or (one != one),
+          or_ne04 := (two != two) or (one != one),
+
+          or_ne05 := (one != one) or (one != two),
+          or_ne06 := (one != two) or (one != two),
+          or_ne07 := (two != one) or (one != two),
+          or_ne08 := (two != two) or (one != two),
+
+          or_ne09 := (one != one) or (two != one),
+          or_ne10 := (one != two) or (two != one),
+          or_ne11 := (two != one) or (two != one),
+          or_ne12 := (two != two) or (two != one),
+
+          or_ne13 := (one != one) or (two != two),
+          or_ne14 := (one != two) or (two != two),
+          or_ne15 := (two != one) or (two != two),
+          or_ne16 := (two != two) or (two != two),
+
+          // 'or' / 'and'
+          or_and01 := (vf and vf) or (vf and vf),
+          or_and02 := (vf and vt) or (vf and vf),
+          or_and03 := (vt and vf) or (vf and vf),
+          or_and04 := (vt and vt) or (vf and vf),
+
+          or_and05 := (vf and vf) or (vf and vt),
+          or_and06 := (vf and vt) or (vf and vt),
+          or_and07 := (vt and vf) or (vf and vt),
+          or_and08 := (vt and vt) or (vf and vt),
+
+          or_and09 := (vf and vf) or (vt and vf),
+          or_and10 := (vf and vt) or (vt and vf),
+          or_and11 := (vt and vf) or (vt and vf),
+          or_and12 := (vt and vt) or (vt and vf),
+
+          or_and13 := (vf and vf) or (vt and vt),
+          or_and14 := (vf and vt) or (vt and vt),
+          or_and15 := (vt and vf) or (vt and vt),
+          or_and16 := (vt and vt) or (vt and vt),
+
+          // 'or' / 'or'
+          or_or01 := (vf or vf) or (vf or vf),
+          or_or02 := (vf or vt) or (vf or vf),
+          or_or03 := (vt or vf) or (vf or vf),
+          or_or04 := (vt or vt) or (vf or vf),
+
+          or_or05 := (vf or vf) or (vf or vt),
+          or_or06 := (vf or vt) or (vf or vt),
+          or_or07 := (vt or vf) or (vf or vt),
+          or_or08 := (vt or vt) or (vf or vt),
+
+          or_or09 := (vf or vf) or (vt or vf),
+          or_or10 := (vf or vt) or (vt or vf),
+          or_or11 := (vt or vf) or (vt or vf),
+          or_or12 := (vt or vt) or (vt or vf),
+
+          or_or13 := (vf or vf) or (vt or vt),
+          or_or14 := (vf or vt) or (vt or vt),
+          or_or15 := (vt or vf) or (vt or vt),
+          or_or16 := (vt or vt) or (vt or vt),
+
+          // 'or' / '=>'
+          or_impl01 := (vf => vf) or (vf => vf),
+          or_impl02 := (vf => vt) or (vf => vf),
+          or_impl03 := (vt => vf) or (vf => vf),
+          or_impl04 := (vt => vt) or (vf => vf),
+
+          or_impl05 := (vf => vf) or (vf => vt),
+          or_impl06 := (vf => vt) or (vf => vt),
+          or_impl07 := (vt => vf) or (vf => vt),
+          or_impl08 := (vt => vt) or (vf => vt),
+
+          or_impl09 := (vf => vf) or (vt => vf),
+          or_impl10 := (vf => vt) or (vt => vf),
+          or_impl11 := (vt => vf) or (vt => vf),
+          or_impl12 := (vt => vt) or (vt => vf),
+
+          or_impl13 := (vf => vf) or (vt => vt),
+          or_impl14 := (vf => vt) or (vt => vt),
+          or_impl15 := (vt => vf) or (vt => vt),
+          or_impl16 := (vt => vt) or (vt => vt),
+
+          // '=>' / 'not'
+          impl_not1 := (not vf) => (not vf),
+          impl_not2 := (not vf) => (not vt),
+          impl_not3 := (not vt) => (not vf),
+          impl_not4 := (not vt) => (not vt),
+
+          // '=>' / '<'
+          impl_lt01 := (one < one) => (one < one),
+          impl_lt02 := (one < two) => (one < one),
+          impl_lt03 := (two < one) => (one < one),
+          impl_lt04 := (two < two) => (one < one),
+
+          impl_lt05 := (one < one) => (one < two),
+          impl_lt06 := (one < two) => (one < two),
+          impl_lt07 := (two < one) => (one < two),
+          impl_lt08 := (two < two) => (one < two),
+
+          impl_lt09 := (one < one) => (two < one),
+          impl_lt10 := (one < two) => (two < one),
+          impl_lt11 := (two < one) => (two < one),
+          impl_lt12 := (two < two) => (two < one),
+
+          impl_lt13 := (one < one) => (two < two),
+          impl_lt14 := (one < two) => (two < two),
+          impl_lt15 := (two < one) => (two < two),
+          impl_lt16 := (two < two) => (two < two),
+
+          // '=>' / '<='
+          impl_le01 := (one <= one) => (one <= one),
+          impl_le02 := (one <= two) => (one <= one),
+          impl_le03 := (two <= one) => (one <= one),
+          impl_le04 := (two <= two) => (one <= one),
+
+          impl_le05 := (one <= one) => (one <= two),
+          impl_le06 := (one <= two) => (one <= two),
+          impl_le07 := (two <= one) => (one <= two),
+          impl_le08 := (two <= two) => (one <= two),
+
+          impl_le09 := (one <= one) => (two <= one),
+          impl_le10 := (one <= two) => (two <= one),
+          impl_le11 := (two <= one) => (two <= one),
+          impl_le12 := (two <= two) => (two <= one),
+
+          impl_le13 := (one <= one) => (two <= two),
+          impl_le14 := (one <= two) => (two <= two),
+          impl_le15 := (two <= one) => (two <= two),
+          impl_le16 := (two <= two) => (two <= two),
+
+          // '=>' / '>'
+          impl_gt01 := (one > one) => (one > one),
+          impl_gt02 := (one > two) => (one > one),
+          impl_gt03 := (two > one) => (one > one),
+          impl_gt04 := (two > two) => (one > one),
+
+          impl_gt05 := (one > one) => (one > two),
+          impl_gt06 := (one > two) => (one > two),
+          impl_gt07 := (two > one) => (one > two),
+          impl_gt08 := (two > two) => (one > two),
+
+          impl_gt09 := (one > one) => (two > one),
+          impl_gt10 := (one > two) => (two > one),
+          impl_gt11 := (two > one) => (two > one),
+          impl_gt12 := (two > two) => (two > one),
+
+          impl_gt13 := (one > one) => (two > two),
+          impl_gt14 := (one > two) => (two > two),
+          impl_gt15 := (two > one) => (two > two),
+          impl_gt16 := (two > two) => (two > two),
+
+          // '=>' / '>='
+          impl_ge01 := (one >= one) => (one >= one),
+          impl_ge02 := (one >= two) => (one >= one),
+          impl_ge03 := (two >= one) => (one >= one),
+          impl_ge04 := (two >= two) => (one >= one),
+
+          impl_ge05 := (one >= one) => (one >= two),
+          impl_ge06 := (one >= two) => (one >= two),
+          impl_ge07 := (two >= one) => (one >= two),
+          impl_ge08 := (two >= two) => (one >= two),
+
+          impl_ge09 := (one >= one) => (two >= one),
+          impl_ge10 := (one >= two) => (two >= one),
+          impl_ge11 := (two >= one) => (two >= one),
+          impl_ge12 := (two >= two) => (two >= one),
+
+          impl_ge13 := (one >= one) => (two >= two),
+          impl_ge14 := (one >= two) => (two >= two),
+          impl_ge15 := (two >= one) => (two >= two),
+          impl_ge16 := (two >= two) => (two >= two),
+
+          // '=>' / '='
+          impl_eq01 := (one = one) => (one = one),
+          impl_eq02 := (one = two) => (one = one),
+          impl_eq03 := (two = one) => (one = one),
+          impl_eq04 := (two = two) => (one = one),
+
+          impl_eq05 := (one = one) => (one = two),
+          impl_eq06 := (one = two) => (one = two),
+          impl_eq07 := (two = one) => (one = two),
+          impl_eq08 := (two = two) => (one = two),
+
+          impl_eq09 := (one = one) => (two = one),
+          impl_eq10 := (one = two) => (two = one),
+          impl_eq11 := (two = one) => (two = one),
+          impl_eq12 := (two = two) => (two = one),
+
+          impl_eq13 := (one = one) => (two = two),
+          impl_eq14 := (one = two) => (two = two),
+          impl_eq15 := (two = one) => (two = two),
+          impl_eq16 := (two = two) => (two = two),
+
+          // '=>' / '!='
+          impl_ne01 := (one != one) => (one != one),
+          impl_ne02 := (one != two) => (one != one),
+          impl_ne03 := (two != one) => (one != one),
+          impl_ne04 := (two != two) => (one != one),
+
+          impl_ne05 := (one != one) => (one != two),
+          impl_ne06 := (one != two) => (one != two),
+          impl_ne07 := (two != one) => (one != two),
+          impl_ne08 := (two != two) => (one != two),
+
+          impl_ne09 := (one != one) => (two != one),
+          impl_ne10 := (one != two) => (two != one),
+          impl_ne11 := (two != one) => (two != one),
+          impl_ne12 := (two != two) => (two != one),
+
+          impl_ne13 := (one != one) => (two != two),
+          impl_ne14 := (one != two) => (two != two),
+          impl_ne15 := (two != one) => (two != two),
+          impl_ne16 := (two != two) => (two != two),
+
+          // '=>' / 'and'
+          impl_and01 := (vf and vf) => (vf and vf),
+          impl_and02 := (vf and vt) => (vf and vf),
+          impl_and03 := (vt and vf) => (vf and vf),
+          impl_and04 := (vt and vt) => (vf and vf),
+
+          impl_and05 := (vf and vf) => (vf and vt),
+          impl_and06 := (vf and vt) => (vf and vt),
+          impl_and07 := (vt and vf) => (vf and vt),
+          impl_and08 := (vt and vt) => (vf and vt),
+
+          impl_and09 := (vf and vf) => (vt and vf),
+          impl_and10 := (vf and vt) => (vt and vf),
+          impl_and11 := (vt and vf) => (vt and vf),
+          impl_and12 := (vt and vt) => (vt and vf),
+
+          impl_and13 := (vf and vf) => (vt and vt),
+          impl_and14 := (vf and vt) => (vt and vt),
+          impl_and15 := (vt and vf) => (vt and vt),
+          impl_and16 := (vt and vt) => (vt and vt),
+
+          // '=>' / 'or'
+          impl_or01 := (vf or vf) => (vf or vf),
+          impl_or02 := (vf or vt) => (vf or vf),
+          impl_or03 := (vt or vf) => (vf or vf),
+          impl_or04 := (vt or vt) => (vf or vf),
+
+          impl_or05 := (vf or vf) => (vf or vt),
+          impl_or06 := (vf or vt) => (vf or vt),
+          impl_or07 := (vt or vf) => (vf or vt),
+          impl_or08 := (vt or vt) => (vf or vt),
+
+          impl_or09 := (vf or vf) => (vt or vf),
+          impl_or10 := (vf or vt) => (vt or vf),
+          impl_or11 := (vt or vf) => (vt or vf),
+          impl_or12 := (vt or vt) => (vt or vf),
+
+          impl_or13 := (vf or vf) => (vt or vt),
+          impl_or14 := (vf or vt) => (vt or vt),
+          impl_or15 := (vt or vf) => (vt or vt),
+          impl_or16 := (vt or vt) => (vt or vt),
+
+          // '=>' / '=>'
+          impl_impl01 := (vf => vf) => (vf => vf),
+          impl_impl02 := (vf => vt) => (vf => vf),
+          impl_impl03 := (vt => vf) => (vf => vf),
+          impl_impl04 := (vt => vt) => (vf => vf),
+
+          impl_impl05 := (vf => vf) => (vf => vt),
+          impl_impl06 := (vf => vt) => (vf => vt),
+          impl_impl07 := (vt => vf) => (vf => vt),
+          impl_impl08 := (vt => vt) => (vf => vt),
+
+          impl_impl09 := (vf => vf) => (vt => vf),
+          impl_impl10 := (vf => vt) => (vt => vf),
+          impl_impl11 := (vt => vf) => (vt => vf),
+          impl_impl12 := (vt => vt) => (vt => vf),
+
+          impl_impl13 := (vf => vf) => (vt => vt),
+          impl_impl14 := (vf => vt) => (vt => vt),
+          impl_impl15 := (vt => vf) => (vt => vt),
+          impl_impl16 := (vt => vt) => (vt => vt)
+
+      goto loc2;
+
+  location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_and_and01 = false
+// a_and_and02 = false
+// a_and_and03 = false
+// a_and_and04 = false
+// a_and_and05 = false
+// a_and_and06 = false
+// a_and_and07 = false
+// a_and_and08 = false
+// a_and_and09 = false
+// a_and_and10 = false
+// a_and_and11 = false
+// a_and_and12 = false
+// a_and_and13 = false
+// a_and_and14 = false
+// a_and_and15 = false
+// a_and_and16 = true
+// a_and_eq01 = true
+// a_and_eq02 = false
+// a_and_eq03 = false
+// a_and_eq04 = true
+// a_and_eq05 = false
+// a_and_eq06 = false
+// a_and_eq07 = false
+// a_and_eq08 = false
+// a_and_eq09 = false
+// a_and_eq10 = false
+// a_and_eq11 = false
+// a_and_eq12 = false
+// a_and_eq13 = true
+// a_and_eq14 = false
+// a_and_eq15 = false
+// a_and_eq16 = true
+// a_and_ge01 = true
+// a_and_ge02 = false
+// a_and_ge03 = true
+// a_and_ge04 = true
+// a_and_ge05 = false
+// a_and_ge06 = false
+// a_and_ge07 = false
+// a_and_ge08 = false
+// a_and_ge09 = true
+// a_and_ge10 = false
+// a_and_ge11 = true
+// a_and_ge12 = true
+// a_and_ge13 = true
+// a_and_ge14 = false
+// a_and_ge15 = true
+// a_and_ge16 = true
+// a_and_gt01 = false
+// a_and_gt02 = false
+// a_and_gt03 = false
+// a_and_gt04 = false
+// a_and_gt05 = false
+// a_and_gt06 = false
+// a_and_gt07 = false
+// a_and_gt08 = false
+// a_and_gt09 = false
+// a_and_gt10 = false
+// a_and_gt11 = true
+// a_and_gt12 = false
+// a_and_gt13 = false
+// a_and_gt14 = false
+// a_and_gt15 = false
+// a_and_gt16 = false
+// a_and_impl01 = true
+// a_and_impl02 = true
+// a_and_impl03 = false
+// a_and_impl04 = true
+// a_and_impl05 = true
+// a_and_impl06 = true
+// a_and_impl07 = false
+// a_and_impl08 = true
+// a_and_impl09 = false
+// a_and_impl10 = false
+// a_and_impl11 = false
+// a_and_impl12 = false
+// a_and_impl13 = true
+// a_and_impl14 = true
+// a_and_impl15 = false
+// a_and_impl16 = true
+// a_and_le01 = true
+// a_and_le02 = true
+// a_and_le03 = false
+// a_and_le04 = true
+// a_and_le05 = true
+// a_and_le06 = true
+// a_and_le07 = false
+// a_and_le08 = true
+// a_and_le09 = false
+// a_and_le10 = false
+// a_and_le11 = false
+// a_and_le12 = false
+// a_and_le13 = true
+// a_and_le14 = true
+// a_and_le15 = false
+// a_and_le16 = true
+// a_and_lt01 = false
+// a_and_lt02 = false
+// a_and_lt03 = false
+// a_and_lt04 = false
+// a_and_lt05 = false
+// a_and_lt06 = true
+// a_and_lt07 = false
+// a_and_lt08 = false
+// a_and_lt09 = false
+// a_and_lt10 = false
+// a_and_lt11 = false
+// a_and_lt12 = false
+// a_and_lt13 = false
+// a_and_lt14 = false
+// a_and_lt15 = false
+// a_and_lt16 = false
+// a_and_ne01 = false
+// a_and_ne02 = false
+// a_and_ne03 = false
+// a_and_ne04 = false
+// a_and_ne05 = false
+// a_and_ne06 = true
+// a_and_ne07 = true
+// a_and_ne08 = false
+// a_and_ne09 = false
+// a_and_ne10 = true
+// a_and_ne11 = true
+// a_and_ne12 = false
+// a_and_ne13 = false
+// a_and_ne14 = false
+// a_and_ne15 = false
+// a_and_ne16 = false
+// a_and_not1 = true
+// a_and_not2 = false
+// a_and_not3 = false
+// a_and_not4 = false
+// a_and_or01 = false
+// a_and_or02 = false
+// a_and_or03 = false
+// a_and_or04 = false
+// a_and_or05 = false
+// a_and_or06 = true
+// a_and_or07 = true
+// a_and_or08 = true
+// a_and_or09 = false
+// a_and_or10 = true
+// a_and_or11 = true
+// a_and_or12 = true
+// a_and_or13 = false
+// a_and_or14 = true
+// a_and_or15 = true
+// a_and_or16 = true
+//
+// a_eq_and01 = true
+// a_eq_and02 = true
+// a_eq_and03 = true
+// a_eq_and04 = false
+// a_eq_and05 = true
+// a_eq_and06 = true
+// a_eq_and07 = true
+// a_eq_and08 = false
+// a_eq_and09 = true
+// a_eq_and10 = true
+// a_eq_and11 = true
+// a_eq_and12 = false
+// a_eq_and13 = false
+// a_eq_and14 = false
+// a_eq_and15 = false
+// a_eq_and16 = true
+// a_eq_eq01 = true
+// a_eq_eq02 = false
+// a_eq_eq03 = false
+// a_eq_eq04 = true
+// a_eq_eq05 = false
+// a_eq_eq06 = true
+// a_eq_eq07 = true
+// a_eq_eq08 = false
+// a_eq_eq09 = false
+// a_eq_eq10 = true
+// a_eq_eq11 = true
+// a_eq_eq12 = false
+// a_eq_eq13 = true
+// a_eq_eq14 = false
+// a_eq_eq15 = false
+// a_eq_eq16 = true
+// a_eq_ge01 = true
+// a_eq_ge02 = false
+// a_eq_ge03 = true
+// a_eq_ge04 = true
+// a_eq_ge05 = false
+// a_eq_ge06 = true
+// a_eq_ge07 = false
+// a_eq_ge08 = false
+// a_eq_ge09 = true
+// a_eq_ge10 = false
+// a_eq_ge11 = true
+// a_eq_ge12 = true
+// a_eq_ge13 = true
+// a_eq_ge14 = false
+// a_eq_ge15 = true
+// a_eq_ge16 = true
+// a_eq_gt01 = true
+// a_eq_gt02 = true
+// a_eq_gt03 = false
+// a_eq_gt04 = true
+// a_eq_gt05 = true
+// a_eq_gt06 = true
+// a_eq_gt07 = false
+// a_eq_gt08 = true
+// a_eq_gt09 = false
+// a_eq_gt10 = false
+// a_eq_gt11 = true
+// a_eq_gt12 = false
+// a_eq_gt13 = true
+// a_eq_gt14 = true
+// a_eq_gt15 = false
+// a_eq_gt16 = true
+// a_eq_impl01 = true
+// a_eq_impl02 = true
+// a_eq_impl03 = false
+// a_eq_impl04 = true
+// a_eq_impl05 = true
+// a_eq_impl06 = true
+// a_eq_impl07 = false
+// a_eq_impl08 = true
+// a_eq_impl09 = false
+// a_eq_impl10 = false
+// a_eq_impl11 = true
+// a_eq_impl12 = false
+// a_eq_impl13 = true
+// a_eq_impl14 = true
+// a_eq_impl15 = false
+// a_eq_impl16 = true
+// a_eq_le01 = true
+// a_eq_le02 = true
+// a_eq_le03 = false
+// a_eq_le04 = true
+// a_eq_le05 = true
+// a_eq_le06 = true
+// a_eq_le07 = false
+// a_eq_le08 = true
+// a_eq_le09 = false
+// a_eq_le10 = false
+// a_eq_le11 = true
+// a_eq_le12 = false
+// a_eq_le13 = true
+// a_eq_le14 = true
+// a_eq_le15 = false
+// a_eq_le16 = true
+// a_eq_lt01 = true
+// a_eq_lt02 = false
+// a_eq_lt03 = true
+// a_eq_lt04 = true
+// a_eq_lt05 = false
+// a_eq_lt06 = true
+// a_eq_lt07 = false
+// a_eq_lt08 = false
+// a_eq_lt09 = true
+// a_eq_lt10 = false
+// a_eq_lt11 = true
+// a_eq_lt12 = true
+// a_eq_lt13 = true
+// a_eq_lt14 = false
+// a_eq_lt15 = true
+// a_eq_lt16 = true
+// a_eq_ne01 = true
+// a_eq_ne02 = false
+// a_eq_ne03 = false
+// a_eq_ne04 = true
+// a_eq_ne05 = false
+// a_eq_ne06 = true
+// a_eq_ne07 = true
+// a_eq_ne08 = false
+// a_eq_ne09 = false
+// a_eq_ne10 = true
+// a_eq_ne11 = true
+// a_eq_ne12 = false
+// a_eq_ne13 = true
+// a_eq_ne14 = false
+// a_eq_ne15 = false
+// a_eq_ne16 = true
+// a_eq_not1 = true
+// a_eq_not2 = false
+// a_eq_not3 = false
+// a_eq_not4 = true
+// a_eq_or01 = true
+// a_eq_or02 = false
+// a_eq_or03 = false
+// a_eq_or04 = false
+// a_eq_or05 = false
+// a_eq_or06 = true
+// a_eq_or07 = true
+// a_eq_or08 = true
+// a_eq_or09 = false
+// a_eq_or10 = true
+// a_eq_or11 = true
+// a_eq_or12 = true
+// a_eq_or13 = false
+// a_eq_or14 = true
+// a_eq_or15 = true
+// a_eq_or16 = true
+//
+// a_impl_and01 = true
+// a_impl_and02 = true
+// a_impl_and03 = true
+// a_impl_and04 = false
+// a_impl_and05 = true
+// a_impl_and06 = true
+// a_impl_and07 = true
+// a_impl_and08 = false
+// a_impl_and09 = true
+// a_impl_and10 = true
+// a_impl_and11 = true
+// a_impl_and12 = false
+// a_impl_and13 = true
+// a_impl_and14 = true
+// a_impl_and15 = true
+// a_impl_and16 = true
+// a_impl_eq01 = true
+// a_impl_eq02 = true
+// a_impl_eq03 = true
+// a_impl_eq04 = true
+// a_impl_eq05 = false
+// a_impl_eq06 = true
+// a_impl_eq07 = true
+// a_impl_eq08 = false
+// a_impl_eq09 = false
+// a_impl_eq10 = true
+// a_impl_eq11 = true
+// a_impl_eq12 = false
+// a_impl_eq13 = true
+// a_impl_eq14 = true
+// a_impl_eq15 = true
+// a_impl_eq16 = true
+// a_impl_ge01 = true
+// a_impl_ge02 = true
+// a_impl_ge03 = true
+// a_impl_ge04 = true
+// a_impl_ge05 = false
+// a_impl_ge06 = true
+// a_impl_ge07 = false
+// a_impl_ge08 = false
+// a_impl_ge09 = true
+// a_impl_ge10 = true
+// a_impl_ge11 = true
+// a_impl_ge12 = true
+// a_impl_ge13 = true
+// a_impl_ge14 = true
+// a_impl_ge15 = true
+// a_impl_ge16 = true
+// a_impl_gt01 = true
+// a_impl_gt02 = true
+// a_impl_gt03 = false
+// a_impl_gt04 = true
+// a_impl_gt05 = true
+// a_impl_gt06 = true
+// a_impl_gt07 = false
+// a_impl_gt08 = true
+// a_impl_gt09 = true
+// a_impl_gt10 = true
+// a_impl_gt11 = true
+// a_impl_gt12 = true
+// a_impl_gt13 = true
+// a_impl_gt14 = true
+// a_impl_gt15 = false
+// a_impl_gt16 = true
+// a_impl_impl01 = true
+// a_impl_impl02 = true
+// a_impl_impl03 = true
+// a_impl_impl04 = true
+// a_impl_impl05 = true
+// a_impl_impl06 = true
+// a_impl_impl07 = true
+// a_impl_impl08 = true
+// a_impl_impl09 = false
+// a_impl_impl10 = false
+// a_impl_impl11 = true
+// a_impl_impl12 = false
+// a_impl_impl13 = true
+// a_impl_impl14 = true
+// a_impl_impl15 = true
+// a_impl_impl16 = true
+// a_impl_le01 = true
+// a_impl_le02 = true
+// a_impl_le03 = true
+// a_impl_le04 = true
+// a_impl_le05 = true
+// a_impl_le06 = true
+// a_impl_le07 = true
+// a_impl_le08 = true
+// a_impl_le09 = false
+// a_impl_le10 = false
+// a_impl_le11 = true
+// a_impl_le12 = false
+// a_impl_le13 = true
+// a_impl_le14 = true
+// a_impl_le15 = true
+// a_impl_le16 = true
+// a_impl_lt01 = true
+// a_impl_lt02 = false
+// a_impl_lt03 = true
+// a_impl_lt04 = true
+// a_impl_lt05 = true
+// a_impl_lt06 = true
+// a_impl_lt07 = true
+// a_impl_lt08 = true
+// a_impl_lt09 = true
+// a_impl_lt10 = false
+// a_impl_lt11 = true
+// a_impl_lt12 = true
+// a_impl_lt13 = true
+// a_impl_lt14 = false
+// a_impl_lt15 = true
+// a_impl_lt16 = true
+// a_impl_ne01 = true
+// a_impl_ne02 = false
+// a_impl_ne03 = false
+// a_impl_ne04 = true
+// a_impl_ne05 = true
+// a_impl_ne06 = true
+// a_impl_ne07 = true
+// a_impl_ne08 = true
+// a_impl_ne09 = true
+// a_impl_ne10 = true
+// a_impl_ne11 = true
+// a_impl_ne12 = true
+// a_impl_ne13 = true
+// a_impl_ne14 = false
+// a_impl_ne15 = false
+// a_impl_ne16 = true
+// a_impl_not1 = true
+// a_impl_not2 = false
+// a_impl_not3 = true
+// a_impl_not4 = true
+// a_impl_or01 = true
+// a_impl_or02 = false
+// a_impl_or03 = false
+// a_impl_or04 = false
+// a_impl_or05 = true
+// a_impl_or06 = true
+// a_impl_or07 = true
+// a_impl_or08 = true
+// a_impl_or09 = true
+// a_impl_or10 = true
+// a_impl_or11 = true
+// a_impl_or12 = true
+// a_impl_or13 = true
+// a_impl_or14 = true
+// a_impl_or15 = true
+// a_impl_or16 = true
+//
+// a_ne_and01 = false
+// a_ne_and02 = false
+// a_ne_and03 = false
+// a_ne_and04 = true
+// a_ne_and05 = false
+// a_ne_and06 = false
+// a_ne_and07 = false
+// a_ne_and08 = true
+// a_ne_and09 = false
+// a_ne_and10 = false
+// a_ne_and11 = false
+// a_ne_and12 = true
+// a_ne_and13 = true
+// a_ne_and14 = true
+// a_ne_and15 = true
+// a_ne_and16 = false
+// a_ne_eq01 = false
+// a_ne_eq02 = true
+// a_ne_eq03 = true
+// a_ne_eq04 = false
+// a_ne_eq05 = true
+// a_ne_eq06 = false
+// a_ne_eq07 = false
+// a_ne_eq08 = true
+// a_ne_eq09 = true
+// a_ne_eq10 = false
+// a_ne_eq11 = false
+// a_ne_eq12 = true
+// a_ne_eq13 = false
+// a_ne_eq14 = true
+// a_ne_eq15 = true
+// a_ne_eq16 = false
+// a_ne_ge01 = false
+// a_ne_ge02 = true
+// a_ne_ge03 = false
+// a_ne_ge04 = false
+// a_ne_ge05 = true
+// a_ne_ge06 = false
+// a_ne_ge07 = true
+// a_ne_ge08 = true
+// a_ne_ge09 = false
+// a_ne_ge10 = true
+// a_ne_ge11 = false
+// a_ne_ge12 = false
+// a_ne_ge13 = false
+// a_ne_ge14 = true
+// a_ne_ge15 = false
+// a_ne_ge16 = false
+// a_ne_gt01 = false
+// a_ne_gt02 = false
+// a_ne_gt03 = true
+// a_ne_gt04 = false
+// a_ne_gt05 = false
+// a_ne_gt06 = false
+// a_ne_gt07 = true
+// a_ne_gt08 = false
+// a_ne_gt09 = true
+// a_ne_gt10 = true
+// a_ne_gt11 = false
+// a_ne_gt12 = true
+// a_ne_gt13 = false
+// a_ne_gt14 = false
+// a_ne_gt15 = true
+// a_ne_gt16 = false
+// a_ne_impl01 = false
+// a_ne_impl02 = false
+// a_ne_impl03 = true
+// a_ne_impl04 = false
+// a_ne_impl05 = false
+// a_ne_impl06 = false
+// a_ne_impl07 = true
+// a_ne_impl08 = false
+// a_ne_impl09 = true
+// a_ne_impl10 = true
+// a_ne_impl11 = false
+// a_ne_impl12 = true
+// a_ne_impl13 = false
+// a_ne_impl14 = false
+// a_ne_impl15 = true
+// a_ne_impl16 = false
+// a_ne_le01 = false
+// a_ne_le02 = false
+// a_ne_le03 = true
+// a_ne_le04 = false
+// a_ne_le05 = false
+// a_ne_le06 = false
+// a_ne_le07 = true
+// a_ne_le08 = false
+// a_ne_le09 = true
+// a_ne_le10 = true
+// a_ne_le11 = false
+// a_ne_le12 = true
+// a_ne_le13 = false
+// a_ne_le14 = false
+// a_ne_le15 = true
+// a_ne_le16 = false
+// a_ne_lt01 = false
+// a_ne_lt02 = true
+// a_ne_lt03 = false
+// a_ne_lt04 = false
+// a_ne_lt05 = true
+// a_ne_lt06 = false
+// a_ne_lt07 = true
+// a_ne_lt08 = true
+// a_ne_lt09 = false
+// a_ne_lt10 = true
+// a_ne_lt11 = false
+// a_ne_lt12 = false
+// a_ne_lt13 = false
+// a_ne_lt14 = true
+// a_ne_lt15 = false
+// a_ne_lt16 = false
+// a_ne_ne01 = false
+// a_ne_ne02 = true
+// a_ne_ne03 = true
+// a_ne_ne04 = false
+// a_ne_ne05 = true
+// a_ne_ne06 = false
+// a_ne_ne07 = false
+// a_ne_ne08 = true
+// a_ne_ne09 = true
+// a_ne_ne10 = false
+// a_ne_ne11 = false
+// a_ne_ne12 = true
+// a_ne_ne13 = false
+// a_ne_ne14 = true
+// a_ne_ne15 = true
+// a_ne_ne16 = false
+// a_ne_not1 = false
+// a_ne_not2 = true
+// a_ne_not3 = true
+// a_ne_not4 = false
+// a_ne_or01 = false
+// a_ne_or02 = true
+// a_ne_or03 = true
+// a_ne_or04 = true
+// a_ne_or05 = true
+// a_ne_or06 = false
+// a_ne_or07 = false
+// a_ne_or08 = false
+// a_ne_or09 = true
+// a_ne_or10 = false
+// a_ne_or11 = false
+// a_ne_or12 = false
+// a_ne_or13 = true
+// a_ne_or14 = false
+// a_ne_or15 = false
+// a_ne_or16 = false
+//
+// a_not_and1 = true
+// a_not_and2 = true
+// a_not_and3 = true
+// a_not_and4 = false
+// a_not_eqb1 = false
+// a_not_eqb2 = true
+// a_not_eqb3 = true
+// a_not_eqb4 = false
+// a_not_eqi1 = false
+// a_not_eqi2 = true
+// a_not_eqi3 = true
+// a_not_eqi4 = false
+// a_not_eqr1 = false
+// a_not_eqr2 = true
+// a_not_eqr3 = true
+// a_not_eqr4 = false
+// a_not_ge1 = false
+// a_not_ge2 = true
+// a_not_ge3 = false
+// a_not_ge4 = false
+// a_not_gt1 = true
+// a_not_gt2 = true
+// a_not_gt3 = false
+// a_not_gt4 = true
+// a_not_impl1 = false
+// a_not_impl2 = false
+// a_not_impl3 = true
+// a_not_impl4 = false
+// a_not_le1 = false
+// a_not_le2 = false
+// a_not_le3 = true
+// a_not_le4 = false
+// a_not_lt1 = true
+// a_not_lt2 = false
+// a_not_lt3 = true
+// a_not_lt4 = true
+// a_not_neb1 = true
+// a_not_neb2 = false
+// a_not_neb3 = false
+// a_not_neb4 = true
+// a_not_nei1 = true
+// a_not_nei2 = false
+// a_not_nei3 = false
+// a_not_nei4 = true
+// a_not_ner1 = true
+// a_not_ner2 = false
+// a_not_ner3 = false
+// a_not_ner4 = true
+// a_not_not = true
+// a_not_or1 = true
+// a_not_or2 = false
+// a_not_or3 = false
+// a_not_or4 = false
+//
+// a_or_and01 = false
+// a_or_and02 = false
+// a_or_and03 = false
+// a_or_and04 = true
+// a_or_and05 = false
+// a_or_and06 = false
+// a_or_and07 = false
+// a_or_and08 = true
+// a_or_and09 = false
+// a_or_and10 = false
+// a_or_and11 = false
+// a_or_and12 = true
+// a_or_and13 = true
+// a_or_and14 = true
+// a_or_and15 = true
+// a_or_and16 = true
+// a_or_eq01 = true
+// a_or_eq02 = true
+// a_or_eq03 = true
+// a_or_eq04 = true
+// a_or_eq05 = true
+// a_or_eq06 = false
+// a_or_eq07 = false
+// a_or_eq08 = true
+// a_or_eq09 = true
+// a_or_eq10 = false
+// a_or_eq11 = false
+// a_or_eq12 = true
+// a_or_eq13 = true
+// a_or_eq14 = true
+// a_or_eq15 = true
+// a_or_eq16 = true
+// a_or_ge01 = true
+// a_or_ge02 = true
+// a_or_ge03 = true
+// a_or_ge04 = true
+// a_or_ge05 = true
+// a_or_ge06 = false
+// a_or_ge07 = true
+// a_or_ge08 = true
+// a_or_ge09 = true
+// a_or_ge10 = true
+// a_or_ge11 = true
+// a_or_ge12 = true
+// a_or_ge13 = true
+// a_or_ge14 = true
+// a_or_ge15 = true
+// a_or_ge16 = true
+// a_or_gt01 = false
+// a_or_gt02 = false
+// a_or_gt03 = true
+// a_or_gt04 = false
+// a_or_gt05 = false
+// a_or_gt06 = false
+// a_or_gt07 = true
+// a_or_gt08 = false
+// a_or_gt09 = true
+// a_or_gt10 = true
+// a_or_gt11 = true
+// a_or_gt12 = true
+// a_or_gt13 = false
+// a_or_gt14 = false
+// a_or_gt15 = true
+// a_or_gt16 = false
+// a_or_impl01 = true
+// a_or_impl02 = true
+// a_or_impl03 = true
+// a_or_impl04 = true
+// a_or_impl05 = true
+// a_or_impl06 = true
+// a_or_impl07 = true
+// a_or_impl08 = true
+// a_or_impl09 = true
+// a_or_impl10 = true
+// a_or_impl11 = false
+// a_or_impl12 = true
+// a_or_impl13 = true
+// a_or_impl14 = true
+// a_or_impl15 = true
+// a_or_impl16 = true
+// a_or_le01 = true
+// a_or_le02 = true
+// a_or_le03 = true
+// a_or_le04 = true
+// a_or_le05 = true
+// a_or_le06 = true
+// a_or_le07 = true
+// a_or_le08 = true
+// a_or_le09 = true
+// a_or_le10 = true
+// a_or_le11 = false
+// a_or_le12 = true
+// a_or_le13 = true
+// a_or_le14 = true
+// a_or_le15 = true
+// a_or_le16 = true
+// a_or_lt01 = false
+// a_or_lt02 = true
+// a_or_lt03 = false
+// a_or_lt04 = false
+// a_or_lt05 = true
+// a_or_lt06 = true
+// a_or_lt07 = true
+// a_or_lt08 = true
+// a_or_lt09 = false
+// a_or_lt10 = true
+// a_or_lt11 = false
+// a_or_lt12 = false
+// a_or_lt13 = false
+// a_or_lt14 = true
+// a_or_lt15 = false
+// a_or_lt16 = false
+// a_or_ne01 = false
+// a_or_ne02 = true
+// a_or_ne03 = true
+// a_or_ne04 = false
+// a_or_ne05 = true
+// a_or_ne06 = true
+// a_or_ne07 = true
+// a_or_ne08 = true
+// a_or_ne09 = true
+// a_or_ne10 = true
+// a_or_ne11 = true
+// a_or_ne12 = true
+// a_or_ne13 = false
+// a_or_ne14 = true
+// a_or_ne15 = true
+// a_or_ne16 = false
+// a_or_not1 = true
+// a_or_not2 = true
+// a_or_not3 = true
+// a_or_not4 = false
+// a_or_or01 = false
+// a_or_or02 = true
+// a_or_or03 = true
+// a_or_or04 = true
+// a_or_or05 = true
+// a_or_or06 = true
+// a_or_or07 = true
+// a_or_or08 = true
+// a_or_or09 = true
+// a_or_or10 = true
+// a_or_or11 = true
+// a_or_or12 = true
+// a_or_or13 = true
+// a_or_or14 = true
+// a_or_or15 = true
+// a_or_or16 = true

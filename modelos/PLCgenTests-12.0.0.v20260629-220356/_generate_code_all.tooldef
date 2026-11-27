@@ -1,0 +1,239 @@
+//////////////////////////////////////////////////////////////////////////////
+// Generacion de codigo PLC (texto estructurado) para todos los PLC de prueba.
+//
+// Reemplaza a los scripts _generate_code_<plc>.tooldef, corrigiendo:
+//
+//  1. Las tablas de E/S (io_*.csv) son plantillas con comentarios ("//") y
+//     lineas vacias. El generador las rechaza ("Invalid I/O table file ...
+//     Incorrect number of fields at row 2") y el lote se detiene. Aqui se crea
+//     una copia limpia de cada CSV y se pasa con --io-table-path, sin
+//     modificar los archivos originales.
+//  2. TwinCAT necesita una solucion TwinCAT existente (.sln) en la carpeta de
+//     salida. Si no la hay, se crea un proyecto TwinCAT minimo (igual al
+//     "debug_mode" del script original) para poder generar el codigo.
+//  3. Un error en un modelo ya no detiene el lote: se registra y se continua.
+//     Al final se imprime un resumen y el script termina con codigo 1 si hubo
+//     algun error.
+//  4. Cada PLC escribe en su propia carpeta: generated/<plc>/<modelo>, de modo
+//     que generar para un PLC no borra lo generado para otro.
+//  5. El script trabaja en su propia carpeta, sin importar desde donde se
+//     ejecute.
+//
+// Basado en los scripts de prueba de Eclipse ESCET (licencia MIT):
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+from "lib:cif" import *;
+
+// ===========================================================================
+// Configuracion.
+// ===========================================================================
+
+// PLC para los que se genera codigo. Borre los que no necesite.
+list string targets = ["s7-300", "s7-400", "s7-1200", "s7-1500", "twincat"];
+
+// TwinCAT: 'true' crea un proyecto TwinCAT minimo para cada modelo (para usar
+// sin TwinCAT instalado; luego se importan los archivos .TcPOU/.TcGVL/.TcDUT
+// generados). 'false' exige que ya exista una solucion TwinCAT real en
+// generated/twincat/<modelo>/<modelo>.sln, y esa carpeta no se borra.
+bool twincat_dummy_project = true;
+
+// 'false': la salida de cada ejecucion del generador (muchas advertencias) se
+// guarda en generated/<plc>/_logs/<modelo>.log y en consola solo se muestra
+// un resumen. 'true': se muestra todo en consola (como los scripts originales).
+bool show_tool_output = false;
+
+// Opciones comunes del generador (las mismas de los scripts originales).
+list string common_options = ["--simplify-values=no", "--warn-rename=yes"];
+
+// Modelos excluidos por PLC (los mismos motivos de los scripts originales).
+list string s7_excludes = [
+    "array_tuple_combi.cif", // Generacion de codigo para arreglos no soportada en S7.
+    "arrays.cif",            // Generacion de codigo para arreglos no soportada en S7.
+    "io_real.cif",           // En TIA Portal no se puede conectar un real a una E/S analogica.
+];
+list string twincat_excludes = [
+    "names_s7.cif",          // Prueba especifica para S7.
+];
+
+string generated_dir = "generated";
+
+// ===========================================================================
+// Herramientas auxiliares.
+// ===========================================================================
+
+tool string norm(string path):
+    return replace(path, "\\", "/");
+end
+
+// Lee un archivo y devuelve sus lineas, sin lineas vacias ni comentarios "//".
+tool list string read_meaningful_lines(string path):
+    list string result;
+    for line in readlines(path):
+        string t = trim(line);
+        if size(t) == 0 or startswith(t, "//"):: continue;
+        result = result + [t];
+    end
+    return result;
+end
+
+// Escribe una copia limpia de la tabla de E/S en 'out_dir' y devuelve su ruta.
+tool string clean_io_table(string csv_path, string out_dir):
+    list string lines = read_meaningful_lines(csv_path);
+    string clean_path = norm(pathjoin(out_dir, basename(csv_path)));
+    writefile(clean_path, join(lines, "\n") + "\n");
+    return clean_path;
+end
+
+// Crea una solucion TwinCAT vacia con lo minimo para que el generador pueda
+// escribir el codigo (copiado de _generate_code_twincat.tooldef).
+tool createEmptyTwincat(string slnDirPath, string plcProjName, string taskName):
+    mkdir(slnDirPath, force=true);
+
+    string slnDirName = basename(slnDirPath);
+    writefile(norm(pathjoin(slnDirPath, slnDirName + ".sln")), "Intentionally empty.\n");
+
+    string xaeDirPath = norm(pathjoin(slnDirPath, slnDirName));
+    mkdir(xaeDirPath, force=true);
+    writefile(norm(pathjoin(xaeDirPath, slnDirName + ".tsproj")),
+              fmt("<Task><Name>%s</Name></Task>\n", taskName));
+
+    string plcProjDirPath = norm(pathjoin(xaeDirPath, plcProjName));
+    mkdir(plcProjDirPath, force=true);
+    writefile(norm(pathjoin(plcProjDirPath, plcProjName + ".plcproj")), "<Project></Project>\n");
+    writefile(norm(pathjoin(plcProjDirPath, taskName + ".TcTTO")),
+              "<TcPlcObject><Task><CycleTime>10000</CycleTime><Priority>20</Priority></Task></TcPlcObject>\n");
+
+    mkdir(norm(pathjoin(plcProjDirPath, "DUTs")), force=true);
+    mkdir(norm(pathjoin(plcProjDirPath, "GVLs")), force=true);
+    mkdir(norm(pathjoin(plcProjDirPath, "POUs")), force=true);
+end
+
+// ===========================================================================
+// Programa principal.
+// ===========================================================================
+
+// Trabajar siempre en la carpeta de este script.
+chdir(dirname(scriptpath()));
+
+list string supported = ["s7-300", "s7-400", "s7-1200", "s7-1500", "twincat"];
+for target in targets:
+    if not contains(supported, target):
+        errln("PLC no soportado por este script: \"%s\". Use uno de: %s.", target, join(supported, ", "));
+        exit 1;
+    end
+end
+
+list string models = find(".", "*.cif", files=true, dirs=false, recursive=false);
+list string summary;
+list string failures;
+
+mkdir(generated_dir, force=true);
+
+for target in targets:
+    outln("==================================================================");
+    outln("PLC: %s", target);
+    outln("==================================================================");
+
+    string target_dir = norm(pathjoin(generated_dir, target));
+    bool keep_existing = target == "twincat" and not twincat_dummy_project;
+    if not keep_existing:: rmdir(target_dir, force=true);
+    mkdir(target_dir, force=true);
+
+    string io_dir = norm(pathjoin(target_dir, "_io_tables"));
+    string log_dir = norm(pathjoin(target_dir, "_logs"));
+    mkdir(io_dir, force=true);
+    mkdir(log_dir, force=true);
+
+    list string target_excludes = s7_excludes;
+    if target == "twincat":: target_excludes = twincat_excludes;
+    int ok_count = 0;
+    int fail_count = 0;
+    int skip_count = 0;
+
+    for f in models:
+        if contains(target_excludes, f):
+            skip_count = skip_count + 1;
+            continue;
+        end
+
+        string name = chfileext(f, "cif", null);
+        string outpath = norm(pathjoin(target_dir, name));
+        string log_path = norm(pathjoin(log_dir, name + ".log"));
+
+        list string options = [f, "--output=" + outpath, "--target-type=" + target] + common_options;
+
+        // Tabla de E/S: usar una copia sin comentarios.
+        string csv_path = chfileext(f, "cif", "csv");
+        if isfile(csv_path):
+            options = options + ["--io-table-path=" + clean_io_table(csv_path, io_dir)];
+        end
+
+        // Opciones adicionales del modelo.
+        string options_path = chfileext(f, "cif", "options.txt");
+        if isfile(options_path):
+            options = options + read_meaningful_lines(options_path);
+        end
+
+        // TwinCAT: preparar la solucion de destino.
+        if target == "twincat":
+            if twincat_dummy_project:
+                createEmptyTwincat(outpath, "Untitled1", "PlcTask");
+            elif not isfile(norm(pathjoin(outpath, name + ".sln"))):
+                outln("  ERROR  %s: no existe la solucion TwinCAT %s/%s.sln", name, outpath, name);
+                failures = failures + [fmt("%s/%s: falta la solucion TwinCAT", target, name)];
+                fail_count = fail_count + 1;
+                continue;
+            end
+        end
+
+        int code;
+        if show_tool_output:
+            outln("%s", f);
+            outln("with options: %s", join(options, " "));
+            code = cifplcgen(options, ignoreNonZeroExitCode=true);
+            outln();
+        else
+            code = cifplcgen(options, stdout=log_path, errToOut=true, ignoreNonZeroExitCode=true);
+        end
+
+        if code == 0:
+            ok_count = ok_count + 1;
+            if not show_tool_output:
+                int warnings = 0;
+                for line in readlines(log_path):
+                    if startswith(line, "WARNING"):: warnings = warnings + 1;
+                end
+                outln("  OK     %s (%d advertencias)", name, warnings);
+            end
+        else
+            fail_count = fail_count + 1;
+            failures = failures + [fmt("%s/%s", target, name)];
+            if not show_tool_output:
+                outln("  ERROR  %s (ver %s)", name, log_path);
+                for line in readlines(log_path):
+                    if startswith(line, "ERROR") or startswith(line, "CAUSE"):: outln("           %s", line);
+                end
+            end
+        end
+    end
+
+    summary = summary + [fmt("%-8s OK: %2d   ERROR: %2d   excluidos: %d   -> %s", target, ok_count, fail_count, skip_count, target_dir)];
+    outln();
+end
+
+outln("==================================================================");
+outln("RESUMEN");
+outln("==================================================================");
+for line in summary:: outln("%s", line);
+
+if size(failures) > 0:
+    outln();
+    errln("Modelos con error:");
+    for failure in failures:: errln("  %s", failure);
+    exit 1;
+end
+
+outln();
+outln("DONE!");

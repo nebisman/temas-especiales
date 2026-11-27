@@ -1,0 +1,32 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        a_v1: DINT;
+        a_v2: DINT;
+        a_v3: DINT;
+        a_swp1: DINT;
+        a_swp2: DINT;
+        a_rot1a: DINT;
+        a_rot2a: DINT;
+        a_rot3a: DINT;
+        a_rot1b: DINT;
+        a_rot2b: DINT;
+        a_rot3b: DINT;
+        a_x1: DINT;
+        a_x2: DINT;
+        a_x3: DINT;
+        a_x4: DINT;
+        a_x5: DINT;
+        a_x6: DINT;
+        a: BOOL;
+        b1_x: DINT;
+        b1_y: DINT;
+        b1: BOOL;
+        b2_x: DINT;
+        b2_y: DINT;
+        b2: BOOL;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

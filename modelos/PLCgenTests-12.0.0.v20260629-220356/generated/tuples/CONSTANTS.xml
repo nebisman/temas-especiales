@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Tagtable name='CONSTANTS'>
+    <Constant type='BYTE' remark='' value='0'>L1</Constant>
+    <Constant type='BYTE' remark='' value='1'>L2</Constant>
+    <Constant type='BYTE' remark='' value='2'>L3</Constant>
+    <Constant type='BOOL' remark='' value='0'>a_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>a_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>sender_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>sender_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>receiver_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>receiver_loc2</Constant>
+</Tagtable>

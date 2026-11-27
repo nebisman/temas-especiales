@@ -1,0 +1,120 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        loopCount: DINT;
+        isProgress: BOOL;
+        dummyVar1: DINT;
+        dummyVar2: DINT;
+        dummyVar3: DINT;
+        dummyVar4: DINT;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+        "DB".loopsExhausted := 0;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.x". *)
+        "DB".a_x := 0;
+        (* Initialize discrete variable "a.y". *)
+        "DB".a_y := 8;
+    END_IF;
+
+    (* --- Process uncontrollable events. -------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    (* Track the number of iterations and abort if there are too many. *)
+    loopCount := 0;
+    WHILE isProgress AND loopCount < 4 DO
+        loopCount := loopCount + 1;
+        isProgress := FALSE;
+
+        isProgress := tryEvent_a_u(isProgress);
+    END_WHILE;
+    (* Register the first 9999 aborted loops. *)
+    IF loopCount >= 4 AND isProgress THEN
+        "DB".loopsExhausted := MIN(IN1 := "DB".loopsExhausted + 1, IN2 := 9999);
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    (* Track the number of iterations and abort if there are too many. *)
+    loopCount := 0;
+    WHILE isProgress AND loopCount < 4 DO
+        loopCount := loopCount + 1;
+        isProgress := FALSE;
+
+        isProgress := tryEvent_a_c(isProgress);
+    END_WHILE;
+    (* Register the first 9999 aborted loops. *)
+    IF loopCount >= 4 AND isProgress THEN
+        "DB".loopsExhausted := MIN(IN1 := "DB".loopsExhausted + 1, IN2 := 9999);
+    END_IF;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.x".
+     * - Discrete variable "a.y".
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "a.u".
+     *
+     * - Controllable event "a.c".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

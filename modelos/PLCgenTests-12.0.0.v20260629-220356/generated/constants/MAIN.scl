@@ -1,0 +1,263 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a: BOOL;
+        current_a_v1: DINT;
+        current_a_v2: DINT;
+        current_a_v3: DINT;
+        current_a_v4: DINT;
+        current_a_vbf: BOOL;
+        current_a_vbt: BOOL;
+        current_a_ve0: BYTE;
+        current_a_ve1: BYTE;
+        current_a_ve2: BYTE;
+        current_a_vi0: DINT;
+        current_a_vineg1: DINT;
+        current_a_vineg2: DINT;
+        current_a_vipos1: DINT;
+        current_a_vipos2: DINT;
+        current_a_vr0: LREAL;
+        current_a_vrneg1: LREAL;
+        current_a_vrneg2: LREAL;
+        current_a_vrpos1: LREAL;
+        current_a_vrpos2: LREAL;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:11 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.vbt". *)
+        "DB".a_vbt := FALSE;
+        (* Initialize discrete variable "a.vbf". *)
+        "DB".a_vbf := FALSE;
+        (* Initialize discrete variable "a.vineg2". *)
+        "DB".a_vineg2 := 0;
+        (* Initialize discrete variable "a.vineg1". *)
+        "DB".a_vineg1 := 0;
+        (* Initialize discrete variable "a.vi0". *)
+        "DB".a_vi0 := 0;
+        (* Initialize discrete variable "a.vipos1". *)
+        "DB".a_vipos1 := 0;
+        (* Initialize discrete variable "a.vipos2". *)
+        "DB".a_vipos2 := 0;
+        (* Initialize discrete variable "a.vrneg2". *)
+        "DB".a_vrneg2 := 0.0;
+        (* Initialize discrete variable "a.vrneg1". *)
+        "DB".a_vrneg1 := 0.0;
+        (* Initialize discrete variable "a.vr0". *)
+        "DB".a_vr0 := 0.0;
+        (* Initialize discrete variable "a.vrpos1". *)
+        "DB".a_vrpos1 := 0.0;
+        (* Initialize discrete variable "a.vrpos2". *)
+        "DB".a_vrpos2 := 0.0;
+        (* Initialize discrete variable "a.ve0". *)
+        "DB".a_ve0 := L0;
+        (* Initialize discrete variable "a.ve1". *)
+        "DB".a_ve1 := L0;
+        (* Initialize discrete variable "a.ve2". *)
+        "DB".a_ve2 := L0;
+        (* Initialize discrete variable "a.v1". *)
+        "DB".a_v1 := 0;
+        (* Initialize discrete variable "a.v2". *)
+        "DB".a_v2 := 0;
+        (* Initialize discrete variable "a.v3". *)
+        "DB".a_v3 := 0;
+        (* Initialize discrete variable "a.v4". *)
+        "DB".a_v4 := 0;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_v1 := "DB".a_v1;
+            current_a_v2 := "DB".a_v2;
+            current_a_v3 := "DB".a_v3;
+            current_a_v4 := "DB".a_v4;
+            current_a_vbf := "DB".a_vbf;
+            current_a_vbt := "DB".a_vbt;
+            current_a_ve0 := "DB".a_ve0;
+            current_a_ve1 := "DB".a_ve1;
+            current_a_ve2 := "DB".a_ve2;
+            current_a_vi0 := "DB".a_vi0;
+            current_a_vineg1 := "DB".a_vineg1;
+            current_a_vineg2 := "DB".a_vineg2;
+            current_a_vipos1 := "DB".a_vipos1;
+            current_a_vipos2 := "DB".a_vipos2;
+            current_a_vr0 := "DB".a_vr0;
+            current_a_vrneg1 := "DB".a_vrneg1;
+            current_a_vrneg2 := "DB".a_vrneg2;
+            current_a_vrpos1 := "DB".a_vrpos1;
+            current_a_vrpos2 := "DB".a_vrpos2;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.vbt". *)
+                "DB".a_vbt := a_cbt;
+                (* Perform update of discrete variable "a.vbf". *)
+                "DB".a_vbf := a_cbf;
+                (* Perform update of discrete variable "a.vineg2". *)
+                "DB".a_vineg2 := a_cineg2;
+                (* Perform update of discrete variable "a.vineg1". *)
+                "DB".a_vineg1 := a_cineg1;
+                (* Perform update of discrete variable "a.vi0". *)
+                "DB".a_vi0 := a_ci0;
+                (* Perform update of discrete variable "a.vipos1". *)
+                "DB".a_vipos1 := a_cipos1;
+                (* Perform update of discrete variable "a.vipos2". *)
+                "DB".a_vipos2 := a_cipos2;
+                (* Perform update of discrete variable "a.vrneg2". *)
+                "DB".a_vrneg2 := a_crneg2;
+                (* Perform update of discrete variable "a.vrneg1". *)
+                "DB".a_vrneg1 := a_crneg1;
+                (* Perform update of discrete variable "a.vr0". *)
+                "DB".a_vr0 := a_cr0;
+                (* Perform update of discrete variable "a.vrpos1". *)
+                "DB".a_vrpos1 := a_crpos1;
+                (* Perform update of discrete variable "a.vrpos2". *)
+                "DB".a_vrpos2 := a_crpos2;
+                (* Perform update of discrete variable "a.ve0". *)
+                "DB".a_ve0 := a_ce0;
+                (* Perform update of discrete variable "a.ve1". *)
+                "DB".a_ve1 := a_ce1;
+                (* Perform update of discrete variable "a.ve2". *)
+                "DB".a_ve2 := a_ce2;
+                (* Perform update of discrete variable "a.v1". *)
+                "DB".a_v1 := a_c1;
+                (* Perform update of discrete variable "a.v2". *)
+                "DB".a_v2 := a_c2;
+                (* Perform update of discrete variable "a.v3". *)
+                "DB".a_v3 := a_c3;
+                (* Perform update of discrete variable "a.v4". *)
+                "DB".a_v4 := a_c4;
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.v1".
+     * - Discrete variable "a.v2".
+     * - Discrete variable "a.v3".
+     * - Discrete variable "a.v4".
+     * - Discrete variable "a.vbf".
+     * - Discrete variable "a.vbt".
+     * - Discrete variable "a.ve0".
+     * - Discrete variable "a.ve1".
+     * - Discrete variable "a.ve2".
+     * - Discrete variable "a.vi0".
+     * - Discrete variable "a.vineg1".
+     * - Discrete variable "a.vineg2".
+     * - Discrete variable "a.vipos1".
+     * - Discrete variable "a.vipos2".
+     * - Discrete variable "a.vr0".
+     * - Discrete variable "a.vrneg1".
+     * - Discrete variable "a.vrneg2".
+     * - Discrete variable "a.vrpos1".
+     * - Discrete variable "a.vrpos2".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

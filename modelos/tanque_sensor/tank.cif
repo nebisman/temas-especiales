@@ -91,9 +91,6 @@ automaton sensor:
   // estado
   svgout id "estado"    text          value estado[cod_estado];
 
-
-
-
 end
 
 

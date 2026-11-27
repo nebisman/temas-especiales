@@ -1,0 +1,2679 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_ctrl_unctrl_order_v1: DINT;
+        current_ctrl_unctrl_order_v1_1: DINT;
+        current_ctrl_unctrl_order_v2: DINT;
+        current_ctrl_unctrl_order_v2_1: DINT;
+        current_ctrl_unctrl_order_v3: DINT;
+        current_ctrl_unctrl_order_v3_1: DINT;
+        current_ctrl_unctrl_order_v4: DINT;
+        current_ctrl_unctrl_order_v4_1: DINT;
+        current_ctrl_unctrl_order_v5: DINT;
+        current_ctrl_unctrl_order_v5_1: DINT;
+        current_ctrl_unctrl_order_v6: DINT;
+        current_ctrl_unctrl_order_v6_1: DINT;
+        current_ctrl_unctrl_order_v7: DINT;
+        current_ctrl_unctrl_order_v7_1: DINT;
+        current_ctrl_unctrl_order_v8: DINT;
+        current_ctrl_unctrl_order_v8_1: DINT;
+        current_ctrl_unctrl_order_x1: DINT;
+        current_ctrl_unctrl_order_x1_1: DINT;
+        current_ctrl_unctrl_order_x2: DINT;
+        current_ctrl_unctrl_order_x2_1: DINT;
+        current_ctrl_unctrl_order_x3: DINT;
+        current_ctrl_unctrl_order_x3_1: DINT;
+        current_ctrl_unctrl_order_x4: DINT;
+        current_ctrl_unctrl_order_x4_1: DINT;
+        current_ctrl_unctrl_order_x5: DINT;
+        current_ctrl_unctrl_order_x5_1: DINT;
+        current_ctrl_unctrl_order_x6: DINT;
+        current_ctrl_unctrl_order_x6_1: DINT;
+        current_ctrl_unctrl_order_x7: DINT;
+        current_ctrl_unctrl_order_x7_1: DINT;
+        current_ctrl_unctrl_order_x8: DINT;
+        current_ctrl_unctrl_order_x8_1: DINT;
+        current_dupl_evt_on_edge: BOOL;
+        current_dupl_evt_on_edge_count: DINT;
+        current_event_alt1: BOOL;
+        current_event_alt1_1: BOOL;
+        current_event_alt1_x: DINT;
+        current_event_alt1_x_1: DINT;
+        current_event_alt2_v: BOOL;
+        current_event_alt2_v_1: BOOL;
+        current_event_alt2_x: DINT;
+        current_event_alt2_x_1: DINT;
+        current_explicit_alphabet_x1: DINT;
+        current_explicit_alphabet_x3: DINT;
+        current_explicit_alphabet_x5: DINT;
+        current_guards_and_updates_x1: DINT;
+        current_guards_and_updates_x2: DINT;
+        current_guards_and_updates_x3: DINT;
+        current_guards_and_updates_x4a: DINT;
+        current_guards_and_updates_x4b: DINT;
+        current_guards_and_updates_x5a: DINT;
+        current_guards_and_updates_x5b: DINT;
+        current_guards_and_updates_x5c: DINT;
+        current_guards_and_updates_x5d: DINT;
+        current_guards_and_updates_x5e: DINT;
+        current_guards_and_updates_x5e_1: DINT;
+        current_guards_and_updates_x5e_2: DINT;
+        current_guards_and_updates_x5e_3: DINT;
+        current_guards_and_updates_x6: DINT;
+        current_guards_and_updates_x9: DINT;
+        current_if_updates: BOOL;
+        current_if_updates_if01: BOOL;
+        current_if_updates_if02: BOOL;
+        current_if_updates_if03: BOOL;
+        current_if_updates_if04: DINT;
+        current_if_updates_if05: DINT;
+        current_if_updates_if06: DINT;
+        current_if_updates_if07: LREAL;
+        current_if_updates_if08: LREAL;
+        current_if_updates_if09: LREAL;
+        current_if_updates_if10: BYTE;
+        current_if_updates_if11: BYTE;
+        current_if_updates_if12: BYTE;
+        current_if_updates_if13: DINT;
+        current_if_updates_if14: DINT;
+        current_if_updates_if15: DINT;
+        current_if_updates_if16: DINT;
+        current_if_updates_if17: DINT;
+        current_if_updates_if18: DINT;
+        current_if_updates_if19: DINT;
+        current_if_updates_if20: DINT;
+        current_if_updates_if21: DINT;
+        current_if_updates_if22: DINT;
+        current_if_updates_if23: DINT;
+        current_if_updates_if24: DINT;
+        current_if_updates_if25: DINT;
+        current_if_updates_if26: DINT;
+        current_three_edges: BYTE;
+        current_three_edges_1: BYTE;
+        current_three_edges_2: BYTE;
+        current_three_edges_x: DINT;
+        current_three_edges_x_1: DINT;
+        edge_ctrl_unctrl_order: BOOL;
+        edge_dupl_evt_on_edge: BOOL;
+        edge_event_alt1: BOOL;
+        edge_event_alt2: BOOL;
+        edge_explicit_alphabet: BOOL;
+        edge_guards_and_updates: BOOL;
+        edge_if_updates: BOOL;
+        edge_three_edges: BOOL;
+        eventEnabled: BOOL;
+        ifResult: BOOL;
+        isProgress: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "three_edges.x". *)
+        "DB".three_edges_x := 0;
+        (* Initialize current-location variable for automaton "three_edges". *)
+        "DB".three_edges := three_edges_loc1;
+        (* Initialize discrete variable "event_alt1.x". *)
+        "DB".event_alt1_x := 0;
+        (* Initialize current-location variable for automaton "event_alt1". *)
+        "DB".event_alt1 := event_alt1_loc1;
+        (* Initialize discrete variable "event_alt2.x". *)
+        "DB".event_alt2_x := 0;
+        (* Initialize discrete variable "event_alt2.v". *)
+        "DB".event_alt2_v := TRUE;
+        (* Initialize discrete variable "guards_and_updates.x1". *)
+        "DB".guards_and_updates_x1 := 0;
+        (* Initialize discrete variable "guards_and_updates.x2". *)
+        "DB".guards_and_updates_x2 := 0;
+        (* Initialize discrete variable "guards_and_updates.x3". *)
+        "DB".guards_and_updates_x3 := 0;
+        (* Initialize discrete variable "guards_and_updates.x4a". *)
+        "DB".guards_and_updates_x4a := 0;
+        (* Initialize discrete variable "guards_and_updates.x4b". *)
+        "DB".guards_and_updates_x4b := 0;
+        (* Initialize discrete variable "guards_and_updates.zero". *)
+        "DB".guards_and_updates_zero := 0;
+        (* Initialize discrete variable "guards_and_updates.one". *)
+        "DB".guards_and_updates_one := 1;
+        (* Initialize discrete variable "guards_and_updates.x5a". *)
+        "DB".guards_and_updates_x5a := 0;
+        (* Initialize discrete variable "guards_and_updates.x5b". *)
+        "DB".guards_and_updates_x5b := 0;
+        (* Initialize discrete variable "guards_and_updates.x5c". *)
+        "DB".guards_and_updates_x5c := 0;
+        (* Initialize discrete variable "guards_and_updates.x5d". *)
+        "DB".guards_and_updates_x5d := 0;
+        (* Initialize discrete variable "guards_and_updates.x5e". *)
+        "DB".guards_and_updates_x5e := 0;
+        (* Initialize discrete variable "guards_and_updates.x6". *)
+        "DB".guards_and_updates_x6 := 0;
+        (* Initialize discrete variable "guards_and_updates.x9". *)
+        "DB".guards_and_updates_x9 := 0;
+        (* Initialize discrete variable "explicit_alphabet.x1". *)
+        "DB".explicit_alphabet_x1 := 0;
+        (* Initialize discrete variable "explicit_alphabet.x3". *)
+        "DB".explicit_alphabet_x3 := 0;
+        (* Initialize discrete variable "explicit_alphabet.x5". *)
+        "DB".explicit_alphabet_x5 := 0;
+        (* Initialize discrete variable "if_updates.vtrue". *)
+        "DB".if_updates_vtrue := TRUE;
+        (* Initialize discrete variable "if_updates.vfalse". *)
+        "DB".if_updates_vfalse := FALSE;
+        (* Initialize discrete variable "if_updates.vneg6". *)
+        "DB".if_updates_vneg6 := (-6);
+        (* Initialize discrete variable "if_updates.if01". *)
+        "DB".if_updates_if01 := FALSE;
+        (* Initialize discrete variable "if_updates.if02". *)
+        "DB".if_updates_if02 := FALSE;
+        (* Initialize discrete variable "if_updates.if03". *)
+        "DB".if_updates_if03 := FALSE;
+        (* Initialize discrete variable "if_updates.if04". *)
+        "DB".if_updates_if04 := 0;
+        (* Initialize discrete variable "if_updates.if05". *)
+        "DB".if_updates_if05 := 0;
+        (* Initialize discrete variable "if_updates.if06". *)
+        "DB".if_updates_if06 := 0;
+        (* Initialize discrete variable "if_updates.if07". *)
+        "DB".if_updates_if07 := 0.0;
+        (* Initialize discrete variable "if_updates.if08". *)
+        "DB".if_updates_if08 := 0.0;
+        (* Initialize discrete variable "if_updates.if09". *)
+        "DB".if_updates_if09 := 0.0;
+        (* Initialize discrete variable "if_updates.if10". *)
+        "DB".if_updates_if10 := if_updates_L0;
+        (* Initialize discrete variable "if_updates.if11". *)
+        "DB".if_updates_if11 := if_updates_L0;
+        (* Initialize discrete variable "if_updates.if12". *)
+        "DB".if_updates_if12 := if_updates_L0;
+        (* Initialize discrete variable "if_updates.if13". *)
+        "DB".if_updates_if13 := 0;
+        (* Initialize discrete variable "if_updates.if14". *)
+        "DB".if_updates_if14 := 0;
+        (* Initialize discrete variable "if_updates.if15". *)
+        "DB".if_updates_if15 := 0;
+        (* Initialize discrete variable "if_updates.if16". *)
+        "DB".if_updates_if16 := 0;
+        (* Initialize discrete variable "if_updates.if17". *)
+        "DB".if_updates_if17 := 0;
+        (* Initialize discrete variable "if_updates.if18". *)
+        "DB".if_updates_if18 := 0;
+        (* Initialize discrete variable "if_updates.if19". *)
+        "DB".if_updates_if19 := 0;
+        (* Initialize discrete variable "if_updates.if20". *)
+        "DB".if_updates_if20 := 0;
+        (* Initialize discrete variable "if_updates.if21". *)
+        "DB".if_updates_if21 := 0;
+        (* Initialize discrete variable "if_updates.if22". *)
+        "DB".if_updates_if22 := 0;
+        (* Initialize discrete variable "if_updates.if23". *)
+        "DB".if_updates_if23 := 0;
+        (* Initialize discrete variable "if_updates.if24". *)
+        "DB".if_updates_if24 := 0;
+        (* Initialize discrete variable "if_updates.if25". *)
+        "DB".if_updates_if25 := 0;
+        (* Initialize discrete variable "if_updates.if26". *)
+        "DB".if_updates_if26 := 26;
+        (* Initialize current-location variable for automaton "if_updates". *)
+        "DB".if_updates := if_updates_loc1;
+        (* Initialize discrete variable "ctrl_unctrl_order.x1". *)
+        "DB".ctrl_unctrl_order_x1 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v1". *)
+        "DB".ctrl_unctrl_order_v1 := 0;
+        (* Initialize discrete variable "ctrl_unctrl_order.x2". *)
+        "DB".ctrl_unctrl_order_x2 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v2". *)
+        "DB".ctrl_unctrl_order_v2 := 0;
+        (* Initialize discrete variable "ctrl_unctrl_order.x3". *)
+        "DB".ctrl_unctrl_order_x3 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v3". *)
+        "DB".ctrl_unctrl_order_v3 := 0;
+        (* Initialize discrete variable "ctrl_unctrl_order.x4". *)
+        "DB".ctrl_unctrl_order_x4 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v4". *)
+        "DB".ctrl_unctrl_order_v4 := 0;
+        (* Initialize discrete variable "ctrl_unctrl_order.x5". *)
+        "DB".ctrl_unctrl_order_x5 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v5". *)
+        "DB".ctrl_unctrl_order_v5 := 0;
+        (* Initialize discrete variable "ctrl_unctrl_order.x6". *)
+        "DB".ctrl_unctrl_order_x6 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v6". *)
+        "DB".ctrl_unctrl_order_v6 := 0;
+        (* Initialize discrete variable "ctrl_unctrl_order.x7". *)
+        "DB".ctrl_unctrl_order_x7 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v7". *)
+        "DB".ctrl_unctrl_order_v7 := 0;
+        (* Initialize discrete variable "ctrl_unctrl_order.x8". *)
+        "DB".ctrl_unctrl_order_x8 := 1;
+        (* Initialize discrete variable "ctrl_unctrl_order.v8". *)
+        "DB".ctrl_unctrl_order_v8 := 0;
+        (* Initialize discrete variable "dupl_evt_on_edge.count". *)
+        "DB".dupl_evt_on_edge_count := 0;
+        (* Initialize current-location variable for automaton "dupl_evt_on_edge". *)
+        "DB".dupl_evt_on_edge := dupl_evt_on_edge_loc1;
+    END_IF;
+
+    (* --- Process uncontrollable events. -------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.b".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.b".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 2nd edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x1 >= 0 AND "DB".ctrl_unctrl_order_x1 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.b" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v1 := "DB".ctrl_unctrl_order_v1;
+            current_ctrl_unctrl_order_x1 := "DB".ctrl_unctrl_order_x1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 2nd edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x1". *)
+                "DB".ctrl_unctrl_order_x1 := current_ctrl_unctrl_order_x1 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v1". *)
+                "DB".ctrl_unctrl_order_v1 := current_ctrl_unctrl_order_v1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.c".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.c".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 3rd edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x2 >= 0 AND "DB".ctrl_unctrl_order_x2 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.c" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v2 := "DB".ctrl_unctrl_order_v2;
+            current_ctrl_unctrl_order_x2 := "DB".ctrl_unctrl_order_x2;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 3rd edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x2". *)
+                "DB".ctrl_unctrl_order_x2 := current_ctrl_unctrl_order_x2 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v2". *)
+                "DB".ctrl_unctrl_order_v2 := current_ctrl_unctrl_order_v2 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.e".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 5th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x3 >= 0 AND "DB".ctrl_unctrl_order_x3 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.e" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v3 := "DB".ctrl_unctrl_order_v3;
+            current_ctrl_unctrl_order_x3 := "DB".ctrl_unctrl_order_x3;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 5th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x3". *)
+                "DB".ctrl_unctrl_order_x3 := current_ctrl_unctrl_order_x3 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v3". *)
+                "DB".ctrl_unctrl_order_v3 := current_ctrl_unctrl_order_v3 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.h".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.h".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 8th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x4 >= 0 AND "DB".ctrl_unctrl_order_x4 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.h" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v4 := "DB".ctrl_unctrl_order_v4;
+            current_ctrl_unctrl_order_x4 := "DB".ctrl_unctrl_order_x4;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 8th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x4". *)
+                "DB".ctrl_unctrl_order_x4 := current_ctrl_unctrl_order_x4 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v4". *)
+                "DB".ctrl_unctrl_order_v4 := current_ctrl_unctrl_order_v4 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.j".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.j".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 9th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x5 >= 0 AND "DB".ctrl_unctrl_order_x5 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.j" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v5 := "DB".ctrl_unctrl_order_v5;
+            current_ctrl_unctrl_order_x5 := "DB".ctrl_unctrl_order_x5;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 9th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x5". *)
+                "DB".ctrl_unctrl_order_x5 := current_ctrl_unctrl_order_x5 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v5". *)
+                "DB".ctrl_unctrl_order_v5 := current_ctrl_unctrl_order_v5 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.k".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.k".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 12th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x6 >= 0 AND "DB".ctrl_unctrl_order_x6 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.k" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v6 := "DB".ctrl_unctrl_order_v6;
+            current_ctrl_unctrl_order_x6 := "DB".ctrl_unctrl_order_x6;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 12th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x6". *)
+                "DB".ctrl_unctrl_order_x6 := current_ctrl_unctrl_order_x6 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v6". *)
+                "DB".ctrl_unctrl_order_v6 := current_ctrl_unctrl_order_v6 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.m".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.m".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 14th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x7 >= 0 AND "DB".ctrl_unctrl_order_x7 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.m" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v7 := "DB".ctrl_unctrl_order_v7;
+            current_ctrl_unctrl_order_x7 := "DB".ctrl_unctrl_order_x7;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 14th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x7". *)
+                "DB".ctrl_unctrl_order_x7 := current_ctrl_unctrl_order_x7 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v7". *)
+                "DB".ctrl_unctrl_order_v7 := current_ctrl_unctrl_order_v7 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "ctrl_unctrl_order.p".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.p".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 15th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x8 >= 0 AND "DB".ctrl_unctrl_order_x8 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.p" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v8 := "DB".ctrl_unctrl_order_v8;
+            current_ctrl_unctrl_order_x8 := "DB".ctrl_unctrl_order_x8;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 15th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x8". *)
+                "DB".ctrl_unctrl_order_x8 := current_ctrl_unctrl_order_x8 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v8". *)
+                "DB".ctrl_unctrl_order_v8 := current_ctrl_unctrl_order_v8 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "event_alt1.e1".
+         *
+         * - Automaton "event_alt1" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "event_alt1" to synchronize for event "event_alt1.e1".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".event_alt1 = event_alt1_loc1 AND "DB".event_alt1_x < 100 THEN
+            edge_event_alt1 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "event_alt1.e1" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_event_alt1 := "DB".event_alt1;
+            current_event_alt1_x := "DB".event_alt1_x;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "event_alt1". *)
+            IF edge_event_alt1 = 0 THEN
+                (* Perform assignments of the 1st edge in location "event_alt1.loc1". *)
+                (* Perform update of discrete variable "event_alt1.x". *)
+                "DB".event_alt1_x := current_event_alt1_x + 2;
+                (* Perform update of current-location variable for automaton "event_alt1". *)
+                "DB".event_alt1 := event_alt1_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "event_alt1.e2".
+         *
+         * - Automaton "event_alt1" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "event_alt1" to synchronize for event "event_alt1.e2".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc2":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".event_alt1 = event_alt1_loc2 THEN
+            edge_event_alt1 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "event_alt1.e2" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_event_alt1_1 := "DB".event_alt1;
+            current_event_alt1_x_1 := "DB".event_alt1_x;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "event_alt1". *)
+            IF edge_event_alt1 = 0 THEN
+                (* Perform assignments of the 1st edge in location "event_alt1.loc2". *)
+                (* Perform update of discrete variable "event_alt1.x". *)
+                "DB".event_alt1_x := current_event_alt1_x_1 + 3;
+                (* Perform update of current-location variable for automaton "event_alt1". *)
+                "DB".event_alt1 := event_alt1_loc1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "event_alt2.e1".
+         *
+         * - Automaton "event_alt2" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "event_alt2" to synchronize for event "event_alt2.e1".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".event_alt2_v AND "DB".event_alt2_x < 100 THEN
+            edge_event_alt2 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "event_alt2.e1" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_event_alt2_v := "DB".event_alt2_v;
+            current_event_alt2_x := "DB".event_alt2_x;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "event_alt2". *)
+            IF edge_event_alt2 = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "event_alt2". *)
+                (* Perform update of discrete variable "event_alt2.x". *)
+                "DB".event_alt2_x := current_event_alt2_x + 2;
+                (* Perform update of discrete variable "event_alt2.v". *)
+                "DB".event_alt2_v := FALSE;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "event_alt2.e2".
+         *
+         * - Automaton "event_alt2" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "event_alt2" to synchronize for event "event_alt2.e2".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 2nd edge in the location
+         ***********)
+        IF (NOT "DB".event_alt2_v) THEN
+            edge_event_alt2 := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "event_alt2.e2" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_event_alt2_v_1 := "DB".event_alt2_v;
+            current_event_alt2_x_1 := "DB".event_alt2_x;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "event_alt2". *)
+            IF edge_event_alt2 = 0 THEN
+                (* Perform assignments of the 2nd edge of automaton "event_alt2". *)
+                (* Perform update of discrete variable "event_alt2.x". *)
+                "DB".event_alt2_x := current_event_alt2_x_1 + 3;
+                (* Perform update of discrete variable "event_alt2.v". *)
+                "DB".event_alt2_v := TRUE;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "explicit_alphabet.u1".
+         *
+         * - Automaton "explicit_alphabet" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "explicit_alphabet" to synchronize for event "explicit_alphabet.u1".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".explicit_alphabet_x1 = 0 THEN
+            edge_explicit_alphabet := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "explicit_alphabet.u1" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_explicit_alphabet_x1 := "DB".explicit_alphabet_x1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "explicit_alphabet". *)
+            IF edge_explicit_alphabet = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "explicit_alphabet". *)
+                (* Perform update of discrete variable "explicit_alphabet.x1". *)
+                "DB".explicit_alphabet_x1 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "explicit_alphabet.u2".
+         *
+         * - Automaton "explicit_alphabet" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "explicit_alphabet" to synchronize for event "explicit_alphabet.u2".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         *   - No edges found. Event "explicit_alphabet.u2" will never occur!
+         ***********)
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "explicit_alphabet.u2" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* There are no assignments to perform for automata that must always synchronize. *)
+            (* Automaton "explicit_alphabet" has no assignments to perform. *)
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "explicit_alphabet.u3".
+         *
+         * - Automaton "explicit_alphabet" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "explicit_alphabet" to synchronize for event "explicit_alphabet.u3".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 2nd edge in the location
+         ***********)
+        IF "DB".explicit_alphabet_x3 = 0 THEN
+            edge_explicit_alphabet := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "explicit_alphabet.u3" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_explicit_alphabet_x3 := "DB".explicit_alphabet_x3;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "explicit_alphabet". *)
+            IF edge_explicit_alphabet = 0 THEN
+                (* Perform assignments of the 2nd edge of automaton "explicit_alphabet". *)
+                (* Perform update of discrete variable "explicit_alphabet.x3". *)
+                "DB".explicit_alphabet_x3 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "explicit_alphabet.u4".
+         *
+         * - Automaton "explicit_alphabet" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "explicit_alphabet" to synchronize for event "explicit_alphabet.u4".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         *   - No edges found. Event "explicit_alphabet.u4" will never occur!
+         ***********)
+        (* The automaton has no edge with a true guard. Skip to the next event. *)
+        eventEnabled := FALSE;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "explicit_alphabet.u4" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* There are no assignments to perform for automata that must always synchronize. *)
+            (* Automaton "explicit_alphabet" has no assignments to perform. *)
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "explicit_alphabet.u5".
+         *
+         * - Automaton "explicit_alphabet" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "explicit_alphabet" to synchronize for event "explicit_alphabet.u5".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 3rd edge in the location
+         ***********)
+        IF "DB".explicit_alphabet_x5 = 0 THEN
+            edge_explicit_alphabet := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "explicit_alphabet.u5" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_explicit_alphabet_x5 := "DB".explicit_alphabet_x5;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "explicit_alphabet". *)
+            IF edge_explicit_alphabet = 0 THEN
+                (* Perform assignments of the 3rd edge of automaton "explicit_alphabet". *)
+                (* Perform update of discrete variable "explicit_alphabet.x5". *)
+                "DB".explicit_alphabet_x5 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u1".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u1".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x1 = 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u1" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x1 := "DB".guards_and_updates_x1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 1st edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x1". *)
+                "DB".guards_and_updates_x1 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u2".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u2".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 2nd edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x2 <> 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u2" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x2 := "DB".guards_and_updates_x2;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 2nd edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x2". *)
+                "DB".guards_and_updates_x2 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u3".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u3".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 3rd edge in the location
+         ***********)
+        IF FALSE THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u3" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x3 := "DB".guards_and_updates_x3;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 3rd edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x3". *)
+                "DB".guards_and_updates_x3 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u4a".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u4a".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 4th edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x1 = 1 AND "DB".guards_and_updates_x2 = 1 AND "DB".guards_and_updates_x4a = 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u4a" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x4a := "DB".guards_and_updates_x4a;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 4th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x4a". *)
+                "DB".guards_and_updates_x4a := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u4b".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u4b".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 5th edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x1 = 1 AND "DB".guards_and_updates_x2 = 0 AND "DB".guards_and_updates_x4b = 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u4b" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x4b := "DB".guards_and_updates_x4b;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 5th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x4b". *)
+                "DB".guards_and_updates_x4b := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u5a".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u5a".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 6th edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x5a = 0 AND "DB".guards_and_updates_zero = 0 AND "DB".guards_and_updates_one = 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u5a" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x5a := "DB".guards_and_updates_x5a;
+            current_guards_and_updates_x5e := "DB".guards_and_updates_x5e;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 6th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x5a". *)
+                "DB".guards_and_updates_x5a := 1;
+                (* Perform update of discrete variable "guards_and_updates.x5e". *)
+                "DB".guards_and_updates_x5e := current_guards_and_updates_x5e + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u5b".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u5b".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 7th edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x5b = 0 AND "DB".guards_and_updates_zero = 0 AND "DB".guards_and_updates_one = 1 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u5b" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x5b := "DB".guards_and_updates_x5b;
+            current_guards_and_updates_x5e_1 := "DB".guards_and_updates_x5e;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 7th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x5b". *)
+                "DB".guards_and_updates_x5b := 1;
+                (* Perform update of discrete variable "guards_and_updates.x5e". *)
+                "DB".guards_and_updates_x5e := current_guards_and_updates_x5e_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u5c".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u5c".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 8th edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x5c = 0 AND "DB".guards_and_updates_zero = 1 AND "DB".guards_and_updates_one = 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u5c" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x5c := "DB".guards_and_updates_x5c;
+            current_guards_and_updates_x5e_2 := "DB".guards_and_updates_x5e;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 8th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x5c". *)
+                "DB".guards_and_updates_x5c := 1;
+                (* Perform update of discrete variable "guards_and_updates.x5e". *)
+                "DB".guards_and_updates_x5e := current_guards_and_updates_x5e_2 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u5d".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u5d".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 9th edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x5d = 0 AND "DB".guards_and_updates_zero = 1 AND "DB".guards_and_updates_one = 1 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u5d" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x5d := "DB".guards_and_updates_x5d;
+            current_guards_and_updates_x5e_3 := "DB".guards_and_updates_x5e;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 9th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x5d". *)
+                "DB".guards_and_updates_x5d := 1;
+                (* Perform update of discrete variable "guards_and_updates.x5e". *)
+                "DB".guards_and_updates_x5e := current_guards_and_updates_x5e_3 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u6".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u6".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 10th edge in the location
+         ***********)
+        IF TRUE AND TRUE AND TRUE AND TRUE AND "DB".guards_and_updates_x6 = 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u6" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x6 := "DB".guards_and_updates_x6;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 10th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x6". *)
+                "DB".guards_and_updates_x6 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u7".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u7".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 11th edge in the location
+         ***********)
+        IF FALSE THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u7" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* There are no assignments to perform for automata that must always synchronize. *)
+            (* Automaton "guards_and_updates" has no assignments to perform. *)
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u8".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u8".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 12th edge in the location
+         ***********)
+        IF FALSE THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u8" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* There are no assignments to perform for automata that must always synchronize. *)
+            (* Automaton "guards_and_updates" has no assignments to perform. *)
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "guards_and_updates.u9".
+         *
+         * - Automaton "guards_and_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "guards_and_updates" to synchronize for event "guards_and_updates.u9".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc":
+         *   - 13th edge in the location
+         ***********)
+        IF "DB".guards_and_updates_x9 = 0 THEN
+            edge_guards_and_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "guards_and_updates.u9" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_guards_and_updates_x9 := "DB".guards_and_updates_x9;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "guards_and_updates". *)
+            IF edge_guards_and_updates = 0 THEN
+                (* Perform assignments of the 13th edge in location "guards_and_updates.loc". *)
+                (* Perform update of discrete variable "guards_and_updates.x9". *)
+                "DB".guards_and_updates_x9 := 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "three_edges.e1".
+         *
+         * - Automaton "three_edges" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "three_edges" to synchronize for event "three_edges.e1".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".three_edges = three_edges_loc1 THEN
+            edge_three_edges := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "three_edges.e1" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_three_edges := "DB".three_edges;
+            current_three_edges_x := "DB".three_edges_x;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "three_edges". *)
+            IF edge_three_edges = 0 THEN
+                (* Perform assignments of the 1st edge in location "three_edges.loc1". *)
+                (* Perform update of discrete variable "three_edges.x". *)
+                "DB".three_edges_x := 1;
+                (* Perform update of current-location variable for automaton "three_edges". *)
+                "DB".three_edges := three_edges_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform uncontrollable event "three_edges.e3".
+         *
+         * - Automaton "three_edges" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "three_edges" to synchronize for event "three_edges.e3".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc3":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".three_edges = three_edges_loc3 THEN
+            edge_three_edges := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "three_edges.e3" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_three_edges_1 := "DB".three_edges;
+            current_three_edges_x_1 := "DB".three_edges_x;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "three_edges". *)
+            IF edge_three_edges = 0 THEN
+                (* Perform assignments of the 1st edge in location "three_edges.loc3". *)
+                (* Perform update of discrete variable "three_edges.x". *)
+                "DB".three_edges_x := 3;
+                (* Perform update of current-location variable for automaton "three_edges". *)
+                "DB".three_edges := three_edges_loc4;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.a".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.a".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x1 >= 0 AND "DB".ctrl_unctrl_order_x1 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.a" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v1_1 := "DB".ctrl_unctrl_order_v1;
+            current_ctrl_unctrl_order_x1_1 := "DB".ctrl_unctrl_order_x1;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x1". *)
+                "DB".ctrl_unctrl_order_x1 := current_ctrl_unctrl_order_x1_1 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v1". *)
+                "DB".ctrl_unctrl_order_v1 := current_ctrl_unctrl_order_v1_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.d".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.d".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 4th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x2 >= 0 AND "DB".ctrl_unctrl_order_x2 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.d" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v2_1 := "DB".ctrl_unctrl_order_v2;
+            current_ctrl_unctrl_order_x2_1 := "DB".ctrl_unctrl_order_x2;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 4th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x2". *)
+                "DB".ctrl_unctrl_order_x2 := current_ctrl_unctrl_order_x2_1 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v2". *)
+                "DB".ctrl_unctrl_order_v2 := current_ctrl_unctrl_order_v2_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.f".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.f".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 6th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x3 >= 0 AND "DB".ctrl_unctrl_order_x3 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.f" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v3_1 := "DB".ctrl_unctrl_order_v3;
+            current_ctrl_unctrl_order_x3_1 := "DB".ctrl_unctrl_order_x3;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 6th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x3". *)
+                "DB".ctrl_unctrl_order_x3 := current_ctrl_unctrl_order_x3_1 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v3". *)
+                "DB".ctrl_unctrl_order_v3 := current_ctrl_unctrl_order_v3_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.g".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.g".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 7th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x4 >= 0 AND "DB".ctrl_unctrl_order_x4 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.g" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v4_1 := "DB".ctrl_unctrl_order_v4;
+            current_ctrl_unctrl_order_x4_1 := "DB".ctrl_unctrl_order_x4;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 7th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x4". *)
+                "DB".ctrl_unctrl_order_x4 := current_ctrl_unctrl_order_x4_1 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v4". *)
+                "DB".ctrl_unctrl_order_v4 := current_ctrl_unctrl_order_v4_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.i".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.i".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 10th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x5 >= 0 AND "DB".ctrl_unctrl_order_x5 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.i" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v5_1 := "DB".ctrl_unctrl_order_v5;
+            current_ctrl_unctrl_order_x5_1 := "DB".ctrl_unctrl_order_x5;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 10th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x5". *)
+                "DB".ctrl_unctrl_order_x5 := current_ctrl_unctrl_order_x5_1 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v5". *)
+                "DB".ctrl_unctrl_order_v5 := current_ctrl_unctrl_order_v5_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.l".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.l".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 11th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x6 >= 0 AND "DB".ctrl_unctrl_order_x6 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.l" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v6_1 := "DB".ctrl_unctrl_order_v6;
+            current_ctrl_unctrl_order_x6_1 := "DB".ctrl_unctrl_order_x6;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 11th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x6". *)
+                "DB".ctrl_unctrl_order_x6 := current_ctrl_unctrl_order_x6_1 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v6". *)
+                "DB".ctrl_unctrl_order_v6 := current_ctrl_unctrl_order_v6_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.n".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.n".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 13th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x7 >= 0 AND "DB".ctrl_unctrl_order_x7 < 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.n" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v7_1 := "DB".ctrl_unctrl_order_v7;
+            current_ctrl_unctrl_order_x7_1 := "DB".ctrl_unctrl_order_x7;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 13th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x7". *)
+                "DB".ctrl_unctrl_order_x7 := current_ctrl_unctrl_order_x7_1 + 1;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v7". *)
+                "DB".ctrl_unctrl_order_v7 := current_ctrl_unctrl_order_v7_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "ctrl_unctrl_order.o".
+         *
+         * - Automaton "ctrl_unctrl_order" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "ctrl_unctrl_order" to synchronize for event "ctrl_unctrl_order.o".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location:
+         *   - 16th edge in the location
+         ***********)
+        IF "DB".ctrl_unctrl_order_x8 >= 0 AND "DB".ctrl_unctrl_order_x8 <= 3 THEN
+            edge_ctrl_unctrl_order := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "ctrl_unctrl_order.o" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_ctrl_unctrl_order_v8_1 := "DB".ctrl_unctrl_order_v8;
+            current_ctrl_unctrl_order_x8_1 := "DB".ctrl_unctrl_order_x8;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "ctrl_unctrl_order". *)
+            IF edge_ctrl_unctrl_order = 0 THEN
+                (* Perform assignments of the 16th edge of automaton "ctrl_unctrl_order". *)
+                (* Perform update of discrete variable "ctrl_unctrl_order.x8". *)
+                "DB".ctrl_unctrl_order_x8 := current_ctrl_unctrl_order_x8_1 * 5;
+                (* Perform update of discrete variable "ctrl_unctrl_order.v8". *)
+                "DB".ctrl_unctrl_order_v8 := current_ctrl_unctrl_order_v8_1 + 1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "dupl_evt_on_edge.e".
+         *
+         * - Automaton "dupl_evt_on_edge" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "dupl_evt_on_edge" to synchronize for event "dupl_evt_on_edge.e".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         * - Location "loc2":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".dupl_evt_on_edge = dupl_evt_on_edge_loc1 AND "DB".dupl_evt_on_edge_count < 10 THEN
+            edge_dupl_evt_on_edge := 0;
+        ELSIF "DB".dupl_evt_on_edge = dupl_evt_on_edge_loc2 THEN
+            edge_dupl_evt_on_edge := 1;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "dupl_evt_on_edge.e" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_dupl_evt_on_edge := "DB".dupl_evt_on_edge;
+            current_dupl_evt_on_edge_count := "DB".dupl_evt_on_edge_count;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "dupl_evt_on_edge". *)
+            IF edge_dupl_evt_on_edge = 0 THEN
+                (* Perform assignments of the 1st edge in location "dupl_evt_on_edge.loc1". *)
+                (* Perform update of discrete variable "dupl_evt_on_edge.count". *)
+                "DB".dupl_evt_on_edge_count := current_dupl_evt_on_edge_count + 1;
+                (* Perform update of current-location variable for automaton "dupl_evt_on_edge". *)
+                "DB".dupl_evt_on_edge := dupl_evt_on_edge_loc2;
+            ELSIF edge_dupl_evt_on_edge = 1 THEN
+                (* Perform assignments of the 1st edge in location "dupl_evt_on_edge.loc2". *)
+                (* Perform update of current-location variable for automaton "dupl_evt_on_edge". *)
+                "DB".dupl_evt_on_edge := dupl_evt_on_edge_loc1;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "if_updates.evt".
+         *
+         * - Automaton "if_updates" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "if_updates" to synchronize for event "if_updates.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".if_updates = if_updates_loc1 THEN
+            edge_if_updates := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "if_updates.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_if_updates := "DB".if_updates;
+            current_if_updates_if01 := "DB".if_updates_if01;
+            current_if_updates_if02 := "DB".if_updates_if02;
+            current_if_updates_if03 := "DB".if_updates_if03;
+            current_if_updates_if04 := "DB".if_updates_if04;
+            current_if_updates_if05 := "DB".if_updates_if05;
+            current_if_updates_if06 := "DB".if_updates_if06;
+            current_if_updates_if07 := "DB".if_updates_if07;
+            current_if_updates_if08 := "DB".if_updates_if08;
+            current_if_updates_if09 := "DB".if_updates_if09;
+            current_if_updates_if10 := "DB".if_updates_if10;
+            current_if_updates_if11 := "DB".if_updates_if11;
+            current_if_updates_if12 := "DB".if_updates_if12;
+            current_if_updates_if13 := "DB".if_updates_if13;
+            current_if_updates_if14 := "DB".if_updates_if14;
+            current_if_updates_if15 := "DB".if_updates_if15;
+            current_if_updates_if16 := "DB".if_updates_if16;
+            current_if_updates_if17 := "DB".if_updates_if17;
+            current_if_updates_if18 := "DB".if_updates_if18;
+            current_if_updates_if19 := "DB".if_updates_if19;
+            current_if_updates_if20 := "DB".if_updates_if20;
+            current_if_updates_if21 := "DB".if_updates_if21;
+            current_if_updates_if22 := "DB".if_updates_if22;
+            current_if_updates_if23 := "DB".if_updates_if23;
+            current_if_updates_if24 := "DB".if_updates_if24;
+            current_if_updates_if25 := "DB".if_updates_if25;
+            current_if_updates_if26 := "DB".if_updates_if26;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "if_updates". *)
+            IF edge_if_updates = 0 THEN
+                (* Perform assignments of the 1st edge in location "if_updates.loc1". *)
+                IF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if01". *)
+                    "DB".if_updates_if01 := TRUE;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if01". *)
+                    "DB".if_updates_if01 := FALSE;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if02". *)
+                    "DB".if_updates_if02 := TRUE;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if02". *)
+                    "DB".if_updates_if02 := FALSE;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if03". *)
+                    "DB".if_updates_if03 := TRUE;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if03". *)
+                    "DB".if_updates_if03 := FALSE;
+                END_IF;
+                IF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if04". *)
+                    "DB".if_updates_if04 := 4;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if04". *)
+                    "DB".if_updates_if04 := 99;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if05". *)
+                    "DB".if_updates_if05 := 99;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if05". *)
+                    "DB".if_updates_if05 := 5;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if06". *)
+                    "DB".if_updates_if06 := 99;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if06". *)
+                    "DB".if_updates_if06 := "DB".if_updates_vneg6;
+                END_IF;
+                IF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if07". *)
+                    "DB".if_updates_if07 := 7.0;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if07". *)
+                    "DB".if_updates_if07 := 99.0;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if08". *)
+                    "DB".if_updates_if08 := 99.0;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if08". *)
+                    "DB".if_updates_if08 := 8.0;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if09". *)
+                    "DB".if_updates_if09 := 99.0;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if09". *)
+                    "DB".if_updates_if09 := 9.0;
+                END_IF;
+                IF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if10". *)
+                    "DB".if_updates_if10 := if_updates_L1;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if10". *)
+                    "DB".if_updates_if10 := if_updates_L0;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if11". *)
+                    "DB".if_updates_if11 := if_updates_L0;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if11". *)
+                    "DB".if_updates_if11 := if_updates_L2;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if12". *)
+                    "DB".if_updates_if12 := if_updates_L0;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if12". *)
+                    "DB".if_updates_if12 := if_updates_L3;
+                END_IF;
+                IF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if13". *)
+                    "DB".if_updates_if13 := 13;
+                ELSIF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if13". *)
+                    "DB".if_updates_if13 := 99;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if13". *)
+                    "DB".if_updates_if13 := 99;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if14". *)
+                    "DB".if_updates_if14 := 99;
+                ELSIF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if14". *)
+                    "DB".if_updates_if14 := 14;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if14". *)
+                    "DB".if_updates_if14 := 99;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if15". *)
+                    "DB".if_updates_if15 := 99;
+                ELSIF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if15". *)
+                    "DB".if_updates_if15 := 99;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if15". *)
+                    "DB".if_updates_if15 := 15;
+                END_IF;
+                IF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if16". *)
+                    "DB".if_updates_if16 := 16;
+                ELSIF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if16". *)
+                    "DB".if_updates_if16 := 99;
+                ELSIF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if16". *)
+                    "DB".if_updates_if16 := 99;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if16". *)
+                    "DB".if_updates_if16 := 99;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if17". *)
+                    "DB".if_updates_if17 := 99;
+                ELSIF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if17". *)
+                    "DB".if_updates_if17 := 17;
+                ELSIF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if17". *)
+                    "DB".if_updates_if17 := 99;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if17". *)
+                    "DB".if_updates_if17 := 99;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if18". *)
+                    "DB".if_updates_if18 := 99;
+                ELSIF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if18". *)
+                    "DB".if_updates_if18 := 99;
+                ELSIF "DB".if_updates_vtrue THEN
+                    (* Perform update of discrete variable "if_updates.if18". *)
+                    "DB".if_updates_if18 := 18;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if18". *)
+                    "DB".if_updates_if18 := 99;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if19". *)
+                    "DB".if_updates_if19 := 99;
+                ELSIF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if19". *)
+                    "DB".if_updates_if19 := 99;
+                ELSIF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if19". *)
+                    "DB".if_updates_if19 := 99;
+                ELSE
+                    (* Perform update of discrete variable "if_updates.if19". *)
+                    "DB".if_updates_if19 := 19;
+                END_IF;
+                IF "DB".if_updates_vtrue THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".if_updates_vtrue THEN
+                        (* Perform update of discrete variable "if_updates.if20". *)
+                        "DB".if_updates_if20 := 20;
+                    ELSE
+                        (* Perform update of discrete variable "if_updates.if20". *)
+                        "DB".if_updates_if20 := 99;
+                    END_IF;
+                ELSE
+                    IF "DB".if_updates_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if20". *)
+                            "DB".if_updates_if20 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if20". *)
+                            "DB".if_updates_if20 := 99;
+                        END_IF;
+                    ELSE
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if20". *)
+                            "DB".if_updates_if20 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if20". *)
+                            "DB".if_updates_if20 := 99;
+                        END_IF;
+                    END_IF;
+                END_IF;
+                IF "DB".if_updates_vtrue THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".if_updates_vfalse THEN
+                        (* Perform update of discrete variable "if_updates.if21". *)
+                        "DB".if_updates_if21 := 99;
+                    ELSE
+                        (* Perform update of discrete variable "if_updates.if21". *)
+                        "DB".if_updates_if21 := 21;
+                    END_IF;
+                ELSE
+                    IF "DB".if_updates_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if21". *)
+                            "DB".if_updates_if21 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if21". *)
+                            "DB".if_updates_if21 := 99;
+                        END_IF;
+                    ELSE
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if21". *)
+                            "DB".if_updates_if21 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if21". *)
+                            "DB".if_updates_if21 := 99;
+                        END_IF;
+                    END_IF;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".if_updates_vtrue THEN
+                        (* Perform update of discrete variable "if_updates.if22". *)
+                        "DB".if_updates_if22 := 99;
+                    ELSE
+                        (* Perform update of discrete variable "if_updates.if22". *)
+                        "DB".if_updates_if22 := 99;
+                    END_IF;
+                ELSE
+                    IF "DB".if_updates_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if22". *)
+                            "DB".if_updates_if22 := 22;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if22". *)
+                            "DB".if_updates_if22 := 99;
+                        END_IF;
+                    ELSE
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if22". *)
+                            "DB".if_updates_if22 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if22". *)
+                            "DB".if_updates_if22 := 99;
+                        END_IF;
+                    END_IF;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".if_updates_vtrue THEN
+                        (* Perform update of discrete variable "if_updates.if23". *)
+                        "DB".if_updates_if23 := 99;
+                    ELSE
+                        (* Perform update of discrete variable "if_updates.if23". *)
+                        "DB".if_updates_if23 := 99;
+                    END_IF;
+                ELSE
+                    IF "DB".if_updates_vtrue THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".if_updates_vfalse THEN
+                            (* Perform update of discrete variable "if_updates.if23". *)
+                            "DB".if_updates_if23 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if23". *)
+                            "DB".if_updates_if23 := 23;
+                        END_IF;
+                    ELSE
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if23". *)
+                            "DB".if_updates_if23 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if23". *)
+                            "DB".if_updates_if23 := 99;
+                        END_IF;
+                    END_IF;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".if_updates_vtrue THEN
+                        (* Perform update of discrete variable "if_updates.if24". *)
+                        "DB".if_updates_if24 := 99;
+                    ELSE
+                        (* Perform update of discrete variable "if_updates.if24". *)
+                        "DB".if_updates_if24 := 99;
+                    END_IF;
+                ELSE
+                    IF "DB".if_updates_vfalse THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if24". *)
+                            "DB".if_updates_if24 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if24". *)
+                            "DB".if_updates_if24 := 99;
+                        END_IF;
+                    ELSE
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if24". *)
+                            "DB".if_updates_if24 := 24;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if24". *)
+                            "DB".if_updates_if24 := 99;
+                        END_IF;
+                    END_IF;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    ifResult := TRUE;
+                ELSE
+                    ifResult := FALSE;
+                END_IF;
+                IF ifResult THEN
+                    IF "DB".if_updates_vtrue THEN
+                        (* Perform update of discrete variable "if_updates.if25". *)
+                        "DB".if_updates_if25 := 99;
+                    ELSE
+                        (* Perform update of discrete variable "if_updates.if25". *)
+                        "DB".if_updates_if25 := 99;
+                    END_IF;
+                ELSE
+                    IF "DB".if_updates_vfalse THEN
+                        ifResult := TRUE;
+                    ELSE
+                        ifResult := FALSE;
+                    END_IF;
+                    IF ifResult THEN
+                        IF "DB".if_updates_vtrue THEN
+                            (* Perform update of discrete variable "if_updates.if25". *)
+                            "DB".if_updates_if25 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if25". *)
+                            "DB".if_updates_if25 := 99;
+                        END_IF;
+                    ELSE
+                        IF "DB".if_updates_vfalse THEN
+                            (* Perform update of discrete variable "if_updates.if25". *)
+                            "DB".if_updates_if25 := 99;
+                        ELSE
+                            (* Perform update of discrete variable "if_updates.if25". *)
+                            "DB".if_updates_if25 := 25;
+                        END_IF;
+                    END_IF;
+                END_IF;
+                IF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if26". *)
+                    "DB".if_updates_if26 := 99;
+                ELSIF "DB".if_updates_vfalse THEN
+                    (* Perform update of discrete variable "if_updates.if26". *)
+                    "DB".if_updates_if26 := 99;
+                ELSIF current_if_updates_if26 = 99 THEN
+                    (* Perform update of discrete variable "if_updates.if26". *)
+                    "DB".if_updates_if26 := 99;
+                END_IF;
+                (* Perform update of current-location variable for automaton "if_updates". *)
+                "DB".if_updates := if_updates_loc2;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "three_edges.e2".
+         *
+         * - Automaton "three_edges" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "three_edges" to synchronize for event "three_edges.e2".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc2":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".three_edges = three_edges_loc2 THEN
+            edge_three_edges := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "three_edges.e2" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_three_edges_2 := "DB".three_edges;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "three_edges". *)
+            IF edge_three_edges = 0 THEN
+                (* Perform assignments of the 1st edge in location "three_edges.loc2". *)
+                (* Perform update of current-location variable for automaton "three_edges". *)
+                "DB".three_edges := three_edges_loc3;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "ctrl_unctrl_order":
+     *
+     * - Discrete variable "ctrl_unctrl_order.v1".
+     * - Discrete variable "ctrl_unctrl_order.v2".
+     * - Discrete variable "ctrl_unctrl_order.v3".
+     * - Discrete variable "ctrl_unctrl_order.v4".
+     * - Discrete variable "ctrl_unctrl_order.v5".
+     * - Discrete variable "ctrl_unctrl_order.v6".
+     * - Discrete variable "ctrl_unctrl_order.v7".
+     * - Discrete variable "ctrl_unctrl_order.v8".
+     * - Discrete variable "ctrl_unctrl_order.x1".
+     * - Discrete variable "ctrl_unctrl_order.x2".
+     * - Discrete variable "ctrl_unctrl_order.x3".
+     * - Discrete variable "ctrl_unctrl_order.x4".
+     * - Discrete variable "ctrl_unctrl_order.x5".
+     * - Discrete variable "ctrl_unctrl_order.x6".
+     * - Discrete variable "ctrl_unctrl_order.x7".
+     * - Discrete variable "ctrl_unctrl_order.x8".
+     *
+     * - PLC edge selection variable "edge_ctrl_unctrl_order".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "ctrl_unctrl_order.b".
+     * - Uncontrollable event "ctrl_unctrl_order.c".
+     * - Uncontrollable event "ctrl_unctrl_order.e".
+     * - Uncontrollable event "ctrl_unctrl_order.h".
+     * - Uncontrollable event "ctrl_unctrl_order.j".
+     * - Uncontrollable event "ctrl_unctrl_order.k".
+     * - Uncontrollable event "ctrl_unctrl_order.m".
+     * - Uncontrollable event "ctrl_unctrl_order.p".
+     *
+     * - Controllable event "ctrl_unctrl_order.a".
+     * - Controllable event "ctrl_unctrl_order.d".
+     * - Controllable event "ctrl_unctrl_order.f".
+     * - Controllable event "ctrl_unctrl_order.g".
+     * - Controllable event "ctrl_unctrl_order.i".
+     * - Controllable event "ctrl_unctrl_order.l".
+     * - Controllable event "ctrl_unctrl_order.n".
+     * - Controllable event "ctrl_unctrl_order.o".
+     *
+     * ----
+     * Automaton "dupl_evt_on_edge":
+     *
+     * - Discrete variable "dupl_evt_on_edge.count".
+     *
+     * - PLC current-location variable for automaton "dupl_evt_on_edge".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_dupl_evt_on_edge".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "dupl_evt_on_edge.e".
+     *
+     * ----
+     * Automaton "event_alt1":
+     *
+     * - Discrete variable "event_alt1.x".
+     *
+     * - PLC current-location variable for automaton "event_alt1".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_event_alt1".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "event_alt1.e1".
+     * - Uncontrollable event "event_alt1.e2".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "event_alt2":
+     *
+     * - Discrete variable "event_alt2.v".
+     * - Discrete variable "event_alt2.x".
+     *
+     * - PLC edge selection variable "edge_event_alt2".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "event_alt2.e1".
+     * - Uncontrollable event "event_alt2.e2".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "explicit_alphabet":
+     *
+     * - Discrete variable "explicit_alphabet.x1".
+     * - Discrete variable "explicit_alphabet.x3".
+     * - Discrete variable "explicit_alphabet.x5".
+     *
+     * - PLC edge selection variable "edge_explicit_alphabet".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "explicit_alphabet.u1".
+     * - Uncontrollable event "explicit_alphabet.u2".
+     * - Uncontrollable event "explicit_alphabet.u3".
+     * - Uncontrollable event "explicit_alphabet.u4".
+     * - Uncontrollable event "explicit_alphabet.u5".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "guards_and_updates":
+     *
+     * - Discrete variable "guards_and_updates.one".
+     * - Discrete variable "guards_and_updates.x1".
+     * - Discrete variable "guards_and_updates.x2".
+     * - Discrete variable "guards_and_updates.x3".
+     * - Discrete variable "guards_and_updates.x4a".
+     * - Discrete variable "guards_and_updates.x4b".
+     * - Discrete variable "guards_and_updates.x5a".
+     * - Discrete variable "guards_and_updates.x5b".
+     * - Discrete variable "guards_and_updates.x5c".
+     * - Discrete variable "guards_and_updates.x5d".
+     * - Discrete variable "guards_and_updates.x5e".
+     * - Discrete variable "guards_and_updates.x6".
+     * - Discrete variable "guards_and_updates.x9".
+     * - Discrete variable "guards_and_updates.zero".
+     *
+     * - PLC edge selection variable "edge_guards_and_updates".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "guards_and_updates.u1".
+     * - Uncontrollable event "guards_and_updates.u2".
+     * - Uncontrollable event "guards_and_updates.u3".
+     * - Uncontrollable event "guards_and_updates.u4a".
+     * - Uncontrollable event "guards_and_updates.u4b".
+     * - Uncontrollable event "guards_and_updates.u5a".
+     * - Uncontrollable event "guards_and_updates.u5b".
+     * - Uncontrollable event "guards_and_updates.u5c".
+     * - Uncontrollable event "guards_and_updates.u5d".
+     * - Uncontrollable event "guards_and_updates.u6".
+     * - Uncontrollable event "guards_and_updates.u7".
+     * - Uncontrollable event "guards_and_updates.u8".
+     * - Uncontrollable event "guards_and_updates.u9".
+     *
+     * - No use of controllable events.
+     *
+     * ----
+     * Automaton "if_updates":
+     *
+     * - Discrete variable "if_updates.if01".
+     * - Discrete variable "if_updates.if02".
+     * - Discrete variable "if_updates.if03".
+     * - Discrete variable "if_updates.if04".
+     * - Discrete variable "if_updates.if05".
+     * - Discrete variable "if_updates.if06".
+     * - Discrete variable "if_updates.if07".
+     * - Discrete variable "if_updates.if08".
+     * - Discrete variable "if_updates.if09".
+     * - Discrete variable "if_updates.if10".
+     * - Discrete variable "if_updates.if11".
+     * - Discrete variable "if_updates.if12".
+     * - Discrete variable "if_updates.if13".
+     * - Discrete variable "if_updates.if14".
+     * - Discrete variable "if_updates.if15".
+     * - Discrete variable "if_updates.if16".
+     * - Discrete variable "if_updates.if17".
+     * - Discrete variable "if_updates.if18".
+     * - Discrete variable "if_updates.if19".
+     * - Discrete variable "if_updates.if20".
+     * - Discrete variable "if_updates.if21".
+     * - Discrete variable "if_updates.if22".
+     * - Discrete variable "if_updates.if23".
+     * - Discrete variable "if_updates.if24".
+     * - Discrete variable "if_updates.if25".
+     * - Discrete variable "if_updates.if26".
+     * - Discrete variable "if_updates.vfalse".
+     * - Discrete variable "if_updates.vneg6".
+     * - Discrete variable "if_updates.vtrue".
+     *
+     * - PLC current-location variable for automaton "if_updates".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_if_updates".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "if_updates.evt".
+     *
+     * ----
+     * Automaton "three_edges":
+     *
+     * - Discrete variable "three_edges.x".
+     *
+     * - PLC current-location variable for automaton "three_edges".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_three_edges".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - Uncontrollable event "three_edges.e1".
+     * - Uncontrollable event "three_edges.e3".
+     *
+     * - Controllable event "three_edges.e2".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

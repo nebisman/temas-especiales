@@ -1,0 +1,164 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a_out_bool: BOOL;
+        current_a_out_int: DINT;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+        dummyVar1: DINT;
+        dummyVar2: DINT;
+        dummyVar3: DINT;
+        dummyVar4: DINT;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Read PLC inputs. ---------------------------------------------------- *)
+    (* Read PLC input and write it to input variable "in_bool". *)
+    "DB".in_bool := in_in_bool;
+    (* Read PLC input and write it to input variable "in_int". *)
+    "DB".in_int := in_in_int;
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.out_bool". *)
+        "DB".a_out_bool := FALSE;
+        (* Initialize discrete variable "a.out_int". *)
+        "DB".a_out_int := 0;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "a" to synchronize for event "evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location:
+         *   - 1st edge in the location
+         *   - 2nd edge in the location
+         ***********)
+        IF "DB".a_out_bool <> "DB".in_bool THEN
+            edge_a := 0;
+        ELSIF "DB".a_out_int <> "DB".in_int THEN
+            edge_a := 1;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a_out_bool := "DB".a_out_bool;
+            current_a_out_int := "DB".a_out_int;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "a". *)
+                (* Perform update of discrete variable "a.out_bool". *)
+                "DB".a_out_bool := "DB".in_bool;
+            ELSIF edge_a = 1 THEN
+                (* Perform assignments of the 2nd edge of automaton "a". *)
+                (* Perform update of discrete variable "a.out_int". *)
+                "DB".a_out_int := "DB".in_int;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (* --- Write PLC outputs. -------------------------------------------------- *)
+    (* Write discrete variable "a.out_bool" to PLC output. *)
+    out_a_out_bool := "DB".a_out_bool;
+    (* Write algebraic variable "a.out_alg_bool" to PLC output. *)
+    out_a_out_alg_bool := (NOT "DB".a_out_bool);
+    (* Write discrete variable "a.out_int" to PLC output. *)
+    out_a_out_int := "DB".a_out_int;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Specification (top-level group):
+     *
+     * - Input variable "in_bool".
+     * - Input variable "in_int".
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.out_bool".
+     * - Discrete variable "a.out_int".
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

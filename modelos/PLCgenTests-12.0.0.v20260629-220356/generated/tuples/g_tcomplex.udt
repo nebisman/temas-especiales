@@ -1,0 +1,7 @@
+TYPE g_tcomplex:
+    STRUCT
+        field1: TupleStruct4;
+        field2: TupleStruct3;
+        field3: TupleStruct2_2;
+    END_STRUCT;
+END_TYPE

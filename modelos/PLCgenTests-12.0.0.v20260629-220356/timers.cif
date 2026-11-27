@@ -1,0 +1,174 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+// Global timer.
+
+cont t = 100 der -1;
+
+// Inspired by example from the documentation.
+
+automaton example:
+  controllable timeout, reset;
+  cont t der -1;
+  disc int count = 0;
+
+  location idle:
+    initial;
+    edge reset do t := 10 goto running;
+
+  location running:
+    edge timeout when t <= 0 do count := count + 1 goto idle;
+end
+
+// Various timers.
+
+automaton various:
+  controllable reset;
+  const real cthree = 3.0;
+  const real ctwo = 2.0;
+
+  // Variables.
+  cont t61 = 0 der -1, t60 = 1 der -1, t59 = 2 der -1, t58 = 3 der -1;
+  disc int c61, c60, c59, c58;
+  cont t15 = 4.0 der -1, t30 = 2.0 der -1;
+  disc int c15, c30;
+  cont t61b der -1;
+  disc int c61b;
+  cont t60b = 1 der -1, t60c = 1 der -1;
+  disc int c60b, c60c;
+  cont t60d = 1 der -1, t60e = 1.0 der -1.0;
+  disc int c60d, c60e;
+  cont t60f = 1 der -1, t60g = 1 der -1;
+  disc int c60f, c60g;
+  cont t60h = cthree - ctwo der ctwo - cthree;
+  disc int c60h;
+  cont t60i = t60h' + 2 der t60h';
+  disc int c60i;
+  cont t61c der -1;
+  disc bool b61c;
+  disc int c61c;
+  cont t61d = 1 der -1;
+  disc bool b61d;
+  disc int c61d;
+
+  location:
+    initial;
+
+    // Different start times. Reset every second, so different counts.
+    edge reset when t61 <= 0 do t61 := 1, c61 := c61 + 1;
+    edge reset when t60 <= 0 do t60 := 1, c60 := c60 + 1;
+    edge reset when t59 <= 0 do t59 := 1, c59 := c59 + 1;
+    edge reset when t58 <= 0 do t58 := 1, c58 := c58 + 1;
+
+    // Different durations, so different counts.
+    edge reset when t15 <= 0 do t15 := 4.0, c15 := c15 + 1;
+    edge reset when t30 <= 0 do t30 := 2.0, c30 := c30 + 1;
+
+    // Reset before it hits zero (compare against non-zero value).
+    edge reset when t61b <= 1 do t61b := 2.0, c61b := c61b + 1;
+
+    // Different comparisons.
+    edge reset when t60b <= 0 do t60b := 1.0, c60b := c60b + 1;
+    edge reset when 0 >= t60c do t60c := 1.0, c60c := c60c + 1;
+
+    // Initial value, comparison value, derivative, and reset value: integer vs real.
+    edge reset when t60d <= 0   do t60d := 1,   c60d := c60d + 1;
+    edge reset when t60e <= 0.0 do t60e := 1.0, c60e := c60e + 1;
+
+    // Multiple timers on single edge.
+    edge reset when t60f <= 0, t60g <= 0 do t60f := 1, t60g := 1, c60f := c60f + 1, c60g := c60g + 1;
+
+    // Non-literal but statically evaluable values: initial value, comparison value, derivative, and reset value.
+    edge reset when t60h <= (cthree + ctwo) - (cthree + ctwo) do t60h := cthree - ctwo, c60h := c60h + 1;
+
+    // Use derivative value: initial value, comparison value, derivative, and reset value.
+    edge reset when t60i <= t60i' + 1 do t60i := t60i' * -1, c60i := c60i + 1;
+
+    // Reset twice in one PLC cycle (once elapsed).
+    edge reset when t61c <= 0 and     b61c do t61c := 0, b61c := false;
+    edge reset when t61c <= 0 and not b61c do t61c := 1, b61c := true, c61c := c61c + 1;
+
+    // Reset twice in one PLC cycle (while running).
+    edge reset when t61d <= 1 and     b61d do t61d := 1, b61d := false;
+    edge reset when t61d <= 1 and not b61d do t61d := 2, b61d := true, c61d := c61d + 1;
+end
+
+// Alternating timers.
+
+automaton alternating:
+  controllable reset;
+
+  cont t31 der -1, t30 der -1;
+  disc int c31, c30;
+
+  location a:
+    initial;
+    edge reset when t31 <= 0 do t30 := 1, c31 := c31 + 1 goto b;
+
+  location b:
+    edge reset when t30 <= 0 do t31 := 1, c30 := c30 + 1 goto a;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code for a bit more than 60 seconds, but less than 61
+//   seconds. You can also check when 't' drops below 40.0 and stop as
+//   soon as possible after that, but in that case do time how long that
+//   takes, as it should take very close to 60 seconds. Then, check the
+//   values of the variables below. All other variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// alternating_c30 = 30
+// alternating_c31 = 31
+//
+// example_count = 6
+//
+// various_b61c = true
+// various_b61d = true
+// various_c15 = 15
+// various_c30 = 30
+// various_c58 = 58
+// various_c59 = 59
+// various_c60 = 60
+// various_c60b = 60
+// various_c60c = 60
+// various_c60d = 60
+// various_c60e = 60
+// various_c60f = 60
+// various_c60g = 60
+// various_c60h = 60
+// various_c60i = 60
+// various_c61 = 61
+// various_c61b = 61
+// various_c61c = 61
+// various_c61d = 61

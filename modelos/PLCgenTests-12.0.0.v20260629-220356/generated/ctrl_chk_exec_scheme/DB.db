@@ -1,0 +1,25 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        edge_order_v: DINT;
+        event_order_abs2_v: DINT;
+        event_order_sort_v: DINT;
+        event_order_casing_v: DINT;
+        event_order_prefix_v: DINT;
+        event_order_escaping_v: DINT;
+        one_trans_per_evt1_v: DINT;
+        one_trans_per_evt2a_v: DINT;
+        one_trans_per_evt2a_w: DINT;
+        one_trans_per_evt2b_w: DINT;
+        one_trans_per_evt3_v: DINT;
+        one_trans_per_evt3_x: DINT;
+        one_trans_per_evt3_w: DINT;
+        unctrl_vs_ctrl_v: DINT;
+        chan_rcv2_x: DINT;
+        chan_rcv1_x: DINT;
+        chan_sync1_v: DINT;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Tagtable name='CONSTANTS'>
+    <Constant type='BOOL' remark='' value='0'>a_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>a_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>b1_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>b1_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>b2_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>b2_loc2</Constant>
+</Tagtable>

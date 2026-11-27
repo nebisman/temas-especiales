@@ -1,0 +1,66 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+input real in_real;
+
+controllable evt;
+
+automaton a:
+  disc real out_real;
+
+  location:
+    initial;
+    marked;
+
+    edge evt when out_real != in_real do out_real := in_real;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Adapt the 'io_real.csv' I/O table file to connect the following
+//   variables to appropriate input/output ports, adapting only the addresses
+//   as needed:
+//   - Inputs:
+//     - in_real to a real input port
+//   - Outputs:
+//     - a.out_real to a real output port
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code.
+// - Perform the experiments listed below. These experiments must be
+//   performed manually, as the automatic comparison script does not
+//   support this model.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// Set certain values on the input ports, and they should get mirrored (copied)
+// to the output port of the same type. Try the following values:
+//
+// input port       input value     output port     output value
+// -------------------------------------------------------------
+// in_real          5.0             out_real        5.0
+// in_real          -123.0          out_real        -123.0
+// in_real          9.9             out_real        9.9
+// in_real          1.0             out_real        1.0

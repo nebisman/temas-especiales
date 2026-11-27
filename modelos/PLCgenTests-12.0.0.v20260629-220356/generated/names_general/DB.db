@@ -1,0 +1,35 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        g_a_x: LREAL;
+        g_z: LREAL;
+        g_z_1: LREAL;
+        g_w_w: LREAL;
+        g_w_W_1: LREAL;
+        g_a_X_1: LREAL;
+        x: BOOL;
+        x_1: BOOL;
+        p_bool: BOOL;
+        p_const: BOOL;
+        p_disc: BOOL;
+        p_event: BOOL;
+        p_a: BOOL;
+        p_x1: BOOL;
+        p: BOOL;
+        isProgress: BOOL;
+        ifResult: BOOL;
+        eventEnabled: BOOL;
+        current: BOOL;
+        current_p: BOOL;
+        type_1: BOOL;
+        abs_1: BOOL;
+        bool_1: BOOL;
+        any_1: BOOL;
+        int_to_real_1: BOOL;
+        automaton_with_a_much_longer_name_variable_with_a_much_longer_name: BOOL;
+        automaton_with_a_much_longer_name: BOOL;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

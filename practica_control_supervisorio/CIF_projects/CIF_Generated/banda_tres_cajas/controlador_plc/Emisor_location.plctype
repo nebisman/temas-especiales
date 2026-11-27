@@ -1,0 +1,3 @@
+TYPE Emisor_location:
+    (Emisor_Apagado, Emisor_Encendido);
+END_TYPE

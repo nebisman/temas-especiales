@@ -1,0 +1,6 @@
+TYPE g_tbb1:
+    STRUCT
+        field1: BOOL;
+        field2: BOOL;
+    END_STRUCT;
+END_TYPE

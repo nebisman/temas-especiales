@@ -1,0 +1,1208 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a: BOOL;
+        current_a_addition1: DINT;
+        current_a_addition2: LREAL;
+        current_a_addition3: LREAL;
+        current_a_addition4: LREAL;
+        current_a_addition5: DINT;
+        current_a_addition6: LREAL;
+        current_a_addition7: LREAL;
+        current_a_and1: BOOL;
+        current_a_and2: BOOL;
+        current_a_and3: BOOL;
+        current_a_and4: BOOL;
+        current_a_and5: BOOL;
+        current_a_and6: BOOL;
+        current_a_bicond1: BOOL;
+        current_a_bicond2: BOOL;
+        current_a_bicond3: BOOL;
+        current_a_bicond4: BOOL;
+        current_a_bicond5: BOOL;
+        current_a_div1: DINT;
+        current_a_div2: DINT;
+        current_a_div3: DINT;
+        current_a_div4: DINT;
+        current_a_div5: DINT;
+        current_a_divide1: LREAL;
+        current_a_divide2: LREAL;
+        current_a_divide3: LREAL;
+        current_a_divide4: LREAL;
+        current_a_divide5: LREAL;
+        current_a_divide6: LREAL;
+        current_a_divide7: LREAL;
+        current_a_eq01: BOOL;
+        current_a_eq02: BOOL;
+        current_a_eq03: BOOL;
+        current_a_eq04: BOOL;
+        current_a_eq05: BOOL;
+        current_a_eq06: BOOL;
+        current_a_eq07: BOOL;
+        current_a_eq08: BOOL;
+        current_a_eq09: BOOL;
+        current_a_eq10: BOOL;
+        current_a_eq11: BOOL;
+        current_a_eq12: BOOL;
+        current_a_ge01: BOOL;
+        current_a_ge02: BOOL;
+        current_a_ge03: BOOL;
+        current_a_ge04: BOOL;
+        current_a_ge05: BOOL;
+        current_a_ge06: BOOL;
+        current_a_ge07: BOOL;
+        current_a_ge08: BOOL;
+        current_a_ge09: BOOL;
+        current_a_ge10: BOOL;
+        current_a_ge11: BOOL;
+        current_a_ge12: BOOL;
+        current_a_ge13: BOOL;
+        current_a_ge14: BOOL;
+        current_a_ge15: BOOL;
+        current_a_ge16: BOOL;
+        current_a_gt01: BOOL;
+        current_a_gt02: BOOL;
+        current_a_gt03: BOOL;
+        current_a_gt04: BOOL;
+        current_a_gt05: BOOL;
+        current_a_gt06: BOOL;
+        current_a_gt07: BOOL;
+        current_a_gt08: BOOL;
+        current_a_gt09: BOOL;
+        current_a_gt10: BOOL;
+        current_a_gt11: BOOL;
+        current_a_gt12: BOOL;
+        current_a_gt13: BOOL;
+        current_a_gt14: BOOL;
+        current_a_gt15: BOOL;
+        current_a_gt16: BOOL;
+        current_a_implies1: BOOL;
+        current_a_implies2: BOOL;
+        current_a_implies3: BOOL;
+        current_a_implies4: BOOL;
+        current_a_implies5: BOOL;
+        current_a_le01: BOOL;
+        current_a_le02: BOOL;
+        current_a_le03: BOOL;
+        current_a_le04: BOOL;
+        current_a_le05: BOOL;
+        current_a_le06: BOOL;
+        current_a_le07: BOOL;
+        current_a_le08: BOOL;
+        current_a_le09: BOOL;
+        current_a_le10: BOOL;
+        current_a_le11: BOOL;
+        current_a_le12: BOOL;
+        current_a_le13: BOOL;
+        current_a_le14: BOOL;
+        current_a_le15: BOOL;
+        current_a_le16: BOOL;
+        current_a_lt01: BOOL;
+        current_a_lt02: BOOL;
+        current_a_lt03: BOOL;
+        current_a_lt04: BOOL;
+        current_a_lt05: BOOL;
+        current_a_lt06: BOOL;
+        current_a_lt07: BOOL;
+        current_a_lt08: BOOL;
+        current_a_lt09: BOOL;
+        current_a_lt10: BOOL;
+        current_a_lt11: BOOL;
+        current_a_lt12: BOOL;
+        current_a_lt13: BOOL;
+        current_a_lt14: BOOL;
+        current_a_lt15: BOOL;
+        current_a_lt16: BOOL;
+        current_a_mod1: DINT;
+        current_a_mod2: DINT;
+        current_a_mod3: DINT;
+        current_a_mod4: DINT;
+        current_a_mod5: DINT;
+        current_a_multiply1: DINT;
+        current_a_multiply2: LREAL;
+        current_a_multiply3: LREAL;
+        current_a_multiply4: LREAL;
+        current_a_multiply5: DINT;
+        current_a_multiply6: LREAL;
+        current_a_multiply7: LREAL;
+        current_a_ne01: BOOL;
+        current_a_ne02: BOOL;
+        current_a_ne03: BOOL;
+        current_a_ne04: BOOL;
+        current_a_ne05: BOOL;
+        current_a_ne06: BOOL;
+        current_a_ne07: BOOL;
+        current_a_ne08: BOOL;
+        current_a_ne09: BOOL;
+        current_a_ne10: BOOL;
+        current_a_ne11: BOOL;
+        current_a_ne12: BOOL;
+        current_a_or1: BOOL;
+        current_a_or2: BOOL;
+        current_a_or3: BOOL;
+        current_a_or4: BOOL;
+        current_a_or5: BOOL;
+        current_a_or6: BOOL;
+        current_a_subtract1: DINT;
+        current_a_subtract2: LREAL;
+        current_a_subtract3: LREAL;
+        current_a_subtract4: LREAL;
+        current_a_subtract5: DINT;
+        current_a_subtract6: LREAL;
+        current_a_subtract7: LREAL;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.vtrue". *)
+        "DB".a_vtrue := TRUE;
+        (* Initialize discrete variable "a.vfalse". *)
+        "DB".a_vfalse := FALSE;
+        (* Initialize discrete variable "a.vneg7". *)
+        "DB".a_vneg7 := (-7);
+        (* Initialize discrete variable "a.vneg4". *)
+        "DB".a_vneg4 := (-4);
+        (* Initialize discrete variable "a.vneg3". *)
+        "DB".a_vneg3 := (-3);
+        (* Initialize discrete variable "a.vzero". *)
+        "DB".a_vzero := 0;
+        (* Initialize discrete variable "a.vpos3". *)
+        "DB".a_vpos3 := 3;
+        (* Initialize discrete variable "a.vpos4". *)
+        "DB".a_vpos4 := 4;
+        (* Initialize discrete variable "a.vpos7". *)
+        "DB".a_vpos7 := 7;
+        (* Initialize discrete variable "a.vpos21". *)
+        "DB".a_vpos21 := 21;
+        (* Initialize discrete variable "a.vrneg3". *)
+        "DB".a_vrneg3 := (-3.0);
+        (* Initialize discrete variable "a.vrpos3". *)
+        "DB".a_vrpos3 := 3.0;
+        (* Initialize discrete variable "a.ve1". *)
+        "DB".a_ve1 := a_L1;
+        (* Initialize discrete variable "a.ve2". *)
+        "DB".a_ve2 := a_L2;
+        (* Initialize discrete variable "a.implies1". *)
+        "DB".a_implies1 := FALSE;
+        (* Initialize discrete variable "a.implies2". *)
+        "DB".a_implies2 := FALSE;
+        (* Initialize discrete variable "a.implies3". *)
+        "DB".a_implies3 := FALSE;
+        (* Initialize discrete variable "a.implies4". *)
+        "DB".a_implies4 := FALSE;
+        (* Initialize discrete variable "a.implies5". *)
+        "DB".a_implies5 := FALSE;
+        (* Initialize discrete variable "a.bicond1". *)
+        "DB".a_bicond1 := FALSE;
+        (* Initialize discrete variable "a.bicond2". *)
+        "DB".a_bicond2 := FALSE;
+        (* Initialize discrete variable "a.bicond3". *)
+        "DB".a_bicond3 := FALSE;
+        (* Initialize discrete variable "a.bicond4". *)
+        "DB".a_bicond4 := FALSE;
+        (* Initialize discrete variable "a.bicond5". *)
+        "DB".a_bicond5 := FALSE;
+        (* Initialize discrete variable "a.and1". *)
+        "DB".a_and1 := FALSE;
+        (* Initialize discrete variable "a.and2". *)
+        "DB".a_and2 := FALSE;
+        (* Initialize discrete variable "a.and3". *)
+        "DB".a_and3 := FALSE;
+        (* Initialize discrete variable "a.and4". *)
+        "DB".a_and4 := FALSE;
+        (* Initialize discrete variable "a.and5". *)
+        "DB".a_and5 := FALSE;
+        (* Initialize discrete variable "a.and6". *)
+        "DB".a_and6 := FALSE;
+        (* Initialize discrete variable "a.or1". *)
+        "DB".a_or1 := FALSE;
+        (* Initialize discrete variable "a.or2". *)
+        "DB".a_or2 := FALSE;
+        (* Initialize discrete variable "a.or3". *)
+        "DB".a_or3 := FALSE;
+        (* Initialize discrete variable "a.or4". *)
+        "DB".a_or4 := FALSE;
+        (* Initialize discrete variable "a.or5". *)
+        "DB".a_or5 := FALSE;
+        (* Initialize discrete variable "a.or6". *)
+        "DB".a_or6 := FALSE;
+        (* Initialize discrete variable "a.addition1". *)
+        "DB".a_addition1 := 0;
+        (* Initialize discrete variable "a.addition5". *)
+        "DB".a_addition5 := 0;
+        (* Initialize discrete variable "a.addition2". *)
+        "DB".a_addition2 := 0.0;
+        (* Initialize discrete variable "a.addition3". *)
+        "DB".a_addition3 := 0.0;
+        (* Initialize discrete variable "a.addition4". *)
+        "DB".a_addition4 := 0.0;
+        (* Initialize discrete variable "a.addition6". *)
+        "DB".a_addition6 := 0.0;
+        (* Initialize discrete variable "a.addition7". *)
+        "DB".a_addition7 := 0.0;
+        (* Initialize discrete variable "a.subtract1". *)
+        "DB".a_subtract1 := 0;
+        (* Initialize discrete variable "a.subtract5". *)
+        "DB".a_subtract5 := 0;
+        (* Initialize discrete variable "a.subtract2". *)
+        "DB".a_subtract2 := 0.0;
+        (* Initialize discrete variable "a.subtract3". *)
+        "DB".a_subtract3 := 0.0;
+        (* Initialize discrete variable "a.subtract4". *)
+        "DB".a_subtract4 := 0.0;
+        (* Initialize discrete variable "a.subtract6". *)
+        "DB".a_subtract6 := 0.0;
+        (* Initialize discrete variable "a.subtract7". *)
+        "DB".a_subtract7 := 0.0;
+        (* Initialize discrete variable "a.multiply1". *)
+        "DB".a_multiply1 := 0;
+        (* Initialize discrete variable "a.multiply5". *)
+        "DB".a_multiply5 := 0;
+        (* Initialize discrete variable "a.multiply2". *)
+        "DB".a_multiply2 := 0.0;
+        (* Initialize discrete variable "a.multiply3". *)
+        "DB".a_multiply3 := 0.0;
+        (* Initialize discrete variable "a.multiply4". *)
+        "DB".a_multiply4 := 0.0;
+        (* Initialize discrete variable "a.multiply6". *)
+        "DB".a_multiply6 := 0.0;
+        (* Initialize discrete variable "a.multiply7". *)
+        "DB".a_multiply7 := 0.0;
+        (* Initialize discrete variable "a.divide1". *)
+        "DB".a_divide1 := 0.0;
+        (* Initialize discrete variable "a.divide2". *)
+        "DB".a_divide2 := 0.0;
+        (* Initialize discrete variable "a.divide3". *)
+        "DB".a_divide3 := 0.0;
+        (* Initialize discrete variable "a.divide4". *)
+        "DB".a_divide4 := 0.0;
+        (* Initialize discrete variable "a.divide5". *)
+        "DB".a_divide5 := 0.0;
+        (* Initialize discrete variable "a.divide6". *)
+        "DB".a_divide6 := 0.0;
+        (* Initialize discrete variable "a.divide7". *)
+        "DB".a_divide7 := 0.0;
+        (* Initialize discrete variable "a.div1". *)
+        "DB".a_div1 := 0;
+        (* Initialize discrete variable "a.div2". *)
+        "DB".a_div2 := 0;
+        (* Initialize discrete variable "a.div3". *)
+        "DB".a_div3 := 0;
+        (* Initialize discrete variable "a.div4". *)
+        "DB".a_div4 := 0;
+        (* Initialize discrete variable "a.div5". *)
+        "DB".a_div5 := 0;
+        (* Initialize discrete variable "a.mod1". *)
+        "DB".a_mod1 := 0;
+        (* Initialize discrete variable "a.mod2". *)
+        "DB".a_mod2 := 0;
+        (* Initialize discrete variable "a.mod3". *)
+        "DB".a_mod3 := 0;
+        (* Initialize discrete variable "a.mod4". *)
+        "DB".a_mod4 := 0;
+        (* Initialize discrete variable "a.mod5". *)
+        "DB".a_mod5 := 0;
+        (* Initialize discrete variable "a.lt01". *)
+        "DB".a_lt01 := FALSE;
+        (* Initialize discrete variable "a.lt02". *)
+        "DB".a_lt02 := FALSE;
+        (* Initialize discrete variable "a.lt03". *)
+        "DB".a_lt03 := FALSE;
+        (* Initialize discrete variable "a.lt04". *)
+        "DB".a_lt04 := FALSE;
+        (* Initialize discrete variable "a.lt05". *)
+        "DB".a_lt05 := FALSE;
+        (* Initialize discrete variable "a.lt06". *)
+        "DB".a_lt06 := FALSE;
+        (* Initialize discrete variable "a.lt07". *)
+        "DB".a_lt07 := FALSE;
+        (* Initialize discrete variable "a.lt08". *)
+        "DB".a_lt08 := FALSE;
+        (* Initialize discrete variable "a.lt09". *)
+        "DB".a_lt09 := FALSE;
+        (* Initialize discrete variable "a.lt10". *)
+        "DB".a_lt10 := FALSE;
+        (* Initialize discrete variable "a.lt11". *)
+        "DB".a_lt11 := FALSE;
+        (* Initialize discrete variable "a.lt12". *)
+        "DB".a_lt12 := FALSE;
+        (* Initialize discrete variable "a.lt13". *)
+        "DB".a_lt13 := FALSE;
+        (* Initialize discrete variable "a.lt14". *)
+        "DB".a_lt14 := FALSE;
+        (* Initialize discrete variable "a.lt15". *)
+        "DB".a_lt15 := FALSE;
+        (* Initialize discrete variable "a.lt16". *)
+        "DB".a_lt16 := FALSE;
+        (* Initialize discrete variable "a.le01". *)
+        "DB".a_le01 := FALSE;
+        (* Initialize discrete variable "a.le02". *)
+        "DB".a_le02 := FALSE;
+        (* Initialize discrete variable "a.le03". *)
+        "DB".a_le03 := FALSE;
+        (* Initialize discrete variable "a.le04". *)
+        "DB".a_le04 := FALSE;
+        (* Initialize discrete variable "a.le05". *)
+        "DB".a_le05 := FALSE;
+        (* Initialize discrete variable "a.le06". *)
+        "DB".a_le06 := FALSE;
+        (* Initialize discrete variable "a.le07". *)
+        "DB".a_le07 := FALSE;
+        (* Initialize discrete variable "a.le08". *)
+        "DB".a_le08 := FALSE;
+        (* Initialize discrete variable "a.le09". *)
+        "DB".a_le09 := FALSE;
+        (* Initialize discrete variable "a.le10". *)
+        "DB".a_le10 := FALSE;
+        (* Initialize discrete variable "a.le11". *)
+        "DB".a_le11 := FALSE;
+        (* Initialize discrete variable "a.le12". *)
+        "DB".a_le12 := FALSE;
+        (* Initialize discrete variable "a.le13". *)
+        "DB".a_le13 := FALSE;
+        (* Initialize discrete variable "a.le14". *)
+        "DB".a_le14 := FALSE;
+        (* Initialize discrete variable "a.le15". *)
+        "DB".a_le15 := FALSE;
+        (* Initialize discrete variable "a.le16". *)
+        "DB".a_le16 := FALSE;
+        (* Initialize discrete variable "a.gt01". *)
+        "DB".a_gt01 := FALSE;
+        (* Initialize discrete variable "a.gt02". *)
+        "DB".a_gt02 := FALSE;
+        (* Initialize discrete variable "a.gt03". *)
+        "DB".a_gt03 := FALSE;
+        (* Initialize discrete variable "a.gt04". *)
+        "DB".a_gt04 := FALSE;
+        (* Initialize discrete variable "a.gt05". *)
+        "DB".a_gt05 := FALSE;
+        (* Initialize discrete variable "a.gt06". *)
+        "DB".a_gt06 := FALSE;
+        (* Initialize discrete variable "a.gt07". *)
+        "DB".a_gt07 := FALSE;
+        (* Initialize discrete variable "a.gt08". *)
+        "DB".a_gt08 := FALSE;
+        (* Initialize discrete variable "a.gt09". *)
+        "DB".a_gt09 := FALSE;
+        (* Initialize discrete variable "a.gt10". *)
+        "DB".a_gt10 := FALSE;
+        (* Initialize discrete variable "a.gt11". *)
+        "DB".a_gt11 := FALSE;
+        (* Initialize discrete variable "a.gt12". *)
+        "DB".a_gt12 := FALSE;
+        (* Initialize discrete variable "a.gt13". *)
+        "DB".a_gt13 := FALSE;
+        (* Initialize discrete variable "a.gt14". *)
+        "DB".a_gt14 := FALSE;
+        (* Initialize discrete variable "a.gt15". *)
+        "DB".a_gt15 := FALSE;
+        (* Initialize discrete variable "a.gt16". *)
+        "DB".a_gt16 := FALSE;
+        (* Initialize discrete variable "a.ge01". *)
+        "DB".a_ge01 := FALSE;
+        (* Initialize discrete variable "a.ge02". *)
+        "DB".a_ge02 := FALSE;
+        (* Initialize discrete variable "a.ge03". *)
+        "DB".a_ge03 := FALSE;
+        (* Initialize discrete variable "a.ge04". *)
+        "DB".a_ge04 := FALSE;
+        (* Initialize discrete variable "a.ge05". *)
+        "DB".a_ge05 := FALSE;
+        (* Initialize discrete variable "a.ge06". *)
+        "DB".a_ge06 := FALSE;
+        (* Initialize discrete variable "a.ge07". *)
+        "DB".a_ge07 := FALSE;
+        (* Initialize discrete variable "a.ge08". *)
+        "DB".a_ge08 := FALSE;
+        (* Initialize discrete variable "a.ge09". *)
+        "DB".a_ge09 := FALSE;
+        (* Initialize discrete variable "a.ge10". *)
+        "DB".a_ge10 := FALSE;
+        (* Initialize discrete variable "a.ge11". *)
+        "DB".a_ge11 := FALSE;
+        (* Initialize discrete variable "a.ge12". *)
+        "DB".a_ge12 := FALSE;
+        (* Initialize discrete variable "a.ge13". *)
+        "DB".a_ge13 := FALSE;
+        (* Initialize discrete variable "a.ge14". *)
+        "DB".a_ge14 := FALSE;
+        (* Initialize discrete variable "a.ge15". *)
+        "DB".a_ge15 := FALSE;
+        (* Initialize discrete variable "a.ge16". *)
+        "DB".a_ge16 := FALSE;
+        (* Initialize discrete variable "a.eq01". *)
+        "DB".a_eq01 := FALSE;
+        (* Initialize discrete variable "a.eq02". *)
+        "DB".a_eq02 := FALSE;
+        (* Initialize discrete variable "a.eq03". *)
+        "DB".a_eq03 := FALSE;
+        (* Initialize discrete variable "a.eq04". *)
+        "DB".a_eq04 := FALSE;
+        (* Initialize discrete variable "a.eq05". *)
+        "DB".a_eq05 := FALSE;
+        (* Initialize discrete variable "a.eq06". *)
+        "DB".a_eq06 := FALSE;
+        (* Initialize discrete variable "a.eq07". *)
+        "DB".a_eq07 := FALSE;
+        (* Initialize discrete variable "a.eq08". *)
+        "DB".a_eq08 := FALSE;
+        (* Initialize discrete variable "a.eq09". *)
+        "DB".a_eq09 := FALSE;
+        (* Initialize discrete variable "a.eq10". *)
+        "DB".a_eq10 := FALSE;
+        (* Initialize discrete variable "a.eq11". *)
+        "DB".a_eq11 := FALSE;
+        (* Initialize discrete variable "a.eq12". *)
+        "DB".a_eq12 := FALSE;
+        (* Initialize discrete variable "a.ne01". *)
+        "DB".a_ne01 := FALSE;
+        (* Initialize discrete variable "a.ne02". *)
+        "DB".a_ne02 := FALSE;
+        (* Initialize discrete variable "a.ne03". *)
+        "DB".a_ne03 := FALSE;
+        (* Initialize discrete variable "a.ne04". *)
+        "DB".a_ne04 := FALSE;
+        (* Initialize discrete variable "a.ne05". *)
+        "DB".a_ne05 := FALSE;
+        (* Initialize discrete variable "a.ne06". *)
+        "DB".a_ne06 := FALSE;
+        (* Initialize discrete variable "a.ne07". *)
+        "DB".a_ne07 := FALSE;
+        (* Initialize discrete variable "a.ne08". *)
+        "DB".a_ne08 := FALSE;
+        (* Initialize discrete variable "a.ne09". *)
+        "DB".a_ne09 := FALSE;
+        (* Initialize discrete variable "a.ne10". *)
+        "DB".a_ne10 := FALSE;
+        (* Initialize discrete variable "a.ne11". *)
+        "DB".a_ne11 := FALSE;
+        (* Initialize discrete variable "a.ne12". *)
+        "DB".a_ne12 := FALSE;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_addition1 := "DB".a_addition1;
+            current_a_addition2 := "DB".a_addition2;
+            current_a_addition3 := "DB".a_addition3;
+            current_a_addition4 := "DB".a_addition4;
+            current_a_addition5 := "DB".a_addition5;
+            current_a_addition6 := "DB".a_addition6;
+            current_a_addition7 := "DB".a_addition7;
+            current_a_and1 := "DB".a_and1;
+            current_a_and2 := "DB".a_and2;
+            current_a_and3 := "DB".a_and3;
+            current_a_and4 := "DB".a_and4;
+            current_a_and5 := "DB".a_and5;
+            current_a_and6 := "DB".a_and6;
+            current_a_bicond1 := "DB".a_bicond1;
+            current_a_bicond2 := "DB".a_bicond2;
+            current_a_bicond3 := "DB".a_bicond3;
+            current_a_bicond4 := "DB".a_bicond4;
+            current_a_bicond5 := "DB".a_bicond5;
+            current_a_div1 := "DB".a_div1;
+            current_a_div2 := "DB".a_div2;
+            current_a_div3 := "DB".a_div3;
+            current_a_div4 := "DB".a_div4;
+            current_a_div5 := "DB".a_div5;
+            current_a_divide1 := "DB".a_divide1;
+            current_a_divide2 := "DB".a_divide2;
+            current_a_divide3 := "DB".a_divide3;
+            current_a_divide4 := "DB".a_divide4;
+            current_a_divide5 := "DB".a_divide5;
+            current_a_divide6 := "DB".a_divide6;
+            current_a_divide7 := "DB".a_divide7;
+            current_a_eq01 := "DB".a_eq01;
+            current_a_eq02 := "DB".a_eq02;
+            current_a_eq03 := "DB".a_eq03;
+            current_a_eq04 := "DB".a_eq04;
+            current_a_eq05 := "DB".a_eq05;
+            current_a_eq06 := "DB".a_eq06;
+            current_a_eq07 := "DB".a_eq07;
+            current_a_eq08 := "DB".a_eq08;
+            current_a_eq09 := "DB".a_eq09;
+            current_a_eq10 := "DB".a_eq10;
+            current_a_eq11 := "DB".a_eq11;
+            current_a_eq12 := "DB".a_eq12;
+            current_a_ge01 := "DB".a_ge01;
+            current_a_ge02 := "DB".a_ge02;
+            current_a_ge03 := "DB".a_ge03;
+            current_a_ge04 := "DB".a_ge04;
+            current_a_ge05 := "DB".a_ge05;
+            current_a_ge06 := "DB".a_ge06;
+            current_a_ge07 := "DB".a_ge07;
+            current_a_ge08 := "DB".a_ge08;
+            current_a_ge09 := "DB".a_ge09;
+            current_a_ge10 := "DB".a_ge10;
+            current_a_ge11 := "DB".a_ge11;
+            current_a_ge12 := "DB".a_ge12;
+            current_a_ge13 := "DB".a_ge13;
+            current_a_ge14 := "DB".a_ge14;
+            current_a_ge15 := "DB".a_ge15;
+            current_a_ge16 := "DB".a_ge16;
+            current_a_gt01 := "DB".a_gt01;
+            current_a_gt02 := "DB".a_gt02;
+            current_a_gt03 := "DB".a_gt03;
+            current_a_gt04 := "DB".a_gt04;
+            current_a_gt05 := "DB".a_gt05;
+            current_a_gt06 := "DB".a_gt06;
+            current_a_gt07 := "DB".a_gt07;
+            current_a_gt08 := "DB".a_gt08;
+            current_a_gt09 := "DB".a_gt09;
+            current_a_gt10 := "DB".a_gt10;
+            current_a_gt11 := "DB".a_gt11;
+            current_a_gt12 := "DB".a_gt12;
+            current_a_gt13 := "DB".a_gt13;
+            current_a_gt14 := "DB".a_gt14;
+            current_a_gt15 := "DB".a_gt15;
+            current_a_gt16 := "DB".a_gt16;
+            current_a_implies1 := "DB".a_implies1;
+            current_a_implies2 := "DB".a_implies2;
+            current_a_implies3 := "DB".a_implies3;
+            current_a_implies4 := "DB".a_implies4;
+            current_a_implies5 := "DB".a_implies5;
+            current_a_le01 := "DB".a_le01;
+            current_a_le02 := "DB".a_le02;
+            current_a_le03 := "DB".a_le03;
+            current_a_le04 := "DB".a_le04;
+            current_a_le05 := "DB".a_le05;
+            current_a_le06 := "DB".a_le06;
+            current_a_le07 := "DB".a_le07;
+            current_a_le08 := "DB".a_le08;
+            current_a_le09 := "DB".a_le09;
+            current_a_le10 := "DB".a_le10;
+            current_a_le11 := "DB".a_le11;
+            current_a_le12 := "DB".a_le12;
+            current_a_le13 := "DB".a_le13;
+            current_a_le14 := "DB".a_le14;
+            current_a_le15 := "DB".a_le15;
+            current_a_le16 := "DB".a_le16;
+            current_a_lt01 := "DB".a_lt01;
+            current_a_lt02 := "DB".a_lt02;
+            current_a_lt03 := "DB".a_lt03;
+            current_a_lt04 := "DB".a_lt04;
+            current_a_lt05 := "DB".a_lt05;
+            current_a_lt06 := "DB".a_lt06;
+            current_a_lt07 := "DB".a_lt07;
+            current_a_lt08 := "DB".a_lt08;
+            current_a_lt09 := "DB".a_lt09;
+            current_a_lt10 := "DB".a_lt10;
+            current_a_lt11 := "DB".a_lt11;
+            current_a_lt12 := "DB".a_lt12;
+            current_a_lt13 := "DB".a_lt13;
+            current_a_lt14 := "DB".a_lt14;
+            current_a_lt15 := "DB".a_lt15;
+            current_a_lt16 := "DB".a_lt16;
+            current_a_mod1 := "DB".a_mod1;
+            current_a_mod2 := "DB".a_mod2;
+            current_a_mod3 := "DB".a_mod3;
+            current_a_mod4 := "DB".a_mod4;
+            current_a_mod5 := "DB".a_mod5;
+            current_a_multiply1 := "DB".a_multiply1;
+            current_a_multiply2 := "DB".a_multiply2;
+            current_a_multiply3 := "DB".a_multiply3;
+            current_a_multiply4 := "DB".a_multiply4;
+            current_a_multiply5 := "DB".a_multiply5;
+            current_a_multiply6 := "DB".a_multiply6;
+            current_a_multiply7 := "DB".a_multiply7;
+            current_a_ne01 := "DB".a_ne01;
+            current_a_ne02 := "DB".a_ne02;
+            current_a_ne03 := "DB".a_ne03;
+            current_a_ne04 := "DB".a_ne04;
+            current_a_ne05 := "DB".a_ne05;
+            current_a_ne06 := "DB".a_ne06;
+            current_a_ne07 := "DB".a_ne07;
+            current_a_ne08 := "DB".a_ne08;
+            current_a_ne09 := "DB".a_ne09;
+            current_a_ne10 := "DB".a_ne10;
+            current_a_ne11 := "DB".a_ne11;
+            current_a_ne12 := "DB".a_ne12;
+            current_a_or1 := "DB".a_or1;
+            current_a_or2 := "DB".a_or2;
+            current_a_or3 := "DB".a_or3;
+            current_a_or4 := "DB".a_or4;
+            current_a_or5 := "DB".a_or5;
+            current_a_or6 := "DB".a_or6;
+            current_a_subtract1 := "DB".a_subtract1;
+            current_a_subtract2 := "DB".a_subtract2;
+            current_a_subtract3 := "DB".a_subtract3;
+            current_a_subtract4 := "DB".a_subtract4;
+            current_a_subtract5 := "DB".a_subtract5;
+            current_a_subtract6 := "DB".a_subtract6;
+            current_a_subtract7 := "DB".a_subtract7;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.implies1". *)
+                "DB".a_implies1 := (NOT "DB".a_vfalse) OR "DB".a_vfalse;
+                (* Perform update of discrete variable "a.implies2". *)
+                "DB".a_implies2 := (NOT "DB".a_vfalse) OR "DB".a_vtrue;
+                (* Perform update of discrete variable "a.implies3". *)
+                "DB".a_implies3 := (NOT "DB".a_vtrue) OR "DB".a_vfalse;
+                (* Perform update of discrete variable "a.implies4". *)
+                "DB".a_implies4 := (NOT "DB".a_vtrue) OR "DB".a_vtrue;
+                (* Perform update of discrete variable "a.implies5". *)
+                "DB".a_implies5 := (NOT ((NOT "DB".a_vtrue) OR "DB".a_vtrue)) OR ((NOT "DB".a_vfalse) OR "DB".a_vfalse);
+                (* Perform update of discrete variable "a.bicond1". *)
+                "DB".a_bicond1 := "DB".a_vfalse = "DB".a_vfalse;
+                (* Perform update of discrete variable "a.bicond2". *)
+                "DB".a_bicond2 := "DB".a_vfalse = "DB".a_vtrue;
+                (* Perform update of discrete variable "a.bicond3". *)
+                "DB".a_bicond3 := "DB".a_vtrue = "DB".a_vfalse;
+                (* Perform update of discrete variable "a.bicond4". *)
+                "DB".a_bicond4 := "DB".a_vtrue = "DB".a_vtrue;
+                (* Perform update of discrete variable "a.bicond5". *)
+                "DB".a_bicond5 := ("DB".a_vtrue = "DB".a_vtrue) = ("DB".a_vfalse = "DB".a_vfalse);
+                (* Perform update of discrete variable "a.and1". *)
+                "DB".a_and1 := "DB".a_vfalse AND "DB".a_vfalse;
+                (* Perform update of discrete variable "a.and2". *)
+                "DB".a_and2 := "DB".a_vfalse AND "DB".a_vtrue;
+                (* Perform update of discrete variable "a.and3". *)
+                "DB".a_and3 := "DB".a_vtrue AND "DB".a_vfalse;
+                (* Perform update of discrete variable "a.and4". *)
+                "DB".a_and4 := "DB".a_vtrue AND "DB".a_vtrue;
+                (* Perform update of discrete variable "a.and5". *)
+                "DB".a_and5 := "DB".a_vtrue AND "DB".a_vtrue AND "DB".a_vfalse AND "DB".a_vfalse;
+                (* Perform update of discrete variable "a.and6". *)
+                "DB".a_and6 := "DB".a_vfalse AND DINT_TO_LREAL("DB".a_vpos3) / DINT_TO_LREAL("DB".a_vzero) = 0.0;
+                (* Perform update of discrete variable "a.or1". *)
+                "DB".a_or1 := "DB".a_vfalse OR "DB".a_vfalse;
+                (* Perform update of discrete variable "a.or2". *)
+                "DB".a_or2 := "DB".a_vfalse OR "DB".a_vtrue;
+                (* Perform update of discrete variable "a.or3". *)
+                "DB".a_or3 := "DB".a_vtrue OR "DB".a_vfalse;
+                (* Perform update of discrete variable "a.or4". *)
+                "DB".a_or4 := "DB".a_vtrue OR "DB".a_vtrue;
+                (* Perform update of discrete variable "a.or5". *)
+                "DB".a_or5 := "DB".a_vtrue OR "DB".a_vtrue OR "DB".a_vfalse OR "DB".a_vfalse;
+                (* Perform update of discrete variable "a.or6". *)
+                "DB".a_or6 := "DB".a_vtrue OR DINT_TO_LREAL("DB".a_vpos3) / DINT_TO_LREAL("DB".a_vzero) = 0.0;
+                (* Perform update of discrete variable "a.addition1". *)
+                "DB".a_addition1 := "DB".a_vpos3 + "DB".a_vneg3;
+                (* Perform update of discrete variable "a.addition2". *)
+                "DB".a_addition2 := DINT_TO_LREAL("DB".a_vpos3) + "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.addition3". *)
+                "DB".a_addition3 := "DB".a_vrpos3 + DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.addition4". *)
+                "DB".a_addition4 := "DB".a_vrpos3 + "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.addition5". *)
+                "DB".a_addition5 := "DB".a_vpos3 + "DB".a_vpos3 + "DB".a_vpos3;
+                (* Perform update of discrete variable "a.addition6". *)
+                "DB".a_addition6 := "DB".a_vrpos3 + "DB".a_vrpos3 + "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.addition7". *)
+                "DB".a_addition7 := DINT_TO_LREAL("DB".a_vpos3) + "DB".a_vrpos3 + DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.subtract1". *)
+                "DB".a_subtract1 := "DB".a_vpos3 - "DB".a_vneg3;
+                (* Perform update of discrete variable "a.subtract2". *)
+                "DB".a_subtract2 := DINT_TO_LREAL("DB".a_vpos3) - "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.subtract3". *)
+                "DB".a_subtract3 := "DB".a_vrpos3 - DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.subtract4". *)
+                "DB".a_subtract4 := "DB".a_vrpos3 - "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.subtract5". *)
+                "DB".a_subtract5 := "DB".a_vpos3 - "DB".a_vpos3 - "DB".a_vpos3;
+                (* Perform update of discrete variable "a.subtract6". *)
+                "DB".a_subtract6 := "DB".a_vrpos3 - "DB".a_vrpos3 - "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.subtract7". *)
+                "DB".a_subtract7 := DINT_TO_LREAL("DB".a_vpos3) - "DB".a_vrpos3 - DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.multiply1". *)
+                "DB".a_multiply1 := "DB".a_vpos3 * "DB".a_vneg3;
+                (* Perform update of discrete variable "a.multiply2". *)
+                "DB".a_multiply2 := DINT_TO_LREAL("DB".a_vpos3) * "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.multiply3". *)
+                "DB".a_multiply3 := "DB".a_vrpos3 * DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.multiply4". *)
+                "DB".a_multiply4 := "DB".a_vrpos3 * "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.multiply5". *)
+                "DB".a_multiply5 := "DB".a_vpos3 * "DB".a_vpos3 * "DB".a_vpos3;
+                (* Perform update of discrete variable "a.multiply6". *)
+                "DB".a_multiply6 := "DB".a_vrpos3 * "DB".a_vrpos3 * "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.multiply7". *)
+                "DB".a_multiply7 := DINT_TO_LREAL("DB".a_vpos3) * "DB".a_vrpos3 * DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.divide1". *)
+                "DB".a_divide1 := DINT_TO_LREAL("DB".a_vpos3) / DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.divide2". *)
+                "DB".a_divide2 := DINT_TO_LREAL("DB".a_vpos3) / "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.divide3". *)
+                "DB".a_divide3 := "DB".a_vrpos3 / DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.divide4". *)
+                "DB".a_divide4 := "DB".a_vrpos3 / "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.divide5". *)
+                "DB".a_divide5 := DINT_TO_LREAL("DB".a_vpos3) / DINT_TO_LREAL("DB".a_vpos3) / DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.divide6". *)
+                "DB".a_divide6 := "DB".a_vrpos3 / "DB".a_vrpos3 / "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.divide7". *)
+                "DB".a_divide7 := DINT_TO_LREAL("DB".a_vpos3) / "DB".a_vrpos3 / DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.div1". *)
+                "DB".a_div1 := "DB".a_vpos7 / "DB".a_vpos4;
+                (* Perform update of discrete variable "a.div2". *)
+                "DB".a_div2 := "DB".a_vpos7 / "DB".a_vneg4;
+                (* Perform update of discrete variable "a.div3". *)
+                "DB".a_div3 := "DB".a_vneg7 / "DB".a_vpos4;
+                (* Perform update of discrete variable "a.div4". *)
+                "DB".a_div4 := "DB".a_vneg7 / "DB".a_vneg4;
+                (* Perform update of discrete variable "a.div5". *)
+                "DB".a_div5 := "DB".a_vpos21 / "DB".a_vpos4 / "DB".a_vpos4;
+                (* Perform update of discrete variable "a.mod1". *)
+                "DB".a_mod1 := "DB".a_vpos7 MOD "DB".a_vpos4;
+                (* Perform update of discrete variable "a.mod2". *)
+                "DB".a_mod2 := "DB".a_vpos7 MOD "DB".a_vneg4;
+                (* Perform update of discrete variable "a.mod3". *)
+                "DB".a_mod3 := "DB".a_vneg7 MOD "DB".a_vpos4;
+                (* Perform update of discrete variable "a.mod4". *)
+                "DB".a_mod4 := "DB".a_vneg7 MOD "DB".a_vneg4;
+                (* Perform update of discrete variable "a.mod5". *)
+                "DB".a_mod5 := "DB".a_vpos21 MOD "DB".a_vpos4 MOD "DB".a_vpos4;
+                (* Perform update of discrete variable "a.lt01". *)
+                "DB".a_lt01 := "DB".a_vpos3 < "DB".a_vpos3;
+                (* Perform update of discrete variable "a.lt02". *)
+                "DB".a_lt02 := "DB".a_vpos3 < "DB".a_vneg3;
+                (* Perform update of discrete variable "a.lt03". *)
+                "DB".a_lt03 := "DB".a_vneg3 < "DB".a_vpos3;
+                (* Perform update of discrete variable "a.lt04". *)
+                "DB".a_lt04 := "DB".a_vneg3 < "DB".a_vneg3;
+                (* Perform update of discrete variable "a.lt05". *)
+                "DB".a_lt05 := DINT_TO_LREAL("DB".a_vpos3) < "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.lt06". *)
+                "DB".a_lt06 := DINT_TO_LREAL("DB".a_vpos3) < "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.lt07". *)
+                "DB".a_lt07 := DINT_TO_LREAL("DB".a_vneg3) < "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.lt08". *)
+                "DB".a_lt08 := DINT_TO_LREAL("DB".a_vneg3) < "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.lt09". *)
+                "DB".a_lt09 := "DB".a_vrpos3 < DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.lt10". *)
+                "DB".a_lt10 := "DB".a_vrpos3 < DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.lt11". *)
+                "DB".a_lt11 := "DB".a_vrneg3 < DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.lt12". *)
+                "DB".a_lt12 := "DB".a_vrneg3 < DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.lt13". *)
+                "DB".a_lt13 := "DB".a_vrpos3 < "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.lt14". *)
+                "DB".a_lt14 := "DB".a_vrpos3 < "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.lt15". *)
+                "DB".a_lt15 := "DB".a_vrneg3 < "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.lt16". *)
+                "DB".a_lt16 := "DB".a_vrneg3 < "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.le01". *)
+                "DB".a_le01 := "DB".a_vpos3 <= "DB".a_vpos3;
+                (* Perform update of discrete variable "a.le02". *)
+                "DB".a_le02 := "DB".a_vpos3 <= "DB".a_vneg3;
+                (* Perform update of discrete variable "a.le03". *)
+                "DB".a_le03 := "DB".a_vneg3 <= "DB".a_vpos3;
+                (* Perform update of discrete variable "a.le04". *)
+                "DB".a_le04 := "DB".a_vneg3 <= "DB".a_vneg3;
+                (* Perform update of discrete variable "a.le05". *)
+                "DB".a_le05 := DINT_TO_LREAL("DB".a_vpos3) <= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.le06". *)
+                "DB".a_le06 := DINT_TO_LREAL("DB".a_vpos3) <= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.le07". *)
+                "DB".a_le07 := DINT_TO_LREAL("DB".a_vneg3) <= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.le08". *)
+                "DB".a_le08 := DINT_TO_LREAL("DB".a_vneg3) <= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.le09". *)
+                "DB".a_le09 := "DB".a_vrpos3 <= DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.le10". *)
+                "DB".a_le10 := "DB".a_vrpos3 <= DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.le11". *)
+                "DB".a_le11 := "DB".a_vrneg3 <= DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.le12". *)
+                "DB".a_le12 := "DB".a_vrneg3 <= DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.le13". *)
+                "DB".a_le13 := "DB".a_vrpos3 <= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.le14". *)
+                "DB".a_le14 := "DB".a_vrpos3 <= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.le15". *)
+                "DB".a_le15 := "DB".a_vrneg3 <= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.le16". *)
+                "DB".a_le16 := "DB".a_vrneg3 <= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.gt01". *)
+                "DB".a_gt01 := "DB".a_vpos3 > "DB".a_vpos3;
+                (* Perform update of discrete variable "a.gt02". *)
+                "DB".a_gt02 := "DB".a_vpos3 > "DB".a_vneg3;
+                (* Perform update of discrete variable "a.gt03". *)
+                "DB".a_gt03 := "DB".a_vneg3 > "DB".a_vpos3;
+                (* Perform update of discrete variable "a.gt04". *)
+                "DB".a_gt04 := "DB".a_vneg3 > "DB".a_vneg3;
+                (* Perform update of discrete variable "a.gt05". *)
+                "DB".a_gt05 := DINT_TO_LREAL("DB".a_vpos3) > "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.gt06". *)
+                "DB".a_gt06 := DINT_TO_LREAL("DB".a_vpos3) > "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.gt07". *)
+                "DB".a_gt07 := DINT_TO_LREAL("DB".a_vneg3) > "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.gt08". *)
+                "DB".a_gt08 := DINT_TO_LREAL("DB".a_vneg3) > "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.gt09". *)
+                "DB".a_gt09 := "DB".a_vrpos3 > DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.gt10". *)
+                "DB".a_gt10 := "DB".a_vrpos3 > DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.gt11". *)
+                "DB".a_gt11 := "DB".a_vrneg3 > DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.gt12". *)
+                "DB".a_gt12 := "DB".a_vrneg3 > DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.gt13". *)
+                "DB".a_gt13 := "DB".a_vrpos3 > "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.gt14". *)
+                "DB".a_gt14 := "DB".a_vrpos3 > "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.gt15". *)
+                "DB".a_gt15 := "DB".a_vrneg3 > "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.gt16". *)
+                "DB".a_gt16 := "DB".a_vrneg3 > "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.ge01". *)
+                "DB".a_ge01 := "DB".a_vpos3 >= "DB".a_vpos3;
+                (* Perform update of discrete variable "a.ge02". *)
+                "DB".a_ge02 := "DB".a_vpos3 >= "DB".a_vneg3;
+                (* Perform update of discrete variable "a.ge03". *)
+                "DB".a_ge03 := "DB".a_vneg3 >= "DB".a_vpos3;
+                (* Perform update of discrete variable "a.ge04". *)
+                "DB".a_ge04 := "DB".a_vneg3 >= "DB".a_vneg3;
+                (* Perform update of discrete variable "a.ge05". *)
+                "DB".a_ge05 := DINT_TO_LREAL("DB".a_vpos3) >= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.ge06". *)
+                "DB".a_ge06 := DINT_TO_LREAL("DB".a_vpos3) >= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.ge07". *)
+                "DB".a_ge07 := DINT_TO_LREAL("DB".a_vneg3) >= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.ge08". *)
+                "DB".a_ge08 := DINT_TO_LREAL("DB".a_vneg3) >= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.ge09". *)
+                "DB".a_ge09 := "DB".a_vrpos3 >= DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.ge10". *)
+                "DB".a_ge10 := "DB".a_vrpos3 >= DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.ge11". *)
+                "DB".a_ge11 := "DB".a_vrneg3 >= DINT_TO_LREAL("DB".a_vpos3);
+                (* Perform update of discrete variable "a.ge12". *)
+                "DB".a_ge12 := "DB".a_vrneg3 >= DINT_TO_LREAL("DB".a_vneg3);
+                (* Perform update of discrete variable "a.ge13". *)
+                "DB".a_ge13 := "DB".a_vrpos3 >= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.ge14". *)
+                "DB".a_ge14 := "DB".a_vrpos3 >= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.ge15". *)
+                "DB".a_ge15 := "DB".a_vrneg3 >= "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.ge16". *)
+                "DB".a_ge16 := "DB".a_vrneg3 >= "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.eq01". *)
+                "DB".a_eq01 := "DB".a_vtrue = "DB".a_vtrue;
+                (* Perform update of discrete variable "a.eq02". *)
+                "DB".a_eq02 := "DB".a_vtrue = "DB".a_vfalse;
+                (* Perform update of discrete variable "a.eq03". *)
+                "DB".a_eq03 := "DB".a_vpos3 = "DB".a_vpos3;
+                (* Perform update of discrete variable "a.eq04". *)
+                "DB".a_eq04 := "DB".a_vpos3 = "DB".a_vneg3;
+                (* Perform update of discrete variable "a.eq05". *)
+                "DB".a_eq05 := 3.0 = "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.eq06". *)
+                "DB".a_eq06 := 3.0 = "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.eq07". *)
+                "DB".a_eq07 := "DB".a_vrpos3 = 3.0;
+                (* Perform update of discrete variable "a.eq08". *)
+                "DB".a_eq08 := "DB".a_vrpos3 = (-3.0);
+                (* Perform update of discrete variable "a.eq09". *)
+                "DB".a_eq09 := "DB".a_vrpos3 = "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.eq10". *)
+                "DB".a_eq10 := "DB".a_vrpos3 = "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.eq11". *)
+                "DB".a_eq11 := "DB".a_ve1 = "DB".a_ve1;
+                (* Perform update of discrete variable "a.eq12". *)
+                "DB".a_eq12 := "DB".a_ve1 = "DB".a_ve2;
+                (* Perform update of discrete variable "a.ne01". *)
+                "DB".a_ne01 := "DB".a_vtrue <> "DB".a_vtrue;
+                (* Perform update of discrete variable "a.ne02". *)
+                "DB".a_ne02 := "DB".a_vtrue <> "DB".a_vfalse;
+                (* Perform update of discrete variable "a.ne03". *)
+                "DB".a_ne03 := "DB".a_vpos3 <> "DB".a_vpos3;
+                (* Perform update of discrete variable "a.ne04". *)
+                "DB".a_ne04 := "DB".a_vpos3 <> "DB".a_vneg3;
+                (* Perform update of discrete variable "a.ne05". *)
+                "DB".a_ne05 := 3.0 <> "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.ne06". *)
+                "DB".a_ne06 := 3.0 <> "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.ne07". *)
+                "DB".a_ne07 := "DB".a_vrpos3 <> 3.0;
+                (* Perform update of discrete variable "a.ne08". *)
+                "DB".a_ne08 := "DB".a_vrpos3 <> (-3.0);
+                (* Perform update of discrete variable "a.ne09". *)
+                "DB".a_ne09 := "DB".a_vrpos3 <> "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.ne10". *)
+                "DB".a_ne10 := "DB".a_vrpos3 <> "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.ne11". *)
+                "DB".a_ne11 := "DB".a_ve1 <> "DB".a_ve1;
+                (* Perform update of discrete variable "a.ne12". *)
+                "DB".a_ne12 := "DB".a_ve1 <> "DB".a_ve2;
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.addition1".
+     * - Discrete variable "a.addition2".
+     * - Discrete variable "a.addition3".
+     * - Discrete variable "a.addition4".
+     * - Discrete variable "a.addition5".
+     * - Discrete variable "a.addition6".
+     * - Discrete variable "a.addition7".
+     * - Discrete variable "a.and1".
+     * - Discrete variable "a.and2".
+     * - Discrete variable "a.and3".
+     * - Discrete variable "a.and4".
+     * - Discrete variable "a.and5".
+     * - Discrete variable "a.and6".
+     * - Discrete variable "a.bicond1".
+     * - Discrete variable "a.bicond2".
+     * - Discrete variable "a.bicond3".
+     * - Discrete variable "a.bicond4".
+     * - Discrete variable "a.bicond5".
+     * - Discrete variable "a.div1".
+     * - Discrete variable "a.div2".
+     * - Discrete variable "a.div3".
+     * - Discrete variable "a.div4".
+     * - Discrete variable "a.div5".
+     * - Discrete variable "a.divide1".
+     * - Discrete variable "a.divide2".
+     * - Discrete variable "a.divide3".
+     * - Discrete variable "a.divide4".
+     * - Discrete variable "a.divide5".
+     * - Discrete variable "a.divide6".
+     * - Discrete variable "a.divide7".
+     * - Discrete variable "a.eq01".
+     * - Discrete variable "a.eq02".
+     * - Discrete variable "a.eq03".
+     * - Discrete variable "a.eq04".
+     * - Discrete variable "a.eq05".
+     * - Discrete variable "a.eq06".
+     * - Discrete variable "a.eq07".
+     * - Discrete variable "a.eq08".
+     * - Discrete variable "a.eq09".
+     * - Discrete variable "a.eq10".
+     * - Discrete variable "a.eq11".
+     * - Discrete variable "a.eq12".
+     * - Discrete variable "a.ge01".
+     * - Discrete variable "a.ge02".
+     * - Discrete variable "a.ge03".
+     * - Discrete variable "a.ge04".
+     * - Discrete variable "a.ge05".
+     * - Discrete variable "a.ge06".
+     * - Discrete variable "a.ge07".
+     * - Discrete variable "a.ge08".
+     * - Discrete variable "a.ge09".
+     * - Discrete variable "a.ge10".
+     * - Discrete variable "a.ge11".
+     * - Discrete variable "a.ge12".
+     * - Discrete variable "a.ge13".
+     * - Discrete variable "a.ge14".
+     * - Discrete variable "a.ge15".
+     * - Discrete variable "a.ge16".
+     * - Discrete variable "a.gt01".
+     * - Discrete variable "a.gt02".
+     * - Discrete variable "a.gt03".
+     * - Discrete variable "a.gt04".
+     * - Discrete variable "a.gt05".
+     * - Discrete variable "a.gt06".
+     * - Discrete variable "a.gt07".
+     * - Discrete variable "a.gt08".
+     * - Discrete variable "a.gt09".
+     * - Discrete variable "a.gt10".
+     * - Discrete variable "a.gt11".
+     * - Discrete variable "a.gt12".
+     * - Discrete variable "a.gt13".
+     * - Discrete variable "a.gt14".
+     * - Discrete variable "a.gt15".
+     * - Discrete variable "a.gt16".
+     * - Discrete variable "a.implies1".
+     * - Discrete variable "a.implies2".
+     * - Discrete variable "a.implies3".
+     * - Discrete variable "a.implies4".
+     * - Discrete variable "a.implies5".
+     * - Discrete variable "a.le01".
+     * - Discrete variable "a.le02".
+     * - Discrete variable "a.le03".
+     * - Discrete variable "a.le04".
+     * - Discrete variable "a.le05".
+     * - Discrete variable "a.le06".
+     * - Discrete variable "a.le07".
+     * - Discrete variable "a.le08".
+     * - Discrete variable "a.le09".
+     * - Discrete variable "a.le10".
+     * - Discrete variable "a.le11".
+     * - Discrete variable "a.le12".
+     * - Discrete variable "a.le13".
+     * - Discrete variable "a.le14".
+     * - Discrete variable "a.le15".
+     * - Discrete variable "a.le16".
+     * - Discrete variable "a.lt01".
+     * - Discrete variable "a.lt02".
+     * - Discrete variable "a.lt03".
+     * - Discrete variable "a.lt04".
+     * - Discrete variable "a.lt05".
+     * - Discrete variable "a.lt06".
+     * - Discrete variable "a.lt07".
+     * - Discrete variable "a.lt08".
+     * - Discrete variable "a.lt09".
+     * - Discrete variable "a.lt10".
+     * - Discrete variable "a.lt11".
+     * - Discrete variable "a.lt12".
+     * - Discrete variable "a.lt13".
+     * - Discrete variable "a.lt14".
+     * - Discrete variable "a.lt15".
+     * - Discrete variable "a.lt16".
+     * - Discrete variable "a.mod1".
+     * - Discrete variable "a.mod2".
+     * - Discrete variable "a.mod3".
+     * - Discrete variable "a.mod4".
+     * - Discrete variable "a.mod5".
+     * - Discrete variable "a.multiply1".
+     * - Discrete variable "a.multiply2".
+     * - Discrete variable "a.multiply3".
+     * - Discrete variable "a.multiply4".
+     * - Discrete variable "a.multiply5".
+     * - Discrete variable "a.multiply6".
+     * - Discrete variable "a.multiply7".
+     * - Discrete variable "a.ne01".
+     * - Discrete variable "a.ne02".
+     * - Discrete variable "a.ne03".
+     * - Discrete variable "a.ne04".
+     * - Discrete variable "a.ne05".
+     * - Discrete variable "a.ne06".
+     * - Discrete variable "a.ne07".
+     * - Discrete variable "a.ne08".
+     * - Discrete variable "a.ne09".
+     * - Discrete variable "a.ne10".
+     * - Discrete variable "a.ne11".
+     * - Discrete variable "a.ne12".
+     * - Discrete variable "a.or1".
+     * - Discrete variable "a.or2".
+     * - Discrete variable "a.or3".
+     * - Discrete variable "a.or4".
+     * - Discrete variable "a.or5".
+     * - Discrete variable "a.or6".
+     * - Discrete variable "a.subtract1".
+     * - Discrete variable "a.subtract2".
+     * - Discrete variable "a.subtract3".
+     * - Discrete variable "a.subtract4".
+     * - Discrete variable "a.subtract5".
+     * - Discrete variable "a.subtract6".
+     * - Discrete variable "a.subtract7".
+     * - Discrete variable "a.ve1".
+     * - Discrete variable "a.ve2".
+     * - Discrete variable "a.vfalse".
+     * - Discrete variable "a.vneg3".
+     * - Discrete variable "a.vneg4".
+     * - Discrete variable "a.vneg7".
+     * - Discrete variable "a.vpos21".
+     * - Discrete variable "a.vpos3".
+     * - Discrete variable "a.vpos4".
+     * - Discrete variable "a.vpos7".
+     * - Discrete variable "a.vrneg3".
+     * - Discrete variable "a.vrpos3".
+     * - Discrete variable "a.vtrue".
+     * - Discrete variable "a.vzero".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

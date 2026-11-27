@@ -1,0 +1,380 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+// Three edges in a row.
+
+automaton three_edges:
+  uncontrollable e1, e3;
+  controllable e2;
+  disc int x;
+
+  location loc1:
+    initial;
+    edge e1 do x := 1 goto loc2;
+
+  location loc2:
+    edge e2 goto loc3;
+
+  location loc3:
+    edge e3 do x := 3 goto loc4;
+
+  location loc4;
+end
+
+// Two alternating edges in different locations.
+
+automaton event_alt1:
+  uncontrollable e1, e2;
+  disc int x = 0;
+
+  location loc1:
+    initial;
+    edge e1 when x < 100 do x := x + 2 goto loc2;
+
+  location loc2:
+    edge e2 do x := x + 3 goto loc1;
+end
+
+// Two alternating self loops in same location.
+
+automaton event_alt2:
+  uncontrollable e1, e2;
+  disc int x = 0;
+  disc bool v = true;
+
+  location:
+    initial;
+    edge e1 when v and x < 100 do x := x + 2, v := false;
+    edge e2 when not v do x := x + 3, v := true;
+end
+
+// Edges with various guards and updates.
+
+automaton guards_and_updates:
+  uncontrollable u1, u2, u3, u4a, u4b;
+  disc int x1, x2, x3, x4a, x4b;
+  disc int zero = 0, one = 1;
+  uncontrollable u5a, u5b, u5c, u5d;
+  disc int x5a, x5b, x5c, x5d, x5e;
+  uncontrollable u6;
+  disc int x6;
+  uncontrollable u7, u8, u9;
+  disc int x9;
+
+  location loc:
+    initial;
+    edge u1 when x1 = 0 do x1 := 1;
+    edge u2 when x2 != 0 do x2 := 1;
+    edge u3 when false do x3 := 1;
+    edge u4a when x1 = 1, x2 = 1, x4a = 0 do x4a := 1;
+    edge u4b when x1 = 1, x2 = 0, x4b = 0 do x4b := 1;
+    edge u5a when x5a = 0, zero = 0, one = 0 do x5a := 1, x5e := x5e + 1;
+    edge u5b when x5b = 0, zero = 0, one = 1 do x5b := 1, x5e := x5e + 1;
+    edge u5c when x5c = 0, zero = 1, one = 0 do x5c := 1, x5e := x5e + 1;
+    edge u5d when x5d = 0, zero = 1, one = 1 do x5d := 1, x5e := x5e + 1;
+    edge u6 when true, loc, loc, loc, x6 = 0 do x6 := 1 goto loc;
+    edge u7 when false;
+    edge u8 when false goto loc;
+    edge u9 when x9 = 0 do x9 := 1;
+end
+
+// Explicit alphabet.
+
+automaton explicit_alphabet:
+  alphabet u1, u2, u3, u4, u5;
+  uncontrollable u1, u2, u3, u4, u5;
+  disc int x1, x3, x5;
+
+  location:
+    initial;
+    edge u1 when x1 = 0 do x1 := 1;
+    edge u3 when x3 = 0 do x3 := 1;
+    edge u5 when x5 = 0 do x5 := 1;
+end
+
+// Event defined but not in the alphabet of any automaton.
+
+uncontrollable not_in_any_alphabet;
+
+// 'if' updates.
+
+automaton if_updates:
+  enum E = L0, L1, L2, L3;
+
+  type tb = bool;
+  type ti = int;
+  type tr = real;
+  type tE = E;
+
+  controllable evt;
+
+  disc bool vtrue = true;
+  disc bool vfalse = false;
+  disc ti vneg6 = -6;
+
+  disc bool if01, if02;
+  disc tb if03;
+  disc int if04, if05;
+  disc ti if06;
+  disc real if07, if08;
+  disc tr if09;
+  disc E if10, if11;
+  disc tE if12;
+  disc int if13, if14, if15, if16, if17, if18, if19;
+  disc int if20, if21, if22, if23, if24, if25;
+  disc int if26 = 26;
+
+  location loc1:
+    initial;
+    edge evt do
+          if vtrue:  if01 := true else if01 := false end,
+          if vfalse: if02 := true else if02 := false end,
+          if vfalse: if03 := true else if03 := false end,
+
+          if vtrue:  if04 := 4  else if04 := 99 end,
+          if vfalse: if05 := 99 else if05 := 5 end,
+          if vfalse: if06 := 99 else if06 := vneg6 end,
+
+          if vtrue:  if07 := 7.0  else if07 := 99.0 end,
+          if vfalse: if08 := 99.0 else if08 := 8.0 end,
+          if vfalse: if09 := 99.0 else if09 := 9.0 end,
+
+          if vtrue:  if10 := L1 else if10 := L0 end,
+          if vfalse: if11 := L0 else if11 := L2 end,
+          if vfalse: if12 := L0 else if12 := L3 end,
+
+          if vtrue:  if13 := 13 elif vtrue:  if13 := 99 else if13 := 99 end,
+          if vfalse: if14 := 99 elif vtrue:  if14 := 14 else if14 := 99 end,
+          if vfalse: if15 := 99 elif vfalse: if15 := 99 else if15 := 15 end,
+
+          if vtrue:  if16 := 16 elif vtrue:  if16 := 99 elif vtrue:  if16 := 99 else if16 := 99 end,
+          if vfalse: if17 := 99 elif vtrue:  if17 := 17 elif vtrue:  if17 := 99 else if17 := 99 end,
+          if vfalse: if18 := 99 elif vfalse: if18 := 99 elif vtrue:  if18 := 18 else if18 := 99 end,
+          if vfalse: if19 := 99 elif vfalse: if19 := 99 elif vfalse: if19 := 99 else if19 := 19 end,
+
+          if if vtrue: true else false end: if vtrue: if20 := 20 else if20 := 99 end
+          elif if vtrue: true else false end: if vtrue: if20 := 99 else if20 := 99 end
+          else if vtrue: if20 := 99 else if20 := 99 end end,
+
+          if if vtrue: true else false end: if vfalse: if21 := 99 else if21 := 21 end
+          elif if vtrue: true else false end: if vtrue: if21 := 99 else if21 := 99 end
+          else if vtrue: if21 := 99 else if21 := 99 end end,
+
+          if if vfalse: true else false end: if vtrue: if22 := 99 else if22 := 99 end
+          elif if vtrue: true else false end: if vtrue: if22 := 22 else if22 := 99 end
+          else if vtrue: if22 := 99 else if22 := 99 end end,
+
+          if if vfalse: true else false end: if vtrue: if23 := 99 else if23 := 99 end
+          elif if vtrue: true else false end: if vfalse: if23 := 99 else if23 := 23 end
+          else if vtrue: if23 := 99 else if23 := 99 end end,
+
+          if if vfalse: true else false end: if vtrue: if24 := 99 else if24 := 99 end
+          elif if vfalse: true else false end: if vtrue: if24 := 99 else if24 := 99 end
+          else if vtrue: if24 := 24 else if24 := 99 end end,
+
+          if if vfalse: true else false end: if vtrue: if25 := 99 else if25 := 99 end
+          elif if vfalse: true else false end: if vtrue: if25 := 99 else if25 := 99 end
+          else if vfalse: if25 := 99 else if25 := 25 end end,
+
+          if vfalse: if26 := 99 elif vfalse: if26 := 99 elif if26 = 99: if26 := 99 end
+
+    goto loc2;
+
+  location loc2;
+end
+
+// Uncontrollable/controllable edges order, with:
+// - Controllable declared first or uncontrollable declared first.
+// - Alphabetically first one declared first or second.
+// - First declared used first on an edge or first declared used second on an edge.
+// - And all combinations of these.
+automaton ctrl_unctrl_order:
+  controllable a;
+  uncontrollable b;
+  disc int x1 = 1, v1;
+
+  controllable d;
+  uncontrollable c;
+  disc int x2 = 1, v2;
+
+  uncontrollable e;
+  controllable f;
+  disc int x3 = 1, v3;
+
+  uncontrollable h;
+  controllable g;
+  disc int x4 = 1, v4;
+
+  controllable i;
+  uncontrollable j;
+  disc int x5 = 1, v5;
+
+  controllable l;
+  uncontrollable k;
+  disc int x6 = 1, v6;
+
+  uncontrollable m;
+  controllable n;
+  disc int x7 = 1, v7;
+
+  uncontrollable p;
+  controllable o;
+  disc int x8 = 1, v8;
+
+  location:
+    initial;
+
+    edge a when x1 >= 0 and x1 < 3 do x1 := x1 + 1, v1 := v1 + 1;
+    edge b when x1 >= 0 and x1 <= 3 do x1 := x1 * 5, v1 := v1 + 1;
+
+    edge c when x2 >= 0 and x2 < 3 do x2 := x2 + 1, v2 := v2 + 1;
+    edge d when x2 >= 0 and x2 <= 3 do x2 := x2 * 5, v2 := v2 + 1;
+
+    edge e when x3 >= 0 and x3 < 3 do x3 := x3 + 1, v3 := v3 + 1;
+    edge f when x3 >= 0 and x3 <= 3 do x3 := x3 * 5, v3 := v3 + 1;
+
+    edge g when x4 >= 0 and x4 < 3 do x4 := x4 + 1, v4 := v4 + 1;
+    edge h when x4 >= 0 and x4 <= 3 do x4 := x4 * 5, v4 := v4 + 1;
+
+    edge j when x5 >= 0 and x5 < 3 do x5 := x5 + 1, v5 := v5 + 1;
+    edge i when x5 >= 0 and x5 <= 3 do x5 := x5 * 5, v5 := v5 + 1;
+
+    edge l when x6 >= 0 and x6 < 3 do x6 := x6 + 1, v6 := v6 + 1;
+    edge k when x6 >= 0 and x6 <= 3 do x6 := x6 * 5, v6 := v6 + 1;
+
+    edge n when x7 >= 0 and x7 < 3 do x7 := x7 + 1, v7 := v7 + 1;
+    edge m when x7 >= 0 and x7 <= 3 do x7 := x7 * 5, v7 := v7 + 1;
+
+    edge p when x8 >= 0 and x8 < 3 do x8 := x8 + 1, v8 := v8 + 1;
+    edge o when x8 >= 0 and x8 <= 3 do x8 := x8 * 5, v8 := v8 + 1;
+end
+
+// Duplicate event on edge.
+
+automaton dupl_evt_on_edge:
+  disc int count;
+  controllable e;
+
+  location loc1:
+    initial;
+    marked;
+    edge e, e, e when count < 10 do count := count + 1 goto loc2;
+
+  location loc2:
+    edge e, e goto loc1;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - If enumerations are eliminated, the value may be a number instead of
+//   an enumeration literal. Depending on how the number is encoded, it
+//   may be displayed differently in the PLC development environment.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// ctrl_unctrl_order_v1 = 1
+// ctrl_unctrl_order_v2 = 3
+// ctrl_unctrl_order_v3 = 3
+// ctrl_unctrl_order_v4 = 1
+// ctrl_unctrl_order_v5 = 3
+// ctrl_unctrl_order_v6 = 1
+// ctrl_unctrl_order_v7 = 1
+// ctrl_unctrl_order_v8 = 3
+//
+// ctrl_unctrl_order_x1 = 5
+// ctrl_unctrl_order_x2 = 15
+// ctrl_unctrl_order_x3 = 15
+// ctrl_unctrl_order_x4 = 5
+// ctrl_unctrl_order_x5 = 15
+// ctrl_unctrl_order_x6 = 5
+// ctrl_unctrl_order_x7 = 5
+// ctrl_unctrl_order_x8 = 15
+//
+// dupl_evt_on_edge_count = 10
+//
+// event_alt1 = event_alt1_loc1    -> '0' / 'false'
+// event_alt1_x = 100
+//
+// event_alt2_v = true
+// event_alt2_x = 100
+//
+// explicit_alphabet_x1 = 1
+// explicit_alphabet_x3 = 1
+// explicit_alphabet_x5 = 1
+//
+// guards_and_updates_x1 = 1
+// guards_and_updates_x2 = 0
+// guards_and_updates_x3 = 0
+// guards_and_updates_x4a = 0
+// guards_and_updates_x4b = 1
+// guards_and_updates_x5a = 0
+// guards_and_updates_x5b = 1
+// guards_and_updates_x5c = 0
+// guards_and_updates_x5d = 0
+// guards_and_updates_x5e = 1
+// guards_and_updates_x6 = 1
+// guards_and_updates_x9 = 1
+//
+// if_updates_if01 = true
+// if_updates_if02 = false
+// if_updates_if03 = false
+// if_updates_if04 = 4
+// if_updates_if05 = 5
+// if_updates_if06 = -6
+// if_updates_if07 = 7.0
+// if_updates_if08 = 8.0
+// if_updates_if09 = 9.0
+// if_updates_if10 = if_updates_L1    -> '1' / '16#01'
+// if_updates_if11 = if_updates_L2    -> '2' / '16#02'
+// if_updates_if12 = if_updates_L3    -> '3' / '16#03'
+// if_updates_if13 = 13
+// if_updates_if14 = 14
+// if_updates_if15 = 15
+// if_updates_if16 = 16
+// if_updates_if17 = 17
+// if_updates_if18 = 18
+// if_updates_if19 = 19
+// if_updates_if20 = 20
+// if_updates_if21 = 21
+// if_updates_if22 = 22
+// if_updates_if23 = 23
+// if_updates_if24 = 24
+// if_updates_if25 = 25
+// if_updates_if26 = 26
+//
+// three_edges = three_edges_loc4    -> '3' / '16#03'
+// three_edges_x = 3

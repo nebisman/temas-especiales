@@ -1,0 +1,59 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2010, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+from "lib:cif" import *;
+
+// Create directory for generated files.
+mkdir("generated_files", force=true);
+
+// Synthesize supervisor.
+outln("Synthezing a supervisor...");
+cifsupsynth(
+    "button_lamp_timer_plants_reqs.cif",
+    "-o generated_files/button_lamp_timer_sup.cif",
+);
+
+// Merge supervisor with hardware I/O mappings.
+outln("Merging the hardware I/O mappings...");
+cifmerge(
+    "generated_files/button_lamp_timer_sup.cif",
+    "button_lamp_timer_hw_io.cif",
+    "-o generated_files/button_lamp_timer_merged_hw_io.cif",
+);
+
+// Perform controller checks.
+outln("Performing controller properties checks...");
+cifcontrollercheck(
+    "-m warning",
+    "generated_files/button_lamp_timer_merged_hw_io.cif",
+    "-o generated_files/button_lamp_timer_merged_hw_io_checked.cif",
+);
+
+// Merge supervisor with software timer plant.
+outln("Merging the software timer plant...");
+cifmerge(
+    "generated_files/button_lamp_timer_merged_hw_io_checked.cif",
+    "button_lamp_timer_hw_timer.cif",
+    "--remove-controller-properties-annotations=no",
+    "-o generated_files/button_lamp_timer_merged_hw_io_checked_timer.cif",
+);
+
+// Generate PLC code.
+outln("Generating PLC code...");
+cifplcgen(
+    "generated_files/button_lamp_timer_merged_hw_io_checked_timer.cif",
+    "-o generated_files/button_lamp_timer.plcopen.xml",
+);
+
+// Done.
+outln("The generated code can be found at: generated_files/button_lamp_timer.plcopen.xml");

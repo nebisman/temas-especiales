@@ -7,3 +7,10 @@ modelos/.metadata/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Bundled Eclipse ESCET installation (download separately)
+eclipse-escet-*/
+
+# Editor swap / lock files
+*.kate-swp
+.~lock.*#

@@ -1,0 +1,44 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        a_boollit1: BOOL;
+        a_boollit2: BOOL;
+        a_intlit1: DINT;
+        a_intlit2: DINT;
+        a_intlit3: DINT;
+        a_intlit4: DINT;
+        a_reallit01: LREAL;
+        a_reallit02: LREAL;
+        a_reallit03: LREAL;
+        a_reallit04: LREAL;
+        a_reallit05: LREAL;
+        a_reallit06: LREAL;
+        a_reallit07: LREAL;
+        a_reallit08: LREAL;
+        a_reallit09: LREAL;
+        a_reallit10: LREAL;
+        a_reallit11: LREAL;
+        a_reallit12: LREAL;
+        a_reallit13: LREAL;
+        a_reallit14: LREAL;
+        a_reallit15: LREAL;
+        a_reallit16: LREAL;
+        a_reallit17: LREAL;
+        a_reallit18: LREAL;
+        a_reallit19: LREAL;
+        a_reallit20: LREAL;
+        a_reallit21: LREAL;
+        a_reallit22: LREAL;
+        a_reallit23: LREAL;
+        a_reallit24: LREAL;
+        a_reallit25: LREAL;
+        a_reallit26: LREAL;
+        a_enumlit1: BYTE;
+        a_enumlit2: BYTE;
+        a_enumlit3: BYTE;
+        a: BOOL;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

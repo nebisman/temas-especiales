@@ -1,0 +1,315 @@
+DATA_BLOCK "ton_t"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_example_t"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t61"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t59"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t58"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t15"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t30"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t61b"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60b"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60c"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60d"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60e"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60f"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60g"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60h"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t60i"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t61c"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_various_t61d"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_alternating_t31"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "ton_alternating_t30"
+{InstructionName := 'IEC_TIMER';
+LibVersion := '1.0';
+S7_Optimized_Access := 'true' }
+AUTHOR : Simatic
+FAMILY : IEC
+NAME : IEC_TMR
+VERSION : 1.0
+NON_RETAIN
+IEC_TIMER
+
+BEGIN
+
+END_DATA_BLOCK
+

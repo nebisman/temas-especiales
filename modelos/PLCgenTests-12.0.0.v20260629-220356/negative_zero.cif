@@ -1,0 +1,82 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+controllable evt;
+
+automaton a:
+  disc real v0 = 0.0;
+  disc real n0 = -0.0;
+  disc real x0, x1, x2, x3, x4;
+
+  disc int c = 0;
+  disc real r = -0.5;
+
+  disc bool b0, b1;
+
+  location loc1:
+    initial;
+    edge evt do
+          x0 := -v0,
+          x1 := v0 * -v0,
+          x2 := v0 * -1.0,
+          x3 := n0 * n0 * n0,
+          x4 := n0 / 1.0,
+          b0 := 0.0 = -0.0,
+          b1 := v0 = n0
+      goto loc2;
+
+  location loc2:
+    edge evt when c < 128 do r := r / 10000, c := c + 1;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/). If the value is prefixed with 'NOT', then
+//   the variable must not have that specific value.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_b0 = true
+// a_b1 = true
+// a_c = 128
+// a_n0 = 0.0    -> NOT '-0.0'
+// a_r = 0.0     -> NOT '-0.0'
+// a_v0 = 0.0    -> NOT '-0.0'
+// a_x0 = 0.0    -> NOT '-0.0'
+// a_x1 = 0.0    -> NOT '-0.0'
+// a_x2 = 0.0    -> NOT '-0.0'
+// a_x3 = 0.0    -> NOT '-0.0'
+// a_x4 = 0.0    -> NOT '-0.0'

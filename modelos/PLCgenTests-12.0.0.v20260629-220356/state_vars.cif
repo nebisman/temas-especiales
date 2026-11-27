@@ -1,0 +1,75 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+automaton a:
+  controllable evt;
+
+  // Variables.
+  disc int v4 = v2 * 2; // Value 4, third.
+  disc int v2 = v1 + 1; // Value 2, second.
+  alg  int v5 = v4 + 1; // Value 5, fourth.
+  disc int v3 = v5 - 2; // Value 3, fifth.
+  disc int v1 = 1;      // Value 1, first.
+
+  disc int aa = 1, ab = aa + 1; // 1, 2
+  disc real ac = 2, ad = ac + ab; // 2, 4
+
+  location loc1:
+    initial;
+    edge evt do
+          // Assign state variables.
+          aa := aa + 1,
+          ab := ab + v3,
+          ac := ac + 1,
+          ad := ad + v4
+
+      goto loc2;
+
+    location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_aa = 2
+// a_ab = 5
+// a_ac = 3.0
+// a_ad = 8.0
+//
+// a_v1 = 1
+// a_v2 = 2
+// a_v3 = 3
+// a_v4 = 4

@@ -1,0 +1,382 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+// This script can compare the expected output of the tests to the actual output produced by the PLC:
+// - This script only supports output of S7 from TIA Portal.
+// - Tests 'io_func_func', 'io_func_main', 'io_main_func', 'io_main_main' are not supported and should be checked
+//   manually.
+//
+// Instructions:
+// - Run this script once, to have it create an 's7_actuals' folder, with per test '<testcase>.cif' an empty
+//   '<testcase>.txt' file.
+// - For each test '<testcase>.cif':
+//   - In TIA Portal, when executing the program, open the 'DB' program block and monitor all its values.
+//   - Click the 'Snapshot' button to create a snapshot of the actual values resulting from the test.
+//   - Then hide all but the 'Name', 'Data type' and 'Snapshot' columns.
+//   - Copy the full contents of that table into the '<testcase>.txt' text file. Click somewhere in the table. Press
+//     'Ctrl + A' to select the entire table. Press 'Ctrl + C' to copy the entire table's contents. Paste the copied
+//     content into the file with 'Ctrl + V'.
+// - Run this script again, to compare the actual and expected output for each test.
+// - Check the command line output. If the result is 'NOT OK', also check the 's7_actuals/_results.txt' file for
+//   details.
+
+set string excluded_tests = {
+    // Code generation for arrays not supported for S7.
+    "array_tuple_combi", "arrays",
+
+    // Exclude manual tests.
+    "io_func_func", "io_func_main", "io_main_func", "io_main_main",
+
+    // Can't connect real-typed value to analog input/output in TIA Portal.
+    "io_real",
+};
+
+import java.lang.Double.parseDouble;
+import org.eclipse.escet.common.java:org.eclipse.escet.common.java.Strings.replaceRegex;
+
+// Helper tools.
+tool bool matches_regex(string text, string regex):
+    string replacement_value = "<<<replaced>>>";
+    string replaced_text = <string>replaceRegex(text, regex, replacement_value);
+    return replaced_text == replacement_value;
+end
+
+tool map(string: tuple(list string, list string)) get_expecteds(list string lines):
+    // Get lines with expected results, after the header:
+    //
+    //   // ##############################################
+    //   // Expected result.
+    //   // ##############################################
+    int expected_idx = indexof(lines, "// Expected result.");
+    if expected_idx < 15:
+        errln("Unexpected expected output file: expected results header not found.");
+        exit 1;
+    end
+    expected_idx = expected_idx + 2; // Skip the header.
+    list string result_lines = lines[expected_idx:];
+
+    // Get expected results.
+    map(string: tuple(list string, list string)) expecteds;
+    for line in result_lines:
+        // Skip separator lines.
+        if line == "//":: continue;
+
+        // Save original line.
+        string orig_line = line;
+
+        // Strip comment prefix.
+        if not startswith(line, "// "):
+            errln("Unexpected expected result line with wrong prefix: \"%s\".", orig_line);
+            exit 1;
+        end
+        line = line[size("// "):];
+
+        // Get name and value.
+        string equal_txt = " = ";
+        int equal_idx = indexof(line, equal_txt);
+        if equal_idx < 0:
+            errln("Unexpected expected result line without '%s': \"%s\".", equal_txt, orig_line);
+            exit 1;
+        end
+
+        string name = trim(line[:equal_idx]);
+        string value = trim(line[equal_idx + size(equal_txt):]);
+
+        // Check name and value not empty.
+        if size(name) == 0:
+            errln("Unexpected expected result line with empty name: \"%s\".", orig_line);
+            exit 1;
+        end
+        if size(value) == 0:
+            errln("Unexpected expected result line with empty value: \"%s\".", orig_line);
+            exit 1;
+        end
+
+        // Check for duplicates.
+        if contains(expecteds, name):
+            errln("Duplicate variable \"%s\" in expected output.", name);
+            exit 1;
+        end
+
+        // Initialize (im)possible values.
+        list string possible_values = [value];
+        list string impossible_values = [];
+
+        // Handle alternative values, e.g., "a_ve2 = L2    -> '2' / '16#02'".
+        string arrow = " -> ";
+        int arrow_idx = indexof(value, " -> ");
+        if arrow_idx >= 0:
+            // Replace current possible values by the standard value.
+            string standard_value = trim(value[:arrow_idx]);
+            possible_values = [standard_value];
+
+            // Add the alternative values.
+            string remainder = trim(value[arrow_idx + size(arrow):]);
+            list string parts = split(remainder, "/");
+            for part in parts:
+                // Strip leading/trailing whitespace.
+                part = trim(part);
+
+                // Detect negative alternatives.
+                string not_prefix = "NOT ";
+                bool negated = false;
+                if startswith(part, "NOT "):
+                    negated = true;
+                    part = part[size(not_prefix):];
+                end
+
+                // Strip leading/trailing single quote.
+                if not startswith(part, "'") or not endswith(part, "'"):
+                    errln("Unexpected expected result line with non-single-quoted alternative value: \"%s\".", orig_line);
+                    exit 1;
+                end
+                part = part[1:-1];
+
+                // Add alternative possible value.
+                if negated:
+                    impossible_values = impossible_values + [part];
+                else
+                    possible_values = possible_values + [part];
+                end
+            end
+        end
+
+        // Handle booleans in different casing.
+        for v in possible_values:
+            if v == "true"::  possible_values = possible_values + ["TRUE"];
+            if v == "false":: possible_values = possible_values + ["FALSE"];
+        end
+
+        // Handle reals in different casings, such as '4.3e-7' and '4.3E-7'.
+        for v in possible_values:
+            if matches_regex(v, "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?[eE][-+]?[0-9]+$"):
+                possible_values = possible_values + [upper(v)];
+            end
+        end
+
+        // Add new entry.
+        expecteds[name] = (possible_values, impossible_values);
+    end
+    return expecteds;
+end
+
+tool map(string: string) get_actuals(list string lines):
+    map(string: string) actuals;
+    list string tuple_stack = [];
+    for line in lines:
+        // Skip empty lines.
+        if size(trim(line)) == 0:: continue;
+
+        // Skip line with only 'Static' on it.
+        if trim(line) == "Static":: continue;
+
+        // Replace tabs by spaces.
+        line = replace(line, "\t", " ");
+
+        // Get the 2 parts (name, tuple type), or 3 parts (name, type, value).
+        list string parts = split(line);
+        int part_count = size(parts);
+        if not contains({2, 3}, part_count):
+            errln("Unexpected actual output line with %d parts: \"%s\".", part_count, line);
+            exit 1;
+        end
+
+        // Get name and field information.
+        string name = parts[0];
+
+        string field_name_regex = "^field([1-9][0-9]*)$";
+        bool is_field = matches_regex(name, field_name_regex);
+
+        int? field_nr = null;
+        if is_field:: field_nr = <int>(name[size("field"):]);
+
+        string? value = null;
+        if part_count == 3:: value = parts[2];
+
+        // Detect different cases.
+        bool skip;
+        while true:
+            if is_field: // Tuple field.
+                if empty(tuple_stack): // Field outside a tuple.
+                    errln("Unexpected actual output line with field outside a tuple: \"%s\".", line);
+                    exit 1;
+                else // Field inside a tuple.
+                    // Get last field number from stack, if applicable.
+                    int? last_field_nr = null;
+                    if matches_regex(tuple_stack[-1], field_name_regex):: last_field_nr = <int>(tuple_stack[-1][size("field"):]);
+
+                    // Detect different cases.
+                    if <int>field_nr == 1: // First field in tuple.
+                        tuple_stack = tuple_stack + [name];
+                        skip = part_count == 2;
+                        name = join(tuple_stack, ".");
+                        break;
+                    elif last_field_nr != null and <int>field_nr == <int>last_field_nr + 1: // Next field in tuple.
+                        tuple_stack = tuple_stack[:-1] + [name];
+                        skip = part_count == 2;
+                        name = join(tuple_stack, ".");
+                        break;
+                    else // Not first/next field in tuple. Try parent tuple on stack.
+                        tuple_stack = tuple_stack[:-1];
+                        continue;
+                    end
+                end
+
+            else // Not a tuple field.
+                tuple_stack = [];
+
+                if part_count == 2: // Start of a (new) tuple.
+                    skip = true;
+                    tuple_stack = [name];
+                    break;
+                else // Normal value.
+                    skip = false;
+                    break;
+                end
+            end
+        end
+
+        // Handle non-skipped line.
+        if not skip:
+            if contains(actuals, name):
+                errln("Duplicate variable \"%s\" with values \"%s\" and \"%s\" in actual output.", name, actuals[name], value);
+                exit 1;
+            end
+
+            // Add new entry.
+            actuals[name] = <string>value;
+        end
+    end
+    return actuals;
+end
+
+// Create actual output folder, if it does not yet exist.
+string actuals_folder = "s7_actuals";
+if not exists(actuals_folder):: mkdir(actuals_folder);
+
+
+// Get tests to check.
+set string test_names;
+list string cif_files = find(".", "*.cif", recursive=false);
+for f in cif_files:
+    if endswith(f, ".cif"):: f = f[:-size(".cif")];
+    if not startswith(f, "_"):: test_names = test_names or {f};
+end
+int tests_count = size(test_names);
+
+// Create actual output files that do not yet exist. This allows to run the script once to create the files, and then
+// fill them in with actual content.
+int created_actual_count;
+for test_name in test_names:
+    string actual_path = actuals_folder + "/" + test_name + ".txt";
+    if not isfile(actual_path):
+        writefile(actual_path, "");
+        created_actual_count = created_actual_count + 1;
+    end
+end
+if created_actual_count > 0:
+    outln("Created %d actual output files in folder '%s'.", created_actual_count, actuals_folder);
+    outln("Fill them with the actual test output and run this script again.");
+    exit 0;
+end
+
+// Process each test.
+list string out_lines = [];
+int tests_ok;
+int tests_skip;
+for test_idx, test_name in enumerate(sorted(test_names)):
+    outln("Checking test %d/%d: '%s'...", test_idx + 1, tests_count, test_name);
+    out_lines = out_lines + ["", fmt("Test %d/%d: '%s':", test_idx + 1, tests_count, test_name)];
+
+    // Skip tests that are not executed for S7 or that are to be checked manually.
+    if contains(excluded_tests, test_name):
+        out_lines = out_lines + [strdup(" ", 4) + "SKIPPED"];
+        tests_skip = tests_skip + 1;
+        continue;
+    end
+
+    // Read expected and actual test files.
+    string cif_file =                        test_name + ".cif";
+    string txt_file = actuals_folder + "/" + test_name + ".txt";
+    list string cif_lines = readlines(cif_file);
+    list string txt_lines = readlines(txt_file);
+
+    // Get expected test output (per variable name, the possible expected values and the impossible values).
+    map(string: tuple(list string, list string)) expecteds = get_expecteds(cif_lines);
+
+    // Get actual test output (per variable, the actual value).
+    map(string: string) actuals = get_actuals(txt_lines);
+
+    // Get variable names. Use expected ones, as actual may have more variables that we don't need to check.
+    set string var_names = keys(expecteds);
+
+    // Compare expected/actual values.
+    int ok_count;
+    map(string: string) results;
+    for var_name in var_names:
+        // Get possible expected and single actual value for this variable.
+        list string var_expecteds, var_unexpecteds;
+        string var_actual;
+        if contains(expecteds, var_name):: var_expecteds, var_unexpecteds = expecteds[var_name];
+        if contains(actuals, var_name)::   var_actual                     = actuals  [var_name];
+
+        // Check for match.
+        bool positive_match = contains(var_expecteds,   var_actual);
+        bool negative_match = contains(var_unexpecteds, var_actual);
+        bool match = positive_match and not negative_match;
+
+        // Set result.
+        if match:
+            results[var_name] = "OK";
+            ok_count = ok_count + 1;
+        else
+            results[var_name] = fmt("NOT OK: expecteds_ok=%s, expecteds_nok=%s, actual=%s",
+                                    var_expecteds, var_unexpecteds, var_actual);
+        end
+    end
+
+    // Print results.
+    int var_count = size(var_names);
+    string all_result;
+    if ok_count == var_count:
+        all_result = "OK";
+        tests_ok = tests_ok + 1;
+    else
+        all_result = "NOT OK";
+    end
+    out_lines = out_lines + [strdup(" ", 4) + fmt("%s (%d/%d variables OK)", all_result, ok_count, var_count)];
+
+    int len;
+    for var_name in var_names:: len = max(len, size(var_name));
+    for var_name in sorted(var_names):
+        string var_txt = fmt("%-" + str(len) + "s -> %s", var_name, results[var_name]);
+        out_lines = out_lines + [strdup(" ", 8) + var_txt];
+    end
+end
+
+// Conclusion.
+int tests_nok = tests_count - tests_ok - tests_skip;
+string overall_result = "OK";
+if tests_nok > 0:: overall_result = "NOT OK";
+string conclusion = fmt("[%s] %d tests: %d OK, %d NOT OK, %d SKIPPED.",
+                        overall_result, tests_count, tests_ok, tests_nok, tests_skip);
+out_lines = [conclusion] + out_lines;
+
+// Write detailed results to a file.
+string results_path = actuals_folder + "/_results.txt";
+writefile(results_path, out_lines);
+
+// Done.
+outln();
+outln(conclusion);
+outln("Detailed results are in '%s'.", results_path);

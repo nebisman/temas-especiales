@@ -1,0 +1,956 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        curValue: TIME;
+        curValue_1: TIME;
+        curValue_10: TIME;
+        curValue_11: TIME;
+        curValue_12: TIME;
+        curValue_13: TIME;
+        curValue_14: TIME;
+        curValue_15: TIME;
+        curValue_16: TIME;
+        curValue_17: TIME;
+        curValue_18: TIME;
+        curValue_19: TIME;
+        curValue_2: TIME;
+        curValue_20: TIME;
+        curValue_3: TIME;
+        curValue_4: TIME;
+        curValue_5: TIME;
+        curValue_6: TIME;
+        curValue_7: TIME;
+        curValue_8: TIME;
+        curValue_9: TIME;
+        current_alternating: BOOL;
+        current_alternating_c30: DINT;
+        current_alternating_c31: DINT;
+        current_alternating_t30: LREAL;
+        current_alternating_t31: LREAL;
+        current_example: BOOL;
+        current_example_1: BOOL;
+        current_example_count: DINT;
+        current_example_t: LREAL;
+        current_various_b61c: BOOL;
+        current_various_b61d: BOOL;
+        current_various_c15: DINT;
+        current_various_c30: DINT;
+        current_various_c58: DINT;
+        current_various_c59: DINT;
+        current_various_c60: DINT;
+        current_various_c60b: DINT;
+        current_various_c60c: DINT;
+        current_various_c60d: DINT;
+        current_various_c60e: DINT;
+        current_various_c60f: DINT;
+        current_various_c60g: DINT;
+        current_various_c60h: DINT;
+        current_various_c60i: DINT;
+        current_various_c61: DINT;
+        current_various_c61b: DINT;
+        current_various_c61c: DINT;
+        current_various_c61d: DINT;
+        current_various_t15: LREAL;
+        current_various_t30: LREAL;
+        current_various_t58: LREAL;
+        current_various_t59: LREAL;
+        current_various_t60: LREAL;
+        current_various_t60b: LREAL;
+        current_various_t60c: LREAL;
+        current_various_t60d: LREAL;
+        current_various_t60e: LREAL;
+        current_various_t60f: LREAL;
+        current_various_t60g: LREAL;
+        current_various_t60h: LREAL;
+        current_various_t60i: LREAL;
+        current_various_t61: LREAL;
+        current_various_t61b: LREAL;
+        current_various_t61c: LREAL;
+        current_various_t61d: LREAL;
+        edge_alternating: BOOL;
+        edge_example: BOOL;
+        edge_various: BYTE;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+        timeOut: BOOL;
+        timeOut_1: BOOL;
+        timeOut_10: BOOL;
+        timeOut_11: BOOL;
+        timeOut_12: BOOL;
+        timeOut_13: BOOL;
+        timeOut_14: BOOL;
+        timeOut_15: BOOL;
+        timeOut_16: BOOL;
+        timeOut_17: BOOL;
+        timeOut_18: BOOL;
+        timeOut_19: BOOL;
+        timeOut_2: BOOL;
+        timeOut_20: BOOL;
+        timeOut_3: BOOL;
+        timeOut_4: BOOL;
+        timeOut_5: BOOL;
+        timeOut_6: BOOL;
+        timeOut_7: BOOL;
+        timeOut_8: BOOL;
+        timeOut_9: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state or update continuous variables. -------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "example.count". *)
+        "DB".example_count := 0;
+        (* Initialize current-location variable for automaton "example". *)
+        "DB".example := example_idle;
+        (* Initialize discrete variable "various.c61". *)
+        "DB".various_c61 := 0;
+        (* Initialize discrete variable "various.c60". *)
+        "DB".various_c60 := 0;
+        (* Initialize discrete variable "various.c59". *)
+        "DB".various_c59 := 0;
+        (* Initialize discrete variable "various.c58". *)
+        "DB".various_c58 := 0;
+        (* Initialize discrete variable "various.c15". *)
+        "DB".various_c15 := 0;
+        (* Initialize discrete variable "various.c30". *)
+        "DB".various_c30 := 0;
+        (* Initialize discrete variable "various.c61b". *)
+        "DB".various_c61b := 0;
+        (* Initialize discrete variable "various.c60b". *)
+        "DB".various_c60b := 0;
+        (* Initialize discrete variable "various.c60c". *)
+        "DB".various_c60c := 0;
+        (* Initialize discrete variable "various.c60d". *)
+        "DB".various_c60d := 0;
+        (* Initialize discrete variable "various.c60e". *)
+        "DB".various_c60e := 0;
+        (* Initialize discrete variable "various.c60f". *)
+        "DB".various_c60f := 0;
+        (* Initialize discrete variable "various.c60g". *)
+        "DB".various_c60g := 0;
+        (* Initialize discrete variable "various.c60h". *)
+        "DB".various_c60h := 0;
+        (* Initialize discrete variable "various.c60i". *)
+        "DB".various_c60i := 0;
+        (* Initialize discrete variable "various.b61c". *)
+        "DB".various_b61c := FALSE;
+        (* Initialize discrete variable "various.c61c". *)
+        "DB".various_c61c := 0;
+        (* Initialize discrete variable "various.b61d". *)
+        "DB".various_b61d := FALSE;
+        (* Initialize discrete variable "various.c61d". *)
+        "DB".various_c61d := 0;
+        (* Initialize discrete variable "alternating.c31". *)
+        "DB".alternating_c31 := 0;
+        (* Initialize discrete variable "alternating.c30". *)
+        "DB".alternating_c30 := 0;
+        (* Initialize current-location variable for automaton "alternating". *)
+        "DB".alternating := alternating_a;
+        (* Initialize continuous variable "t". *)
+        "DB".t := 100.0;
+        (* Reset timer of "t". *)
+        "DB".preset_t := DINT_TO_TIME(LREAL_TO_DINT("DB".t * 1000.0));
+        ton_t.TON(IN := FALSE, PT := "DB".preset_t);
+        ton_t.TON(IN := TRUE, PT := "DB".preset_t);
+        (* Initialize continuous variable "example.t". *)
+        "DB".example_t := 0.0;
+        (* Reset timer of "example_t". *)
+        "DB".preset_example_t := DINT_TO_TIME(LREAL_TO_DINT("DB".example_t * 1000.0));
+        ton_example_t.TON(IN := FALSE, PT := "DB".preset_example_t);
+        ton_example_t.TON(IN := TRUE, PT := "DB".preset_example_t);
+        (* Initialize continuous variable "various.t61". *)
+        "DB".various_t61 := 0.0;
+        (* Reset timer of "various_t61". *)
+        "DB".preset_various_t61 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61 * 1000.0));
+        ton_various_t61.TON(IN := FALSE, PT := "DB".preset_various_t61);
+        ton_various_t61.TON(IN := TRUE, PT := "DB".preset_various_t61);
+        (* Initialize continuous variable "various.t60". *)
+        "DB".various_t60 := 1.0;
+        (* Reset timer of "various_t60". *)
+        "DB".preset_various_t60 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60 * 1000.0));
+        ton_various_t60.TON(IN := FALSE, PT := "DB".preset_various_t60);
+        ton_various_t60.TON(IN := TRUE, PT := "DB".preset_various_t60);
+        (* Initialize continuous variable "various.t59". *)
+        "DB".various_t59 := 2.0;
+        (* Reset timer of "various_t59". *)
+        "DB".preset_various_t59 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t59 * 1000.0));
+        ton_various_t59.TON(IN := FALSE, PT := "DB".preset_various_t59);
+        ton_various_t59.TON(IN := TRUE, PT := "DB".preset_various_t59);
+        (* Initialize continuous variable "various.t58". *)
+        "DB".various_t58 := 3.0;
+        (* Reset timer of "various_t58". *)
+        "DB".preset_various_t58 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t58 * 1000.0));
+        ton_various_t58.TON(IN := FALSE, PT := "DB".preset_various_t58);
+        ton_various_t58.TON(IN := TRUE, PT := "DB".preset_various_t58);
+        (* Initialize continuous variable "various.t15". *)
+        "DB".various_t15 := 4.0;
+        (* Reset timer of "various_t15". *)
+        "DB".preset_various_t15 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t15 * 1000.0));
+        ton_various_t15.TON(IN := FALSE, PT := "DB".preset_various_t15);
+        ton_various_t15.TON(IN := TRUE, PT := "DB".preset_various_t15);
+        (* Initialize continuous variable "various.t30". *)
+        "DB".various_t30 := 2.0;
+        (* Reset timer of "various_t30". *)
+        "DB".preset_various_t30 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t30 * 1000.0));
+        ton_various_t30.TON(IN := FALSE, PT := "DB".preset_various_t30);
+        ton_various_t30.TON(IN := TRUE, PT := "DB".preset_various_t30);
+        (* Initialize continuous variable "various.t61b". *)
+        "DB".various_t61b := 0.0;
+        (* Reset timer of "various_t61b". *)
+        "DB".preset_various_t61b := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61b * 1000.0));
+        ton_various_t61b.TON(IN := FALSE, PT := "DB".preset_various_t61b);
+        ton_various_t61b.TON(IN := TRUE, PT := "DB".preset_various_t61b);
+        (* Initialize continuous variable "various.t60b". *)
+        "DB".various_t60b := 1.0;
+        (* Reset timer of "various_t60b". *)
+        "DB".preset_various_t60b := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60b * 1000.0));
+        ton_various_t60b.TON(IN := FALSE, PT := "DB".preset_various_t60b);
+        ton_various_t60b.TON(IN := TRUE, PT := "DB".preset_various_t60b);
+        (* Initialize continuous variable "various.t60c". *)
+        "DB".various_t60c := 1.0;
+        (* Reset timer of "various_t60c". *)
+        "DB".preset_various_t60c := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60c * 1000.0));
+        ton_various_t60c.TON(IN := FALSE, PT := "DB".preset_various_t60c);
+        ton_various_t60c.TON(IN := TRUE, PT := "DB".preset_various_t60c);
+        (* Initialize continuous variable "various.t60d". *)
+        "DB".various_t60d := 1.0;
+        (* Reset timer of "various_t60d". *)
+        "DB".preset_various_t60d := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60d * 1000.0));
+        ton_various_t60d.TON(IN := FALSE, PT := "DB".preset_various_t60d);
+        ton_various_t60d.TON(IN := TRUE, PT := "DB".preset_various_t60d);
+        (* Initialize continuous variable "various.t60e". *)
+        "DB".various_t60e := 1.0;
+        (* Reset timer of "various_t60e". *)
+        "DB".preset_various_t60e := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60e * 1000.0));
+        ton_various_t60e.TON(IN := FALSE, PT := "DB".preset_various_t60e);
+        ton_various_t60e.TON(IN := TRUE, PT := "DB".preset_various_t60e);
+        (* Initialize continuous variable "various.t60f". *)
+        "DB".various_t60f := 1.0;
+        (* Reset timer of "various_t60f". *)
+        "DB".preset_various_t60f := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60f * 1000.0));
+        ton_various_t60f.TON(IN := FALSE, PT := "DB".preset_various_t60f);
+        ton_various_t60f.TON(IN := TRUE, PT := "DB".preset_various_t60f);
+        (* Initialize continuous variable "various.t60g". *)
+        "DB".various_t60g := 1.0;
+        (* Reset timer of "various_t60g". *)
+        "DB".preset_various_t60g := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60g * 1000.0));
+        ton_various_t60g.TON(IN := FALSE, PT := "DB".preset_various_t60g);
+        ton_various_t60g.TON(IN := TRUE, PT := "DB".preset_various_t60g);
+        (* Initialize continuous variable "various.t60h". *)
+        "DB".various_t60h := various_cthree - various_ctwo;
+        (* Reset timer of "various_t60h". *)
+        "DB".preset_various_t60h := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60h * 1000.0));
+        ton_various_t60h.TON(IN := FALSE, PT := "DB".preset_various_t60h);
+        ton_various_t60h.TON(IN := TRUE, PT := "DB".preset_various_t60h);
+        (* Initialize continuous variable "various.t60i". *)
+        "DB".various_t60i := (-1.0) + 2.0;
+        (* Reset timer of "various_t60i". *)
+        "DB".preset_various_t60i := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60i * 1000.0));
+        ton_various_t60i.TON(IN := FALSE, PT := "DB".preset_various_t60i);
+        ton_various_t60i.TON(IN := TRUE, PT := "DB".preset_various_t60i);
+        (* Initialize continuous variable "various.t61c". *)
+        "DB".various_t61c := 0.0;
+        (* Reset timer of "various_t61c". *)
+        "DB".preset_various_t61c := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61c * 1000.0));
+        ton_various_t61c.TON(IN := FALSE, PT := "DB".preset_various_t61c);
+        ton_various_t61c.TON(IN := TRUE, PT := "DB".preset_various_t61c);
+        (* Initialize continuous variable "various.t61d". *)
+        "DB".various_t61d := 1.0;
+        (* Reset timer of "various_t61d". *)
+        "DB".preset_various_t61d := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61d * 1000.0));
+        ton_various_t61d.TON(IN := FALSE, PT := "DB".preset_various_t61d);
+        ton_various_t61d.TON(IN := TRUE, PT := "DB".preset_various_t61d);
+        (* Initialize continuous variable "alternating.t31". *)
+        "DB".alternating_t31 := 0.0;
+        (* Reset timer of "alternating_t31". *)
+        "DB".preset_alternating_t31 := DINT_TO_TIME(LREAL_TO_DINT("DB".alternating_t31 * 1000.0));
+        ton_alternating_t31.TON(IN := FALSE, PT := "DB".preset_alternating_t31);
+        ton_alternating_t31.TON(IN := TRUE, PT := "DB".preset_alternating_t31);
+        (* Initialize continuous variable "alternating.t30". *)
+        "DB".alternating_t30 := 0.0;
+        (* Reset timer of "alternating_t30". *)
+        "DB".preset_alternating_t30 := DINT_TO_TIME(LREAL_TO_DINT("DB".alternating_t30 * 1000.0));
+        ton_alternating_t30.TON(IN := FALSE, PT := "DB".preset_alternating_t30);
+        ton_alternating_t30.TON(IN := TRUE, PT := "DB".preset_alternating_t30);
+    ELSE
+        (* Update remaining time of continuous variable "t". *)
+        ton_t.TON(IN := TRUE, PT := "DB".preset_t, Q => timeOut, ET => curValue);
+        "DB".t := SEL_LREAL(G := timeOut, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_t - curValue)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "example.t". *)
+        ton_example_t.TON(IN := TRUE, PT := "DB".preset_example_t, Q => timeOut_1, ET => curValue_1);
+        "DB".example_t := SEL_LREAL(G := timeOut_1, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_example_t - curValue_1)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t61". *)
+        ton_various_t61.TON(IN := TRUE, PT := "DB".preset_various_t61, Q => timeOut_2, ET => curValue_2);
+        "DB".various_t61 := SEL_LREAL(G := timeOut_2, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t61 - curValue_2)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60". *)
+        ton_various_t60.TON(IN := TRUE, PT := "DB".preset_various_t60, Q => timeOut_3, ET => curValue_3);
+        "DB".various_t60 := SEL_LREAL(G := timeOut_3, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60 - curValue_3)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t59". *)
+        ton_various_t59.TON(IN := TRUE, PT := "DB".preset_various_t59, Q => timeOut_4, ET => curValue_4);
+        "DB".various_t59 := SEL_LREAL(G := timeOut_4, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t59 - curValue_4)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t58". *)
+        ton_various_t58.TON(IN := TRUE, PT := "DB".preset_various_t58, Q => timeOut_5, ET => curValue_5);
+        "DB".various_t58 := SEL_LREAL(G := timeOut_5, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t58 - curValue_5)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t15". *)
+        ton_various_t15.TON(IN := TRUE, PT := "DB".preset_various_t15, Q => timeOut_6, ET => curValue_6);
+        "DB".various_t15 := SEL_LREAL(G := timeOut_6, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t15 - curValue_6)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t30". *)
+        ton_various_t30.TON(IN := TRUE, PT := "DB".preset_various_t30, Q => timeOut_7, ET => curValue_7);
+        "DB".various_t30 := SEL_LREAL(G := timeOut_7, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t30 - curValue_7)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t61b". *)
+        ton_various_t61b.TON(IN := TRUE, PT := "DB".preset_various_t61b, Q => timeOut_8, ET => curValue_8);
+        "DB".various_t61b := SEL_LREAL(G := timeOut_8, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t61b - curValue_8)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60b". *)
+        ton_various_t60b.TON(IN := TRUE, PT := "DB".preset_various_t60b, Q => timeOut_9, ET => curValue_9);
+        "DB".various_t60b := SEL_LREAL(G := timeOut_9, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60b - curValue_9)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60c". *)
+        ton_various_t60c.TON(IN := TRUE, PT := "DB".preset_various_t60c, Q => timeOut_10, ET => curValue_10);
+        "DB".various_t60c := SEL_LREAL(G := timeOut_10, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60c - curValue_10)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60d". *)
+        ton_various_t60d.TON(IN := TRUE, PT := "DB".preset_various_t60d, Q => timeOut_11, ET => curValue_11);
+        "DB".various_t60d := SEL_LREAL(G := timeOut_11, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60d - curValue_11)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60e". *)
+        ton_various_t60e.TON(IN := TRUE, PT := "DB".preset_various_t60e, Q => timeOut_12, ET => curValue_12);
+        "DB".various_t60e := SEL_LREAL(G := timeOut_12, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60e - curValue_12)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60f". *)
+        ton_various_t60f.TON(IN := TRUE, PT := "DB".preset_various_t60f, Q => timeOut_13, ET => curValue_13);
+        "DB".various_t60f := SEL_LREAL(G := timeOut_13, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60f - curValue_13)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60g". *)
+        ton_various_t60g.TON(IN := TRUE, PT := "DB".preset_various_t60g, Q => timeOut_14, ET => curValue_14);
+        "DB".various_t60g := SEL_LREAL(G := timeOut_14, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60g - curValue_14)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60h". *)
+        ton_various_t60h.TON(IN := TRUE, PT := "DB".preset_various_t60h, Q => timeOut_15, ET => curValue_15);
+        "DB".various_t60h := SEL_LREAL(G := timeOut_15, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60h - curValue_15)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t60i". *)
+        ton_various_t60i.TON(IN := TRUE, PT := "DB".preset_various_t60i, Q => timeOut_16, ET => curValue_16);
+        "DB".various_t60i := SEL_LREAL(G := timeOut_16, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t60i - curValue_16)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t61c". *)
+        ton_various_t61c.TON(IN := TRUE, PT := "DB".preset_various_t61c, Q => timeOut_17, ET => curValue_17);
+        "DB".various_t61c := SEL_LREAL(G := timeOut_17, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t61c - curValue_17)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "various.t61d". *)
+        ton_various_t61d.TON(IN := TRUE, PT := "DB".preset_various_t61d, Q => timeOut_18, ET => curValue_18);
+        "DB".various_t61d := SEL_LREAL(G := timeOut_18, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_various_t61d - curValue_18)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "alternating.t31". *)
+        ton_alternating_t31.TON(IN := TRUE, PT := "DB".preset_alternating_t31, Q => timeOut_19, ET => curValue_19);
+        "DB".alternating_t31 := SEL_LREAL(G := timeOut_19, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_alternating_t31 - curValue_19)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+        (* Update remaining time of continuous variable "alternating.t30". *)
+        ton_alternating_t30.TON(IN := TRUE, PT := "DB".preset_alternating_t30, Q => timeOut_20, ET => curValue_20);
+        "DB".alternating_t30 := SEL_LREAL(G := timeOut_20, IN0 := MAX(IN1 := DINT_TO_LREAL(TIME_TO_DINT("DB".preset_alternating_t30 - curValue_20)) / 1000.0, IN2 := 0.0), IN1 := 0.0);
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "alternating.reset".
+         *
+         * - Automaton "alternating" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "alternating" to synchronize for event "alternating.reset".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location "a":
+         *   - 1st edge in the location
+         * - Location "b":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".alternating = alternating_a AND "DB".alternating_t31 <= DINT_TO_LREAL(0) THEN
+            edge_alternating := 0;
+        ELSIF "DB".alternating = alternating_b AND "DB".alternating_t30 <= DINT_TO_LREAL(0) THEN
+            edge_alternating := 1;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "alternating.reset" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_alternating := "DB".alternating;
+            current_alternating_c30 := "DB".alternating_c30;
+            current_alternating_c31 := "DB".alternating_c31;
+            current_alternating_t30 := "DB".alternating_t30;
+            current_alternating_t31 := "DB".alternating_t31;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "alternating". *)
+            IF edge_alternating = 0 THEN
+                (* Perform assignments of the 1st edge in location "alternating.a". *)
+                (* Perform update of continuous variable "alternating.t30". *)
+                "DB".alternating_t30 := 1.0;
+                (* Reset timer of "alternating_t30". *)
+                "DB".preset_alternating_t30 := DINT_TO_TIME(LREAL_TO_DINT("DB".alternating_t30 * 1000.0));
+                ton_alternating_t30.TON(IN := FALSE, PT := "DB".preset_alternating_t30);
+                ton_alternating_t30.TON(IN := TRUE, PT := "DB".preset_alternating_t30);
+                (* Perform update of discrete variable "alternating.c31". *)
+                "DB".alternating_c31 := current_alternating_c31 + 1;
+                (* Perform update of current-location variable for automaton "alternating". *)
+                "DB".alternating := alternating_b;
+            ELSIF edge_alternating = 1 THEN
+                (* Perform assignments of the 1st edge in location "alternating.b". *)
+                (* Perform update of continuous variable "alternating.t31". *)
+                "DB".alternating_t31 := 1.0;
+                (* Reset timer of "alternating_t31". *)
+                "DB".preset_alternating_t31 := DINT_TO_TIME(LREAL_TO_DINT("DB".alternating_t31 * 1000.0));
+                ton_alternating_t31.TON(IN := FALSE, PT := "DB".preset_alternating_t31);
+                ton_alternating_t31.TON(IN := TRUE, PT := "DB".preset_alternating_t31);
+                (* Perform update of discrete variable "alternating.c30". *)
+                "DB".alternating_c30 := current_alternating_c30 + 1;
+                (* Perform update of current-location variable for automaton "alternating". *)
+                "DB".alternating := alternating_a;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "example.reset".
+         *
+         * - Automaton "example" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "example" to synchronize for event "example.reset".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "idle":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".example = example_idle THEN
+            edge_example := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "example.reset" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_example := "DB".example;
+            current_example_t := "DB".example_t;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "example". *)
+            IF edge_example = 0 THEN
+                (* Perform assignments of the 1st edge in location "example.idle". *)
+                (* Perform update of continuous variable "example.t". *)
+                "DB".example_t := 10.0;
+                (* Reset timer of "example_t". *)
+                "DB".preset_example_t := DINT_TO_TIME(LREAL_TO_DINT("DB".example_t * 1000.0));
+                ton_example_t.TON(IN := FALSE, PT := "DB".preset_example_t);
+                ton_example_t.TON(IN := TRUE, PT := "DB".preset_example_t);
+                (* Perform update of current-location variable for automaton "example". *)
+                "DB".example := example_running;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "example.timeout".
+         *
+         * - Automaton "example" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "example" to synchronize for event "example.timeout".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "running":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".example = example_running AND "DB".example_t <= DINT_TO_LREAL(0) THEN
+            edge_example := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "example.timeout" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_example_1 := "DB".example;
+            current_example_count := "DB".example_count;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "example". *)
+            IF edge_example = 0 THEN
+                (* Perform assignments of the 1st edge in location "example.running". *)
+                (* Perform update of discrete variable "example.count". *)
+                "DB".example_count := current_example_count + 1;
+                (* Perform update of current-location variable for automaton "example". *)
+                "DB".example := example_idle;
+            END_IF;
+        END_IF;
+
+        (*************************************************************
+         * Try to perform controllable event "various.reset".
+         *
+         * - Automaton "various" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edges of automaton "various" to synchronize for event "various.reset".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edges being tested:
+         * - Location:
+         *   - 1st edge in the location
+         *   - 2nd edge in the location
+         *   - 3rd edge in the location
+         *   - 4th edge in the location
+         *   - 5th edge in the location
+         *   - 6th edge in the location
+         *   - 7th edge in the location
+         *   - 8th edge in the location
+         *   - 9th edge in the location
+         *   - 10th edge in the location
+         *   - 11th edge in the location
+         *   - 12th edge in the location
+         *   - 13th edge in the location
+         *   - 14th edge in the location
+         *   - 15th edge in the location
+         *   - 16th edge in the location
+         *   - 17th edge in the location
+         *   - 18th edge in the location
+         ***********)
+        IF "DB".various_t61 <= DINT_TO_LREAL(0) THEN
+            edge_various := 0;
+        ELSIF "DB".various_t60 <= DINT_TO_LREAL(0) THEN
+            edge_various := 1;
+        ELSIF "DB".various_t59 <= DINT_TO_LREAL(0) THEN
+            edge_various := 2;
+        ELSIF "DB".various_t58 <= DINT_TO_LREAL(0) THEN
+            edge_various := 3;
+        ELSIF "DB".various_t15 <= DINT_TO_LREAL(0) THEN
+            edge_various := 4;
+        ELSIF "DB".various_t30 <= DINT_TO_LREAL(0) THEN
+            edge_various := 5;
+        ELSIF "DB".various_t61b <= DINT_TO_LREAL(1) THEN
+            edge_various := 6;
+        ELSIF "DB".various_t60b <= DINT_TO_LREAL(0) THEN
+            edge_various := 7;
+        ELSIF DINT_TO_LREAL(0) >= "DB".various_t60c THEN
+            edge_various := 8;
+        ELSIF "DB".various_t60d <= DINT_TO_LREAL(0) THEN
+            edge_various := 9;
+        ELSIF "DB".various_t60e <= 0.0 THEN
+            edge_various := 10;
+        ELSIF "DB".various_t60f <= DINT_TO_LREAL(0) AND "DB".various_t60g <= DINT_TO_LREAL(0) THEN
+            edge_various := 11;
+        ELSIF "DB".various_t60h <= various_cthree + various_ctwo - (various_cthree + various_ctwo) THEN
+            edge_various := 12;
+        ELSIF "DB".various_t60i <= (-1.0) + 1.0 THEN
+            edge_various := 13;
+        ELSIF "DB".various_t61c <= DINT_TO_LREAL(0) AND "DB".various_b61c THEN
+            edge_various := 14;
+        ELSIF "DB".various_t61c <= DINT_TO_LREAL(0) AND (NOT "DB".various_b61c) THEN
+            edge_various := 15;
+        ELSIF "DB".various_t61d <= DINT_TO_LREAL(1) AND "DB".various_b61d THEN
+            edge_various := 16;
+        ELSIF "DB".various_t61d <= DINT_TO_LREAL(1) AND (NOT "DB".various_b61d) THEN
+            edge_various := 17;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "various.reset" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_various_b61c := "DB".various_b61c;
+            current_various_b61d := "DB".various_b61d;
+            current_various_c15 := "DB".various_c15;
+            current_various_c30 := "DB".various_c30;
+            current_various_c58 := "DB".various_c58;
+            current_various_c59 := "DB".various_c59;
+            current_various_c60 := "DB".various_c60;
+            current_various_c60b := "DB".various_c60b;
+            current_various_c60c := "DB".various_c60c;
+            current_various_c60d := "DB".various_c60d;
+            current_various_c60e := "DB".various_c60e;
+            current_various_c60f := "DB".various_c60f;
+            current_various_c60g := "DB".various_c60g;
+            current_various_c60h := "DB".various_c60h;
+            current_various_c60i := "DB".various_c60i;
+            current_various_c61 := "DB".various_c61;
+            current_various_c61b := "DB".various_c61b;
+            current_various_c61c := "DB".various_c61c;
+            current_various_c61d := "DB".various_c61d;
+            current_various_t15 := "DB".various_t15;
+            current_various_t30 := "DB".various_t30;
+            current_various_t58 := "DB".various_t58;
+            current_various_t59 := "DB".various_t59;
+            current_various_t60 := "DB".various_t60;
+            current_various_t60b := "DB".various_t60b;
+            current_various_t60c := "DB".various_t60c;
+            current_various_t60d := "DB".various_t60d;
+            current_various_t60e := "DB".various_t60e;
+            current_various_t60f := "DB".various_t60f;
+            current_various_t60g := "DB".various_t60g;
+            current_various_t60h := "DB".various_t60h;
+            current_various_t60i := "DB".various_t60i;
+            current_various_t61 := "DB".various_t61;
+            current_various_t61b := "DB".various_t61b;
+            current_various_t61c := "DB".various_t61c;
+            current_various_t61d := "DB".various_t61d;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "various". *)
+            IF edge_various = 0 THEN
+                (* Perform assignments of the 1st edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t61". *)
+                "DB".various_t61 := 1.0;
+                (* Reset timer of "various_t61". *)
+                "DB".preset_various_t61 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61 * 1000.0));
+                ton_various_t61.TON(IN := FALSE, PT := "DB".preset_various_t61);
+                ton_various_t61.TON(IN := TRUE, PT := "DB".preset_various_t61);
+                (* Perform update of discrete variable "various.c61". *)
+                "DB".various_c61 := current_various_c61 + 1;
+            ELSIF edge_various = 1 THEN
+                (* Perform assignments of the 2nd edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60". *)
+                "DB".various_t60 := 1.0;
+                (* Reset timer of "various_t60". *)
+                "DB".preset_various_t60 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60 * 1000.0));
+                ton_various_t60.TON(IN := FALSE, PT := "DB".preset_various_t60);
+                ton_various_t60.TON(IN := TRUE, PT := "DB".preset_various_t60);
+                (* Perform update of discrete variable "various.c60". *)
+                "DB".various_c60 := current_various_c60 + 1;
+            ELSIF edge_various = 2 THEN
+                (* Perform assignments of the 3rd edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t59". *)
+                "DB".various_t59 := 1.0;
+                (* Reset timer of "various_t59". *)
+                "DB".preset_various_t59 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t59 * 1000.0));
+                ton_various_t59.TON(IN := FALSE, PT := "DB".preset_various_t59);
+                ton_various_t59.TON(IN := TRUE, PT := "DB".preset_various_t59);
+                (* Perform update of discrete variable "various.c59". *)
+                "DB".various_c59 := current_various_c59 + 1;
+            ELSIF edge_various = 3 THEN
+                (* Perform assignments of the 4th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t58". *)
+                "DB".various_t58 := 1.0;
+                (* Reset timer of "various_t58". *)
+                "DB".preset_various_t58 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t58 * 1000.0));
+                ton_various_t58.TON(IN := FALSE, PT := "DB".preset_various_t58);
+                ton_various_t58.TON(IN := TRUE, PT := "DB".preset_various_t58);
+                (* Perform update of discrete variable "various.c58". *)
+                "DB".various_c58 := current_various_c58 + 1;
+            ELSIF edge_various = 4 THEN
+                (* Perform assignments of the 5th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t15". *)
+                "DB".various_t15 := 4.0;
+                (* Reset timer of "various_t15". *)
+                "DB".preset_various_t15 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t15 * 1000.0));
+                ton_various_t15.TON(IN := FALSE, PT := "DB".preset_various_t15);
+                ton_various_t15.TON(IN := TRUE, PT := "DB".preset_various_t15);
+                (* Perform update of discrete variable "various.c15". *)
+                "DB".various_c15 := current_various_c15 + 1;
+            ELSIF edge_various = 5 THEN
+                (* Perform assignments of the 6th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t30". *)
+                "DB".various_t30 := 2.0;
+                (* Reset timer of "various_t30". *)
+                "DB".preset_various_t30 := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t30 * 1000.0));
+                ton_various_t30.TON(IN := FALSE, PT := "DB".preset_various_t30);
+                ton_various_t30.TON(IN := TRUE, PT := "DB".preset_various_t30);
+                (* Perform update of discrete variable "various.c30". *)
+                "DB".various_c30 := current_various_c30 + 1;
+            ELSIF edge_various = 6 THEN
+                (* Perform assignments of the 7th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t61b". *)
+                "DB".various_t61b := 2.0;
+                (* Reset timer of "various_t61b". *)
+                "DB".preset_various_t61b := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61b * 1000.0));
+                ton_various_t61b.TON(IN := FALSE, PT := "DB".preset_various_t61b);
+                ton_various_t61b.TON(IN := TRUE, PT := "DB".preset_various_t61b);
+                (* Perform update of discrete variable "various.c61b". *)
+                "DB".various_c61b := current_various_c61b + 1;
+            ELSIF edge_various = 7 THEN
+                (* Perform assignments of the 8th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60b". *)
+                "DB".various_t60b := 1.0;
+                (* Reset timer of "various_t60b". *)
+                "DB".preset_various_t60b := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60b * 1000.0));
+                ton_various_t60b.TON(IN := FALSE, PT := "DB".preset_various_t60b);
+                ton_various_t60b.TON(IN := TRUE, PT := "DB".preset_various_t60b);
+                (* Perform update of discrete variable "various.c60b". *)
+                "DB".various_c60b := current_various_c60b + 1;
+            ELSIF edge_various = 8 THEN
+                (* Perform assignments of the 9th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60c". *)
+                "DB".various_t60c := 1.0;
+                (* Reset timer of "various_t60c". *)
+                "DB".preset_various_t60c := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60c * 1000.0));
+                ton_various_t60c.TON(IN := FALSE, PT := "DB".preset_various_t60c);
+                ton_various_t60c.TON(IN := TRUE, PT := "DB".preset_various_t60c);
+                (* Perform update of discrete variable "various.c60c". *)
+                "DB".various_c60c := current_various_c60c + 1;
+            ELSIF edge_various = 9 THEN
+                (* Perform assignments of the 10th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60d". *)
+                "DB".various_t60d := 1.0;
+                (* Reset timer of "various_t60d". *)
+                "DB".preset_various_t60d := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60d * 1000.0));
+                ton_various_t60d.TON(IN := FALSE, PT := "DB".preset_various_t60d);
+                ton_various_t60d.TON(IN := TRUE, PT := "DB".preset_various_t60d);
+                (* Perform update of discrete variable "various.c60d". *)
+                "DB".various_c60d := current_various_c60d + 1;
+            ELSIF edge_various = 10 THEN
+                (* Perform assignments of the 11th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60e". *)
+                "DB".various_t60e := 1.0;
+                (* Reset timer of "various_t60e". *)
+                "DB".preset_various_t60e := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60e * 1000.0));
+                ton_various_t60e.TON(IN := FALSE, PT := "DB".preset_various_t60e);
+                ton_various_t60e.TON(IN := TRUE, PT := "DB".preset_various_t60e);
+                (* Perform update of discrete variable "various.c60e". *)
+                "DB".various_c60e := current_various_c60e + 1;
+            ELSIF edge_various = 11 THEN
+                (* Perform assignments of the 12th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60f". *)
+                "DB".various_t60f := 1.0;
+                (* Reset timer of "various_t60f". *)
+                "DB".preset_various_t60f := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60f * 1000.0));
+                ton_various_t60f.TON(IN := FALSE, PT := "DB".preset_various_t60f);
+                ton_various_t60f.TON(IN := TRUE, PT := "DB".preset_various_t60f);
+                (* Perform update of continuous variable "various.t60g". *)
+                "DB".various_t60g := 1.0;
+                (* Reset timer of "various_t60g". *)
+                "DB".preset_various_t60g := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60g * 1000.0));
+                ton_various_t60g.TON(IN := FALSE, PT := "DB".preset_various_t60g);
+                ton_various_t60g.TON(IN := TRUE, PT := "DB".preset_various_t60g);
+                (* Perform update of discrete variable "various.c60f". *)
+                "DB".various_c60f := current_various_c60f + 1;
+                (* Perform update of discrete variable "various.c60g". *)
+                "DB".various_c60g := current_various_c60g + 1;
+            ELSIF edge_various = 12 THEN
+                (* Perform assignments of the 13th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60h". *)
+                "DB".various_t60h := various_cthree - various_ctwo;
+                (* Reset timer of "various_t60h". *)
+                "DB".preset_various_t60h := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60h * 1000.0));
+                ton_various_t60h.TON(IN := FALSE, PT := "DB".preset_various_t60h);
+                ton_various_t60h.TON(IN := TRUE, PT := "DB".preset_various_t60h);
+                (* Perform update of discrete variable "various.c60h". *)
+                "DB".various_c60h := current_various_c60h + 1;
+            ELSIF edge_various = 13 THEN
+                (* Perform assignments of the 14th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t60i". *)
+                "DB".various_t60i := (-1.0) * (-1.0);
+                (* Reset timer of "various_t60i". *)
+                "DB".preset_various_t60i := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t60i * 1000.0));
+                ton_various_t60i.TON(IN := FALSE, PT := "DB".preset_various_t60i);
+                ton_various_t60i.TON(IN := TRUE, PT := "DB".preset_various_t60i);
+                (* Perform update of discrete variable "various.c60i". *)
+                "DB".various_c60i := current_various_c60i + 1;
+            ELSIF edge_various = 14 THEN
+                (* Perform assignments of the 15th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t61c". *)
+                "DB".various_t61c := 0.0;
+                (* Reset timer of "various_t61c". *)
+                "DB".preset_various_t61c := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61c * 1000.0));
+                ton_various_t61c.TON(IN := FALSE, PT := "DB".preset_various_t61c);
+                ton_various_t61c.TON(IN := TRUE, PT := "DB".preset_various_t61c);
+                (* Perform update of discrete variable "various.b61c". *)
+                "DB".various_b61c := FALSE;
+            ELSIF edge_various = 15 THEN
+                (* Perform assignments of the 16th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t61c". *)
+                "DB".various_t61c := 1.0;
+                (* Reset timer of "various_t61c". *)
+                "DB".preset_various_t61c := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61c * 1000.0));
+                ton_various_t61c.TON(IN := FALSE, PT := "DB".preset_various_t61c);
+                ton_various_t61c.TON(IN := TRUE, PT := "DB".preset_various_t61c);
+                (* Perform update of discrete variable "various.b61c". *)
+                "DB".various_b61c := TRUE;
+                (* Perform update of discrete variable "various.c61c". *)
+                "DB".various_c61c := current_various_c61c + 1;
+            ELSIF edge_various = 16 THEN
+                (* Perform assignments of the 17th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t61d". *)
+                "DB".various_t61d := 1.0;
+                (* Reset timer of "various_t61d". *)
+                "DB".preset_various_t61d := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61d * 1000.0));
+                ton_various_t61d.TON(IN := FALSE, PT := "DB".preset_various_t61d);
+                ton_various_t61d.TON(IN := TRUE, PT := "DB".preset_various_t61d);
+                (* Perform update of discrete variable "various.b61d". *)
+                "DB".various_b61d := FALSE;
+            ELSIF edge_various = 17 THEN
+                (* Perform assignments of the 18th edge of automaton "various". *)
+                (* Perform update of continuous variable "various.t61d". *)
+                "DB".various_t61d := 2.0;
+                (* Reset timer of "various_t61d". *)
+                "DB".preset_various_t61d := DINT_TO_TIME(LREAL_TO_DINT("DB".various_t61d * 1000.0));
+                ton_various_t61d.TON(IN := FALSE, PT := "DB".preset_various_t61d);
+                ton_various_t61d.TON(IN := TRUE, PT := "DB".preset_various_t61d);
+                (* Perform update of discrete variable "various.b61d". *)
+                "DB".various_b61d := TRUE;
+                (* Perform update of discrete variable "various.c61d". *)
+                "DB".various_c61d := current_various_c61d + 1;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Specification (top-level group):
+     *
+     * - Continuous variable "t".
+     *
+     * ----
+     * Automaton "alternating":
+     *
+     * - Discrete variable "alternating.c30".
+     * - Discrete variable "alternating.c31".
+     * - Continuous variable "alternating.t30".
+     * - Continuous variable "alternating.t31".
+     *
+     * - PLC current-location variable for automaton "alternating".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_alternating".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "alternating.reset".
+     *
+     * ----
+     * Automaton "example":
+     *
+     * - Discrete variable "example.count".
+     * - Continuous variable "example.t".
+     *
+     * - PLC current-location variable for automaton "example".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_example".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "example.reset".
+     * - Controllable event "example.timeout".
+     *
+     * ----
+     * Automaton "various":
+     *
+     * - Discrete variable "various.b61c".
+     * - Discrete variable "various.b61d".
+     * - Discrete variable "various.c15".
+     * - Discrete variable "various.c30".
+     * - Discrete variable "various.c58".
+     * - Discrete variable "various.c59".
+     * - Discrete variable "various.c60".
+     * - Discrete variable "various.c60b".
+     * - Discrete variable "various.c60c".
+     * - Discrete variable "various.c60d".
+     * - Discrete variable "various.c60e".
+     * - Discrete variable "various.c60f".
+     * - Discrete variable "various.c60g".
+     * - Discrete variable "various.c60h".
+     * - Discrete variable "various.c60i".
+     * - Discrete variable "various.c61".
+     * - Discrete variable "various.c61b".
+     * - Discrete variable "various.c61c".
+     * - Discrete variable "various.c61d".
+     * - Continuous variable "various.t15".
+     * - Continuous variable "various.t30".
+     * - Continuous variable "various.t58".
+     * - Continuous variable "various.t59".
+     * - Continuous variable "various.t60".
+     * - Continuous variable "various.t60b".
+     * - Continuous variable "various.t60c".
+     * - Continuous variable "various.t60d".
+     * - Continuous variable "various.t60e".
+     * - Continuous variable "various.t60f".
+     * - Continuous variable "various.t60g".
+     * - Continuous variable "various.t60h".
+     * - Continuous variable "various.t60i".
+     * - Continuous variable "various.t61".
+     * - Continuous variable "various.t61b".
+     * - Continuous variable "various.t61c".
+     * - Continuous variable "various.t61d".
+     *
+     * - PLC edge selection variable "edge_various".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "various.reset".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

@@ -1,0 +1,427 @@
+ORGANIZATION_BLOCK MAIN
+{ S7_Optimized_Access := 'true' }
+    VAR_TEMP
+        current_a: BOOL;
+        current_a_inverse1: BOOL;
+        current_a_inverse2: BOOL;
+        current_a_inverse3: BOOL;
+        current_a_negate01: DINT;
+        current_a_negate02: DINT;
+        current_a_negate03: DINT;
+        current_a_negate04: DINT;
+        current_a_negate05: DINT;
+        current_a_negate06: DINT;
+        current_a_negate07: LREAL;
+        current_a_negate08: LREAL;
+        current_a_negate09: LREAL;
+        current_a_negate11: DINT;
+        current_a_negate12: DINT;
+        current_a_negate13: DINT;
+        current_a_negate14: DINT;
+        current_a_negate15: DINT;
+        current_a_negate16: DINT;
+        current_a_negate17: LREAL;
+        current_a_negate18: LREAL;
+        current_a_negate19: LREAL;
+        current_a_plus01: DINT;
+        current_a_plus02: DINT;
+        current_a_plus03: DINT;
+        current_a_plus04: DINT;
+        current_a_plus05: DINT;
+        current_a_plus06: DINT;
+        current_a_plus07: LREAL;
+        current_a_plus08: LREAL;
+        current_a_plus09: LREAL;
+        current_a_plus11: DINT;
+        current_a_plus12: DINT;
+        current_a_plus13: DINT;
+        current_a_plus14: DINT;
+        current_a_plus15: DINT;
+        current_a_plus16: DINT;
+        current_a_plus17: LREAL;
+        current_a_plus18: LREAL;
+        current_a_plus19: LREAL;
+        edge_a: BOOL;
+        eventEnabled: BOOL;
+        isProgress: BOOL;
+    END_VAR
+
+BEGIN
+    (* This file is generated with CIF's PLC code generator from the Eclipse ESCET toolkit.
+     *
+     * Generator name:    CIF PLC code generator
+     * Generator version: 12.0.0.v20260629-220356
+     * Generation time:   2026-11-03 17:03:12 COT
+     *
+     * - - - - - - - - - - - - -
+     * This PLC program implements a controller that was designed in the CIF
+     * language.
+     *
+     * For those that do not know the CIF language, this brief explanation relates
+     * concepts in the CIF language with known concepts in PLC programming. This
+     * makes it easier to understand what is being computed in this PLC program.
+     *
+     * A CIF model has one or more automata (which work like state machines). All
+     * these automata work in parallel.
+     * Each automaton has locations (equivalent to states). Like state machines,
+     * one of the locations is the "current state". Each location has edges to
+     * other locations of the same automaton, thus allowing to change the current
+     * state of the state machine by an edge. An edge also  has a guard condition
+     * that must be satisfied for the edge to be taken and updates to change the
+     * values of variables (like assignments).
+     *
+     * In CIF, different state machines can be coupled by labeling their edges
+     * with the same "event". The most common form of coupling is "synchronizing",
+     * which means that all automata  that have the event must take an edge at the
+     * same time. Automata coupled with "monitoring" must also synchronize, but
+     * only if they have an edge for the event in their current state. In some
+     * cases a channel may be used. In such a case, one additional "sender" and
+     * one additional "receiver" automaton must be involved, and they may exchange
+     * a data value.
+     *
+     * In CIF there are two kinds of events. Uncontrollable events are events that
+     * are caused by received changes from the environment (such as sensor signal
+     * changes). Controllable events are performed while computing a control
+     * response (such as enabling or disabling an actuator). In a single PLC cycle
+     * first the state is updated from the PLC inputs. Then the uncontrollable
+     * events are performed as much as possible, followed by performing as many as
+     * possible controllable events. Finally, the updated state is written to the
+     * PLC outputs.
+     * - - - - - - - - - - - - -
+     *)
+
+    (* An overview of the CIF model automata with their events and variables is written after the main code. *)
+
+
+
+    (* --- Initialize state. --------------------------------------------------- *)
+    IF "DB".firstRun THEN
+        "DB".firstRun := FALSE;
+
+        (* Initialize the state variables. *)
+        (* Initialize discrete variable "a.vtrue". *)
+        "DB".a_vtrue := TRUE;
+        (* Initialize discrete variable "a.vfalse". *)
+        "DB".a_vfalse := FALSE;
+        (* Initialize discrete variable "a.vneg3". *)
+        "DB".a_vneg3 := (-3);
+        (* Initialize discrete variable "a.vzero". *)
+        "DB".a_vzero := 0;
+        (* Initialize discrete variable "a.vpos3". *)
+        "DB".a_vpos3 := 3;
+        (* Initialize discrete variable "a.vrneg3". *)
+        "DB".a_vrneg3 := (-3.0);
+        (* Initialize discrete variable "a.vrzero". *)
+        "DB".a_vrzero := 0.0;
+        (* Initialize discrete variable "a.vrpos3". *)
+        "DB".a_vrpos3 := 3.0;
+        (* Initialize discrete variable "a.inverse1". *)
+        "DB".a_inverse1 := FALSE;
+        (* Initialize discrete variable "a.inverse2". *)
+        "DB".a_inverse2 := FALSE;
+        (* Initialize discrete variable "a.inverse3". *)
+        "DB".a_inverse3 := FALSE;
+        (* Initialize discrete variable "a.negate01". *)
+        "DB".a_negate01 := 0;
+        (* Initialize discrete variable "a.negate02". *)
+        "DB".a_negate02 := 0;
+        (* Initialize discrete variable "a.negate03". *)
+        "DB".a_negate03 := 0;
+        (* Initialize discrete variable "a.negate04". *)
+        "DB".a_negate04 := 0;
+        (* Initialize discrete variable "a.negate05". *)
+        "DB".a_negate05 := 0;
+        (* Initialize discrete variable "a.negate06". *)
+        "DB".a_negate06 := 0;
+        (* Initialize discrete variable "a.negate07". *)
+        "DB".a_negate07 := 0.0;
+        (* Initialize discrete variable "a.negate08". *)
+        "DB".a_negate08 := 0.0;
+        (* Initialize discrete variable "a.negate09". *)
+        "DB".a_negate09 := 0.0;
+        (* Initialize discrete variable "a.negate11". *)
+        "DB".a_negate11 := 0;
+        (* Initialize discrete variable "a.negate12". *)
+        "DB".a_negate12 := 0;
+        (* Initialize discrete variable "a.negate13". *)
+        "DB".a_negate13 := 0;
+        (* Initialize discrete variable "a.negate14". *)
+        "DB".a_negate14 := 0;
+        (* Initialize discrete variable "a.negate15". *)
+        "DB".a_negate15 := 0;
+        (* Initialize discrete variable "a.negate16". *)
+        "DB".a_negate16 := 0;
+        (* Initialize discrete variable "a.negate17". *)
+        "DB".a_negate17 := 0.0;
+        (* Initialize discrete variable "a.negate18". *)
+        "DB".a_negate18 := 0.0;
+        (* Initialize discrete variable "a.negate19". *)
+        "DB".a_negate19 := 0.0;
+        (* Initialize discrete variable "a.plus01". *)
+        "DB".a_plus01 := 0;
+        (* Initialize discrete variable "a.plus02". *)
+        "DB".a_plus02 := 0;
+        (* Initialize discrete variable "a.plus03". *)
+        "DB".a_plus03 := 0;
+        (* Initialize discrete variable "a.plus04". *)
+        "DB".a_plus04 := 0;
+        (* Initialize discrete variable "a.plus05". *)
+        "DB".a_plus05 := 0;
+        (* Initialize discrete variable "a.plus06". *)
+        "DB".a_plus06 := 0;
+        (* Initialize discrete variable "a.plus07". *)
+        "DB".a_plus07 := 0.0;
+        (* Initialize discrete variable "a.plus08". *)
+        "DB".a_plus08 := 0.0;
+        (* Initialize discrete variable "a.plus09". *)
+        "DB".a_plus09 := 0.0;
+        (* Initialize discrete variable "a.plus11". *)
+        "DB".a_plus11 := 0;
+        (* Initialize discrete variable "a.plus12". *)
+        "DB".a_plus12 := 0;
+        (* Initialize discrete variable "a.plus13". *)
+        "DB".a_plus13 := 0;
+        (* Initialize discrete variable "a.plus14". *)
+        "DB".a_plus14 := 0;
+        (* Initialize discrete variable "a.plus15". *)
+        "DB".a_plus15 := 0;
+        (* Initialize discrete variable "a.plus16". *)
+        "DB".a_plus16 := 0;
+        (* Initialize discrete variable "a.plus17". *)
+        "DB".a_plus17 := 0.0;
+        (* Initialize discrete variable "a.plus18". *)
+        "DB".a_plus18 := 0.0;
+        (* Initialize discrete variable "a.plus19". *)
+        "DB".a_plus19 := 0.0;
+        (* Initialize current-location variable for automaton "a". *)
+        "DB".a := a_loc1;
+    END_IF;
+
+    (* --- Process controllable events. ---------------------------------------- *)
+    isProgress := TRUE;
+    (* Perform events until none can be done anymore. *)
+    WHILE isProgress DO
+        isProgress := FALSE;
+
+        (*************************************************************
+         * Try to perform controllable event "a.evt".
+         *
+         * - Automaton "a" must always synchronize.
+         *************************************************************)
+        eventEnabled := TRUE;
+        (*******************************
+         * Check each synchronizing automaton for having an edge with a true guard.
+         *******************************)
+        (***********
+         * Test edge of automaton "a" to synchronize for event "a.evt".
+         * This automaton must have an edge with a true guard to allow the event.
+         *
+         * Edge being tested:
+         * - Location "loc1":
+         *   - 1st edge in the location
+         ***********)
+        IF "DB".a = a_loc1 THEN
+            edge_a := 0;
+        ELSE
+            (* The automaton has no edge with a true guard. Skip to the next event. *)
+            eventEnabled := FALSE;
+        END_IF;
+        (* All checks have been done. If variable "eventEnabled" still holds, event "a.evt" can occur. *)
+        IF eventEnabled THEN
+            isProgress := TRUE;
+            (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
+            current_a := "DB".a;
+            current_a_inverse1 := "DB".a_inverse1;
+            current_a_inverse2 := "DB".a_inverse2;
+            current_a_inverse3 := "DB".a_inverse3;
+            current_a_negate01 := "DB".a_negate01;
+            current_a_negate02 := "DB".a_negate02;
+            current_a_negate03 := "DB".a_negate03;
+            current_a_negate04 := "DB".a_negate04;
+            current_a_negate05 := "DB".a_negate05;
+            current_a_negate06 := "DB".a_negate06;
+            current_a_negate07 := "DB".a_negate07;
+            current_a_negate08 := "DB".a_negate08;
+            current_a_negate09 := "DB".a_negate09;
+            current_a_negate11 := "DB".a_negate11;
+            current_a_negate12 := "DB".a_negate12;
+            current_a_negate13 := "DB".a_negate13;
+            current_a_negate14 := "DB".a_negate14;
+            current_a_negate15 := "DB".a_negate15;
+            current_a_negate16 := "DB".a_negate16;
+            current_a_negate17 := "DB".a_negate17;
+            current_a_negate18 := "DB".a_negate18;
+            current_a_negate19 := "DB".a_negate19;
+            current_a_plus01 := "DB".a_plus01;
+            current_a_plus02 := "DB".a_plus02;
+            current_a_plus03 := "DB".a_plus03;
+            current_a_plus04 := "DB".a_plus04;
+            current_a_plus05 := "DB".a_plus05;
+            current_a_plus06 := "DB".a_plus06;
+            current_a_plus07 := "DB".a_plus07;
+            current_a_plus08 := "DB".a_plus08;
+            current_a_plus09 := "DB".a_plus09;
+            current_a_plus11 := "DB".a_plus11;
+            current_a_plus12 := "DB".a_plus12;
+            current_a_plus13 := "DB".a_plus13;
+            current_a_plus14 := "DB".a_plus14;
+            current_a_plus15 := "DB".a_plus15;
+            current_a_plus16 := "DB".a_plus16;
+            current_a_plus17 := "DB".a_plus17;
+            current_a_plus18 := "DB".a_plus18;
+            current_a_plus19 := "DB".a_plus19;
+            (*******************************
+             * Perform the assignments of each synchronizing automaton.
+             *******************************)
+            (* Perform assignments of automaton "a". *)
+            IF edge_a = 0 THEN
+                (* Perform assignments of the 1st edge in location "a.loc1". *)
+                (* Perform update of discrete variable "a.inverse1". *)
+                "DB".a_inverse1 := (NOT "DB".a_vtrue);
+                (* Perform update of discrete variable "a.inverse2". *)
+                "DB".a_inverse2 := (NOT "DB".a_vfalse);
+                (* Perform update of discrete variable "a.inverse3". *)
+                "DB".a_inverse3 := (NOT (NOT "DB".a_vfalse));
+                (* Perform update of discrete variable "a.negate01". *)
+                "DB".a_negate01 := (-"DB".a_vneg3);
+                (* Perform update of discrete variable "a.negate02". *)
+                "DB".a_negate02 := (-"DB".a_vzero);
+                (* Perform update of discrete variable "a.negate03". *)
+                "DB".a_negate03 := (-"DB".a_vpos3);
+                (* Perform update of discrete variable "a.negate04". *)
+                "DB".a_negate04 := (-"DB".a_vneg3);
+                (* Perform update of discrete variable "a.negate05". *)
+                "DB".a_negate05 := (-"DB".a_vzero);
+                (* Perform update of discrete variable "a.negate06". *)
+                "DB".a_negate06 := (-"DB".a_vpos3);
+                (* Perform update of discrete variable "a.negate07". *)
+                "DB".a_negate07 := (-"DB".a_vrneg3);
+                (* Perform update of discrete variable "a.negate08". *)
+                "DB".a_negate08 := (-"DB".a_vrzero);
+                (* Perform update of discrete variable "a.negate09". *)
+                "DB".a_negate09 := (-"DB".a_vrpos3);
+                (* Perform update of discrete variable "a.negate11". *)
+                "DB".a_negate11 := (-(-"DB".a_vneg3));
+                (* Perform update of discrete variable "a.negate12". *)
+                "DB".a_negate12 := (-(-"DB".a_vzero));
+                (* Perform update of discrete variable "a.negate13". *)
+                "DB".a_negate13 := (-(-"DB".a_vpos3));
+                (* Perform update of discrete variable "a.negate14". *)
+                "DB".a_negate14 := (-(-"DB".a_vneg3));
+                (* Perform update of discrete variable "a.negate15". *)
+                "DB".a_negate15 := (-(-"DB".a_vzero));
+                (* Perform update of discrete variable "a.negate16". *)
+                "DB".a_negate16 := (-(-"DB".a_vpos3));
+                (* Perform update of discrete variable "a.negate17". *)
+                "DB".a_negate17 := (-(-"DB".a_vrneg3));
+                (* Perform update of discrete variable "a.negate18". *)
+                "DB".a_negate18 := (-(-"DB".a_vrzero));
+                (* Perform update of discrete variable "a.negate19". *)
+                "DB".a_negate19 := (-(-"DB".a_vrpos3));
+                (* Perform update of discrete variable "a.plus01". *)
+                "DB".a_plus01 := "DB".a_vneg3;
+                (* Perform update of discrete variable "a.plus02". *)
+                "DB".a_plus02 := "DB".a_vzero;
+                (* Perform update of discrete variable "a.plus03". *)
+                "DB".a_plus03 := "DB".a_vpos3;
+                (* Perform update of discrete variable "a.plus04". *)
+                "DB".a_plus04 := "DB".a_vneg3;
+                (* Perform update of discrete variable "a.plus05". *)
+                "DB".a_plus05 := "DB".a_vzero;
+                (* Perform update of discrete variable "a.plus06". *)
+                "DB".a_plus06 := "DB".a_vpos3;
+                (* Perform update of discrete variable "a.plus07". *)
+                "DB".a_plus07 := "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.plus08". *)
+                "DB".a_plus08 := "DB".a_vrzero;
+                (* Perform update of discrete variable "a.plus09". *)
+                "DB".a_plus09 := "DB".a_vrpos3;
+                (* Perform update of discrete variable "a.plus11". *)
+                "DB".a_plus11 := "DB".a_vneg3;
+                (* Perform update of discrete variable "a.plus12". *)
+                "DB".a_plus12 := "DB".a_vzero;
+                (* Perform update of discrete variable "a.plus13". *)
+                "DB".a_plus13 := "DB".a_vpos3;
+                (* Perform update of discrete variable "a.plus14". *)
+                "DB".a_plus14 := "DB".a_vneg3;
+                (* Perform update of discrete variable "a.plus15". *)
+                "DB".a_plus15 := "DB".a_vzero;
+                (* Perform update of discrete variable "a.plus16". *)
+                "DB".a_plus16 := "DB".a_vpos3;
+                (* Perform update of discrete variable "a.plus17". *)
+                "DB".a_plus17 := "DB".a_vrneg3;
+                (* Perform update of discrete variable "a.plus18". *)
+                "DB".a_plus18 := "DB".a_vrzero;
+                (* Perform update of discrete variable "a.plus19". *)
+                "DB".a_plus19 := "DB".a_vrpos3;
+                (* Perform update of current-location variable for automaton "a". *)
+                "DB".a := a_loc2;
+            END_IF;
+        END_IF;
+    END_WHILE;
+
+    (*------------------------------------------------------
+     * CIF model overview:
+     *
+     * ----
+     * Automaton "a":
+     *
+     * - Discrete variable "a.inverse1".
+     * - Discrete variable "a.inverse2".
+     * - Discrete variable "a.inverse3".
+     * - Discrete variable "a.negate01".
+     * - Discrete variable "a.negate02".
+     * - Discrete variable "a.negate03".
+     * - Discrete variable "a.negate04".
+     * - Discrete variable "a.negate05".
+     * - Discrete variable "a.negate06".
+     * - Discrete variable "a.negate07".
+     * - Discrete variable "a.negate08".
+     * - Discrete variable "a.negate09".
+     * - Discrete variable "a.negate11".
+     * - Discrete variable "a.negate12".
+     * - Discrete variable "a.negate13".
+     * - Discrete variable "a.negate14".
+     * - Discrete variable "a.negate15".
+     * - Discrete variable "a.negate16".
+     * - Discrete variable "a.negate17".
+     * - Discrete variable "a.negate18".
+     * - Discrete variable "a.negate19".
+     * - Discrete variable "a.plus01".
+     * - Discrete variable "a.plus02".
+     * - Discrete variable "a.plus03".
+     * - Discrete variable "a.plus04".
+     * - Discrete variable "a.plus05".
+     * - Discrete variable "a.plus06".
+     * - Discrete variable "a.plus07".
+     * - Discrete variable "a.plus08".
+     * - Discrete variable "a.plus09".
+     * - Discrete variable "a.plus11".
+     * - Discrete variable "a.plus12".
+     * - Discrete variable "a.plus13".
+     * - Discrete variable "a.plus14".
+     * - Discrete variable "a.plus15".
+     * - Discrete variable "a.plus16".
+     * - Discrete variable "a.plus17".
+     * - Discrete variable "a.plus18".
+     * - Discrete variable "a.plus19".
+     * - Discrete variable "a.vfalse".
+     * - Discrete variable "a.vneg3".
+     * - Discrete variable "a.vpos3".
+     * - Discrete variable "a.vrneg3".
+     * - Discrete variable "a.vrpos3".
+     * - Discrete variable "a.vrzero".
+     * - Discrete variable "a.vtrue".
+     * - Discrete variable "a.vzero".
+     *
+     * - PLC current-location variable for automaton "a".
+     *   The current location of the automaton. It amongst others contains the edges that are considered for taking an event.
+     *
+     * - PLC edge selection variable "edge_a".
+     *   Unique edge number of the edge within the automaton that was selected to perform the considered event.
+     *
+     * - No use of uncontrollable events.
+     *
+     * - Controllable event "a.evt".
+     *------------------------------------------------------ *)
+END_ORGANIZATION_BLOCK

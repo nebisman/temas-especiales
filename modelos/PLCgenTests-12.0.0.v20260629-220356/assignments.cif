@@ -1,0 +1,130 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+// Assignments in a single automaton.
+
+automaton a:
+  controllable evt;
+
+  // Variables.
+  disc int v1, v2 = 4, v3 = 6;
+  disc int swp1 = 2, swp2 = 1;
+  disc int rot1a = 2, rot2a = 3, rot3a = 1;
+  disc int rot1b = 3, rot2b = 1, rot3b = 2;
+  disc int x1 = 1, x2 = 2, x3 = 3, x4 = 4, x5 = 5, x6 = 6;
+
+  location loc1:
+    initial;
+    edge evt do
+          // Constant value.
+          v1 := 5,
+
+          // Increment/decrement.
+          v2 := v2 + 1,
+          v3 := v3 - 1,
+
+          // Swap.
+          (swp1, swp2) := (swp2, swp1),
+
+          // Rotate left/right.
+          (rot1a, rot2a, rot3a) := (rot3a, rot1a, rot2a),
+          (rot1b, rot2b, rot3b) := (rot2b, rot3b, rot1b),
+
+          // Multiple assignments over same old values.
+          x1 := 9,
+          x2 := x1,
+          x3 := x1,
+          x4 := x6,
+          x5 := x2,
+          x6 := x3
+
+      goto loc2;
+
+    location loc2;
+end
+
+// Assignments over different automata that synchronize.
+
+controllable sync;
+
+automaton b1:
+  disc int x = 1, y = 2;
+
+  location loc1:
+    initial;
+    edge sync do x := b2.x, y := b2.y goto loc2;
+
+  location loc2;
+end
+
+automaton b2:
+  disc int x = 3, y = 4;
+
+  location loc1:
+    initial;
+    edge sync do x := b1.x, y := b1.y goto loc2;
+
+  location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_rot1a = 1
+// a_rot1b = 1
+// a_rot2a = 2
+// a_rot2b = 2
+// a_rot3a = 3
+// a_rot3b = 3
+//
+// a_swp1 = 1
+// a_swp2 = 2
+//
+// a_v1 = 5
+// a_v2 = 5
+// a_v3 = 5
+//
+// a_x1 = 9
+// a_x2 = 1
+// a_x3 = 1
+// a_x4 = 6
+// a_x5 = 2
+// a_x6 = 3
+//
+// b1_x = 3
+// b1_y = 4
+// b2_x = 1
+// b2_y = 2

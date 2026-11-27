@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Tagtable name='CONSTANTS'>
+    <Constant type='BYTE' remark='' value='0'>three_edges_loc1</Constant>
+    <Constant type='BYTE' remark='' value='1'>three_edges_loc2</Constant>
+    <Constant type='BYTE' remark='' value='2'>three_edges_loc3</Constant>
+    <Constant type='BYTE' remark='' value='3'>three_edges_loc4</Constant>
+    <Constant type='BOOL' remark='' value='0'>event_alt1_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>event_alt1_loc2</Constant>
+    <Constant type='BYTE' remark='' value='0'>if_updates_L0</Constant>
+    <Constant type='BYTE' remark='' value='1'>if_updates_L1</Constant>
+    <Constant type='BYTE' remark='' value='2'>if_updates_L2</Constant>
+    <Constant type='BYTE' remark='' value='3'>if_updates_L3</Constant>
+    <Constant type='BOOL' remark='' value='0'>if_updates_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>if_updates_loc2</Constant>
+    <Constant type='BOOL' remark='' value='0'>dupl_evt_on_edge_loc1</Constant>
+    <Constant type='BOOL' remark='' value='1'>dupl_evt_on_edge_loc2</Constant>
+</Tagtable>

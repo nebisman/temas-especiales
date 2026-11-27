@@ -1,0 +1,56 @@
+DATA_BLOCK "DB"
+{ S7_Optimized_Access := 'true' }
+    VAR
+        a_vtrue: BOOL;
+        a_vfalse: BOOL;
+        a_vneg3: DINT;
+        a_vzero: DINT;
+        a_vpos3: DINT;
+        a_vrneg3: LREAL;
+        a_vrzero: LREAL;
+        a_vrpos3: LREAL;
+        a_inverse1: BOOL;
+        a_inverse2: BOOL;
+        a_inverse3: BOOL;
+        a_negate01: DINT;
+        a_negate02: DINT;
+        a_negate03: DINT;
+        a_negate04: DINT;
+        a_negate05: DINT;
+        a_negate06: DINT;
+        a_negate07: LREAL;
+        a_negate08: LREAL;
+        a_negate09: LREAL;
+        a_negate11: DINT;
+        a_negate12: DINT;
+        a_negate13: DINT;
+        a_negate14: DINT;
+        a_negate15: DINT;
+        a_negate16: DINT;
+        a_negate17: LREAL;
+        a_negate18: LREAL;
+        a_negate19: LREAL;
+        a_plus01: DINT;
+        a_plus02: DINT;
+        a_plus03: DINT;
+        a_plus04: DINT;
+        a_plus05: DINT;
+        a_plus06: DINT;
+        a_plus07: LREAL;
+        a_plus08: LREAL;
+        a_plus09: LREAL;
+        a_plus11: DINT;
+        a_plus12: DINT;
+        a_plus13: DINT;
+        a_plus14: DINT;
+        a_plus15: DINT;
+        a_plus16: DINT;
+        a_plus17: LREAL;
+        a_plus18: LREAL;
+        a_plus19: LREAL;
+        a: BOOL;
+        firstRun: BOOL;
+    END_VAR
+BEGIN
+    firstRun := TRUE;
+END_DATA_BLOCK

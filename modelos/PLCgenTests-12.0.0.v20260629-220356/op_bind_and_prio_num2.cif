@@ -1,0 +1,559 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+automaton a:
+  controllable evt;
+
+  // Fixed values.
+  disc int four = 4;
+  disc int seven = 7;
+  disc int x3 = 3;
+  disc int x4 = 4;
+  disc int x19 = 19;
+  disc int x23 = 23;
+
+  // Variables.
+  disc int add_neg1, add_neg2, add_neg3, add_neg4;
+  disc int add_div01, add_div02, add_div03, add_div04, add_div05, add_div06, add_div07, add_div08;
+  disc int add_div09, add_div10, add_div11, add_div12, add_div13, add_div14, add_div15, add_div16;
+  disc int add_mod01, add_mod02, add_mod03, add_mod04, add_mod05, add_mod06, add_mod07, add_mod08;
+  disc int add_mod09, add_mod10, add_mod11, add_mod12, add_mod13, add_mod14, add_mod15, add_mod16;
+  disc int add_add01, add_add02, add_add03, add_add04, add_add05, add_add06, add_add07, add_add08;
+  disc int add_add09, add_add10, add_add11, add_add12, add_add13, add_add14, add_add15, add_add16;
+  disc int add_sub01, add_sub02, add_sub03, add_sub04, add_sub05, add_sub06, add_sub07, add_sub08;
+  disc int add_sub09, add_sub10, add_sub11, add_sub12, add_sub13, add_sub14, add_sub15, add_sub16;
+  disc int add_mul01, add_mul02, add_mul03, add_mul04, add_mul05, add_mul06, add_mul07, add_mul08;
+  disc int add_mul09, add_mul10, add_mul11, add_mul12, add_mul13, add_mul14, add_mul15, add_mul16;
+  disc real add_divide01, add_divide02, add_divide03, add_divide04, add_divide05, add_divide06, add_divide07, add_divide08;
+  disc real add_divide09, add_divide10, add_divide11, add_divide12, add_divide13, add_divide14, add_divide15, add_divide16;
+
+  disc int sub_neg1, sub_neg2, sub_neg3, sub_neg4;
+  disc int sub_div01, sub_div02, sub_div03, sub_div04, sub_div05, sub_div06, sub_div07, sub_div08;
+  disc int sub_div09, sub_div10, sub_div11, sub_div12, sub_div13, sub_div14, sub_div15, sub_div16;
+  disc int sub_mod01, sub_mod02, sub_mod03, sub_mod04, sub_mod05, sub_mod06, sub_mod07, sub_mod08;
+  disc int sub_mod09, sub_mod10, sub_mod11, sub_mod12, sub_mod13, sub_mod14, sub_mod15, sub_mod16;
+  disc int sub_add01, sub_add02, sub_add03, sub_add04, sub_add05, sub_add06, sub_add07, sub_add08;
+  disc int sub_add09, sub_add10, sub_add11, sub_add12, sub_add13, sub_add14, sub_add15, sub_add16;
+  disc int sub_sub01, sub_sub02, sub_sub03, sub_sub04, sub_sub05, sub_sub06, sub_sub07, sub_sub08;
+  disc int sub_sub09, sub_sub10, sub_sub11, sub_sub12, sub_sub13, sub_sub14, sub_sub15, sub_sub16;
+  disc int sub_mul01, sub_mul02, sub_mul03, sub_mul04, sub_mul05, sub_mul06, sub_mul07, sub_mul08;
+  disc int sub_mul09, sub_mul10, sub_mul11, sub_mul12, sub_mul13, sub_mul14, sub_mul15, sub_mul16;
+  disc real sub_divide01, sub_divide02, sub_divide03, sub_divide04, sub_divide05, sub_divide06, sub_divide07, sub_divide08;
+  disc real sub_divide09, sub_divide10, sub_divide11, sub_divide12, sub_divide13, sub_divide14, sub_divide15, sub_divide16;
+
+  location loc1:
+    initial;
+    edge evt do
+          // binary '+' / unary '-'
+          add_neg1 := ( seven) + ( four),
+          add_neg2 := ( seven) + (-four),
+          add_neg3 := (-seven) + ( four),
+          add_neg4 := (-seven) + (-four),
+
+          // binary '+' / 'div'
+          add_div01 := ( x23 div  x3) + ( x19 div  x4),
+          add_div02 := ( x23 div -x3) + ( x19 div  x4),
+          add_div03 := (-x23 div  x3) + ( x19 div  x4),
+          add_div04 := (-x23 div -x3) + ( x19 div  x4),
+
+          add_div05 := ( x23 div  x3) + ( x19 div -x4),
+          add_div06 := ( x23 div -x3) + ( x19 div -x4),
+          add_div07 := (-x23 div  x3) + ( x19 div -x4),
+          add_div08 := (-x23 div -x3) + ( x19 div -x4),
+
+          add_div09 := ( x23 div  x3) + (-x19 div  x4),
+          add_div10 := ( x23 div -x3) + (-x19 div  x4),
+          add_div11 := (-x23 div  x3) + (-x19 div  x4),
+          add_div12 := (-x23 div -x3) + (-x19 div  x4),
+
+          add_div13 := ( x23 div  x3) + (-x19 div -x4),
+          add_div14 := ( x23 div -x3) + (-x19 div -x4),
+          add_div15 := (-x23 div  x3) + (-x19 div -x4),
+          add_div16 := (-x23 div -x3) + (-x19 div -x4),
+
+          // binary '+' / 'mod'
+          add_mod01 := ( x23 mod  x3) + ( x19 mod  x4),
+          add_mod02 := ( x23 mod -x3) + ( x19 mod  x4),
+          add_mod03 := (-x23 mod  x3) + ( x19 mod  x4),
+          add_mod04 := (-x23 mod -x3) + ( x19 mod  x4),
+
+          add_mod05 := ( x23 mod  x3) + ( x19 mod -x4),
+          add_mod06 := ( x23 mod -x3) + ( x19 mod -x4),
+          add_mod07 := (-x23 mod  x3) + ( x19 mod -x4),
+          add_mod08 := (-x23 mod -x3) + ( x19 mod -x4),
+
+          add_mod09 := ( x23 mod  x3) + (-x19 mod  x4),
+          add_mod10 := ( x23 mod -x3) + (-x19 mod  x4),
+          add_mod11 := (-x23 mod  x3) + (-x19 mod  x4),
+          add_mod12 := (-x23 mod -x3) + (-x19 mod  x4),
+
+          add_mod13 := ( x23 mod  x3) + (-x19 mod -x4),
+          add_mod14 := ( x23 mod -x3) + (-x19 mod -x4),
+          add_mod15 := (-x23 mod  x3) + (-x19 mod -x4),
+          add_mod16 := (-x23 mod -x3) + (-x19 mod -x4),
+
+          // binary '+' / binary '+'
+          add_add01 := ( x23 +  x3) + ( x19 +  x4),
+          add_add02 := ( x23 + -x3) + ( x19 +  x4),
+          add_add03 := (-x23 +  x3) + ( x19 +  x4),
+          add_add04 := (-x23 + -x3) + ( x19 +  x4),
+
+          add_add05 := ( x23 +  x3) + ( x19 + -x4),
+          add_add06 := ( x23 + -x3) + ( x19 + -x4),
+          add_add07 := (-x23 +  x3) + ( x19 + -x4),
+          add_add08 := (-x23 + -x3) + ( x19 + -x4),
+
+          add_add09 := ( x23 +  x3) + (-x19 +  x4),
+          add_add10 := ( x23 + -x3) + (-x19 +  x4),
+          add_add11 := (-x23 +  x3) + (-x19 +  x4),
+          add_add12 := (-x23 + -x3) + (-x19 +  x4),
+
+          add_add13 := ( x23 +  x3) + (-x19 + -x4),
+          add_add14 := ( x23 + -x3) + (-x19 + -x4),
+          add_add15 := (-x23 +  x3) + (-x19 + -x4),
+          add_add16 := (-x23 + -x3) + (-x19 + -x4),
+
+          // binary '+' / binary '-'
+          add_sub01 := ( x23 -  x3) + ( x19 -  x4),
+          add_sub02 := ( x23 - -x3) + ( x19 -  x4),
+          add_sub03 := (-x23 -  x3) + ( x19 -  x4),
+          add_sub04 := (-x23 - -x3) + ( x19 -  x4),
+
+          add_sub05 := ( x23 -  x3) + ( x19 - -x4),
+          add_sub06 := ( x23 - -x3) + ( x19 - -x4),
+          add_sub07 := (-x23 -  x3) + ( x19 - -x4),
+          add_sub08 := (-x23 - -x3) + ( x19 - -x4),
+
+          add_sub09 := ( x23 -  x3) + (-x19 -  x4),
+          add_sub10 := ( x23 - -x3) + (-x19 -  x4),
+          add_sub11 := (-x23 -  x3) + (-x19 -  x4),
+          add_sub12 := (-x23 - -x3) + (-x19 -  x4),
+
+          add_sub13 := ( x23 -  x3) + (-x19 - -x4),
+          add_sub14 := ( x23 - -x3) + (-x19 - -x4),
+          add_sub15 := (-x23 -  x3) + (-x19 - -x4),
+          add_sub16 := (-x23 - -x3) + (-x19 - -x4),
+
+          // binary '+' / '*'
+          add_mul01 := ( x23 *  x3) + ( x19 *  x4),
+          add_mul02 := ( x23 * -x3) + ( x19 *  x4),
+          add_mul03 := (-x23 *  x3) + ( x19 *  x4),
+          add_mul04 := (-x23 * -x3) + ( x19 *  x4),
+
+          add_mul05 := ( x23 *  x3) + ( x19 * -x4),
+          add_mul06 := ( x23 * -x3) + ( x19 * -x4),
+          add_mul07 := (-x23 *  x3) + ( x19 * -x4),
+          add_mul08 := (-x23 * -x3) + ( x19 * -x4),
+
+          add_mul09 := ( x23 *  x3) + (-x19 *  x4),
+          add_mul10 := ( x23 * -x3) + (-x19 *  x4),
+          add_mul11 := (-x23 *  x3) + (-x19 *  x4),
+          add_mul12 := (-x23 * -x3) + (-x19 *  x4),
+
+          add_mul13 := ( x23 *  x3) + (-x19 * -x4),
+          add_mul14 := ( x23 * -x3) + (-x19 * -x4),
+          add_mul15 := (-x23 *  x3) + (-x19 * -x4),
+          add_mul16 := (-x23 * -x3) + (-x19 * -x4),
+
+          // binary '+' / '/'
+          add_divide01 := ( x23 /  x3) + ( x19 /  x4),
+          add_divide02 := ( x23 / -x3) + ( x19 /  x4),
+          add_divide03 := (-x23 /  x3) + ( x19 /  x4),
+          add_divide04 := (-x23 / -x3) + ( x19 /  x4),
+
+          add_divide05 := ( x23 /  x3) + ( x19 / -x4),
+          add_divide06 := ( x23 / -x3) + ( x19 / -x4),
+          add_divide07 := (-x23 /  x3) + ( x19 / -x4),
+          add_divide08 := (-x23 / -x3) + ( x19 / -x4),
+
+          add_divide09 := ( x23 /  x3) + (-x19 /  x4),
+          add_divide10 := ( x23 / -x3) + (-x19 /  x4),
+          add_divide11 := (-x23 /  x3) + (-x19 /  x4),
+          add_divide12 := (-x23 / -x3) + (-x19 /  x4),
+
+          add_divide13 := ( x23 /  x3) + (-x19 / -x4),
+          add_divide14 := ( x23 / -x3) + (-x19 / -x4),
+          add_divide15 := (-x23 /  x3) + (-x19 / -x4),
+          add_divide16 := (-x23 / -x3) + (-x19 / -x4),
+
+          // binary '-' / unary '-'
+          sub_neg1 := ( seven) - ( four),
+          sub_neg2 := ( seven) - (-four),
+          sub_neg3 := (-seven) - ( four),
+          sub_neg4 := (-seven) - (-four),
+
+          // binary '-' / 'div'
+          sub_div01 := ( x23 div  x3) - ( x19 div  x4),
+          sub_div02 := ( x23 div -x3) - ( x19 div  x4),
+          sub_div03 := (-x23 div  x3) - ( x19 div  x4),
+          sub_div04 := (-x23 div -x3) - ( x19 div  x4),
+
+          sub_div05 := ( x23 div  x3) - ( x19 div -x4),
+          sub_div06 := ( x23 div -x3) - ( x19 div -x4),
+          sub_div07 := (-x23 div  x3) - ( x19 div -x4),
+          sub_div08 := (-x23 div -x3) - ( x19 div -x4),
+
+          sub_div09 := ( x23 div  x3) - (-x19 div  x4),
+          sub_div10 := ( x23 div -x3) - (-x19 div  x4),
+          sub_div11 := (-x23 div  x3) - (-x19 div  x4),
+          sub_div12 := (-x23 div -x3) - (-x19 div  x4),
+
+          sub_div13 := ( x23 div  x3) - (-x19 div -x4),
+          sub_div14 := ( x23 div -x3) - (-x19 div -x4),
+          sub_div15 := (-x23 div  x3) - (-x19 div -x4),
+          sub_div16 := (-x23 div -x3) - (-x19 div -x4),
+
+          // binary '-' / 'mod'
+          sub_mod01 := ( x23 mod  x3) - ( x19 mod  x4),
+          sub_mod02 := ( x23 mod -x3) - ( x19 mod  x4),
+          sub_mod03 := (-x23 mod  x3) - ( x19 mod  x4),
+          sub_mod04 := (-x23 mod -x3) - ( x19 mod  x4),
+
+          sub_mod05 := ( x23 mod  x3) - ( x19 mod -x4),
+          sub_mod06 := ( x23 mod -x3) - ( x19 mod -x4),
+          sub_mod07 := (-x23 mod  x3) - ( x19 mod -x4),
+          sub_mod08 := (-x23 mod -x3) - ( x19 mod -x4),
+
+          sub_mod09 := ( x23 mod  x3) - (-x19 mod  x4),
+          sub_mod10 := ( x23 mod -x3) - (-x19 mod  x4),
+          sub_mod11 := (-x23 mod  x3) - (-x19 mod  x4),
+          sub_mod12 := (-x23 mod -x3) - (-x19 mod  x4),
+
+          sub_mod13 := ( x23 mod  x3) - (-x19 mod -x4),
+          sub_mod14 := ( x23 mod -x3) - (-x19 mod -x4),
+          sub_mod15 := (-x23 mod  x3) - (-x19 mod -x4),
+          sub_mod16 := (-x23 mod -x3) - (-x19 mod -x4),
+
+          // binary '-' / binary '+'
+          sub_add01 := ( x23 +  x3) - ( x19 +  x4),
+          sub_add02 := ( x23 + -x3) - ( x19 +  x4),
+          sub_add03 := (-x23 +  x3) - ( x19 +  x4),
+          sub_add04 := (-x23 + -x3) - ( x19 +  x4),
+
+          sub_add05 := ( x23 +  x3) - ( x19 + -x4),
+          sub_add06 := ( x23 + -x3) - ( x19 + -x4),
+          sub_add07 := (-x23 +  x3) - ( x19 + -x4),
+          sub_add08 := (-x23 + -x3) - ( x19 + -x4),
+
+          sub_add09 := ( x23 +  x3) - (-x19 +  x4),
+          sub_add10 := ( x23 + -x3) - (-x19 +  x4),
+          sub_add11 := (-x23 +  x3) - (-x19 +  x4),
+          sub_add12 := (-x23 + -x3) - (-x19 +  x4),
+
+          sub_add13 := ( x23 +  x3) - (-x19 + -x4),
+          sub_add14 := ( x23 + -x3) - (-x19 + -x4),
+          sub_add15 := (-x23 +  x3) - (-x19 + -x4),
+          sub_add16 := (-x23 + -x3) - (-x19 + -x4),
+
+          // binary '-' / binary '-'
+          sub_sub01 := ( x23 -  x3) - ( x19 -  x4),
+          sub_sub02 := ( x23 - -x3) - ( x19 -  x4),
+          sub_sub03 := (-x23 -  x3) - ( x19 -  x4),
+          sub_sub04 := (-x23 - -x3) - ( x19 -  x4),
+
+          sub_sub05 := ( x23 -  x3) - ( x19 - -x4),
+          sub_sub06 := ( x23 - -x3) - ( x19 - -x4),
+          sub_sub07 := (-x23 -  x3) - ( x19 - -x4),
+          sub_sub08 := (-x23 - -x3) - ( x19 - -x4),
+
+          sub_sub09 := ( x23 -  x3) - (-x19 -  x4),
+          sub_sub10 := ( x23 - -x3) - (-x19 -  x4),
+          sub_sub11 := (-x23 -  x3) - (-x19 -  x4),
+          sub_sub12 := (-x23 - -x3) - (-x19 -  x4),
+
+          sub_sub13 := ( x23 -  x3) - (-x19 - -x4),
+          sub_sub14 := ( x23 - -x3) - (-x19 - -x4),
+          sub_sub15 := (-x23 -  x3) - (-x19 - -x4),
+          sub_sub16 := (-x23 - -x3) - (-x19 - -x4),
+
+          // binary '-' / '*'
+          sub_mul01 := ( x23 *  x3) - ( x19 *  x4),
+          sub_mul02 := ( x23 * -x3) - ( x19 *  x4),
+          sub_mul03 := (-x23 *  x3) - ( x19 *  x4),
+          sub_mul04 := (-x23 * -x3) - ( x19 *  x4),
+
+          sub_mul05 := ( x23 *  x3) - ( x19 * -x4),
+          sub_mul06 := ( x23 * -x3) - ( x19 * -x4),
+          sub_mul07 := (-x23 *  x3) - ( x19 * -x4),
+          sub_mul08 := (-x23 * -x3) - ( x19 * -x4),
+
+          sub_mul09 := ( x23 *  x3) - (-x19 *  x4),
+          sub_mul10 := ( x23 * -x3) - (-x19 *  x4),
+          sub_mul11 := (-x23 *  x3) - (-x19 *  x4),
+          sub_mul12 := (-x23 * -x3) - (-x19 *  x4),
+
+          sub_mul13 := ( x23 *  x3) - (-x19 * -x4),
+          sub_mul14 := ( x23 * -x3) - (-x19 * -x4),
+          sub_mul15 := (-x23 *  x3) - (-x19 * -x4),
+          sub_mul16 := (-x23 * -x3) - (-x19 * -x4),
+
+          // binary '-' / '/'
+          sub_divide01 := ( x23 /  x3) - ( x19 /  x4),
+          sub_divide02 := ( x23 / -x3) - ( x19 /  x4),
+          sub_divide03 := (-x23 /  x3) - ( x19 /  x4),
+          sub_divide04 := (-x23 / -x3) - ( x19 /  x4),
+
+          sub_divide05 := ( x23 /  x3) - ( x19 / -x4),
+          sub_divide06 := ( x23 / -x3) - ( x19 / -x4),
+          sub_divide07 := (-x23 /  x3) - ( x19 / -x4),
+          sub_divide08 := (-x23 / -x3) - ( x19 / -x4),
+
+          sub_divide09 := ( x23 /  x3) - (-x19 /  x4),
+          sub_divide10 := ( x23 / -x3) - (-x19 /  x4),
+          sub_divide11 := (-x23 /  x3) - (-x19 /  x4),
+          sub_divide12 := (-x23 / -x3) - (-x19 /  x4),
+
+          sub_divide13 := ( x23 /  x3) - (-x19 / -x4),
+          sub_divide14 := ( x23 / -x3) - (-x19 / -x4),
+          sub_divide15 := (-x23 /  x3) - (-x19 / -x4),
+          sub_divide16 := (-x23 / -x3) - (-x19 / -x4)
+
+      goto loc2;
+
+  location loc2;
+end
+
+// ##############################################
+// Instructions.
+// ##############################################
+//
+// Steps:
+// - Generate code using the CIF PLC code generator (stable).
+//   Make sure there are no errors during code generation.
+//   Ignore any warnings produced during code generation.
+// - Import the generated code into the PLC development environment.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Make sure the code compiles. Ignore any warnings that are produced.
+//   Follow the documentation of the CIF PLC code generator (stable),
+//   in case it provides detailed instructions for your target.
+// - Execute the code. Check the values of the variables below. All other
+//   variables may be ignored.
+//
+// Notes on comparing values:
+// - If you're testing an S7 target, you can automate the comparison by
+//   using the '_results_compare_s7.tooldef' script.
+// - For each variable, the expected value is given after the '=' symbol.
+//   In case a '->' is given on a line, additionally accepted alternative
+//   values are indicated, surrounded by single quotes (') and separated
+//   by forward slashes (/).
+// - Real numbers that are not whole numbers may have different precision and
+//   rounding in the PLC. Still, their values should match, except for the
+//   differences in precision (number of digits after the decimal point) and
+//   rounding (last digit after the decimal point).
+
+// ##############################################
+// Expected result.
+// ##############################################
+//
+// a_add_add01 = 49
+// a_add_add02 = 43
+// a_add_add03 = 3
+// a_add_add04 = -3
+// a_add_add05 = 41
+// a_add_add06 = 35
+// a_add_add07 = -5
+// a_add_add08 = -11
+// a_add_add09 = 11
+// a_add_add10 = 5
+// a_add_add11 = -35
+// a_add_add12 = -41
+// a_add_add13 = 3
+// a_add_add14 = -3
+// a_add_add15 = -43
+// a_add_add16 = -49
+// a_add_div01 = 11
+// a_add_div02 = -3
+// a_add_div03 = -3
+// a_add_div04 = 11
+// a_add_div05 = 3
+// a_add_div06 = -11
+// a_add_div07 = -11
+// a_add_div08 = 3
+// a_add_div09 = 3
+// a_add_div10 = -11
+// a_add_div11 = -11
+// a_add_div12 = 3
+// a_add_div13 = 11
+// a_add_div14 = -3
+// a_add_div15 = -3
+// a_add_div16 = 11
+// a_add_divide01 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_add_divide02 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_add_divide03 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_add_divide04 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_add_divide05 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_add_divide06 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_add_divide07 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_add_divide08 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_add_divide09 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_add_divide10 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_add_divide11 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_add_divide12 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_add_divide13 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_add_divide14 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_add_divide15 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_add_divide16 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_add_mod01 = 5
+// a_add_mod02 = 5
+// a_add_mod03 = 1
+// a_add_mod04 = 1
+// a_add_mod05 = 5
+// a_add_mod06 = 5
+// a_add_mod07 = 1
+// a_add_mod08 = 1
+// a_add_mod09 = -1
+// a_add_mod10 = -1
+// a_add_mod11 = -5
+// a_add_mod12 = -5
+// a_add_mod13 = -1
+// a_add_mod14 = -1
+// a_add_mod15 = -5
+// a_add_mod16 = -5
+// a_add_mul01 = 145
+// a_add_mul02 = 7
+// a_add_mul03 = 7
+// a_add_mul04 = 145
+// a_add_mul05 = -7
+// a_add_mul06 = -145
+// a_add_mul07 = -145
+// a_add_mul08 = -7
+// a_add_mul09 = -7
+// a_add_mul10 = -145
+// a_add_mul11 = -145
+// a_add_mul12 = -7
+// a_add_mul13 = 145
+// a_add_mul14 = 7
+// a_add_mul15 = 7
+// a_add_mul16 = 145
+// a_add_neg1 = 11
+// a_add_neg2 = 3
+// a_add_neg3 = -3
+// a_add_neg4 = -11
+// a_add_sub01 = 35
+// a_add_sub02 = 41
+// a_add_sub03 = -11
+// a_add_sub04 = -5
+// a_add_sub05 = 43
+// a_add_sub06 = 49
+// a_add_sub07 = -3
+// a_add_sub08 = 3
+// a_add_sub09 = -3
+// a_add_sub10 = 3
+// a_add_sub11 = -49
+// a_add_sub12 = -43
+// a_add_sub13 = 5
+// a_add_sub14 = 11
+// a_add_sub15 = -41
+// a_add_sub16 = -35
+//
+// a_sub_add01 = 3
+// a_sub_add02 = -3
+// a_sub_add03 = -43
+// a_sub_add04 = -49
+// a_sub_add05 = 11
+// a_sub_add06 = 5
+// a_sub_add07 = -35
+// a_sub_add08 = -41
+// a_sub_add09 = 41
+// a_sub_add10 = 35
+// a_sub_add11 = -5
+// a_sub_add12 = -11
+// a_sub_add13 = 49
+// a_sub_add14 = 43
+// a_sub_add15 = 3
+// a_sub_add16 = -3
+// a_sub_div01 = 3
+// a_sub_div02 = -11
+// a_sub_div03 = -11
+// a_sub_div04 = 3
+// a_sub_div05 = 11
+// a_sub_div06 = -3
+// a_sub_div07 = -3
+// a_sub_div08 = 11
+// a_sub_div09 = 11
+// a_sub_div10 = -3
+// a_sub_div11 = -3
+// a_sub_div12 = 11
+// a_sub_div13 = 3
+// a_sub_div14 = -11
+// a_sub_div15 = -11
+// a_sub_div16 = 3
+// a_sub_divide01 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_sub_divide02 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_sub_divide03 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_sub_divide04 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_sub_divide05 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_sub_divide06 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_sub_divide07 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_sub_divide08 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_sub_divide09 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_sub_divide10 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_sub_divide11 = -2.916666666666667    -> '-2.916667' / '-2.91666666666667'
+// a_sub_divide12 = 12.416666666666668    -> '12.41667' / '12.4166666666667'
+// a_sub_divide13 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_sub_divide14 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_sub_divide15 = -12.416666666666668    -> '-12.41667' / '-12.4166666666667'
+// a_sub_divide16 = 2.916666666666667    -> '2.916667' / '2.91666666666667'
+// a_sub_mod01 = -1
+// a_sub_mod02 = -1
+// a_sub_mod03 = -5
+// a_sub_mod04 = -5
+// a_sub_mod05 = -1
+// a_sub_mod06 = -1
+// a_sub_mod07 = -5
+// a_sub_mod08 = -5
+// a_sub_mod09 = 5
+// a_sub_mod10 = 5
+// a_sub_mod11 = 1
+// a_sub_mod12 = 1
+// a_sub_mod13 = 5
+// a_sub_mod14 = 5
+// a_sub_mod15 = 1
+// a_sub_mod16 = 1
+// a_sub_mul01 = -7
+// a_sub_mul02 = -145
+// a_sub_mul03 = -145
+// a_sub_mul04 = -7
+// a_sub_mul05 = 145
+// a_sub_mul06 = 7
+// a_sub_mul07 = 7
+// a_sub_mul08 = 145
+// a_sub_mul09 = 145
+// a_sub_mul10 = 7
+// a_sub_mul11 = 7
+// a_sub_mul12 = 145
+// a_sub_mul13 = -7
+// a_sub_mul14 = -145
+// a_sub_mul15 = -145
+// a_sub_mul16 = -7
+// a_sub_neg1 = 3
+// a_sub_neg2 = 11
+// a_sub_neg3 = -11
+// a_sub_neg4 = -3
+// a_sub_sub01 = 5
+// a_sub_sub02 = 11
+// a_sub_sub03 = -41
+// a_sub_sub04 = -35
+// a_sub_sub05 = -3
+// a_sub_sub06 = 3
+// a_sub_sub07 = -49
+// a_sub_sub08 = -43
+// a_sub_sub09 = 43
+// a_sub_sub10 = 49
+// a_sub_sub11 = -3
+// a_sub_sub12 = 3
+// a_sub_sub13 = 35
+// a_sub_sub14 = 41
+// a_sub_sub15 = -11
+// a_sub_sub16 = -5

@@ -1,0 +1,115 @@
+//////////////////////////////////////////////////////////////////////////////
+// Copyright (c) 2024, 2026 Contributors to the Eclipse Foundation
+//
+// See the NOTICE file(s) distributed with this work for additional
+// information regarding copyright ownership.
+//
+// This program and the accompanying materials are made available
+// under the terms of the MIT License which is available at
+// https://opensource.org/licenses/MIT
+//
+// SPDX-License-Identifier: MIT
+//////////////////////////////////////////////////////////////////////////////
+
+from "lib:cif" import *;
+
+bool debug_mode = false; // Enable to generate a dummy TwinCAT project, rather than using a real one. Don't enable this for actual testing.
+
+list string excludes = [
+    "names_s7.cif", // Exclude tests specific to other targets.
+];
+
+// Creates an empty TwinCAT solution directory. That is, it contains the minimum files and file contents to generate
+// TwinCAT PLC code with the CIF to PLC tool. A solution directory is created at the `slnDirPath`. The solution
+// directory contains an empty TwinCAT solution file (.sln file) and a TwinCAT XAE project directory. The TwinCAT XAE
+// project directory contains a TwinCAT XAE project file (.tsproj file) that contains the `taskName`, and a PLC project
+// directory, named `plcProjName`. The PLC project directory contains two files: a PLC project file (.plcproj file)
+// named `plcProjName`, and a TwinCAT task file (.TcTTO file), named `taskName`, containing a single task with a cycle
+// time and a priority. The PLC project directory contains three empty directories: Data Unit Types (DUTs), Global
+// Variable Lists (GVLs), and Program Organization Units (POUs).
+tool createEmptyTwincat(string slnDirPath, string plcProjName, string taskName):
+    // Create TwinCAT solution directory.
+    mkdir(slnDirPath, force=true);
+
+    // Create TwinCAT solution file (.sln file).
+    string slnDirName = basename(slnDirPath);
+    string slnFilePath = replace(pathjoin(slnDirPath, slnDirName + ".sln"), "\\", "/");
+    string slnFileContents = "Intentionally empty.\n";
+    writefile(slnFilePath, slnFileContents);
+
+    // Create TwinCAT XAE project directory.
+    string xaeDirPath = replace(pathjoin(slnDirPath, slnDirName), "\\", "/");
+    mkdir(xaeDirPath);
+
+    // Create TwinCAT XAE project file (.tsproj file).
+    string xaeProjFilePath = replace(pathjoin(xaeDirPath, slnDirName + ".tsproj"), "\\", "/");
+    string xaeProjFileContents = fmt("<Task><Name>%s</Name></Task>\n", taskName);
+    writefile(xaeProjFilePath, xaeProjFileContents);
+
+    // Create TwinCAT PLC project directory.
+    string plcProjDirPath = replace(pathjoin(xaeDirPath, plcProjName), "\\", "/");
+    mkdir(plcProjDirPath);
+
+    // Create TwinCAT PLC project file (.plcproj file).
+    string plcProjFilePath = replace(pathjoin(plcProjDirPath, plcProjName + ".plcproj"), "\\", "/");
+    string plcProjContents = "<Project></Project>\n";
+    writefile(plcProjFilePath, plcProjContents);
+
+    // Create TwinCAT task file (.TcTTO file).
+    string taskFilePath = replace(pathjoin(plcProjDirPath, taskName + ".TcTTO"), "\\", "/");
+    string taskContents = "<TcPlcObject><Task><CycleTime>10000</CycleTime><Priority>20</Priority></Task></TcPlcObject>\n";
+    writefile(taskFilePath, taskContents);
+
+    // Create DUTs directory.
+    string dutsDirPath = replace(pathjoin(plcProjDirPath, "DUTs"), "\\", "/");
+    mkdir(dutsDirPath);
+
+    // Create GVLs directory.
+    string gvlsDirPath = replace(pathjoin(plcProjDirPath, "GVLs"), "\\", "/");
+    mkdir(gvlsDirPath);
+
+    // Create POUs directory;
+    string pousDirPath = replace(pathjoin(plcProjDirPath, "POUs"), "\\", "/");
+    mkdir(pousDirPath);
+end
+
+if debug_mode:
+    rmdir("generated", force=true);
+    mkdir("generated");
+end
+
+for f in find(".", "*.cif", files=true, dirs=false, recursive=false):
+    if contains(excludes, f):: continue;
+
+    outln(f);
+
+    string outpath = replace(pathjoin("generated", chfileext(f, "cif", null)), "\\", "/");
+    mkdir(outpath, force=true);
+
+    if debug_mode:
+        string projName = "Untitled1";
+        string taskName = "PlcTask";
+        createEmptyTwincat(outpath, projName, taskName);
+    end
+
+    list string extra_options;
+    string options_path = chfileext(f, "cif", "options.txt");
+    if isfile(options_path):: extra_options = readlines(options_path);
+    int i = 0;
+    while i < size(extra_options):
+        if size(trim(extra_options[i])) == 0 or startswith(trim(extra_options[i]), "//"):
+            extra_options = delidx(extra_options, i);
+        else
+            i = i + 1;
+        end
+    end
+
+    list string options = [f, "--output=" + outpath, "--target-type=twincat --simplify-values=no --warn-rename=yes"];
+    options = options + extra_options;
+    outln("with options: %s", join(options, " "));
+    cifplcgen(options);
+
+    outln();
+end
+
+outln("DONE!");

@@ -1,0 +1,6 @@
+TYPE TupleStruct2_3:
+    STRUCT
+        field1: DINT;
+        field2: TupleStruct4_1;
+    END_STRUCT;
+END_TYPE
