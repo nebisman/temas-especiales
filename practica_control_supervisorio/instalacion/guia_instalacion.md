@@ -30,6 +30,27 @@ use **Detener OpenPLC v3**.
 
 Si algo falla, vea la [solución de problemas](openplc_v3_solucion_problemas.md#solución-de-problemas).
 
+## Repositorio de la práctica
+
+Las escenas, los notebooks y los programas de la práctica están en el repositorio
+<https://github.com/nebisman/temas-especiales>, en la carpeta `practica_control_supervisorio`.
+
+1. Abra **PowerShell**, pegue este comando, que es una sola línea, y pulse Enter:
+
+   ```powershell
+   $d="$HOME\temas-especiales"; if (Test-Path $d) { "Ya existe $d" } else { $ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol='Tls12'; $z="$env:TEMP\temas-especiales.zip"; Invoke-WebRequest -UseBasicParsing 'https://github.com/nebisman/temas-especiales/archive/refs/heads/main.zip' -OutFile $z; Expand-Archive $z $HOME -Force; Rename-Item "$HOME\temas-especiales-main" 'temas-especiales'; Remove-Item $z; explorer $d }
+   ```
+
+2. En unos segundos se abre la carpeta `temas-especiales`, dentro de su carpeta de usuario
+   (`C:\Users\<usuario>\temas-especiales`). No hacen falta permisos de administrador ni Git.
+
+Si la carpeta ya existe, el comando no la toca y solo avisa `Ya existe`. Para bajar una versión
+nueva, cámbiele el nombre a la carpeta y repita el comando.
+
+Si tiene Git, puede clonar el repositorio con
+`git clone https://github.com/nebisman/temas-especiales.git "$HOME\temas-especiales"` y
+actualizarlo después con `git pull` dentro de la carpeta.
+
 ## Instalación de Factory I/O
 
 [Factory I/O](https://factoryio.com/),  es el simulador 3D de las prácticas. Las escenas
