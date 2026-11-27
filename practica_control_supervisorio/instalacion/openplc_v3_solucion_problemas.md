@@ -29,16 +29,26 @@ En las prácticas, el simulador es un servidor Modbus TCP en Windows (Factory I/
 Open Industry en el 5020) y OpenPLC lo consulta como *Slave Device*. OpenPLC v3 corre dentro de WSL,
 que es una máquina virtual. Windows llega a ella con `localhost` (por eso la página es
 `localhost:8080`), pero dentro de OpenPLC la dirección `127.0.0.1` es la máquina virtual, no
-Windows. La IP que se pone en *Slave Devices* depende del modo de red de WSL.
+Windows.
 
-En los dos modos, primero desactive el servidor Modbus de OpenPLC: en *Settings*, desmarque
-*Enable Modbus Server* y pulse *Save changes*. En estas prácticas OpenPLC es el maestro, así que no
-lo necesita, y ocupa el puerto 502, el mismo de Factory I/O.
+### Con la IP de la red del PC (recomendado)
 
-### Opción A: modo espejo (recomendado en Windows 11 22H2 o posterior)
+Ponga el servidor Modbus del simulador en la tarjeta de red del PC (Wi-Fi o Ethernet) y use esa IP
+en *Slave Devices*. Así se probó con la escena `banda_simple`: los pasos, con imágenes, están en
+[Conectar la escena `banda_simple` con OpenPLC v3](guia_instalacion.md#conectar-la-escena-banda_simple-con-openplc-v3).
+
+* El PC debe estar conectado a una red. Si cambia de red, la IP puede cambiar: actualícela en el
+  dispositivo de OpenPLC.
+* La primera vez que el simulador abre su servidor, Windows pregunta si le permite usar la red:
+  marque las redes privadas y públicas y pulse *Permitir acceso*.
+* No hace falta tocar el servidor Modbus de OpenPLC: escucha dentro de WSL y no choca con el de
+  Factory I/O.
+
+### Modo espejo (opcional, Windows 11 22H2 o posterior)
 
 En este modo WSL comparte la red de Windows y `127.0.0.1` funciona igual que con un PLC instalado
-en Windows.
+en Windows. Como también comparten los puertos, desactive antes el servidor Modbus de OpenPLC: en
+*Settings*, desmarque *Enable Modbus Server* y pulse *Save changes*.
 
 1. Abra el archivo de configuración de WSL (si no existe, el Bloc de notas ofrece crearlo):
 
@@ -60,29 +70,8 @@ en Windows.
 
 El cambio afecta a todas las distribuciones de WSL del equipo, por ejemplo la de Docker Desktop.
 Para deshacerlo, borre la línea `networkingMode=mirrored` y ejecute `wsl --shutdown`. Si su Windows
-no admite el modo espejo, WSL muestra un aviso y sigue en modo NAT; en ese caso use la opción B.
-
-### Opción B: modo NAT (el modo por defecto; Windows 10 y 11)
-
-1. Averigüe la IP de Windows vista desde OpenPLC:
-
-   ```powershell
-   wsl -d OpenPLC-v3 -- ip route show default
-   ```
-
-   La IP es la que sigue a `via`; por ejemplo, en `default via 172.25.32.1 dev eth0` es
-   `172.25.32.1`. Es la misma IP del adaptador *vEthernet (WSL)* que muestra `ipconfig`. Puede
-   cambiar cada vez que Windows se reinicia; si OpenPLC deja de conectarse, revísela.
-2. En Factory I/O, en la configuración del servidor Modbus, elija el adaptador de red que tiene esa
-   IP. En OpenPLC, en *Slave Devices*, use esa IP, puerto 502 (Open Industry: 5020) y Slave ID 1.
-3. Si OpenPLC no logra conectarse, es probable que el Firewall de Windows bloquee la conexión. En
-   PowerShell **como administrador**, permita los puertos Modbus solo desde la red de WSL:
-
-   ```powershell
-   New-NetFirewallRule -DisplayName 'Modbus desde WSL' -Direction Inbound -Protocol TCP -LocalPort 502,5020 -RemoteAddress 172.16.0.0/12 -Action Allow
-   ```
-
-   Para quitar la regla: `Remove-NetFirewallRule -DisplayName 'Modbus desde WSL'`.
+no admite el modo espejo, WSL muestra un aviso y sigue en el modo normal; en ese caso use la IP de la
+red del PC.
 
 ### Si también tiene OpenPLC Runtime v4
 
@@ -92,9 +81,9 @@ escribirían las mismas salidas.
 
 ## Cargar un programa
 
-1. En *Programs*, pulse *Upload Program*, elija el `.st` (por ejemplo, uno de
-   [`factory_io/ST_generated`](../factory_io/ST_generated)) y pulse *Launch program*. OpenPLC lo
-   compila.
+1. En *Programs*, elija el `.st` (por ejemplo, uno de
+   [`factory_io/ST_generated`](../factory_io/ST_generated)) y pulse *Upload Program*. Póngale un
+   nombre y pulse *Upload program*: OpenPLC lo compila.
 2. En *Slave Devices*, agregue el simulador (ver la sección anterior).
 3. En *Dashboard*, pulse *Start PLC*.
 
