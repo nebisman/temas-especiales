@@ -1,0 +1,523 @@
+% Presentación del notebook factory_io/LCS_banda_simple_emisor_openplc.ipynb
+% Compilar con XeLaTeX o LuaLaTeX (por ejemplo: tectonic banda_simple_emisor.tex)
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+
+% ---------------------------------------------------------------- Colores y tema
+\definecolor{azul}{HTML}{1F4E79}
+\definecolor{azulclaro}{HTML}{DCE6F2}
+\definecolor{naranja}{HTML}{D9730D}
+\definecolor{rosa}{HTML}{E0306A}
+\definecolor{verde}{HTML}{2E7D32}
+\definecolor{gris}{HTML}{6B6B6B}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=azul}
+\setbeamercolor{frametitle}{fg=white,bg=azul}
+\setbeamercolor{title}{fg=azul}
+\setbeamercolor{block title}{fg=white,bg=azul}
+\setbeamercolor{block body}{bg=azulclaro}
+\setbeamercolor{alerted text}{fg=naranja}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=1.2em]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1ex,leftskip=1.2em,rightskip=1.2em]{}
+    \color{gris}\tiny Banda simple con emisor supervisado\hfill\insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ---------------------------------------------------------------- Código
+\lstdefinelanguage{ST}{
+  morekeywords={PROGRAM,END_PROGRAM,VAR,END_VAR,AT,BOOL,DINT,R_TRIG,F_TRIG,TON,
+    IF,THEN,ELSIF,ELSE,END_IF,CASE,OF,END_CASE,NOT,TRUE,FALSE,RETURN,ARRAY},
+  sensitive=true, morecomment=[s]{(*}{*)}, morestring=[b]'}
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, keywordstyle=\color{azul}\bfseries,
+  stringstyle=\color{naranja}, commentstyle=\color{gris}\itshape,
+  frame=single, rulecolor=\color{azulclaro}, backgroundcolor=\color{azulclaro!35},
+  framesep=4pt, xleftmargin=4pt, xrightmargin=4pt}
+\lstdefinestyle{py}{language=Python, morekeywords={fsa,supcontrollable,generate_ST_OPENPLC}}
+\lstdefinestyle{st}{language=ST}
+
+\tikzset{
+  etiqueta/.style={fill=white,draw=#1,text=#1,rounded corners=2pt,font=\scriptsize\bfseries,inner sep=2pt},
+  flechaet/.style={-{Stealth[length=5pt]},thick,#1}}
+
+\newcommand{\cod}[1]{\texttt{#1}}
+\newcommand{\evc}[1]{\textcolor{black}{\texttt{#1}}}   % evento controlable
+\newcommand{\evn}[1]{\textcolor{rosa}{\texttt{#1}}}    % evento no controlable
+
+\title{Banda simple con emisor supervisado}
+\subtitle{Del modelo en DESlab al programa de OpenPLC\\[2pt]
+  \small notebook \texttt{LCS\_banda\_simple\_emisor\_openplc}}
+\author{Práctica de control supervisorio}
+\date{}
+
+\begin{document}
+
+% ======================================================================== Portada
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-2em}
+  \centering
+  \includegraphics[width=0.62\linewidth]{figuras/escena_banda_simple.jpg}
+\end{frame}
+
+% ======================================================================== Contenido
+\begin{frame}{Contenido}
+  \begin{columns}[T]
+    \begin{column}{0.48\linewidth}
+      \begin{enumerate}
+        \item La escena y el objetivo
+        \item Sensores retrorreflectivos
+        \item Flancos de subida y de bajada
+        \item Planta, especificaciones y supervisor
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\linewidth}
+      \begin{enumerate}\setcounter{enumi}{4}
+        \item El diccionario de actuadores
+        \item El diccionario de máscaras
+        \item Del diccionario al programa ST
+        \item El ciclo del programa en OpenPLC
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================== Escena
+\begin{frame}{La escena \texttt{banda\_simple.factoryio}}
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (img) at (0,0)
+      {\includegraphics[width=0.94\linewidth]{figuras/escena_banda_simple.jpg}};
+    \begin{scope}[x={(img.south east)},y={(img.north west)}]
+      \node[etiqueta=verde] (e) at (0.10,0.97) {Emisor};
+      \draw[flechaet=verde] (e) -- (0.145,0.70);
+      \node[etiqueta=naranja] (si) at (0.07,0.10) {SensorInicio};
+      \draw[flechaet=naranja] (si) -- (0.143,0.47);
+      \node[etiqueta=azul] (c) at (0.33,0.97) {Caja};
+      \draw[flechaet=azul] (c) -- (0.385,0.64);
+      \node[etiqueta=azul] (b) at (0.55,0.97) {Banda (siempre encendida)};
+      \draw[flechaet=azul] (b) -- (0.55,0.55);
+      \node[etiqueta=naranja] (sf) at (0.52,0.08) {SensorFin};
+      \draw[flechaet=naranja] (sf) -- (0.635,0.33);
+      \node[etiqueta=rosa] (r) at (0.86,0.08) {Rampa y removedor};
+      \draw[flechaet=rosa] (r) -- (0.84,0.45);
+    \end{scope}
+  \end{tikzpicture}
+
+  \vspace{4pt}
+  \small El supervisor solo controla el \textbf{emisor}. \alert{Objetivo:} que haya
+  \textbf{una sola caja} en la banda a la vez.
+\end{frame}
+
+% ======================================================================== Flujo
+\begin{frame}{Del modelo al PLC}
+  \centering
+  \begin{tikzpicture}[node distance=5mm and 7mm,
+      caja/.style={draw=azul,fill=azulclaro,rounded corners=3pt,align=center,
+        font=\scriptsize,minimum height=12mm,text width=24mm},
+      flecha/.style={-{Stealth[length=5pt]},thick,azul}]
+    \node[caja] (g) {\textbf{Planta} $G$\\\cod{Emisor} $\parallel$ \cod{Caja}};
+    \node[caja,below=of g] (e) {\textbf{Especificaciones}\\\cod{ESP\_nueva\_caja}\\\cod{ESP\_emisor\_off}};
+    \node[caja,anchor=west,text width=27mm] (s) at ($(g.east)!0.5!(e.east)+(9mm,0)$)
+      {\cod{supcontrollable(H,G)}\\[2pt]\textbf{Supervisor} \cod{SUP}\\9 estados};
+    \node[caja,right=of s,fill=white,text width=30mm] (gen)
+      {\cod{generate\_ST\_OPENPLC}\\[2pt]
+       \textcolor{naranja}{\cod{actuators}}: eventos $\leftrightarrow$ E/S\\
+       \textcolor{naranja}{\cod{Mask}}: salidas fijas};
+    \node[caja,right=of gen] (st) {\cod{Banda\_simple}\\\cod{\_emisor.st}\\125 líneas};
+    \node[caja,below=of st,fill=white] (plc) {OpenPLC $\rightleftarrows$ Factory I/O\\(Modbus TCP)};
+    \draw[flecha] (g) -- (s);
+    \draw[flecha] (e) -- (s);
+    \draw[flecha] (s) -- (gen);
+    \draw[flecha] (gen) -- (st);
+    \draw[flecha] (st) -- (plc);
+  \end{tikzpicture}
+
+  \vspace{8pt}
+  \small Los modelos solo hablan de \emph{eventos}. Los dos diccionarios dicen cómo se ve cada
+  evento en el PLC: qué salida escribe una orden, qué flanco de qué entrada es un evento del
+  sensor y qué salidas se dejan fijas.
+\end{frame}
+
+% ======================================================================== Sensores
+\begin{frame}{Sensores retrorreflectivos}
+  \centering
+  \begin{tabular}{@{}c@{\hspace{10mm}}c@{}}
+    \begin{tikzpicture}
+      \node[anchor=south west,inner sep=0] (a) at (0,0)
+        {\includegraphics[width=52mm]{figuras/sensor_libre.jpg}};
+      \begin{scope}[x={(a.south east)},y={(a.north west)}]
+        \draw[rosa,line width=1.6pt,dash pattern=on 3pt off 2pt] (0.725,0.296) -- (0.551,0.888);
+        \node[etiqueta=rosa] (h) at (0.30,0.62) {haz};
+        \draw[flechaet=rosa] (h) -- (0.64,0.60);
+        \node[etiqueta=gris] (m) at (0.20,0.93) {espejo};
+        \draw[flechaet=gris] (m) -- (0.52,0.89);
+        \node[etiqueta=naranja] (s) at (0.38,0.10) {SensorFin};
+        \draw[flechaet=naranja] (s) -- (0.70,0.25);
+      \end{scope}
+    \end{tikzpicture}
+    &
+    \begin{tikzpicture}
+      \node[anchor=south west,inner sep=0] (b) at (0,0)
+        {\includegraphics[width=52mm]{figuras/sensor_cortado.jpg}};
+      \begin{scope}[x={(b.south east)},y={(b.north west)}]
+        \draw[rosa,line width=1.6pt,dash pattern=on 3pt off 2pt] (0.719,0.296) -- (0.703,0.351);
+        \node[star,star points=8,fill=rosa,inner sep=1.2pt] at (0.703,0.351) {};
+        \node[etiqueta=rosa] (c) at (0.30,0.10) {la caja corta el haz};
+        \draw[flechaet=rosa] (c) -- (0.69,0.34);
+      \end{scope}
+    \end{tikzpicture}
+    \\[3pt]
+    \includegraphics[width=34mm]{figuras/watch_sensorfin_1.png} &
+    \includegraphics[width=34mm]{figuras/watch_sensorfin_0.png} \\[1pt]
+    \footnotesize sin caja: \cod{SensorFin} = \textbf{1} &
+    \footnotesize con caja: \cod{SensorFin} = \textbf{0}
+  \end{tabular}
+
+  \vspace{6pt}
+  \small El sensor envía un haz hacia un espejo al otro lado de la banda: vale \textbf{1} cuando el
+  haz vuelve y \textbf{0} cuando una caja lo corta. Una caja que pasa produce
+  \textbf{1 $\to$ 0 $\to$ 1}.
+
+  \vspace{3pt}
+  \tiny Capturas de Factory I/O con la escena en marcha. Debajo, la fila \cod{SensorFin} de la
+  ventana \emph{Watch}: encendida = 1, apagada = 0. La línea roja marca el haz, que Factory I/O
+  solo dibuja en modo de edición.
+\end{frame}
+
+% ======================================================================== Flancos
+\begin{frame}{Flancos de subida y de bajada}
+  \centering
+  \begin{tikzpicture}[x=0.95cm,y=0.5cm,
+      sen/.style={very thick,azul}, pul/.style={very thick,naranja}]
+    % líneas de los dos instantes
+    \draw[densely dashed,gris] (3,-0.6) -- (3,6.4);
+    \draw[densely dashed,gris] (7,-0.6) -- (7,6.4);
+    \node[font=\scriptsize,align=center,anchor=south] at (3,6.4) {la caja llega\\(corta el haz)};
+    \node[font=\scriptsize,align=center,anchor=south] at (7,6.4) {la caja termina\\de pasar};
+    % SensorInicio
+    \node[anchor=east,font=\scriptsize] at (-0.2,4.5) {\cod{SensorInicio}};
+    \draw[sen] (0,5) -- (3,5) -- (3,4) -- (7,4) -- (7,5) -- (11,5);
+    \node[font=\tiny,gris,anchor=west] at (11.1,5) {1};
+    \node[font=\tiny,gris,anchor=west] at (11.1,4) {0};
+    % F_TRIG
+    \node[anchor=east,font=\scriptsize,align=right] at (-0.2,2.5) {\cod{F\_TRIG.Q}\\[-1pt]\tiny (prefijo \cod{FE\_})};
+    \draw[pul] (0,2) -- (3,2) -- (3,3) -- (3.35,3) -- (3.35,2) -- (11,2);
+    \node[font=\scriptsize,anchor=west,naranja] at (3.5,2.6) {flanco de \textbf{bajada}};
+    % R_TRIG
+    \node[anchor=east,font=\scriptsize,align=right] at (-0.2,0.5) {\cod{R\_TRIG.Q}\\[-1pt]\tiny (prefijo \cod{RE\_})};
+    \draw[pul] (0,0) -- (7,0) -- (7,1) -- (7.35,1) -- (7.35,0) -- (11,0);
+    \node[font=\scriptsize,anchor=west,naranja] at (7.5,0.6) {flanco de \textbf{subida}};
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]},gris] (7,-0.4) -- (7.35,-0.4);
+    \node[font=\tiny,gris,anchor=north] at (7.2,-0.5) {un scan (20 ms)};
+  \end{tikzpicture}
+
+  \vspace{4pt}
+  \small Un nivel dura mientras la caja está ahí; un \textbf{flanco} vale 1 durante un solo
+  scan. Por eso los eventos del sensor se toman de los flancos: así cada caja genera
+  \textbf{un} evento.
+\end{frame}
+
+% ======================================================================== Eventos de sensores
+\begin{frame}{Los eventos de los sensores en este modelo}
+  \footnotesize
+  \begin{tabular}{@{}lllp{4.8cm}@{}}
+    \toprule
+    Evento & Flanco & En el programa & Cuándo ocurre \\
+    \midrule
+    \evn{Caja-inicio} & subida de \cod{SensorInicio} & \cod{RE\_INICIO} (\cod{R\_TRIG}) &
+      la caja que sacó el emisor \textbf{termina de pasar} \cod{SensorInicio} \\
+    \evn{Caja-sale} & subida de \cod{SensorFin} & \cod{RE\_SALE} (\cod{R\_TRIG}) &
+      la caja \textbf{termina de pasar} \cod{SensorFin} y baja por la rampa \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{10pt}
+  \begin{itemize}
+    \item Los dos son \textbf{no controlables}: el supervisor no los provoca, los observa.
+    \item Los dos usan el flanco de \textbf{subida}: el evento ocurre cuando la caja ya dejó el
+      sensor. Con \cod{FE\_} (bajada) el evento sería la \emph{llegada} de la caja.
+    \item Si en otra escena el sensor tiene la polaridad contraria (1 = caja presente), basta
+      cambiar \cod{RE\_} por \cod{FE\_} en el diccionario de actuadores.
+  \end{itemize}
+\end{frame}
+
+% ======================================================================== Planta
+\begin{frame}[fragile]{La planta: \texttt{Emisor} y \texttt{Caja}}
+  \begin{columns}[T]
+    \begin{column}{0.55\linewidth}
+\begin{lstlisting}[style=py]
+Emisor = fsa([0, 1], ['Emisor-ON', 'Emisor-OFF'],
+             [(0, 'Emisor-ON', 1), (1, 'Emisor-OFF', 0)],
+             [0], [0], Sigcon=['Emisor-ON', 'Emisor-OFF'],
+             name='Emisor')
+Caja = fsa([0, 1], ['Caja-inicio', 'Caja-sale'],
+           [(0, 'Caja-inicio', 1), (1, 'Caja-sale', 0)],
+           [0], [0, 1], Sigcon=set(), name='Caja')
+
+G = Emisor // Caja      # composición: 4 estados
+\end{lstlisting}
+      \small
+      \begin{itemize}
+        \item \cod{Sigcon}: eventos \textbf{controlables} (órdenes al emisor).
+        \item \cod{Caja} no tiene eventos controlables: sus eventos vienen de los sensores.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\linewidth}
+      \centering
+      \includegraphics[width=0.95\linewidth]{figuras/planta_emisor.pdf}\\[6pt]
+      \includegraphics[width=0.95\linewidth]{figuras/planta_caja.pdf}\\[2pt]
+      \tiny negro: controlable \quad \textcolor{rosa}{rosa: no controlable}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================== Especificaciones
+\begin{frame}{Especificaciones}
+  \begin{columns}[c]
+    \begin{column}{0.38\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/esp_nueva_caja.pdf}\\[2pt]
+      \scriptsize\cod{ESP\_nueva\_caja}: el emisor se enciende al inicio y después solo tras
+      \evn{Caja-sale}.
+    \end{column}
+    \begin{column}{0.58\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/esp_emisor_off.pdf}\\[2pt]
+      \scriptsize\cod{ESP\_emisor\_off}: después de \evc{Emisor-ON}, el emisor se apaga tras
+      \evn{Caja-inicio}.
+    \end{column}
+  \end{columns}
+
+  \vspace{10pt}
+  \begin{block}{Autolazos}
+    \small La planta puede generar \evn{Caja-inicio} y \evn{Caja-sale} aunque el emisor esté
+    apagado. Cada especificación lleva un autolazo de esos eventos en los estados donde no los
+    restringe; sin ellos, la síntesis tendría que evitar un evento no controlable y el
+    supervisor quedaría vacío.
+  \end{block}
+\end{frame}
+
+% ======================================================================== Supervisor
+\begin{frame}[fragile]{El supervisor}
+\begin{lstlisting}[style=py]
+H = G // ESP_nueva_caja // ESP_emisor_off
+SUP = supcontrollable(H, G)       # 9 estados, controlable y no bloqueante
+\end{lstlisting}
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/supervisor.pdf}
+
+  \small Cada estado es (\cod{Emisor}, \cod{Caja}, \cod{ESP\_nueva\_caja}, \cod{ESP\_emisor\_off}).
+  El ciclo normal, con una caja a la vez:\\[4pt]
+  \begin{tikzpicture}[node distance=15mm,
+      est/.style={draw=azul,fill=azulclaro,rounded corners=2pt,inner sep=2pt,font=\scriptsize\ttfamily},
+      fl/.style={-{Stealth[length=4pt]},thick}]
+    \node[est] (a) {(0,0,0,0)};
+    \node[est,right=of a] (b) {(1,0,1,1)};
+    \node[est,right=of b] (c) {(1,1,1,2)};
+    \node[est,right=of c] (d) {(0,1,1,0)};
+    \node[est,right=of d] (f) {(0,0,0,0)};
+    \draw[fl] (a) -- node[above,font=\tiny]{\evc{Emisor-ON}} (b);
+    \draw[fl,rosa] (b) -- node[above,font=\tiny]{\evn{Caja-inicio}} (c);
+    \draw[fl] (c) -- node[above,font=\tiny]{\evc{Emisor-OFF}} (d);
+    \draw[fl,rosa] (d) -- node[above,font=\tiny]{\evn{Caja-sale}} (f);
+  \end{tikzpicture}
+\end{frame}
+
+% ======================================================================== Actuadores (1)
+\begin{frame}[fragile]{El diccionario de actuadores}
+\begin{lstlisting}[style=py]
+actuators = {
+    'Emisor-ON':   'Emisor:ON:%QX100.1',
+    'Emisor-OFF':  'Emisor:OFF',
+    'Caja-inicio': 'RE_INICIO:SensorInicio:%IX100.0',  # flanco de subida: la caja termina de pasar
+    'Caja-sale':   'RE_SALE:SensorFin:%IX100.1',       # flanco de subida: la caja termina de pasar
+}
+\end{lstlisting}
+  \small
+  La \textbf{clave} es el nombre del evento en el modelo; el \textbf{valor} dice cómo se ve en
+  el PLC, con campos separados por \cod{:}.
+
+  \vspace{4pt}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Forma & Significado \\
+    \midrule
+    \cod{'Salida:ON:\%QX\ldots'} & orden: pone la salida en 1 y declara su dirección \\
+    \cod{'Salida:OFF'} & orden: pone la misma salida en 0 (la dirección ya está declarada) \\
+    \cod{'RE\_Nombre:Entrada:\%IX\ldots'} & evento: flanco de \textbf{subida} de la entrada (\cod{R\_TRIG}) \\
+    \cod{'FE\_Nombre:Entrada:\%IX\ldots'} & evento: flanco de \textbf{bajada} de la entrada (\cod{F\_TRIG}) \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ======================================================================== Actuadores (2)
+\begin{frame}[fragile]{Qué genera cada entrada del diccionario}
+  \begin{columns}[T]
+    \begin{column}{0.49\linewidth}
+      \scriptsize\textbf{Orden} \cod{'Emisor:ON:\%QX100.1'} / \cod{'Emisor:OFF'}
+\begin{lstlisting}[style=st]
+Emisor AT %QX100.1 : BOOL;
+...
+CASE state[0] OF
+  0: Emisor := 1;    (* Emisor-ON *)
+  4: Emisor := 0;    (* Emisor-OFF *)
+  ...
+END_CASE;
+IF state[0] = 0 & Emisor THEN    (* Emisor-ON *)
+  state[0] := 2;
+\end{lstlisting}
+      La salida conserva su valor hasta la orden contraria.
+    \end{column}
+    \begin{column}{0.49\linewidth}
+      \scriptsize\textbf{Evento} \cod{'RE\_INICIO:SensorInicio:\%IX100.0'}
+\begin{lstlisting}[style=st]
+RE_INICIO : R_TRIG;
+SensorInicio AT %IX100.0 : BOOL;
+...
+RE_INICIO(CLK := SensorInicio);  (* flanco *)
+...
+IF state[0] = 0 & RE_INICIO.Q THEN
+  state[0] := 1;                 (* Caja-inicio *)
+\end{lstlisting}
+      Con \cod{FE\_INICIO} se declararía un \cod{F\_TRIG}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================== Máscaras
+\begin{frame}[fragile]{El diccionario de máscaras}
+\begin{lstlisting}[style=py]
+Mask = {'TRUE': [('Banda', '%QX100.0'), ('Remover', '%QX100.2')]}
+\end{lstlisting}
+  \begin{columns}[T]
+    \begin{column}{0.52\linewidth}
+      \small
+      \begin{itemize}
+        \item La \textbf{clave} es una fuente booleana o una expresión del PLC; aquí, la
+          constante \cod{TRUE}.
+        \item El \textbf{valor} es una lista de pares (\emph{variable}, \emph{dirección}): las
+          salidas que copian la clave.
+        \item Las copias se escriben \textbf{al final de cada scan}.
+        \item \cod{Banda} y \cod{Remover} no son eventos del modelo: el supervisor no las
+          controla, pero la escena las necesita encendidas.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\linewidth}
+      \scriptsize Lo que genera:
+\begin{lstlisting}[style=st]
+Banda   AT %QX100.0 : BOOL;
+  (* output; copy of TRUE (Mask) *)
+Remover AT %QX100.2 : BOOL;
+  (* output; copy of TRUE (Mask) *)
+...
+(* ===== Copies (Mask) ===== *)
+Banda := TRUE;
+Remover := TRUE;
+\end{lstlisting}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================== Mapa de señales
+\begin{frame}{Mapa de señales: Factory I/O, OpenPLC y los diccionarios}
+  \centering\small
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Señal & Factory I/O & OpenPLC & Dónde se define \\
+    \midrule
+    \cod{SensorInicio} & Input 0 & \cod{\%IX100.0} & diccionario de actuadores (\cod{RE\_INICIO}) \\
+    \cod{SensorFin}    & Input 1 & \cod{\%IX100.1} & diccionario de actuadores (\cod{RE\_SALE}) \\
+    \cod{Banda}        & Coil 0  & \cod{\%QX100.0} & diccionario de máscaras \\
+    \cod{Emisor}       & Coil 1  & \cod{\%QX100.1} & diccionario de actuadores (ON/OFF) \\
+    \cod{Remover}      & Coil 2  & \cod{\%QX100.2} & diccionario de máscaras \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{8pt}
+  \includegraphics[width=0.4\linewidth]{figuras/factoryio_drivers_mapa.png}\\[1pt]
+  {\tiny \emph{Drivers} de Factory I/O (Modbus TCP/IP Server) con la escena en marcha}
+
+  \vspace{6pt}
+  \scriptsize En OpenPLC, el dispositivo esclavo de Factory I/O empieza en la dirección 0: la
+  entrada $n$ es \cod{\%IX100.}$n$ y la bobina $n$ es \cod{\%QX100.}$n$ (para $n<8$).
+\end{frame}
+
+% ======================================================================== Ciclo
+\begin{frame}{El ciclo del programa en OpenPLC (cada 20 ms)}
+  \begin{columns}[T]
+    \begin{column}{0.55\linewidth}
+      \small
+      \begin{enumerate}
+        \item Calcula los \textbf{flancos} de las entradas (\cod{RE\_INICIO}, \cod{RE\_SALE}).
+        \item Durante el primer segundo no hace nada más.
+        \item El supervisor avanza con, a lo sumo, \textbf{un} evento no controlable.
+        \item Escribe las \textbf{órdenes} habilitadas en su estado (\cod{Emisor := 1} o \cod{0}).
+        \item Avanza con el evento controlable de la orden que dio.
+        \item Copia las \textbf{máscaras} (\cod{Banda}, \cod{Remover}).
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.42\linewidth}
+      \begin{block}{¿Por qué esperar 1 s?}
+        \small Hasta la primera consulta Modbus, OpenPLC lee las entradas en 0. Cuando llega la
+        primera lectura, los sensores pasan de 0 a 1 (no hay caja) y eso parecería un flanco de
+        subida, es decir, un \evn{Caja-inicio} o un \evn{Caja-sale} falso. Durante ese segundo
+        los flancos solo siguen a las entradas.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ======================================================================== Generar
+\begin{frame}[fragile]{Generar el programa}
+\begin{lstlisting}[style=py]
+st = generate_ST_OPENPLC([SUP], plants=[G], actuators=actuators,
+                         namest='Banda_simple_emisor', Mask=Mask,
+                         output_dir=Path('ST_generated'))
+\end{lstlisting}
+  \small
+  \begin{itemize}
+    \item \cod{plants=[G]} indica qué eventos son controlables.
+    \item El resultado, \cod{ST\_generated/Banda\_simple\_emisor.st} (125 líneas), se carga en
+      OpenPLC (\emph{Programs > Upload Program}).
+    \item En \emph{Slave Devices}, el dispositivo de Factory I/O lee las entradas y escribe las
+      bobinas que usan los dos diccionarios.
+    \item \textbf{Qué se debe ver:} la banda no se detiene; el emisor saca una caja, se apaga
+      cuando la caja termina de pasar \cod{SensorInicio} y vuelve a encenderse cuando termina de
+      pasar \cod{SensorFin}.
+  \end{itemize}
+\end{frame}
+
+% ======================================================================== Resumen
+\begin{frame}{Resumen}
+  \begin{itemize}
+    \item Los sensores retrorreflectivos valen 1 sin caja y 0 con caja.
+    \item Un evento de sensor es un \textbf{flanco}: \cod{RE\_} (subida, \cod{R\_TRIG}) o
+      \cod{FE\_} (bajada, \cod{F\_TRIG}). Aquí los dos eventos usan el de subida: la caja
+      \emph{terminó de pasar}.
+    \item El \textbf{diccionario de actuadores} une cada evento del modelo con el PLC: las
+      órdenes escriben una salida (\cod{\%QX}) y los eventos de los sensores son flancos de una
+      entrada (\cod{\%IX}).
+    \item El \textbf{diccionario de máscaras} fija las salidas que no son eventos
+      (\cod{Banda} y \cod{Remover} en \cod{TRUE}).
+    \item \cod{generate\_ST\_OPENPLC} une supervisor y diccionarios en un programa ST listo
+      para OpenPLC.
+  \end{itemize}
+\end{frame}
+
+\end{document}
