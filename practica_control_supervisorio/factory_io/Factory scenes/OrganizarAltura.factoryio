@@ -51,16 +51,16 @@
     <ComponentIO Index="1" CurrentOperatingMode="0" />
     <OperatingMode Description="$C_OM_Default_NAME">
       <GroupIO Description="group_roll">
-        <BinaryOutput Name="CargarSeparador" Address="0" Key="c1ddcc93-39f7-4e2d-af3b-f5dfe4e2bb8c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
+        <BinaryOutput Name="CargarSeparador" Address="0" Key="c1ddcc93-39f7-4e2d-af3b-f5dfe4e2bb8c" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
       </GroupIO>
       <GroupIO Description="group1_reverse">
         <BinaryOutput Name="-" Address="1" Key="32025197-e0ff-4560-a58b-770f0e41ab6d" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
       </GroupIO>
       <GroupIO Description="group2_divertleft">
-        <BinaryOutput Name="TransferirIzq" Address="2" Key="2278a6d8-5176-4fac-b44a-70662cd606a3" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
+        <BinaryOutput Name="TransferirIzq" Address="2" Key="2278a6d8-5176-4fac-b44a-70662cd606a3" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
       </GroupIO>
       <GroupIO Description="group3_divertright">
-        <BinaryOutput Name="TransferirDer" Address="3" Key="040505a7-56ca-467c-806b-52fee05e942e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
+        <BinaryOutput Name="TransferirDer" Address="3" Key="040505a7-56ca-467c-806b-52fee05e942e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
       </GroupIO>
     </OperatingMode>
   </Object>
@@ -77,7 +77,7 @@
     <ComponentIO Index="1" CurrentOperatingMode="0" />
     <OperatingMode Description="$C_RollerConveyor_OM_SingleBinary_NAME">
       <GroupIO Description="Default">
-        <BinaryOutput Name="BandaEntrada" Address="4" Key="b1629365-01ad-4df4-bc84-0afa188f1a20" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="True" />
+        <BinaryOutput Name="BandaEntrada" Address="4" Key="b1629365-01ad-4df4-bc84-0afa188f1a20" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="True" />
       </GroupIO>
     </OperatingMode>
     <Encoder Enabled="False" />
@@ -131,7 +131,7 @@
     <ComponentIO Index="1" CurrentOperatingMode="0" />
     <OperatingMode Description="$C_Emitter_OM_Default_NAME">
       <GroupIO Description="Default">
-        <BinaryOutput Name="Emisor" Address="7" Key="bbd01a8f-918e-467c-bfc0-e184206b207e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
+        <BinaryOutput Name="Emisor" Address="7" Key="bbd01a8f-918e-467c-bfc0-e184206b207e" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
       </GroupIO>
     </OperatingMode>
     <Emitter MinTimeToEmit="1" MaxTimeToEmit="2" UpTo="0" RandomPartPosition="False" RandomPartOrientation="False">
@@ -152,7 +152,7 @@
     <ComponentIO Index="1" CurrentOperatingMode="0" />
     <OperatingMode Description="$C_Remover_OM_Default_NAME">
       <GroupIO Description="Default">
-        <BinaryOutput Name="RemoverIzq" Address="8" Key="3f301755-9dfc-4ab5-9bd6-29d99163e9d0" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
+        <BinaryOutput Name="RemoverIzq" Address="8" Key="3f301755-9dfc-4ab5-9bd6-29d99163e9d0" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
       </GroupIO>
     </OperatingMode>
     <Remover>
@@ -173,7 +173,7 @@
     <ComponentIO Index="2" CurrentOperatingMode="0" />
     <OperatingMode Description="$C_Remover_OM_Default_NAME">
       <GroupIO Description="Default">
-        <BinaryOutput Name="RemoverDer" Address="9" Key="77860c1a-54e0-4982-9489-66298d1a1cf6" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
+        <BinaryOutput Name="RemoverDer" Address="9" Key="77860c1a-54e0-4982-9489-66298d1a1cf6" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
       </GroupIO>
     </OperatingMode>
     <Remover>
@@ -304,7 +304,7 @@
     <ComponentIO Index="3" CurrentOperatingMode="0" />
     <OperatingMode Description="$C_DefaultSensor_OM_Binary_NAME">
       <GroupIO Description="Default">
-        <BinaryInput Name="SensorSaleDer" Address="10" Key="de72ef2c-93e1-4abb-8cc0-ff01b11e8f14" OpenCircuit="False" ShortCircuit="False" UseForcedValue="True" ForcedValue="False" />
+        <BinaryInput Name="SensorSaleDer" Address="10" Key="de72ef2c-93e1-4abb-8cc0-ff01b11e8f14" OpenCircuit="False" ShortCircuit="False" UseForcedValue="False" ForcedValue="False" />
       </GroupIO>
     </OperatingMode>
     <Sensor Range="6" />
@@ -526,7 +526,7 @@
     <ComponentIO Index="-1" CurrentOperatingMode="0" Color="2" />
   </Object>
   <Instructor Password="" LockCurrentParts="False" RunModeOnly="False" HideFailures="False" />
-  <Drivers CurrentDriver="0" RunInputKey="5fc5ac24-3714-448f-b6ac-6f4b6731d3a0" PauseInputKey="82c1abd5-7873-4145-b82d-fb72b314ce6e" ResetInputKey="d63bac73-82ff-49d5-9f24-a611e76f0f04" TimeScaleInputKey="4a426dda-b297-47cd-962a-3beed9e93e22" RunOutputKey="7754fab1-ed21-4fca-9ab9-45e844cd4766" PauseOutputKey="41b90af6-25d1-4fa8-aaec-724f79701be1" ResetOutputKey="01936c60-0201-4d54-aad2-0734eb391d35" CameraIndexOutputKey="f0855715-c7e4-48b3-8174-0fc06299798c">
+  <Drivers CurrentDriver="32" RunInputKey="5fc5ac24-3714-448f-b6ac-6f4b6731d3a0" PauseInputKey="82c1abd5-7873-4145-b82d-fb72b314ce6e" ResetInputKey="d63bac73-82ff-49d5-9f24-a611e76f0f04" TimeScaleInputKey="4a426dda-b297-47cd-962a-3beed9e93e22" RunOutputKey="7754fab1-ed21-4fca-9ab9-45e844cd4766" PauseOutputKey="41b90af6-25d1-4fa8-aaec-724f79701be1" ResetOutputKey="01936c60-0201-4d54-aad2-0734eb391d35" CameraIndexOutputKey="f0855715-c7e4-48b3-8174-0fc06299798c">
     <Advantech4750>
       <PointIOCount BitInputCount="16" BitOutputCount="16" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="0" NumericOutputCount="0" />
       <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
@@ -706,7 +706,7 @@
       <PointIOCount BitInputCount="14" BitOutputCount="10" FloatInputCount="0" FloatOutputCount="0" IntInputCount="0" IntOutputCount="0" NumericInputCount="0" NumericOutputCount="1" />
       <PointIOOffset BitInputOffset="0" BitOutputOffset="0" FloatInputOffset="0" FloatOutputOffset="0" IntInputOffset="0" IntOutputOffset="0" NumericInputOffset="0" NumericOutputOffset="0" />
       <BitInput0 PointIOKey="52052c12-f2ba-4289-a574-9ba7bd5ac0a2" />
-      <BitInput1 PointIOKey="8e91c4f8-08ff-42dd-9f86-7e06c77cbf57" />
+      <BitInput1 PointIOKey="caf01c41-8640-46ef-96a0-72c95a897e17" />
       <BitInput2 PointIOKey="09dc60bb-47e4-4783-9a9b-32f1dd1a60fd" />
       <BitInput3 PointIOKey="8c905137-00c0-418a-aaff-f4371ea800e4" />
       <BitInput4 PointIOKey="1efa965c-b01e-40e0-9053-d1efc50a4c31" />
@@ -721,6 +721,9 @@
       <BitOutput4 PointIOKey="040505a7-56ca-467c-806b-52fee05e942e" />
       <BitOutput5 PointIOKey="3627aa26-16a9-4d32-8d80-ac8b3b078fe5" />
       <BitOutput6 PointIOKey="4c936da3-ed49-41fc-a34a-9e595f5d01f6" />
+      <BitOutput7 PointIOKey="bbd01a8f-918e-467c-bfc0-e184206b207e" />
+      <BitOutput8 PointIOKey="3f301755-9dfc-4ab5-9bd6-29d99163e9d0" />
+      <BitOutput9 PointIOKey="77860c1a-54e0-4982-9489-66298d1a1cf6" />
       <Properties ReadInputDiscretes="False" WriteCoils="False" ReadInputRegisters="False" WriteHoldingRegisters="False" ScaleFactor="100" />
     </ModbusTCPServer>
     <OPCClientDA>
