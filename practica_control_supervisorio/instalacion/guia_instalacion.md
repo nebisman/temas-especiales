@@ -77,7 +77,7 @@ comunica con ellas por Modbus TCP.
 
 En [`banda_simple.factoryio`](../factory_io/Factory%20scenes/banda_simple.factoryio) un emisor deja
 cajas en una banda, y el programa
-[`Banda_simple_emisor.st`](../factory_io/ST_generated/Banda_simple_emisor.st) lo controla. Factory
+[`Banda_simple_emisor.st`](../notebooks/ST_generated/Banda_simple_emisor.st) lo controla. Factory
 I/O es el servidor Modbus y OpenPLC lo consulta como *Slave Device*:
 
 | Señal | Factory I/O | OpenPLC |
@@ -119,7 +119,7 @@ I/O es el servidor Modbus y OpenPLC lo consulta como *Slave Device*:
 
    <img src="imagenes/openplc_v3_dispositivo_factoryio.png" alt="Dispositivo FactoryIO en OpenPLC: Generic Modbus TCP Device, Slave ID 1, IP 192.168.0.9, puerto 502, Discrete Inputs y Coils desde 0 con tamaño 20, y Input Registers y Holding Registers (lectura y escritura) desde 0 con tamaño 2" width="650">
 
-2. En *Programs*, elija `factory_io/ST_generated/Banda_simple_emisor.st` y pulse *Upload Program*.
+2. En *Programs*, elija `notebooks/ST_generated/Banda_simple_emisor.st` y pulse *Upload Program*.
    Póngale un nombre, pulse *Upload program* y, cuando diga *Compilation finished successfully!*,
    pulse *Go to Dashboard*.
 3. Pulse *Start PLC*. En *Runtime Logs* debe aparecer `Connected to MB device FactoryIO`.

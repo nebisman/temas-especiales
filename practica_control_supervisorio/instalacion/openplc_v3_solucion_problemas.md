@@ -82,7 +82,7 @@ escribirían las mismas salidas.
 ## Cargar un programa
 
 1. En *Programs*, elija el `.st` (por ejemplo, uno de
-   [`factory_io/ST_generated`](../factory_io/ST_generated)) y pulse *Upload Program*. Póngale un
+   [`notebooks/ST_generated`](../notebooks/ST_generated)) y pulse *Upload Program*. Póngale un
    nombre y pulse *Upload program*: OpenPLC lo compila.
 2. En *Slave Devices*, agregue el simulador (ver la sección anterior).
 3. En *Dashboard*, pulse *Start PLC*.
