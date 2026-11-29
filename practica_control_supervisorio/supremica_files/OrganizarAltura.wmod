@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="OrganizarAltura">
+<B:Comment>Plantas y especificaciones de OrganizarAltura.ipynb (DESlab a483be8)</B:Comment>
+<EventDeclList>
+<EventDecl Kind="PROPOSITION" Name=":accepting"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Alta-llega"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Alta-pasa"/>
+<EventDecl Kind="CONTROLLABLE" Name="BandaEntrada-off"/>
+<EventDecl Kind="CONTROLLABLE" Name="BandaEntrada-on"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Caja-cargada"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Caja-descargada"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Pallet-llega"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Pallet-pasa"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="SaleDer"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="SaleIzq"/>
+<EventDecl Kind="CONTROLLABLE" Name="TransferirDer-off"/>
+<EventDecl Kind="CONTROLLABLE" Name="TransferirDer-on"/>
+<EventDecl Kind="CONTROLLABLE" Name="TransferirIzq-off"/>
+<EventDecl Kind="CONTROLLABLE" Name="TransferirIzq-on"/>
+</EventDeclList>
+<ComponentList>
+<SimpleComponent Kind="PLANT" Name="BandaEntrada">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<PointGeometry>
+<Point X="328" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="BandaEntrada-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-58" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="205" Y="78"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="BandaEntrada-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-56" Y="-46"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="199" Y="148"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="Separador">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="193"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<PointGeometry>
+<Point X="324" Y="88"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="2">
+<PointGeometry>
+<Point X="324" Y="297"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirIzq-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-26" Y="-28"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="167" Y="84"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="0" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirDer-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-47" Y="-55"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="188" Y="284"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirIzq-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-88" Y="-48"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="226" Y="178"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirDer-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-8" Y="-43"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="146" Y="364"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="Sensores">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="167" Y="360"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="Alta-llega"/>
+<SimpleIdentifier Name="Alta-pasa"/>
+<SimpleIdentifier Name="Caja-cargada"/>
+<SimpleIdentifier Name="Caja-descargada"/>
+<SimpleIdentifier Name="Pallet-llega"/>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<SimpleIdentifier Name="SaleDer"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-50" Y="-184"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="164" Y="295"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="ESP_carga">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="333" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<LabelGeometry Anchor="NW">
+<Point X="-53" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="210" Y="152"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="BandaEntrada-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-56" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="199" Y="221"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<LabelGeometry Anchor="NW">
+<Point X="-34" Y="-23"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="325" Y="79"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="ESP_altura">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="97" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="420" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="695" Y="206"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="Alta-llega"/>
+<LabelGeometry Anchor="NW">
+<Point X="-27" Y="-23"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="89" Y="79"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<LabelGeometry Anchor="NW">
+<Point X="-66" Y="-25"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="251" Y="111"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirIzq-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-73" Y="-27"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="241" Y="169"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<LabelGeometry Anchor="NW">
+<Point X="-38" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="420" Y="78"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="Alta-llega"/>
+<LabelGeometry Anchor="NW">
+<Point X="-17" Y="-27"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="566" Y="181"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirDer-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-19" Y="-29"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="383" Y="230"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="Alta-llega"/>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<LabelGeometry Anchor="NW">
+<Point X="-32" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="688" Y="133"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="ESP_transferencia">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="87" Y="366"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="354" Y="366"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="664" Y="262"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="3">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="664" Y="438"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="4">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="881" Y="212"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="5">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="881" Y="456"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="SaleDer"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-16" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="79" Y="293"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<LabelGeometry Anchor="NW">
+<Point X="-58" Y="-21"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="229" Y="366"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<SimpleIdentifier Name="SaleDer"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-34" Y="-67"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="346" Y="293"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirIzq-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-61" Y="-47"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="521" Y="310"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="3">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirDer-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-38" Y="-38"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="498" Y="425"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<SimpleIdentifier Name="SaleDer"/>
+<LabelGeometry Anchor="NW">
+<Point X="-35" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="657" Y="189"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="4">
+<LabelBlock>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-36" Y="-28"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="776" Y="236"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="3" Target="3">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-35" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="657" Y="365"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="3" Target="5">
+<LabelBlock>
+<SimpleIdentifier Name="SaleDer"/>
+<LabelGeometry Anchor="NW">
+<Point X="-36" Y="-26"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="776" Y="448"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="4" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirIzq-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-10" Y="-38"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="467" Y="149"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="4" Target="4">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<SimpleIdentifier Name="SaleDer"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-35" Y="-66"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="874" Y="138"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="5" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirDer-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-8" Y="-26"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="464" Y="487"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="5" Target="5">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-cargada"/>
+<SimpleIdentifier Name="SaleDer"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-35" Y="-67"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="874" Y="383"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="ESP_exclusion">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="208"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="328" Y="90"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="328" Y="342"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="BandaEntrada-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-22" Y="-28"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="168" Y="84"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="0" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirDer-on"/>
+<SimpleIdentifier Name="TransferirIzq-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-25" Y="-75"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="168" Y="314"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="BandaEntrada-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="-66" Y="-58"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="209" Y="190"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="TransferirDer-off"/>
+<SimpleIdentifier Name="TransferirIzq-off"/>
+<LabelGeometry Anchor="NW">
+<Point X="10" Y="-56"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="130" Y="428"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="ESP_nueva_caja">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="87" Y="182"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="361" Y="182"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="SaleDer"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-16" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="78" Y="109"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="BandaEntrada-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-52" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="233" Y="182"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="SaleDer"/>
+<SimpleIdentifier Name="SaleIzq"/>
+<LabelGeometry Anchor="NW">
+<Point X="-26" Y="-70"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="236" Y="284"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+</ComponentList>
+</Module>

@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="Banda_larga3_cajas">
+<B:Comment>Plantas y especificaciones de Banda_larga3_cajas.ipynb (DESlab a483be8)</B:Comment>
+<EventDeclList>
+<EventDecl Kind="PROPOSITION" Name=":accepting"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Caja-inicio"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="Caja-sale"/>
+<EventDecl Kind="CONTROLLABLE" Name="Emisor-OFF"/>
+<EventDecl Kind="CONTROLLABLE" Name="Emisor-ON"/>
+<EventDecl Kind="UNCONTROLLABLE" Name="start"/>
+</EventDeclList>
+<ComponentList>
+<SimpleComponent Kind="PLANT" Name="Emisor">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<PointGeometry>
+<Point X="278" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Emisor-ON"/>
+<LabelGeometry Anchor="NW">
+<Point X="-34" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="176" Y="78"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="Emisor-OFF"/>
+<LabelGeometry Anchor="NW">
+<Point X="-35" Y="-39"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="174" Y="141"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="Caja">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="262" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="454" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="3">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="647" Y="78"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<LabelGeometry Anchor="NW">
+<Point X="-40" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="167" Y="78"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-sale"/>
+<LabelGeometry Anchor="NW">
+<Point X="-42" Y="-36"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="176" Y="138"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<LabelGeometry Anchor="NW">
+<Point X="-40" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="359" Y="78"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-sale"/>
+<LabelGeometry Anchor="NW">
+<Point X="-42" Y="-36"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="368" Y="138"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="3">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<LabelGeometry Anchor="NW">
+<Point X="-40" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="551" Y="78"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="3" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-sale"/>
+<LabelGeometry Anchor="NW">
+<Point X="-42" Y="-36"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="560" Y="138"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="PLANT" Name="BotonStart">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="241"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="246" Y="241"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="start"/>
+<LabelGeometry Anchor="NW">
+<Point X="-42" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="157" Y="241"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<SimpleIdentifier Name="Caja-sale"/>
+<SimpleIdentifier Name="Emisor-OFF"/>
+<SimpleIdentifier Name="Emisor-ON"/>
+<LabelGeometry Anchor="NW">
+<Point X="-32" Y="-89"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="239" Y="168"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="ESP_tres_cajas">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="70" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="262" Y="98"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="3">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="471" Y="98"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="4">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="668" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="1" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<LabelGeometry Anchor="NW">
+<Point X="-40" Y="-37"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="168" Y="125"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="3">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<LabelGeometry Anchor="NW">
+<Point X="-42" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="369" Y="98"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="3" Target="4">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<LabelGeometry Anchor="NW">
+<Point X="-42" Y="-38"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="571" Y="126"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="4" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Emisor-OFF"/>
+<LabelGeometry Anchor="NW">
+<Point X="-20" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="351" Y="158"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="4" Target="4">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-inicio"/>
+<LabelGeometry Anchor="NW">
+<Point X="-32" Y="-23"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="662" Y="79"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+<SimpleComponent Kind="SPEC" Name="ESP_nueva_tanda">
+<Graph>
+<NodeList>
+<SimpleNode Initial="true" Name="0">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="93" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="297" Y="98"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="2">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="472" Y="98"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="3">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="647" Y="152"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+</NodeList>
+<EdgeList>
+<Edge Source="0" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-sale"/>
+<LabelGeometry Anchor="NW">
+<Point X="-26" Y="-23"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="87" Y="79"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="0" Target="1">
+<LabelBlock>
+<SimpleIdentifier Name="Emisor-ON"/>
+<LabelGeometry Anchor="NW">
+<Point X="-30" Y="-37"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="197" Y="125"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="1" Target="2">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-sale"/>
+<LabelGeometry Anchor="NW">
+<Point X="-30" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="384" Y="98"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="2" Target="3">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-sale"/>
+<LabelGeometry Anchor="NW">
+<Point X="-32" Y="-36"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="560" Y="125"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="3" Target="0">
+<LabelBlock>
+<SimpleIdentifier Name="Caja-sale"/>
+<LabelGeometry Anchor="NW">
+<Point X="-20" Y="-22"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="373" Y="162"/>
+</SplineGeometry>
+</Edge>
+</EdgeList>
+</Graph>
+</SimpleComponent>
+</ComponentList>
+</Module>
