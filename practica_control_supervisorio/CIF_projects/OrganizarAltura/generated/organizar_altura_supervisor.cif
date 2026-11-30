@@ -1,4 +1,4 @@
-enum Clase = NINGUNA, BAJA, ALTA;
+enum Clase = BAJA, ALTA;
 supervisor automaton ESP_carga:
   disc bool cargada = false;
   location:
@@ -9,13 +9,12 @@ supervisor automaton ESP_carga:
 end
 supervisor automaton ESP_altura:
   disc bool alta = false;
-  disc Clase clase = NINGUNA;
+  disc Clase clase = BAJA;
   location:
     initial;
     marked;
     edge Sensores.u_alta_llega do alta := true;
     edge Sensores.u_pallet_pasa do clase := if alta: ALTA else BAJA end, alta := false;
-    edge Separador.c_izq_on, Separador.c_der_on do clase := NINGUNA;
 end
 supervisor automaton ESP_transferencia:
   disc bool cargada = false;
@@ -82,7 +81,7 @@ supervisor automaton sup:
     initial;
     marked;
     edge Carga.c_off when true;
-    edge Carga.c_on when Separador.Quieto;
+    edge Carga.c_on when not ESP_transferencia.llego and Separador.Quieto;
     edge Separador.c_der_off when true;
     edge Separador.c_der_on when Carga.Apagada;
     edge Separador.c_izq_off when true;

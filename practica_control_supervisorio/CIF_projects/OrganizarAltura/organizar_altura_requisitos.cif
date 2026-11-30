@@ -19,25 +19,22 @@ end
 
 requirement Carga.c_off needs ESP_carga.cargada;
 
-// R2 y R3 (ESP_altura): la caja va a la derecha si el haz alto se corto mientras pasaba
-// su pallet, y a la izquierda si no. Es la especificacion de estado (P, R) que describe
-// el comentario del notebook: alta es P (el haz alto se corto desde que paso el pallet
-// anterior) y clase es R (la clase del ultimo pallet que termino de pasar).
-// Nota: la version de tres estados que tuvo el notebook (hasta el commit b4ab4d7) solo
-// reconoce una caja alta si el haz alto se corta despues de Pallet-pasa. En la escena los
-// dos haces se cortan y se liberan en el mismo ciclo, asi que con esa version todas las
-// cajas van a la izquierda.
-enum Clase = NINGUNA, BAJA, ALTA;
+// R2 y R3 (ESP_altura): la caja va a la derecha si el haz alto se corto mientras su
+// pallet cruzaba la cortina, y a la izquierda si no. Es la especificacion de 4 estados del
+// notebook (B0, B1, A0, A1): clase es la letra, la clase del ultimo pallet que termino de
+// cruzar la cortina, que decide la transferencia; alta es el numero, si el haz alto ya se
+// corto durante el paso del pallet que esta cruzando, que puede entrar a la cortina antes
+// de que se transfiera el anterior. Pallet-pasa guarda la clase de su pallet.
+enum Clase = BAJA, ALTA;
 
 requirement ESP_altura:
   disc bool alta = false;
-  disc Clase clase = NINGUNA;
+  disc Clase clase = BAJA;
 
   location:
     initial; marked;
     edge Sensores.u_alta_llega  do alta := true;
     edge Sensores.u_pallet_pasa do clase := if alta: ALTA else BAJA end, alta := false;
-    edge Separador.c_izq_on, Separador.c_der_on do clase := NINGUNA;
 end
 
 requirement Separador.c_izq_on needs ESP_altura.clase = BAJA;

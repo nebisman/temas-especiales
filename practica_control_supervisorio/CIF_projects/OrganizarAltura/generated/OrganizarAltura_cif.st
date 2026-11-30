@@ -5,7 +5,7 @@ TYPE Carga_location:
     (Carga_Apagada, Carga_Encendida);
 END_TYPE
 TYPE Clase:
-    (NINGUNA, BAJA, ALTA);
+    (BAJA, ALTA);
 END_TYPE
 TYPE Separador_location:
     (Separador_Quieto, Separador_Izq, Separador_Der);
@@ -66,8 +66,6 @@ VAR_TEMP
     current_ESP_altura_alta: BOOL;
     current_ESP_altura_alta_1: BOOL;
     current_ESP_altura_clase: Clase;
-    current_ESP_altura_clase_1: Clase;
-    current_ESP_altura_clase_2: Clase;
     current_ESP_carga_cargada: BOOL;
     current_ESP_carga_cargada_1: BOOL;
     current_ESP_nueva_caja_salio: BOOL;
@@ -130,7 +128,7 @@ END_VAR
  *
  * Generator name:    CIF PLC code generator
  * Generator version: 13.0.0.v20260930-072049
- * Generation time:   2026-11-30 16:20:25 COT
+ * Generation time:   2026-11-30 16:32:19 COT
  *
  * - - - - - - - - - - - - -
  * This PLC program implements a controller that was designed in the CIF
@@ -208,7 +206,7 @@ IF firstRun THEN
     (* Initialize discrete variable "ESP_altura.alta". *)
     ESP_altura_alta := FALSE;
     (* Initialize discrete variable "ESP_altura.clase". *)
-    ESP_altura_clase := NINGUNA;
+    ESP_altura_clase := BAJA;
     (* Initialize discrete variable "ESP_transferencia.cargada". *)
     ESP_transferencia_cargada := FALSE;
     (* Initialize discrete variable "ESP_transferencia.llego". *)
@@ -1783,7 +1781,6 @@ WHILE isProgress AND loopCount < 3 DO
     (*************************************************************
      * Try to perform controllable event "Separador.c_der_on".
      *
-     * - Automaton "ESP_altura" must always synchronize.
      * - Automaton "ESP_transferencia" must always synchronize.
      * - Automaton "Separador" must always synchronize.
      * - Automaton "sup" must always synchronize.
@@ -1794,34 +1791,18 @@ WHILE isProgress AND loopCount < 3 DO
      * Check each synchronizing automaton for having an edge with a true guard.
      *******************************)
     (***********
-     * Test edge of automaton "ESP_altura" to synchronize for event "Separador.c_der_on".
+     * Test edge of automaton "ESP_transferencia" to synchronize for event "Separador.c_der_on".
      * This automaton must have an edge with a true guard to allow the event.
      *
      * Edge being tested:
      * - Location:
-     *   - 3rd edge in the location
+     *   - 4th edge in the location
      ***********)
     IF TRUE THEN
-        edge_ESP_altura := 0;
+        edge_ESP_transferencia := 0;
     ELSE
         (* The automaton has no edge with a true guard. Skip to the next event. *)
         eventEnabled := FALSE;
-    END_IF;
-    IF eventEnabled THEN
-        (***********
-         * Test edge of automaton "ESP_transferencia" to synchronize for event "Separador.c_der_on".
-         * This automaton must have an edge with a true guard to allow the event.
-         *
-         * Edge being tested:
-         * - Location:
-         *   - 4th edge in the location
-         ***********)
-        IF TRUE THEN
-            edge_ESP_transferencia := 0;
-        ELSE
-            (* The automaton has no edge with a true guard. Skip to the next event. *)
-            eventEnabled := FALSE;
-        END_IF;
     END_IF;
     IF eventEnabled THEN
         (***********
@@ -1875,18 +1856,11 @@ WHILE isProgress AND loopCount < 3 DO
     IF eventEnabled THEN
         isProgress := TRUE;
         (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
-        current_ESP_altura_clase_1 := ESP_altura_clase;
         current_ESP_transferencia_cargada_1 := ESP_transferencia_cargada;
         current_Separador_1 := Separador;
         (*******************************
          * Perform the assignments of each synchronizing automaton.
          *******************************)
-        (* Perform assignments of automaton "ESP_altura". *)
-        IF edge_ESP_altura = 0 THEN
-            (* Perform assignments of the 3rd edge of automaton "ESP_altura". *)
-            (* Perform update of discrete variable "ESP_altura.clase". *)
-            ESP_altura_clase := NINGUNA;
-        END_IF;
         (* Perform assignments of automaton "ESP_transferencia". *)
         IF edge_ESP_transferencia = 0 THEN
             (* Perform assignments of the 4th edge of automaton "ESP_transferencia". *)
@@ -2005,7 +1979,6 @@ WHILE isProgress AND loopCount < 3 DO
     (*************************************************************
      * Try to perform controllable event "Separador.c_izq_on".
      *
-     * - Automaton "ESP_altura" must always synchronize.
      * - Automaton "ESP_transferencia" must always synchronize.
      * - Automaton "Separador" must always synchronize.
      * - Automaton "sup" must always synchronize.
@@ -2016,34 +1989,18 @@ WHILE isProgress AND loopCount < 3 DO
      * Check each synchronizing automaton for having an edge with a true guard.
      *******************************)
     (***********
-     * Test edge of automaton "ESP_altura" to synchronize for event "Separador.c_izq_on".
+     * Test edge of automaton "ESP_transferencia" to synchronize for event "Separador.c_izq_on".
      * This automaton must have an edge with a true guard to allow the event.
      *
      * Edge being tested:
      * - Location:
-     *   - 3rd edge in the location
+     *   - 4th edge in the location
      ***********)
     IF TRUE THEN
-        edge_ESP_altura := 0;
+        edge_ESP_transferencia := 0;
     ELSE
         (* The automaton has no edge with a true guard. Skip to the next event. *)
         eventEnabled := FALSE;
-    END_IF;
-    IF eventEnabled THEN
-        (***********
-         * Test edge of automaton "ESP_transferencia" to synchronize for event "Separador.c_izq_on".
-         * This automaton must have an edge with a true guard to allow the event.
-         *
-         * Edge being tested:
-         * - Location:
-         *   - 4th edge in the location
-         ***********)
-        IF TRUE THEN
-            edge_ESP_transferencia := 0;
-        ELSE
-            (* The automaton has no edge with a true guard. Skip to the next event. *)
-            eventEnabled := FALSE;
-        END_IF;
     END_IF;
     IF eventEnabled THEN
         (***********
@@ -2097,18 +2054,11 @@ WHILE isProgress AND loopCount < 3 DO
     IF eventEnabled THEN
         isProgress := TRUE;
         (* Make temporary copies of assigned variables to preserve the old values while assigning new values. *)
-        current_ESP_altura_clase_2 := ESP_altura_clase;
         current_ESP_transferencia_cargada_2 := ESP_transferencia_cargada;
         current_Separador_3 := Separador;
         (*******************************
          * Perform the assignments of each synchronizing automaton.
          *******************************)
-        (* Perform assignments of automaton "ESP_altura". *)
-        IF edge_ESP_altura = 0 THEN
-            (* Perform assignments of the 3rd edge of automaton "ESP_altura". *)
-            (* Perform update of discrete variable "ESP_altura.clase". *)
-            ESP_altura_clase := NINGUNA;
-        END_IF;
         (* Perform assignments of automaton "ESP_transferencia". *)
         IF edge_ESP_transferencia = 0 THEN
             (* Perform assignments of the 4th edge of automaton "ESP_transferencia". *)
@@ -2201,8 +2151,7 @@ RemoverDer := Arranque = Arranque_Listo;
  * - Uncontrollable event "Sensores.u_alta_llega".
  * - Uncontrollable event "Sensores.u_pallet_pasa".
  *
- * - Controllable event "Separador.c_der_on".
- * - Controllable event "Separador.c_izq_on".
+ * - No use of controllable events.
  *
  * ----
  * Automaton "ESP_carga":

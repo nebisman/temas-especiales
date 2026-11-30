@@ -9,7 +9,7 @@ alg bool CargaEncendida = Carga.Encendida;
 alg bool TransfiriendoIzq = Separador.Izq;
 alg bool TransfiriendoDer = Separador.Der;
 alg bool Arrancado = Arranque.Listo;
-enum Clase = NINGUNA, BAJA, ALTA;
+enum Clase = BAJA, ALTA;
 plant automaton Arranque:
   uncontrollable u_listo;
   location Esperando:
@@ -98,13 +98,12 @@ supervisor automaton ESP_carga:
 end
 supervisor automaton ESP_altura:
   disc bool alta = false;
-  disc Clase clase = NINGUNA;
+  disc Clase clase = BAJA;
   location:
     initial;
     marked;
     edge Sensores.u_alta_llega do alta := true;
     edge Sensores.u_pallet_pasa do clase := if alta: ALTA else BAJA end, alta := false;
-    edge Separador.c_izq_on, Separador.c_der_on do clase := NINGUNA;
 end
 supervisor automaton ESP_transferencia:
   disc bool cargada = false;
