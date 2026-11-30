@@ -5,7 +5,7 @@
 
 import "banda_compuesta_planta.cif";
 
-const int TANDA = 6;  // cajas por tanda
+const int TANDA = 5;  // cajas por tanda
 
 // ESP_tres_cajas: el Alimentador se apaga cuando pasaron TANDA cajas por SensorInicio
 // desde el ultimo apagado. El contador se satura en TANDA, asi que nunca bloquea

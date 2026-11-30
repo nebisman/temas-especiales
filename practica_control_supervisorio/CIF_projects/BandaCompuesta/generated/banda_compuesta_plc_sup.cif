@@ -3,7 +3,7 @@ input bool SensorFin;
 input bool StartButton;
 alg bool EmisorEncendido = Alimentador.Encendido;
 alg bool Arrancado = Boton.Pulsado;
-const int[6..6] TANDA = 6;
+const int[5..5] TANDA = 5;
 const int[8..8] MAX_CAJAS = 8;
 plant automaton SInicio:
   uncontrollable u_libre0;
@@ -36,7 +36,7 @@ plant automaton SFin:
     edge Caja.u_sale when SensorFin goto Libre;
 end
 supervisor automaton ESP_tres_cajas:
-  disc int[0..6] pasaron = 0;
+  disc int[0..5] pasaron = 0;
   location:
     initial;
     marked;
@@ -44,7 +44,7 @@ supervisor automaton ESP_tres_cajas:
     edge Alimentador.c_off do pasaron := 0;
 end
 supervisor automaton ESP_nueva_tanda:
-  disc int[0..6] salieron = TANDA;
+  disc int[0..5] salieron = TANDA;
   location:
     initial;
     marked;

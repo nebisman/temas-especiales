@@ -70,7 +70,7 @@ END_VAR
  *
  * Generator name:    CIF PLC code generator
  * Generator version: 13.0.0.v20260930-072049
- * Generation time:   2026-11-30 16:22:11 COT
+ * Generation time:   2026-11-30 18:21:55 COT
  *
  * - - - - - - - - - - - - -
  * This PLC program implements a controller that was designed in the CIF
@@ -134,7 +134,7 @@ IF firstRun THEN
     (* Initialize discrete variable "ESP_tres_cajas.pasaron". *)
     ESP_tres_cajas_pasaron := 0;
     (* Initialize discrete variable "ESP_nueva_tanda.salieron". *)
-    ESP_nueva_tanda_salieron := 6;
+    ESP_nueva_tanda_salieron := 5;
     (* Initialize current-location variable for automaton "Alimentador". *)
     Alimentador := Alimentador_Apagado;
     (* Initialize discrete variable "Caja.n". *)
@@ -303,10 +303,10 @@ WHILE isProgress AND loopCount < 2 DO
         IF edge_ESP_tres_cajas = 0 THEN
             (* Perform assignments of the 1st edge of automaton "ESP_tres_cajas". *)
             (* Perform update of discrete variable "ESP_tres_cajas.pasaron". *)
-            IF current_ESP_tres_cajas_pasaron < 6 THEN
+            IF current_ESP_tres_cajas_pasaron < 5 THEN
                 ifResult := current_ESP_tres_cajas_pasaron + 1;
             ELSE
-                ifResult := 6;
+                ifResult := 5;
             END_IF;
             ESP_tres_cajas_pasaron := ifResult;
         END_IF;
@@ -413,10 +413,10 @@ WHILE isProgress AND loopCount < 2 DO
         IF edge_ESP_nueva_tanda = 0 THEN
             (* Perform assignments of the 1st edge of automaton "ESP_nueva_tanda". *)
             (* Perform update of discrete variable "ESP_nueva_tanda.salieron". *)
-            IF current_ESP_nueva_tanda_salieron < 6 THEN
+            IF current_ESP_nueva_tanda_salieron < 5 THEN
                 ifResult := current_ESP_nueva_tanda_salieron + 1;
             ELSE
-                ifResult := 6;
+                ifResult := 5;
             END_IF;
             ESP_nueva_tanda_salieron := ifResult;
         END_IF;
@@ -777,7 +777,7 @@ WHILE isProgress AND loopCount < 2 DO
          * - Location:
          *   - 2nd edge in the location
          ***********)
-        IF ESP_tres_cajas_pasaron = 6 THEN
+        IF ESP_tres_cajas_pasaron = 5 THEN
             edge_SupervisorStateEvtExcls := 0;
         ELSE
             (* The automaton has no edge with a true guard. Skip to the next event. *)
@@ -898,7 +898,7 @@ WHILE isProgress AND loopCount < 2 DO
         IF b THEN
             b := SFin <> SInicio_Desconocido;
         END_IF;
-        IF b AND ESP_nueva_tanda_salieron = 6 THEN
+        IF b AND ESP_nueva_tanda_salieron = 5 THEN
             edge_SupervisorStateEvtExcls := 0;
         ELSE
             (* The automaton has no edge with a true guard. Skip to the next event. *)
