@@ -1,5 +1,5 @@
 # Eclipse workspace metadata (ESCET/CIF workspace)
-modelos/.metadata/
+.metadata/
 
 # CIF simulation trajectory data (generated)
 *.cif.trajdata
@@ -16,3 +16,18 @@ eclipse-escet-*/
 .~lock.*#
 recursos
 recursos/
+resources
+resources/
+
+# Insync (sincronizador) temporary downloads
+*.insyncdl
+
+# LaTeX build files
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb

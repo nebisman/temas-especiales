@@ -1,6 +1,6 @@
 % Presentación del notebook notebooks/Banda_simple_emisor.ipynb
 % Compilar con XeLaTeX o LuaLaTeX (por ejemplo: tectonic banda_simple_emisor.tex)
-\documentclass[aspectratio=169,10pt]{beamer}
+\documentclass[aspectratio=169,12pt]{beamer}
 
 \usepackage[spanish,es-noshorthands]{babel}
 \usepackage{graphicx}
@@ -47,7 +47,11 @@
   showstringspaces=false, keywordstyle=\color{azul}\bfseries,
   stringstyle=\color{naranja}, commentstyle=\color{gris}\itshape,
   frame=single, rulecolor=\color{azulclaro}, backgroundcolor=\color{azulclaro!35},
-  framesep=4pt, xleftmargin=4pt, xrightmargin=4pt}
+  framesep=4pt, xleftmargin=4pt, xrightmargin=4pt,
+  % listings no acepta UTF-8 multibyte con pdfLaTeX: se traducen las tildes
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1}
 \lstdefinestyle{py}{language=Python, morekeywords={fsa,supcontrollable,generate_ST_OPENPLC}}
 \lstdefinestyle{st}{language=ST}
 
@@ -60,8 +64,7 @@
 \newcommand{\evn}[1]{\textcolor{rosa}{\texttt{#1}}}    % evento no controlable
 
 \title{Banda simple con emisor supervisado}
-\subtitle{Del modelo en DESlab al programa de OpenPLC\\[2pt]
-  \small notebook \texttt{Banda\_simple\_emisor}}
+
 \author{Práctica de control supervisorio}
 \date{}
 
@@ -75,29 +78,7 @@
   \includegraphics[width=0.62\linewidth]{figuras/escena_banda_simple.jpg}
 \end{frame}
 
-% ======================================================================== Contenido
-\begin{frame}{Contenido}
-  \begin{columns}[T]
-    \begin{column}{0.48\linewidth}
-      \begin{enumerate}
-        \item La escena y el objetivo
-        \item Sensores retrorreflectivos
-        \item Flancos de subida y de bajada
-        \item Planta, especificaciones y supervisor
-      \end{enumerate}
-    \end{column}
-    \begin{column}{0.48\linewidth}
-      \begin{enumerate}\setcounter{enumi}{4}
-        \item El diccionario de actuadores
-        \item El diccionario de máscaras
-        \item Del diccionario al programa ST
-        \item El ciclo del programa en OpenPLC
-      \end{enumerate}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ======================================================================== Escena
+%  ======================================================================== Escena
 \begin{frame}{La escena \texttt{banda\_simple.factoryio}}
   \centering
   \begin{tikzpicture}
@@ -195,9 +176,7 @@
   \textbf{1 $\to$ 0 $\to$ 1}.
 
   \vspace{3pt}
-  \tiny Capturas de Factory I/O con la escena en marcha. Debajo, la fila \cod{SensorFin} de la
-  ventana \emph{Watch}: encendida = 1, apagada = 0. La línea roja marca el haz, que Factory I/O
-  solo dibuja en modo de edición.
+
 \end{frame}
 
 % ======================================================================== Flancos
@@ -460,27 +439,16 @@ Remover := TRUE;
 
 % ======================================================================== Ciclo
 \begin{frame}{El ciclo del programa en OpenPLC (cada 20 ms)}
-  \begin{columns}[T]
-    \begin{column}{0.55\linewidth}
-      \small
+
       \begin{enumerate}
         \item Calcula los \textbf{flancos} de las entradas (\cod{RE\_INICIO}, \cod{RE\_SALE}).
-        \item Durante el primer segundo no hace nada más.
+.
         \item El supervisor avanza con, a lo sumo, \textbf{un} evento no controlable.
         \item Escribe las \textbf{órdenes} habilitadas en su estado (\cod{Emisor := 1} o \cod{0}).
         \item Avanza con el evento controlable de la orden que dio.
         \item Copia las \textbf{máscaras} (\cod{Banda}, \cod{Remover}).
       \end{enumerate}
-    \end{column}
-    \begin{column}{0.42\linewidth}
-      \begin{block}{¿Por qué esperar 1 s?}
-        \small Hasta la primera consulta Modbus, OpenPLC lee las entradas en 0. Cuando llega la
-        primera lectura, los sensores pasan de 0 a 1 (no hay caja) y eso parecería un flanco de
-        subida, es decir, un \evn{Caja-inicio} o un \evn{Caja-sale} falso. Durante ese segundo
-        los flancos solo siguen a las entradas.
-      \end{block}
-    \end{column}
-  \end{columns}
+
 \end{frame}
 
 % ======================================================================== Generar
@@ -492,7 +460,7 @@ st = generate_ST_OPENPLC([SUP], plants=[G], actuators=actuators,
 \end{lstlisting}
   \small
   \begin{itemize}
-    \item \cod{plants=[G]} indica qué eventos son controlables.
+    \item \cod{plants=[G]} indica qué eventos son controlables y se usa para primero.
     \item El resultado, \cod{ST\_generated/Banda\_simple\_emisor.st} (125 líneas), se carga en
       OpenPLC (\emph{Programs > Upload Program}).
     \item En \emph{Slave Devices}, el dispositivo de Factory I/O lee las entradas y escribe las
@@ -503,21 +471,6 @@ st = generate_ST_OPENPLC([SUP], plants=[G], actuators=actuators,
   \end{itemize}
 \end{frame}
 
-% ======================================================================== Resumen
-\begin{frame}{Resumen}
-  \begin{itemize}
-    \item Los sensores retrorreflectivos valen 1 sin caja y 0 con caja.
-    \item Un evento de sensor es un \textbf{flanco}: \cod{RE\_} (subida, \cod{R\_TRIG}) o
-      \cod{FE\_} (bajada, \cod{F\_TRIG}). Aquí los dos eventos usan el de subida: la caja
-      \emph{terminó de pasar}.
-    \item El \textbf{diccionario de actuadores} une cada evento del modelo con el PLC: las
-      órdenes escriben una salida (\cod{\%QX}) y los eventos de los sensores son flancos de una
-      entrada (\cod{\%IX}).
-    \item El \textbf{diccionario de máscaras} fija las salidas que no son eventos
-      (\cod{Banda} y \cod{Remover} en \cod{TRUE}).
-    \item \cod{generate\_ST\_OPENPLC} une supervisor y diccionarios en un programa ST listo
-      para OpenPLC.
-  \end{itemize}
-\end{frame}
+% =========================================
 
 \end{document}

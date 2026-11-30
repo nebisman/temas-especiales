@@ -1,6 +1,0 @@
-%IX100.0,,SensorInicio,in_SensorInicio
-%IX100.1,,SensorFin,in_SensorFin
-%QX100.0,,Siempre,out_Banda
-%QX100.1,,EmisorEncendido,out_Emisor
-%QX100.2,,Siempre,out_Remover
-%QX100.3,,Siempre,out_Banda0

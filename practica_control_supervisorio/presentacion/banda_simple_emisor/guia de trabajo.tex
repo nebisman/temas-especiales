@@ -1,0 +1,31 @@
+\documentclass[spanish,12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{hyperref}
+\title{Guía de trabajo para la práctica de control supervisorio}
+\author{LB}
+\begin{document}
+	\maketitle
+
+	Descargue el material de esta práctica desde \href{https://github.com/nebisman/temas-especiales.git}{este repositorio}.
+
+	\section{Modelo simple}
+	Abra y configure el modelo \texttt{Banda\_simple\_emisor} y córralo en Factory I/O y en OIP. Una vez que esto funcione, use el archivo de Colab para que la especificación sea la siguiente: que el sistema pare cuando hayan salido 8 cajas (esto se puede configurar mediante Supremica y el archivo de Colab correspondiente, \texttt{Banda\_simple\_emisor\_supremica}) y que lance una nueva caja justo cuando la caja en proceso empiece a salir.
+
+	\section{Modelo de banda larga con 3 cajas}
+	Abra y configure el modelo \texttt{Banda\_larga3\_cajas} y córralo en Factory I/O y en OIP. Una vez que esto funcione, cambie la especificación para que la banda transporte las cajas en tandas de 4.
+
+	\section{Modelo de banda compuesta}
+	Abra y configure el modelo \texttt{Banda\_compuesta} y córralo en Factory I/O y en OIP. Una vez que esto funcione, cambie la especificación para que la banda transporte las cajas en tandas de 2 y la banda inicial se desactive justo cuando la segunda caja de cada tanda inicie su paso por la segunda banda.
+
+	\section{Modelo para organizar cajas por altura}
+	Abra y configure el modelo \texttt{OrganizarAltura} y córralo en Factory I/O y en OIP. Una vez que esto funcione, haga los siguientes cambios en orden (es decir, pruébelos uno a uno):
+	\begin{enumerate}
+		\item Invierta la especificación, es decir, haga que las cajas grandes salgan por la derecha.
+
+		\item Haga que el paso al separador se inicie justo cuando cada caja haya pasado por el sensor inicial de su banda (izquierda o derecha), haga cambios en la ubicación del hardware, de ser necesario.
+
+		\item Haga que el sistema pare cuando hayan pasado 3 cajas grandes o 3 pequeñas.
+	\end{enumerate}
+
+\end{document}

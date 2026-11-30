@@ -1,3 +1,0 @@
-TYPE SInicio_location:
-    (SInicio_Desconocido, SInicio_Libre, SInicio_Cortado);
-END_TYPE

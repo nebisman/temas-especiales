@@ -1,3 +1,0 @@
-TYPE ESP_tres_cajas_location:
-    (ESP_tres_cajas_E1, ESP_tres_cajas_E2, ESP_tres_cajas_E3, ESP_tres_cajas_E4);
-END_TYPE

@@ -1,10 +1,10 @@
 <map version="freeplane 1.12.15">
 <!--To view this file, download free mind mapping software Freeplane from https://www.freeplane.org -->
 <bookmarks/>
-<node LOCALIZED_TEXT="new_mindmap" FOLDED="false" ID="ID_696401721" CREATED="1610381621824" MODIFIED="1610381621824" STYLE="oval">
+<node TEXT="Mapa de trabajo" FOLDED="false" ID="ID_696401721" CREATED="1610381621824" MODIFIED="1795794892758" STYLE="oval">
 <font SIZE="18"/>
 <hook NAME="MapStyle">
-    <properties edgeColorConfiguration="#808080ff,#ff0000ff,#0000ffff,#00ff00ff,#ff00ffff,#00ffffff,#7c0000ff,#00007cff,#007c00ff,#7c007cff,#007c7cff,#7c7c00ff" auto_compact_layout="true" fit_to_viewport="false" show_icons="BESIDE_NODES" associatedTemplateLocation="template:/standard-1.6.mm" show_tags="UNDER_NODES" showTagCategories="false" show_note_icons="true" show_icon_for_attributes="true"/>
+    <properties edgeColorConfiguration="#808080ff,#ff0000ff,#0000ffff,#00ff00ff,#ff00ffff,#00ffffff,#7c0000ff,#00007cff,#007c00ff,#7c007cff,#007c7cff,#7c7c00ff" show_icon_for_attributes="true" auto_compact_layout="true" show_tags="UNDER_NODES" associatedTemplateLocation="template:/standard-1.6.mm" show_note_icons="true" fit_to_viewport="false" show_icons="BESIDE_NODES" showTagCategories="false"/>
     <tags category_separator="::"/>
 
 <map_styles>
@@ -74,28 +74,73 @@
 </stylenode>
 </map_styles>
 </hook>
-<hook NAME="AutomaticEdgeColor" COUNTER="6" RULE="ON_BRANCH_CREATION"/>
-<node TEXT="Factory IO" POSITION="top_or_left" ID="ID_658437807" CREATED="1795794573659" MODIFIED="1795794579236">
+<hook NAME="AutomaticEdgeColor" COUNTER="9" RULE="ON_BRANCH_CREATION"/>
+<node TEXT="Instalacion de herramientas" POSITION="top_or_left" ID="ID_1276682595" CREATED="1795795048560" MODIFIED="1795809322011">
+<icon BUILTIN="full-0"/>
+<icon BUILTIN="button_ok"/>
+<edge COLOR="#00007c"/>
+</node>
+<node TEXT="Factory IO" POSITION="top_or_left" ID="ID_658437807" CREATED="1795794573659" MODIFIED="1795794811542">
+<icon BUILTIN="full-1"/>
 <edge COLOR="#ff00ff"/>
-<node TEXT="Caja simple" ID="ID_1816846245" CREATED="1795794536245" MODIFIED="1795794595805"/>
-<node TEXT="Caja con conteo y banda preliminar" ID="ID_1001154960" CREATED="1795794556309" MODIFIED="1795794595807"/>
-<node TEXT="Caja con conteo" ID="ID_1234857342" CREATED="1795794545253" MODIFIED="1795794595810"/>
-<node TEXT="Modelo avanzado por ejemplo de cambio de piezas" ID="ID_1637216287" CREATED="1795794609556" MODIFIED="1795794673590"/>
+<node TEXT="Caja simple" ID="ID_1816846245" CREATED="1795794536245" MODIFIED="1795794819978">
+<icon BUILTIN="full-1"/>
+<node TEXT="Documentacion explicativa" ID="ID_1607359495" CREATED="1795794823476" MODIFIED="1795809324933">
+<icon BUILTIN="button_ok"/>
+</node>
+<node TEXT="Tarea para los estudiantes" ID="ID_580375682" CREATED="1795794942084" MODIFIED="1795809327592">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node TEXT="Caja con conteo" ID="ID_1234857342" CREATED="1795794545253" MODIFIED="1795795007425">
+<icon BUILTIN="full-2"/>
+<node TEXT="Documentacion explicativa" POSITION="top_or_left" ID="ID_158803023" CREATED="1795794842667" MODIFIED="1795794852348"/>
+<node TEXT="Tarea para estudiantes" ID="ID_415283835" CREATED="1795794966517" MODIFIED="1795969000859">
+<icon BUILTIN="button_ok"/>
+</node>
+</node>
+<node TEXT="Caja con conteo y banda preliminar" ID="ID_1001154960" CREATED="1795794556309" MODIFIED="1795795010345">
+<icon BUILTIN="full-3"/>
+<node TEXT="Tarea para estudiantes" ID="ID_1386355081" CREATED="1795794984055" MODIFIED="1795794990472"/>
+</node>
+<node TEXT="Modelo avanzado por ejemplo de cambio de piezas" ID="ID_1637216287" CREATED="1795794609556" MODIFIED="1795969002773">
+<icon BUILTIN="full-4"/>
+<icon BUILTIN="button_ok"/>
+<node TEXT="Tarea para estudiantes" ID="ID_838741849" CREATED="1795794995907" MODIFIED="1795795001755"/>
+</node>
 </node>
 <node TEXT="OIP" POSITION="bottom_or_right" ID="ID_1178082306" CREATED="1795794601841" MODIFIED="1795794682983">
 <edge COLOR="#00ffff"/>
-<node TEXT="Escenas replicantes" ID="ID_1454621684" CREATED="1795794684965" MODIFIED="1795794690456">
-<node TEXT="Caja simple" POSITION="bottom_or_right" ID="ID_1524897763" CREATED="1795794536245" MODIFIED="1795794595805"/>
-<node TEXT="Caja con conteo y banda preliminar" POSITION="bottom_or_right" ID="ID_147991262" CREATED="1795794556309" MODIFIED="1795794595807"/>
-<node TEXT="Caja con conteo" POSITION="bottom_or_right" ID="ID_1122184236" CREATED="1795794545253" MODIFIED="1795794595810"/>
-<node TEXT="Modelo avanzado por ejemplo de cambio de piezas" POSITION="bottom_or_right" ID="ID_437931793" CREATED="1795794609556" MODIFIED="1795794673590"/>
+<node TEXT="Escenas replicantes" FOLDED="true" ID="ID_1454621684" CREATED="1795794684965" MODIFIED="1795969014681">
+<icon BUILTIN="button_ok"/>
+<node TEXT="Caja simple" POSITION="bottom_or_right" ID="ID_1524897763" CREATED="1795794536245" MODIFIED="1795795020567">
+<icon BUILTIN="full-5"/>
+</node>
+<node TEXT="Caja con conteo y banda preliminar" POSITION="bottom_or_right" ID="ID_147991262" CREATED="1795794556309" MODIFIED="1795795023422">
+<icon BUILTIN="full-6"/>
+</node>
+<node TEXT="Caja con conteo" POSITION="bottom_or_right" ID="ID_1122184236" CREATED="1795794545253" MODIFIED="1795795026261">
+<icon BUILTIN="full-7"/>
+</node>
+<node TEXT="Modelo avanzado por ejemplo de cambio de piezas" POSITION="bottom_or_right" ID="ID_437931793" CREATED="1795794609556" MODIFIED="1795795029545">
+<icon BUILTIN="full-8"/>
+</node>
 </node>
 </node>
 <node TEXT="CIF" POSITION="bottom_or_right" ID="ID_528782396" CREATED="1795794705615" MODIFIED="1795794709113">
 <edge COLOR="#7c0000"/>
-<node TEXT="Modelo de cajas con contador" ID="ID_636638005" CREATED="1795794711210" MODIFIED="1795794722274"/>
-<node TEXT="Modelo avanzado" ID="ID_33864173" CREATED="1795794729621" MODIFIED="1795794743399"/>
-<node TEXT="Generacion para microcontrolador" ID="ID_417484185" CREATED="1795794745643" MODIFIED="1795794757537"/>
+<node TEXT="Modelo de cajas con contador" ID="ID_636638005" CREATED="1795794711210" MODIFIED="1795795033463">
+<icon BUILTIN="full-9"/>
+</node>
+<node TEXT="Modelo avanzado" ID="ID_33864173" CREATED="1795794729621" MODIFIED="1795795038687">
+<icon BUILTIN="full-1"/>
+<icon BUILTIN="full-0"/>
+</node>
+<node TEXT="Generacion para microcontrolador" ID="ID_417484185" CREATED="1795794745643" MODIFIED="1795795046800"/>
+</node>
+<node TEXT="Supremica a DESLAB" POSITION="top_or_left" ID="ID_1455385381" CREATED="1795805969547" MODIFIED="1795969006537">
+<icon BUILTIN="button_ok"/>
+<edge COLOR="#7c007c"/>
 </node>
 </node>
 </map>
