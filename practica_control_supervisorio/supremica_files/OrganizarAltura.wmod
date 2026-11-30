@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Module xmlns="http://waters.sourceforge.net/xsd/module" xmlns:B="http://waters.sourceforge.net/xsd/base" Name="OrganizarAltura">
-<B:Comment>Plantas y especificaciones de OrganizarAltura.ipynb (DESlab a483be8)</B:Comment>
+<B:Comment>Plantas y especificaciones de OrganizarAltura.ipynb (DESlab 9924663)</B:Comment>
 <EventDeclList>
 <EventDecl Kind="PROPOSITION" Name=":accepting"/>
 <EventDecl Kind="UNCONTROLLABLE" Name="Alta-llega"/>
@@ -250,34 +250,45 @@
 <SimpleComponent Kind="SPEC" Name="ESP_altura">
 <Graph>
 <NodeList>
-<SimpleNode Initial="true" Name="0">
+<SimpleNode Name="A0">
 <EventList>
 <SimpleIdentifier Name=":accepting"/>
 </EventList>
 <PointGeometry>
-<Point X="97" Y="152"/>
+<Point X="131" Y="322"/>
 </PointGeometry>
 <LabelGeometry Anchor="NW">
 <Point X="5" Y="5"/>
 </LabelGeometry>
 </SimpleNode>
-<SimpleNode Name="1">
+<SimpleNode Name="A1">
 <EventList>
 <SimpleIdentifier Name=":accepting"/>
 </EventList>
 <PointGeometry>
-<Point X="420" Y="152"/>
+<Point X="371" Y="182"/>
 </PointGeometry>
 <LabelGeometry Anchor="NW">
 <Point X="5" Y="5"/>
 </LabelGeometry>
 </SimpleNode>
-<SimpleNode Name="2">
+<SimpleNode Initial="true" Name="B0">
 <EventList>
 <SimpleIdentifier Name=":accepting"/>
 </EventList>
 <PointGeometry>
-<Point X="695" Y="206"/>
+<Point X="371" Y="375"/>
+</PointGeometry>
+<LabelGeometry Anchor="NW">
+<Point X="5" Y="5"/>
+</LabelGeometry>
+</SimpleNode>
+<SimpleNode Name="B1">
+<EventList>
+<SimpleIdentifier Name=":accepting"/>
+</EventList>
+<PointGeometry>
+<Point X="616" Y="429"/>
 </PointGeometry>
 <LabelGeometry Anchor="NW">
 <Point X="5" Y="5"/>
@@ -285,82 +296,106 @@
 </SimpleNode>
 </NodeList>
 <EdgeList>
-<Edge Source="0" Target="0">
-<LabelBlock>
-<SimpleIdentifier Name="Alta-llega"/>
-<LabelGeometry Anchor="NW">
-<Point X="-27" Y="-23"/>
-</LabelGeometry>
-</LabelBlock>
-<SplineGeometry>
-<Point X="89" Y="79"/>
-</SplineGeometry>
-</Edge>
-<Edge Source="0" Target="1">
-<LabelBlock>
-<SimpleIdentifier Name="Pallet-pasa"/>
-<LabelGeometry Anchor="NW">
-<Point X="-66" Y="-25"/>
-</LabelGeometry>
-</LabelBlock>
-<SplineGeometry>
-<Point X="251" Y="111"/>
-</SplineGeometry>
-</Edge>
-<Edge Source="1" Target="0">
-<LabelBlock>
-<SimpleIdentifier Name="TransferirIzq-on"/>
-<LabelGeometry Anchor="NW">
-<Point X="-73" Y="-27"/>
-</LabelGeometry>
-</LabelBlock>
-<SplineGeometry>
-<Point X="241" Y="169"/>
-</SplineGeometry>
-</Edge>
-<Edge Source="1" Target="1">
-<LabelBlock>
-<SimpleIdentifier Name="Pallet-pasa"/>
-<LabelGeometry Anchor="NW">
-<Point X="-38" Y="-22"/>
-</LabelGeometry>
-</LabelBlock>
-<SplineGeometry>
-<Point X="420" Y="78"/>
-</SplineGeometry>
-</Edge>
-<Edge Source="1" Target="2">
-<LabelBlock>
-<SimpleIdentifier Name="Alta-llega"/>
-<LabelGeometry Anchor="NW">
-<Point X="-17" Y="-27"/>
-</LabelGeometry>
-</LabelBlock>
-<SplineGeometry>
-<Point X="566" Y="181"/>
-</SplineGeometry>
-</Edge>
-<Edge Source="2" Target="0">
+<Edge Source="A0" Target="A0">
 <LabelBlock>
 <SimpleIdentifier Name="TransferirDer-on"/>
 <LabelGeometry Anchor="NW">
-<Point X="-19" Y="-29"/>
+<Point X="-50" Y="-23"/>
 </LabelGeometry>
 </LabelBlock>
 <SplineGeometry>
-<Point X="383" Y="230"/>
+<Point X="125" Y="249"/>
 </SplineGeometry>
 </Edge>
-<Edge Source="2" Target="2">
+<Edge Source="A0" Target="A1">
 <LabelBlock>
 <SimpleIdentifier Name="Alta-llega"/>
-<SimpleIdentifier Name="Pallet-pasa"/>
 <LabelGeometry Anchor="NW">
-<Point X="-32" Y="-45"/>
+<Point X="-30" Y="-40"/>
 </LabelGeometry>
 </LabelBlock>
 <SplineGeometry>
-<Point X="688" Y="133"/>
+<Point X="227" Y="210"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A0" Target="B0">
+<LabelBlock>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<LabelGeometry Anchor="NW">
+<Point X="-36" Y="-36"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="230" Y="395"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A1" Target="A0">
+<LabelBlock>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<LabelGeometry Anchor="NW">
+<Point X="-80" Y="-29"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="273" Y="289"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="A1" Target="A1">
+<LabelBlock>
+<SimpleIdentifier Name="Alta-llega"/>
+<SimpleIdentifier Name="TransferirDer-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-47" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="362" Y="109"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B0" Target="B0">
+<LabelBlock>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<SimpleIdentifier Name="TransferirIzq-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-47" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="362" Y="301"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B0" Target="B1">
+<LabelBlock>
+<SimpleIdentifier Name="Alta-llega"/>
+<LabelGeometry Anchor="NW">
+<Point X="-29" Y="-31"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="499" Y="403"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B1" Target="A0">
+<LabelBlock>
+<SimpleIdentifier Name="Pallet-pasa"/>
+<LabelGeometry Anchor="NW">
+<Point X="-20" Y="-25"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="352" Y="449"/>
+</SplineGeometry>
+</Edge>
+<Edge Source="B1" Target="B1">
+<LabelBlock>
+<SimpleIdentifier Name="Alta-llega"/>
+<SimpleIdentifier Name="TransferirIzq-on"/>
+<LabelGeometry Anchor="NW">
+<Point X="-49" Y="-45"/>
+</LabelGeometry>
+</LabelBlock>
+<SplineGeometry>
+<Point X="609" Y="355"/>
 </SplineGeometry>
 </Edge>
 </EdgeList>

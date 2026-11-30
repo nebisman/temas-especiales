@@ -36,7 +36,7 @@ PROGRAM supcon
 		random_num : DINT; (* random number of this scan *)
 		startup_delay : TON; (* startup delay: no event or order during the first second of the PLC *)
 		state : ARRAY [0..1] OF DINT; (* state of each automaton; the list is at the start of the program *)
-		slt0 : ARRAY [0..4] OF DINT; (* random choices of supervisor SUP -- organizar por altura, one per state with several orders *)
+		slt0 : ARRAY [0..8] OF DINT; (* random choices of supervisor SUP -- organizar por altura, one per state with several orders *)
 		RE_ALTA : R_TRIG; (* rising edge of SensorCajaAlta: Alta-llega *)
 		FE_ALTA : F_TRIG; (* falling edge of SensorCajaAlta: Alta-pasa *)
 		RE_PALLET : R_TRIG; (* rising edge of SensorPallet: Pallet-llega *)
@@ -89,372 +89,620 @@ PROGRAM supcon
 	END_IF;
 	(* ===== Uncontrollable events: each automaton moves with at most one per scan ===== *)
 	(* supervisor SUP -- organizar por altura (state[0]): uncontrollable transitions *)
-	IF state[0] = 0 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 2;
-  	ELSIF state[0] = 0 & FE_PALLET.Q THEN (* Pallet-pasa *)
+	IF state[0] = 0 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 1;
+  	ELSIF state[0] = 0 & RE_CARGA.Q THEN (* Caja-cargada *)
   		state[0] := 3;
   	ELSIF state[0] = 1 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 4;
-  	ELSIF state[0] = 1 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 5;
-  	ELSIF state[0] = 1 & FE_SALE_DER.Q THEN (* SaleDer *)
+  	ELSIF state[0] = 1 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 6;
-  	ELSIF state[0] = 1 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 6;
-  	ELSIF state[0] = 2 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  	ELSIF state[0] = 2 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 4;
+  	ELSIF state[0] = 2 & RE_CARGA.Q THEN (* Caja-cargada *)
   		state[0] := 7;
-  	ELSIF state[0] = 3 & RE_ALTA.Q THEN (* Alta-llega *)
+  	ELSIF state[0] = 2 & FE_SALE_DER.Q THEN (* SaleDer *)
   		state[0] := 8;
-  	ELSIF state[0] = 3 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 7;
+  	ELSIF state[0] = 2 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 8;
+  	ELSIF state[0] = 3 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 5;
+  	ELSIF state[0] = 4 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 10;
   	ELSIF state[0] = 4 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 10;
+  		state[0] := 11;
   	ELSIF state[0] = 4 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 11;
-  	ELSIF state[0] = 4 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 11;
-  	ELSIF state[0] = 5 & RE_ALTA.Q THEN (* Alta-llega *)
   		state[0] := 12;
-  	ELSIF state[0] = 5 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 10;
-  	ELSIF state[0] = 5 & FE_SALE_DER.Q THEN (* SaleDer *)
+  	ELSIF state[0] = 4 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 12;
+  	ELSIF state[0] = 5 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 13;
-  	ELSIF state[0] = 5 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 13;
+  	ELSIF state[0] = 6 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 15;
   	ELSIF state[0] = 6 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 11;
-  	ELSIF state[0] = 6 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 13;
+  	ELSIF state[0] = 6 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 0;
   	ELSIF state[0] = 7 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 14;
-  	ELSIF state[0] = 8 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 14;
-  	ELSIF state[0] = 9 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 16;
-  	ELSIF state[0] = 9 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 10;
+  	ELSIF state[0] = 7 & FE_SALE_DER.Q THEN (* SaleDer *)
   		state[0] := 17;
-  	ELSIF state[0] = 9 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 18;
+  	ELSIF state[0] = 7 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 17;
+  	ELSIF state[0] = 8 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 12;
+  	ELSIF state[0] = 8 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 17;
+  	ELSIF state[0] = 9 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 14;
   	ELSIF state[0] = 9 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
   		state[0] := 18;
-  	ELSIF state[0] = 10 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 19;
-  	ELSIF state[0] = 10 & FE_SALE_DER.Q THEN (* SaleDer *)
+  	ELSIF state[0] = 10 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 20;
+  	ELSIF state[0] = 10 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 21;
   	ELSIF state[0] = 10 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 21;
+  	ELSIF state[0] = 11 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 22;
+  	ELSIF state[0] = 11 & RE_CARGA.Q THEN (* Caja-cargada *)
   		state[0] := 20;
   	ELSIF state[0] = 11 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 20;
+  		state[0] := 2;
+  	ELSIF state[0] = 11 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 23;
+  	ELSIF state[0] = 11 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 23;
   	ELSIF state[0] = 12 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 19;
-  	ELSIF state[0] = 12 & FE_SALE_DER.Q THEN (* SaleDer *)
   		state[0] := 21;
-  	ELSIF state[0] = 12 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 21;
+  	ELSIF state[0] = 12 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 23;
   	ELSIF state[0] = 13 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 21;
-  	ELSIF state[0] = 13 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 20;
-  	ELSIF state[0] = 15 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 23;
-  	ELSIF state[0] = 15 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
   		state[0] := 24;
-  	ELSIF state[0] = 16 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 25;
-  	ELSIF state[0] = 16 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 2;
-  	ELSIF state[0] = 16 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 2;
-  	ELSIF state[0] = 17 & RE_ALTA.Q THEN (* Alta-llega *)
+  	ELSIF state[0] = 13 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 3;
+  	ELSIF state[0] = 14 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 26;
-  	ELSIF state[0] = 17 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 25;
-  	ELSIF state[0] = 17 & FE_SALE_DER.Q THEN (* SaleDer *)
+  	ELSIF state[0] = 14 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
   		state[0] := 27;
-  	ELSIF state[0] = 17 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  	ELSIF state[0] = 15 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 24;
+  	ELSIF state[0] = 15 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 6;
+  	ELSIF state[0] = 16 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 19;
+  	ELSIF state[0] = 16 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 28;
+  	ELSIF state[0] = 16 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 29;
+  	ELSIF state[0] = 16 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 29;
+  	ELSIF state[0] = 17 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 21;
+  	ELSIF state[0] = 18 & RE_ALTA.Q THEN (* Alta-llega *)
   		state[0] := 27;
-  	ELSIF state[0] = 18 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 2;
-  	ELSIF state[0] = 18 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 27;
+  	ELSIF state[0] = 19 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 32;
+  	ELSIF state[0] = 19 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 33;
   	ELSIF state[0] = 19 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 30;
+  		state[0] := 34;
   	ELSIF state[0] = 19 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 30;
+  		state[0] := 34;
   	ELSIF state[0] = 20 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 30;
-  	ELSIF state[0] = 21 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 30;
-  	ELSIF state[0] = 22 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 31;
-  	ELSIF state[0] = 22 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 32;
-  	ELSIF state[0] = 23 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 33;
-  	ELSIF state[0] = 23 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 34;
-  	ELSIF state[0] = 24 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 34;
-  	ELSIF state[0] = 25 & RE_ALTA.Q THEN (* Alta-llega *)
   		state[0] := 36;
-  	ELSIF state[0] = 25 & FE_SALE_DER.Q THEN (* SaleDer *)
+  	ELSIF state[0] = 20 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 7;
-  	ELSIF state[0] = 25 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 7;
-  	ELSIF state[0] = 26 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 36;
-  	ELSIF state[0] = 26 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 38;
-  	ELSIF state[0] = 26 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 38;
-  	ELSIF state[0] = 27 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 38;
-  	ELSIF state[0] = 27 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 7;
-  	ELSIF state[0] = 28 & RE_CARGA.Q THEN (* Caja-cargada *)
+  	ELSIF state[0] = 20 & FE_SALE_DER.Q THEN (* SaleDer *)
   		state[0] := 37;
-  	ELSIF state[0] = 28 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 42;
-  	ELSIF state[0] = 28 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 41;
-  	ELSIF state[0] = 28 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 43;
-  	ELSIF state[0] = 29 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 4;
-  	ELSIF state[0] = 29 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 40;
-  	ELSIF state[0] = 29 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 44;
-  	ELSIF state[0] = 29 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 44;
-  	ELSIF state[0] = 31 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 45;
-  	ELSIF state[0] = 31 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 46;
-  	ELSIF state[0] = 32 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 46;
-  	ELSIF state[0] = 33 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 47;
-  	ELSIF state[0] = 34 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 47;
-  	ELSIF state[0] = 35 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 2;
-  	ELSIF state[0] = 35 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 48;
-  	ELSIF state[0] = 36 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 14;
-  	ELSIF state[0] = 36 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 14;
-  	ELSIF state[0] = 37 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 51;
-  	ELSIF state[0] = 37 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 15;
-  	ELSIF state[0] = 37 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 24;
-  	ELSIF state[0] = 38 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 14;
-  	ELSIF state[0] = 39 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 50;
-  	ELSIF state[0] = 39 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 54;
-  	ELSIF state[0] = 39 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 55;
-  	ELSIF state[0] = 39 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 53;
-  	ELSIF state[0] = 40 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 52;
-  	ELSIF state[0] = 40 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 10;
-  	ELSIF state[0] = 40 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 56;
-  	ELSIF state[0] = 40 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 56;
-  	ELSIF state[0] = 41 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 15;
-  	ELSIF state[0] = 41 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 57;
-  	ELSIF state[0] = 41 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 43;
-  	ELSIF state[0] = 42 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 58;
-  	ELSIF state[0] = 42 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 51;
-  	ELSIF state[0] = 42 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 57;
-  	ELSIF state[0] = 42 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 59;
-  	ELSIF state[0] = 43 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 24;
-  	ELSIF state[0] = 43 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 59;
-  	ELSIF state[0] = 44 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 11;
-  	ELSIF state[0] = 44 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 56;
-  	ELSIF state[0] = 45 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 60;
-  	ELSIF state[0] = 46 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 60;
-  	ELSIF state[0] = 48 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 61;
-  	ELSIF state[0] = 48 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 7;
-  	ELSIF state[0] = 49 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 4;
-  	ELSIF state[0] = 49 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 62;
-  	ELSIF state[0] = 49 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 64;
-  	ELSIF state[0] = 49 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 64;
-  	ELSIF state[0] = 50 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 65;
-  	ELSIF state[0] = 50 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 32;
-  	ELSIF state[0] = 50 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 22;
-  	ELSIF state[0] = 51 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 66;
-  	ELSIF state[0] = 51 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 23;
-  	ELSIF state[0] = 51 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 34;
-  	ELSIF state[0] = 52 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 19;
-  	ELSIF state[0] = 52 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 67;
-  	ELSIF state[0] = 52 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 67;
-  	ELSIF state[0] = 53 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 22;
-  	ELSIF state[0] = 53 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 68;
-  	ELSIF state[0] = 53 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 55;
-  	ELSIF state[0] = 54 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 69;
-  	ELSIF state[0] = 54 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 65;
-  	ELSIF state[0] = 54 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 70;
-  	ELSIF state[0] = 54 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 68;
-  	ELSIF state[0] = 55 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 32;
-  	ELSIF state[0] = 55 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 70;
-  	ELSIF state[0] = 56 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 67;
-  	ELSIF state[0] = 56 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 20;
-  	ELSIF state[0] = 57 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 71;
-  	ELSIF state[0] = 57 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 23;
-  	ELSIF state[0] = 57 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 59;
-  	ELSIF state[0] = 58 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 66;
-  	ELSIF state[0] = 58 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 71;
-  	ELSIF state[0] = 58 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 72;
-  	ELSIF state[0] = 59 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 72;
-  	ELSIF state[0] = 59 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 34;
-  	ELSIF state[0] = 61 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 14;
-  	ELSIF state[0] = 62 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 73;
-  	ELSIF state[0] = 62 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 10;
-  	ELSIF state[0] = 62 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 75;
-  	ELSIF state[0] = 62 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 75;
-  	ELSIF state[0] = 63 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 16;
-  	ELSIF state[0] = 63 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 74;
-  	ELSIF state[0] = 63 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 0;
-  	ELSIF state[0] = 63 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 0;
-  	ELSIF state[0] = 64 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 11;
-  	ELSIF state[0] = 64 & FE_PALLET.Q THEN (* Pallet-pasa *)
-  		state[0] := 75;
-  	ELSIF state[0] = 65 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 76;
-  	ELSIF state[0] = 65 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 46;
-  	ELSIF state[0] = 65 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 31;
-  	ELSIF state[0] = 66 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 33;
-  	ELSIF state[0] = 66 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 47;
-  	ELSIF state[0] = 67 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 30;
-  	ELSIF state[0] = 68 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 77;
-  	ELSIF state[0] = 68 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 31;
-  	ELSIF state[0] = 68 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 70;
-  	ELSIF state[0] = 69 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 76;
-  	ELSIF state[0] = 69 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 78;
-  	ELSIF state[0] = 69 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 77;
-  	ELSIF state[0] = 70 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 78;
-  	ELSIF state[0] = 70 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 46;
-  	ELSIF state[0] = 71 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 33;
-  	ELSIF state[0] = 71 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 72;
-  	ELSIF state[0] = 72 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 47;
-  	ELSIF state[0] = 73 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 19;
-  	ELSIF state[0] = 73 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 80;
-  	ELSIF state[0] = 73 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 80;
-  	ELSIF state[0] = 74 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 79;
-  	ELSIF state[0] = 74 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 25;
-  	ELSIF state[0] = 74 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 3;
-  	ELSIF state[0] = 74 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 3;
-  	ELSIF state[0] = 75 & RE_ALTA.Q THEN (* Alta-llega *)
-  		state[0] := 80;
-  	ELSIF state[0] = 75 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 20;
-  	ELSIF state[0] = 76 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 60;
-  	ELSIF state[0] = 76 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 45;
-  	ELSIF state[0] = 77 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 45;
-  	ELSIF state[0] = 77 & FE_SALE_DER.Q THEN (* SaleDer *)
-  		state[0] := 78;
-  	ELSIF state[0] = 78 & RE_CARGA.Q THEN (* Caja-cargada *)
-  		state[0] := 60;
-  	ELSIF state[0] = 79 & RE_CARGA.Q THEN (* Caja-cargada *)
+  	ELSIF state[0] = 20 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 37;
+  	ELSIF state[0] = 21 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 37;
+  	ELSIF state[0] = 22 & RE_CARGA.Q THEN (* Caja-cargada *)
   		state[0] := 36;
-  	ELSIF state[0] = 79 & FE_SALE_DER.Q THEN (* SaleDer *)
+  	ELSIF state[0] = 22 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 11;
+  	ELSIF state[0] = 22 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 38;
+  	ELSIF state[0] = 22 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 38;
+  	ELSIF state[0] = 23 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 38;
+  	ELSIF state[0] = 23 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 37;
+  	ELSIF state[0] = 23 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 8;
-  	ELSIF state[0] = 79 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
-  		state[0] := 8;
-  	ELSIF state[0] = 80 & RE_CARGA.Q THEN (* Caja-cargada *)
+  	ELSIF state[0] = 24 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 13;
+  	ELSIF state[0] = 25 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 39;
+  	ELSIF state[0] = 25 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 40;
+  	ELSIF state[0] = 25 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 41;
+  	ELSIF state[0] = 26 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 42;
+  	ELSIF state[0] = 26 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 9;
+  	ELSIF state[0] = 26 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 43;
+  	ELSIF state[0] = 27 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 43;
+  	ELSIF state[0] = 28 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 32;
+  	ELSIF state[0] = 28 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 3;
+  	ELSIF state[0] = 28 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 3;
+  	ELSIF state[0] = 29 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 34;
+  	ELSIF state[0] = 29 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 3;
+  	ELSIF state[0] = 30 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 35;
+  	ELSIF state[0] = 30 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 45;
+  	ELSIF state[0] = 30 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 47;
+  	ELSIF state[0] = 30 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 48;
+  	ELSIF state[0] = 31 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 44;
+  	ELSIF state[0] = 31 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 3;
+  	ELSIF state[0] = 32 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 50;
+  	ELSIF state[0] = 32 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 5;
+  	ELSIF state[0] = 32 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 5;
+  	ELSIF state[0] = 33 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 52;
+  	ELSIF state[0] = 33 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 50;
+  	ELSIF state[0] = 33 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 16;
+  	ELSIF state[0] = 33 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 53;
+  	ELSIF state[0] = 33 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 53;
+  	ELSIF state[0] = 34 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 5;
+  	ELSIF state[0] = 34 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 53;
+  	ELSIF state[0] = 35 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 51;
+  	ELSIF state[0] = 35 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 57;
+  	ELSIF state[0] = 35 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 56;
+  	ELSIF state[0] = 35 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 58;
+  	ELSIF state[0] = 36 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 20;
+  	ELSIF state[0] = 36 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 59;
+  	ELSIF state[0] = 36 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 59;
+  	ELSIF state[0] = 37 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 59;
+  	ELSIF state[0] = 37 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 17;
+  	ELSIF state[0] = 38 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 59;
+  	ELSIF state[0] = 38 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 23;
+  	ELSIF state[0] = 39 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 25;
+  	ELSIF state[0] = 39 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 60;
+  	ELSIF state[0] = 40 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 61;
+  	ELSIF state[0] = 40 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 62;
+  	ELSIF state[0] = 41 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 60;
+  	ELSIF state[0] = 41 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 62;
+  	ELSIF state[0] = 42 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 26;
+  	ELSIF state[0] = 42 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 64;
+  	ELSIF state[0] = 43 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 64;
+  	ELSIF state[0] = 43 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 18;
+  	ELSIF state[0] = 44 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 5;
+  	ELSIF state[0] = 44 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 63;
+  	ELSIF state[0] = 45 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 51;
+  	ELSIF state[0] = 45 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 9;
+  	ELSIF state[0] = 45 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 18;
+  	ELSIF state[0] = 46 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 55;
+  	ELSIF state[0] = 46 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 7;
+  	ELSIF state[0] = 46 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 66;
+  	ELSIF state[0] = 46 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 66;
+  	ELSIF state[0] = 47 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 56;
+  	ELSIF state[0] = 47 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 9;
+  	ELSIF state[0] = 47 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 48;
+  	ELSIF state[0] = 48 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 58;
+  	ELSIF state[0] = 48 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 18;
+  	ELSIF state[0] = 49 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 65;
+  	ELSIF state[0] = 49 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 7;
+  	ELSIF state[0] = 49 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 68;
+  	ELSIF state[0] = 49 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 68;
+  	ELSIF state[0] = 50 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 69;
+  	ELSIF state[0] = 50 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 28;
+  	ELSIF state[0] = 50 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 13;
+  	ELSIF state[0] = 50 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 13;
+  	ELSIF state[0] = 51 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 71;
+  	ELSIF state[0] = 51 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 14;
+  	ELSIF state[0] = 51 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 27;
+  	ELSIF state[0] = 52 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 69;
+  	ELSIF state[0] = 52 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 33;
+  	ELSIF state[0] = 52 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 72;
+  	ELSIF state[0] = 52 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 72;
+  	ELSIF state[0] = 53 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 72;
+  	ELSIF state[0] = 53 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 13;
+  	ELSIF state[0] = 53 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 29;
+  	ELSIF state[0] = 54 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 73;
+  	ELSIF state[0] = 54 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 70;
+  	ELSIF state[0] = 54 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 76;
+  	ELSIF state[0] = 54 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 77;
+  	ELSIF state[0] = 54 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 75;
+  	ELSIF state[0] = 55 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 10;
+  	ELSIF state[0] = 55 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 74;
+  	ELSIF state[0] = 55 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 78;
+  	ELSIF state[0] = 55 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 78;
+  	ELSIF state[0] = 56 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 14;
+  	ELSIF state[0] = 56 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 79;
+  	ELSIF state[0] = 56 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 58;
+  	ELSIF state[0] = 57 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 80;
+  	ELSIF state[0] = 57 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 71;
+  	ELSIF state[0] = 57 & FE_PALLET.Q THEN (* Pallet-pasa *)
   		state[0] := 30;
+  	ELSIF state[0] = 57 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 79;
+  	ELSIF state[0] = 57 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 81;
+  	ELSIF state[0] = 58 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 27;
+  	ELSIF state[0] = 58 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 81;
+  	ELSIF state[0] = 59 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 37;
+  	ELSIF state[0] = 60 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 41;
+  	ELSIF state[0] = 61 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 25;
+  	ELSIF state[0] = 61 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 83;
+  	ELSIF state[0] = 62 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 83;
+  	ELSIF state[0] = 63 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 82;
+  	ELSIF state[0] = 63 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 13;
+  	ELSIF state[0] = 63 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 31;
+  	ELSIF state[0] = 64 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 43;
+  	ELSIF state[0] = 65 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 10;
+  	ELSIF state[0] = 65 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 84;
+  	ELSIF state[0] = 65 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 86;
+  	ELSIF state[0] = 65 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 86;
+  	ELSIF state[0] = 66 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 78;
+  	ELSIF state[0] = 66 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 17;
+  	ELSIF state[0] = 67 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 85;
+  	ELSIF state[0] = 67 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 28;
+  	ELSIF state[0] = 67 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 0;
+  	ELSIF state[0] = 67 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 0;
+  	ELSIF state[0] = 68 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 86;
+  	ELSIF state[0] = 68 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 17;
+  	ELSIF state[0] = 69 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 50;
+  	ELSIF state[0] = 69 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 24;
+  	ELSIF state[0] = 69 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 24;
+  	ELSIF state[0] = 70 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 87;
+  	ELSIF state[0] = 70 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 88;
+  	ELSIF state[0] = 70 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 41;
+  	ELSIF state[0] = 70 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 25;
+  	ELSIF state[0] = 71 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 89;
+  	ELSIF state[0] = 71 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 45;
+  	ELSIF state[0] = 71 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 26;
+  	ELSIF state[0] = 71 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 43;
+  	ELSIF state[0] = 72 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 24;
+  	ELSIF state[0] = 72 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 53;
+  	ELSIF state[0] = 73 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 87;
+  	ELSIF state[0] = 73 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 54;
+  	ELSIF state[0] = 73 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 92;
+  	ELSIF state[0] = 73 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 91;
+  	ELSIF state[0] = 74 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 90;
+  	ELSIF state[0] = 74 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 20;
+  	ELSIF state[0] = 74 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 46;
+  	ELSIF state[0] = 74 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 93;
+  	ELSIF state[0] = 74 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 93;
+  	ELSIF state[0] = 75 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 91;
+  	ELSIF state[0] = 75 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 25;
+  	ELSIF state[0] = 75 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 94;
+  	ELSIF state[0] = 75 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 77;
+  	ELSIF state[0] = 76 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 95;
+  	ELSIF state[0] = 76 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 88;
+  	ELSIF state[0] = 76 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 96;
+  	ELSIF state[0] = 76 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 94;
+  	ELSIF state[0] = 77 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 92;
+  	ELSIF state[0] = 77 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 41;
+  	ELSIF state[0] = 77 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 96;
+  	ELSIF state[0] = 78 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 21;
+  	ELSIF state[0] = 78 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 93;
+  	ELSIF state[0] = 79 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 97;
+  	ELSIF state[0] = 79 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 26;
+  	ELSIF state[0] = 79 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 47;
+  	ELSIF state[0] = 79 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 81;
+  	ELSIF state[0] = 80 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 89;
+  	ELSIF state[0] = 80 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 57;
+  	ELSIF state[0] = 80 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 97;
+  	ELSIF state[0] = 80 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 98;
+  	ELSIF state[0] = 81 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 98;
+  	ELSIF state[0] = 81 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 43;
+  	ELSIF state[0] = 81 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 48;
+  	ELSIF state[0] = 82 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 24;
+  	ELSIF state[0] = 82 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 63;
+  	ELSIF state[0] = 83 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 41;
+  	ELSIF state[0] = 84 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 99;
+  	ELSIF state[0] = 84 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 20;
+  	ELSIF state[0] = 84 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 49;
+  	ELSIF state[0] = 84 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 101;
+  	ELSIF state[0] = 84 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 101;
+  	ELSIF state[0] = 85 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 32;
+  	ELSIF state[0] = 85 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 100;
+  	ELSIF state[0] = 85 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 1;
+  	ELSIF state[0] = 85 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 1;
+  	ELSIF state[0] = 86 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 21;
+  	ELSIF state[0] = 86 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 101;
+  	ELSIF state[0] = 87 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 70;
+  	ELSIF state[0] = 87 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 60;
+  	ELSIF state[0] = 87 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 39;
+  	ELSIF state[0] = 88 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 102;
+  	ELSIF state[0] = 88 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 62;
+  	ELSIF state[0] = 88 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 40;
+  	ELSIF state[0] = 89 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 71;
+  	ELSIF state[0] = 89 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 42;
+  	ELSIF state[0] = 89 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 64;
+  	ELSIF state[0] = 90 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 36;
+  	ELSIF state[0] = 90 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 74;
+  	ELSIF state[0] = 90 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 103;
+  	ELSIF state[0] = 90 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 103;
+  	ELSIF state[0] = 91 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 39;
+  	ELSIF state[0] = 91 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 75;
+  	ELSIF state[0] = 91 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 92;
+  	ELSIF state[0] = 92 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 60;
+  	ELSIF state[0] = 92 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 77;
+  	ELSIF state[0] = 93 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 103;
+  	ELSIF state[0] = 93 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 37;
+  	ELSIF state[0] = 93 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 66;
+  	ELSIF state[0] = 94 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 104;
+  	ELSIF state[0] = 94 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 40;
+  	ELSIF state[0] = 94 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 96;
+  	ELSIF state[0] = 95 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 102;
+  	ELSIF state[0] = 95 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 54;
+  	ELSIF state[0] = 95 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 105;
+  	ELSIF state[0] = 95 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 104;
+  	ELSIF state[0] = 96 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 105;
+  	ELSIF state[0] = 96 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 62;
+  	ELSIF state[0] = 97 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 42;
+  	ELSIF state[0] = 97 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 79;
+  	ELSIF state[0] = 97 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 98;
+  	ELSIF state[0] = 98 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 64;
+  	ELSIF state[0] = 98 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 81;
+  	ELSIF state[0] = 99 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 36;
+  	ELSIF state[0] = 99 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 84;
+  	ELSIF state[0] = 99 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 107;
+  	ELSIF state[0] = 99 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 107;
+  	ELSIF state[0] = 100 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 106;
+  	ELSIF state[0] = 100 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 50;
+  	ELSIF state[0] = 100 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 67;
+  	ELSIF state[0] = 100 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 6;
+  	ELSIF state[0] = 100 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 6;
+  	ELSIF state[0] = 101 & RE_ALTA.Q THEN (* Alta-llega *)
+  		state[0] := 107;
+  	ELSIF state[0] = 101 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 37;
+  	ELSIF state[0] = 101 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 68;
+  	ELSIF state[0] = 102 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 70;
+  	ELSIF state[0] = 102 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 83;
+  	ELSIF state[0] = 102 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 61;
+  	ELSIF state[0] = 103 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 59;
+  	ELSIF state[0] = 103 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 93;
+  	ELSIF state[0] = 104 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 61;
+  	ELSIF state[0] = 104 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 75;
+  	ELSIF state[0] = 104 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 105;
+  	ELSIF state[0] = 105 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 83;
+  	ELSIF state[0] = 105 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 77;
+  	ELSIF state[0] = 106 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 69;
+  	ELSIF state[0] = 106 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 100;
+  	ELSIF state[0] = 106 & FE_SALE_DER.Q THEN (* SaleDer *)
+  		state[0] := 15;
+  	ELSIF state[0] = 106 & FE_SALE_IZQ.Q THEN (* SaleIzq *)
+  		state[0] := 15;
+  	ELSIF state[0] = 107 & RE_CARGA.Q THEN (* Caja-cargada *)
+  		state[0] := 59;
+  	ELSIF state[0] = 107 & FE_PALLET.Q THEN (* Pallet-pasa *)
+  		state[0] := 101;
   	END_IF;
 
 	(* ===== Orders: each automaton writes the orders enabled in its state; if there are several, it picks one at random ===== *)
@@ -463,13 +711,9 @@ PROGRAM supcon
 	CASE state[0] OF
   		0:
   			BandaEntrada := 1; (* BandaEntrada-on *)
-		2:
+		1:
   			BandaEntrada := 1; (* BandaEntrada-on *)
 		3:
-  			BandaEntrada := 1; (* BandaEntrada-on *)
-		4:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		7:
   			CASE slt0[0] OF (* one of 2 orders, at random *)
   				0:
   					BandaEntrada := 1; (* BandaEntrada-on *)
@@ -478,55 +722,45 @@ PROGRAM supcon
   			END_CASE;
   			slt0[0] := (random_num + slt0[0]) MOD 2;
   			random_num := random_num - slt0[0];
- 		8:
-  			BandaEntrada := 1; (* BandaEntrada-on *)
-		10:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		11:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		14:
+ 		5:
   			CASE slt0[1] OF (* one of 2 orders, at random *)
-  				0:
-  					BandaEntrada := 1; (* BandaEntrada-on *)
-  				1:
-  					TransferirDer := 1; (* TransferirDer-on *)
-  			END_CASE;
-  			slt0[1] := (random_num + slt0[1]) MOD 2;
-  			random_num := random_num - slt0[1];
- 		17:
-  			TransferirIzq := 1; (* TransferirIzq-on *)
-		18:
-  			BandaEntrada := 1; (* BandaEntrada-on *)
-		19:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		20:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		24:
-  			TransferirIzq := 0; (* TransferirIzq-off *)
-  		25:
-  			TransferirIzq := 1; (* TransferirIzq-on *)
-		26:
-  			TransferirDer := 1; (* TransferirDer-on *)
-		27:
-  			CASE slt0[2] OF (* one of 2 orders, at random *)
   				0:
   					BandaEntrada := 1; (* BandaEntrada-on *)
   				1:
   					TransferirIzq := 1; (* TransferirIzq-on *)
   			END_CASE;
+  			slt0[1] := (random_num + slt0[1]) MOD 2;
+  			random_num := random_num - slt0[1];
+ 		6:
+  			BandaEntrada := 1; (* BandaEntrada-on *)
+		7:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		10:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		13:
+  			CASE slt0[2] OF (* one of 2 orders, at random *)
+  				0:
+  					BandaEntrada := 1; (* BandaEntrada-on *)
+  				1:
+  					TransferirDer := 1; (* TransferirDer-on *)
+  			END_CASE;
   			slt0[2] := (random_num + slt0[2]) MOD 2;
   			random_num := random_num - slt0[2];
- 		30:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		32:
-  			TransferirDer := 0; (* TransferirDer-off *)
-  		34:
-  			TransferirIzq := 0; (* TransferirIzq-off *)
-  		35:
+ 		15:
   			BandaEntrada := 1; (* BandaEntrada-on *)
-		36:
-  			TransferirDer := 1; (* TransferirDer-on *)
-		38:
+		16:
+  			TransferirIzq := 1; (* TransferirIzq-on *)
+		17:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		18:
+  			TransferirIzq := 0; (* TransferirIzq-off *)
+  		19:
+  			TransferirIzq := 1; (* TransferirIzq-on *)
+		20:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		21:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		24:
   			CASE slt0[3] OF (* one of 2 orders, at random *)
   				0:
   					BandaEntrada := 1; (* BandaEntrada-on *)
@@ -535,131 +769,245 @@ PROGRAM supcon
   			END_CASE;
   			slt0[3] := (random_num + slt0[3]) MOD 2;
   			random_num := random_num - slt0[3];
- 		43:
+ 		27:
   			TransferirIzq := 0; (* TransferirIzq-off *)
-  		46:
-  			TransferirDer := 0; (* TransferirDer-off *)
-  		47:
-  			TransferirIzq := 0; (* TransferirIzq-off *)
-  		48:
+  		28:
+  			TransferirIzq := 1; (* TransferirIzq-on *)
+		29:
+  			CASE slt0[4] OF (* one of 2 orders, at random *)
+  				0:
+  					BandaEntrada := 1; (* BandaEntrada-on *)
+  				1:
+  					TransferirIzq := 1; (* TransferirIzq-on *)
+  			END_CASE;
+  			slt0[4] := (random_num + slt0[4]) MOD 2;
+  			random_num := random_num - slt0[4];
+ 		31:
   			BandaEntrada := 1; (* BandaEntrada-on *)
-		49:
+		32:
+  			TransferirIzq := 1; (* TransferirIzq-on *)
+		33:
+  			TransferirDer := 1; (* TransferirDer-on *)
+		34:
+  			CASE slt0[5] OF (* one of 2 orders, at random *)
+  				0:
+  					BandaEntrada := 1; (* BandaEntrada-on *)
+  				1:
+  					TransferirIzq := 1; (* TransferirIzq-on *)
+  			END_CASE;
+  			slt0[5] := (random_num + slt0[5]) MOD 2;
+  			random_num := random_num - slt0[5];
+ 		36:
   			BandaEntrada := 0; (* BandaEntrada-off *)
-  		55:
+  		37:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		41:
   			TransferirDer := 0; (* TransferirDer-off *)
-  		59:
+  		43:
   			TransferirIzq := 0; (* TransferirIzq-off *)
+  		44:
+  			BandaEntrada := 1; (* BandaEntrada-on *)
+		48:
+  			TransferirIzq := 0; (* TransferirIzq-off *)
+  		49:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		50:
+  			TransferirDer := 1; (* TransferirDer-on *)
+		52:
+  			TransferirDer := 1; (* TransferirDer-on *)
+		53:
+  			CASE slt0[6] OF (* one of 2 orders, at random *)
+  				0:
+  					BandaEntrada := 1; (* BandaEntrada-on *)
+  				1:
+  					TransferirDer := 1; (* TransferirDer-on *)
+  			END_CASE;
+  			slt0[6] := (random_num + slt0[6]) MOD 2;
+  			random_num := random_num - slt0[6];
+ 		58:
+  			TransferirIzq := 0; (* TransferirIzq-off *)
+  		59:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
   		60:
   			TransferirDer := 0; (* TransferirDer-off *)
-  		61:
+  		62:
+  			TransferirDer := 0; (* TransferirDer-off *)
+  		63:
   			BandaEntrada := 1; (* BandaEntrada-on *)
-		62:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		64:
-  			BandaEntrada := 0; (* BandaEntrada-off *)
-  		70:
-  			TransferirDer := 0; (* TransferirDer-off *)
-  		72:
+		64:
   			TransferirIzq := 0; (* TransferirIzq-off *)
-  		73:
+  		65:
   			BandaEntrada := 0; (* BandaEntrada-off *)
-  		75:
+  		68:
   			BandaEntrada := 0; (* BandaEntrada-off *)
-  		78:
+  		69:
+  			TransferirDer := 1; (* TransferirDer-on *)
+		72:
+  			CASE slt0[7] OF (* one of 2 orders, at random *)
+  				0:
+  					BandaEntrada := 1; (* BandaEntrada-on *)
+  				1:
+  					TransferirDer := 1; (* TransferirDer-on *)
+  			END_CASE;
+  			slt0[7] := (random_num + slt0[7]) MOD 2;
+  			random_num := random_num - slt0[7];
+ 		77:
   			TransferirDer := 0; (* TransferirDer-off *)
-  		80:
+  		81:
+  			TransferirIzq := 0; (* TransferirIzq-off *)
+  		82:
+  			BandaEntrada := 1; (* BandaEntrada-on *)
+		83:
+  			TransferirDer := 0; (* TransferirDer-off *)
+  		84:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		86:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		92:
+  			TransferirDer := 0; (* TransferirDer-off *)
+  		96:
+  			TransferirDer := 0; (* TransferirDer-off *)
+  		98:
+  			TransferirIzq := 0; (* TransferirIzq-off *)
+  		99:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		101:
+  			BandaEntrada := 0; (* BandaEntrada-off *)
+  		105:
+  			TransferirDer := 0; (* TransferirDer-off *)
+  		107:
   			BandaEntrada := 0; (* BandaEntrada-off *)
   	END_CASE;
 	(* ===== Orders given: each automaton moves with the controllable event of the order ===== *)
 	(* supervisor SUP -- organizar por altura (state[0]): controllable transitions *)
 	IF state[0] = 0 & BandaEntrada THEN (* BandaEntrada-on *)
-  		state[0] := 1;
-  	ELSIF state[0] = 2 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 2;
+  	ELSIF state[0] = 1 & BandaEntrada THEN (* BandaEntrada-on *)
   		state[0] := 4;
   	ELSIF state[0] = 3 & BandaEntrada THEN (* BandaEntrada-on *)
-  		state[0] := 5;
-  	ELSIF state[0] = 4 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 7;
+  	ELSIF state[0] = 3 & TransferirIzq THEN (* TransferirIzq-on *)
   		state[0] := 9;
-  	ELSIF state[0] = 7 & BandaEntrada THEN (* BandaEntrada-on *)
+  	ELSIF state[0] = 5 & BandaEntrada THEN (* BandaEntrada-on *)
   		state[0] := 10;
-  	ELSIF state[0] = 7 & TransferirIzq THEN (* TransferirIzq-on *)
-  		state[0] := 15;
-  	ELSIF state[0] = 8 & BandaEntrada THEN (* BandaEntrada-on *)
-  		state[0] := 12;
+  	ELSIF state[0] = 5 & TransferirIzq THEN (* TransferirIzq-on *)
+  		state[0] := 14;
+  	ELSIF state[0] = 6 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 11;
+  	ELSIF state[0] = 7 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 16;
   	ELSIF state[0] = 10 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 17;
-  	ELSIF state[0] = 11 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 18;
-  	ELSIF state[0] = 14 & BandaEntrada THEN (* BandaEntrada-on *)
   		state[0] := 19;
-  	ELSIF state[0] = 14 & TransferirDer THEN (* TransferirDer-on *)
+  	ELSIF state[0] = 13 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 20;
+  	ELSIF state[0] = 13 & TransferirDer THEN (* TransferirDer-on *)
+  		state[0] := 25;
+  	ELSIF state[0] = 15 & BandaEntrada THEN (* BandaEntrada-on *)
   		state[0] := 22;
-  	ELSIF state[0] = 17 & TransferirIzq THEN (* TransferirIzq-on *)
-  		state[0] := 28;
-  	ELSIF state[0] = 18 & BandaEntrada THEN (* BandaEntrada-on *)
+  	ELSIF state[0] = 16 & TransferirIzq THEN (* TransferirIzq-on *)
+  		state[0] := 30;
+  	ELSIF state[0] = 17 & NOT BandaEntrada THEN (* BandaEntrada-off *)
   		state[0] := 29;
-  	ELSIF state[0] = 19 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 26;
+  	ELSIF state[0] = 18 & NOT TransferirIzq THEN (* TransferirIzq-off *)
+  		state[0] := 31;
+  	ELSIF state[0] = 19 & TransferirIzq THEN (* TransferirIzq-on *)
+  		state[0] := 35;
   	ELSIF state[0] = 20 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 27;
-  	ELSIF state[0] = 24 & NOT TransferirIzq THEN (* TransferirIzq-off *)
-  		state[0] := 35;
-  	ELSIF state[0] = 25 & TransferirIzq THEN (* TransferirIzq-on *)
-  		state[0] := 37;
-  	ELSIF state[0] = 26 & TransferirDer THEN (* TransferirDer-on *)
+  		state[0] := 33;
+  	ELSIF state[0] = 21 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 34;
+  	ELSIF state[0] = 24 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 36;
+  	ELSIF state[0] = 24 & TransferirDer THEN (* TransferirDer-on *)
   		state[0] := 39;
-  	ELSIF state[0] = 27 & BandaEntrada THEN (* BandaEntrada-on *)
-  		state[0] := 40;
-  	ELSIF state[0] = 27 & TransferirIzq THEN (* TransferirIzq-on *)
-  		state[0] := 41;
-  	ELSIF state[0] = 30 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 38;
-  	ELSIF state[0] = 32 & NOT TransferirDer THEN (* TransferirDer-off *)
-  		state[0] := 35;
-  	ELSIF state[0] = 34 & NOT TransferirIzq THEN (* TransferirIzq-off *)
-  		state[0] := 48;
-  	ELSIF state[0] = 35 & BandaEntrada THEN (* BandaEntrada-on *)
+  	ELSIF state[0] = 27 & NOT TransferirIzq THEN (* TransferirIzq-off *)
+  		state[0] := 44;
+  	ELSIF state[0] = 28 & TransferirIzq THEN (* TransferirIzq-on *)
+  		state[0] := 45;
+  	ELSIF state[0] = 29 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 46;
+  	ELSIF state[0] = 29 & TransferirIzq THEN (* TransferirIzq-on *)
+  		state[0] := 47;
+  	ELSIF state[0] = 31 & BandaEntrada THEN (* BandaEntrada-on *)
   		state[0] := 49;
-  	ELSIF state[0] = 36 & TransferirDer THEN (* TransferirDer-on *)
-  		state[0] := 50;
-  	ELSIF state[0] = 38 & BandaEntrada THEN (* BandaEntrada-on *)
+  	ELSIF state[0] = 32 & TransferirIzq THEN (* TransferirIzq-on *)
+  		state[0] := 51;
+  	ELSIF state[0] = 33 & TransferirDer THEN (* TransferirDer-on *)
+  		state[0] := 54;
+  	ELSIF state[0] = 34 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 55;
+  	ELSIF state[0] = 34 & TransferirIzq THEN (* TransferirIzq-on *)
+  		state[0] := 56;
+  	ELSIF state[0] = 36 & NOT BandaEntrada THEN (* BandaEntrada-off *)
   		state[0] := 52;
-  	ELSIF state[0] = 38 & TransferirDer THEN (* TransferirDer-on *)
+  	ELSIF state[0] = 37 & NOT BandaEntrada THEN (* BandaEntrada-off *)
   		state[0] := 53;
-  	ELSIF state[0] = 43 & NOT TransferirIzq THEN (* TransferirIzq-off *)
-  		state[0] := 0;
-  	ELSIF state[0] = 46 & NOT TransferirDer THEN (* TransferirDer-off *)
-  		state[0] := 48;
-  	ELSIF state[0] = 47 & NOT TransferirIzq THEN (* TransferirIzq-off *)
-  		state[0] := 61;
-  	ELSIF state[0] = 48 & BandaEntrada THEN (* BandaEntrada-on *)
-  		state[0] := 62;
-  	ELSIF state[0] = 49 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  	ELSIF state[0] = 41 & NOT TransferirDer THEN (* TransferirDer-off *)
   		state[0] := 63;
-  	ELSIF state[0] = 55 & NOT TransferirDer THEN (* TransferirDer-off *)
+  	ELSIF state[0] = 43 & NOT TransferirIzq THEN (* TransferirIzq-off *)
+  		state[0] := 63;
+  	ELSIF state[0] = 44 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 65;
+  	ELSIF state[0] = 48 & NOT TransferirIzq THEN (* TransferirIzq-off *)
   		state[0] := 0;
-  	ELSIF state[0] = 59 & NOT TransferirIzq THEN (* TransferirIzq-off *)
-  		state[0] := 3;
-  	ELSIF state[0] = 60 & NOT TransferirDer THEN (* TransferirDer-off *)
-  		state[0] := 61;
-  	ELSIF state[0] = 61 & BandaEntrada THEN (* BandaEntrada-on *)
+  	ELSIF state[0] = 49 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 67;
+  	ELSIF state[0] = 50 & TransferirDer THEN (* TransferirDer-on *)
+  		state[0] := 70;
+  	ELSIF state[0] = 52 & TransferirDer THEN (* TransferirDer-on *)
   		state[0] := 73;
-  	ELSIF state[0] = 62 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  	ELSIF state[0] = 53 & BandaEntrada THEN (* BandaEntrada-on *)
   		state[0] := 74;
-  	ELSIF state[0] = 64 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  	ELSIF state[0] = 53 & TransferirDer THEN (* TransferirDer-on *)
+  		state[0] := 75;
+  	ELSIF state[0] = 58 & NOT TransferirIzq THEN (* TransferirIzq-off *)
+  		state[0] := 1;
+  	ELSIF state[0] = 59 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 72;
+  	ELSIF state[0] = 60 & NOT TransferirDer THEN (* TransferirDer-off *)
+  		state[0] := 82;
+  	ELSIF state[0] = 62 & NOT TransferirDer THEN (* TransferirDer-off *)
+  		state[0] := 31;
+  	ELSIF state[0] = 63 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 84;
+  	ELSIF state[0] = 64 & NOT TransferirIzq THEN (* TransferirIzq-off *)
+  		state[0] := 82;
+  	ELSIF state[0] = 65 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 85;
+  	ELSIF state[0] = 68 & NOT BandaEntrada THEN (* BandaEntrada-off *)
   		state[0] := 0;
-  	ELSIF state[0] = 70 & NOT TransferirDer THEN (* TransferirDer-off *)
-  		state[0] := 3;
-  	ELSIF state[0] = 72 & NOT TransferirIzq THEN (* TransferirIzq-off *)
-  		state[0] := 8;
-  	ELSIF state[0] = 73 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 79;
-  	ELSIF state[0] = 75 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 3;
-  	ELSIF state[0] = 78 & NOT TransferirDer THEN (* TransferirDer-off *)
-  		state[0] := 8;
-  	ELSIF state[0] = 80 & NOT BandaEntrada THEN (* BandaEntrada-off *)
-  		state[0] := 8;
+  	ELSIF state[0] = 69 & TransferirDer THEN (* TransferirDer-on *)
+  		state[0] := 87;
+  	ELSIF state[0] = 72 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 90;
+  	ELSIF state[0] = 72 & TransferirDer THEN (* TransferirDer-on *)
+  		state[0] := 91;
+  	ELSIF state[0] = 77 & NOT TransferirDer THEN (* TransferirDer-off *)
+  		state[0] := 6;
+  	ELSIF state[0] = 81 & NOT TransferirIzq THEN (* TransferirIzq-off *)
+  		state[0] := 6;
+  	ELSIF state[0] = 82 & BandaEntrada THEN (* BandaEntrada-on *)
+  		state[0] := 99;
+  	ELSIF state[0] = 83 & NOT TransferirDer THEN (* TransferirDer-off *)
+  		state[0] := 44;
+  	ELSIF state[0] = 84 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 100;
+  	ELSIF state[0] = 86 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 1;
+  	ELSIF state[0] = 92 & NOT TransferirDer THEN (* TransferirDer-off *)
+  		state[0] := 15;
+  	ELSIF state[0] = 96 & NOT TransferirDer THEN (* TransferirDer-off *)
+  		state[0] := 0;
+  	ELSIF state[0] = 98 & NOT TransferirIzq THEN (* TransferirIzq-off *)
+  		state[0] := 15;
+  	ELSIF state[0] = 99 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 106;
+  	ELSIF state[0] = 101 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 6;
+  	ELSIF state[0] = 105 & NOT TransferirDer THEN (* TransferirDer-off *)
+  		state[0] := 1;
+  	ELSIF state[0] = 107 & NOT BandaEntrada THEN (* BandaEntrada-off *)
+  		state[0] := 15;
   	END_IF;
 
 	(* ===== Copies of signals to other outputs (Mask) ===== *)
