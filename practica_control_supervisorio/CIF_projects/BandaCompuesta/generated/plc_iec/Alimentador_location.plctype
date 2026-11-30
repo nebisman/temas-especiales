@@ -1,0 +1,3 @@
+TYPE Alimentador_location:
+    (Alimentador_Apagado, Alimentador_Encendido);
+END_TYPE

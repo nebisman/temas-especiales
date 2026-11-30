@@ -1,0 +1,3 @@
+TYPE Separador_location:
+    (Separador_Quieto, Separador_Izq, Separador_Der);
+END_TYPE

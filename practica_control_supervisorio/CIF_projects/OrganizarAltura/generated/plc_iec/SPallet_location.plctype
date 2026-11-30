@@ -1,0 +1,3 @@
+TYPE SPallet_location:
+    (SPallet_Desconocido, SPallet_Alto, SPallet_Bajo);
+END_TYPE

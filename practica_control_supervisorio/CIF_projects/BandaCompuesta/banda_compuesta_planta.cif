@@ -1,0 +1,59 @@
+// Banda compuesta: modelo de la PLANTA.
+// Es la planta G = BandaEmisor || Caja || Boton del notebook
+// notebooks/Banda_compuesta.ipynb, escrita con un contador, guardas y una
+// invariante de planta en lugar de enumerar todos los estados. El automata
+// BandaEmisor del notebook se llama aqui Alimentador, para que el nombre
+// BandaEmisor quede libre para la salida del PLC.
+
+
+// Evento del notebook        Evento CIF               Senal de la escena
+// BandaEmisor-ON / -OFF      Alimentador.c_on/c_off   BandaEmisor (Coil 3) y Emisor (Coil 1)
+// Caja-inicio                Caja.u_inicio            flanco de subida de SensorInicio (Input 0)
+// Caja-sale                  Caja.u_sale              flanco de subida de SensorFin (Input 1)
+// start                      Boton.u_start            StartButton en 1 (Input 2)
+
+const int MAX_CAJAS = 8;  // cajas que caben en BandaSalida, entre SensorInicio y SensorFin
+
+// Alimentador: la banda BandaEmisor y el emisor. El mismo evento los enciende y
+// el mismo los apaga.
+plant Alimentador:
+  controllable c_on, c_off;
+
+  location Apagado:
+    initial; marked;
+    edge c_on goto Encendido;
+
+  location Encendido:
+    edge c_off goto Apagado;
+end
+
+// Cajas en BandaSalida. El contador n reemplaza los estados 0..4 del notebook:
+// cada caja que pasa SensorInicio suma una y cada caja que pasa SensorFin resta una.
+// Las guardas son restricciones fisicas: no caben mas de MAX_CAJAS y no sale
+// una caja si no hay ninguna.
+plant Caja:
+  uncontrollable u_inicio, u_sale;
+  disc int[0..MAX_CAJAS] n = 0;
+
+  location:
+    initial; marked;
+    edge u_inicio when n < MAX_CAJAS do n := n + 1;
+    edge u_sale   when n > 0         do n := n - 1;
+end
+
+// Pulsador de arranque: start ocurre una sola vez.
+plant Boton:
+  uncontrollable u_start;
+
+  location Espera:
+    initial; marked;
+    edge u_start goto Pulsado;
+
+  location Pulsado:
+    marked;
+end
+
+// Antes de pulsar StartButton no ocurre ningun otro evento. Esta invariante de
+// planta reemplaza los autolazos del automata Boton del notebook.
+plant invariant {Alimentador.c_on, Alimentador.c_off, Caja.u_inicio, Caja.u_sale}
+                needs Boton.Pulsado;

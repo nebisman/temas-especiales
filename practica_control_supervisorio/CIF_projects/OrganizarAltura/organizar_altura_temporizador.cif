@@ -1,0 +1,20 @@
+// Organizar cajas por altura: el supervisor verificado mas el temporizador del arranque.
+// Es la entrada del generador de codigo (generar_st.tooldef). La sintesis y la
+// verificacion de propiedades no aceptan variables continuas, por eso el temporizador
+// se agrega aqui, despues de verificar: solo dice cuando ocurre Arranque.u_listo.
+// generar_st.tooldef crea el archivo importado; antes de ejecutarlo, Eclipse marca
+// este import como error.
+
+import "generated/organizar_altura_plc_sup.checked.cif";
+
+const real T_ARRANQUE = 1.0;  // segundos desde que se enciende el PLC
+
+// Arranque.u_listo ocurre cuando ha pasado T_ARRANQUE. El generador de codigo
+// convierte la variable continua t en un temporizador TON.
+plant Temporizador:
+  cont t = T_ARRANQUE der -1;
+
+  location:
+    initial; marked;
+    edge Arranque.u_listo when t <= 0;
+end

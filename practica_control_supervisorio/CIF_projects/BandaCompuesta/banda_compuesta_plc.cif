@@ -1,0 +1,44 @@
+// Banda compuesta: modelo para el PLC.
+// Importa la planta y las especificaciones y les agrega lo que el PLC necesita:
+// las entradas, como se convierten en eventos y las salidas.
+// La tabla de entradas y salidas esta en banda_compuesta_io.csv.
+
+import "banda_compuesta_requisitos.cif";
+
+// Entradas del PLC. Los sensores son retrorreflectivos: valen true cuando el haz
+// llega al reflector, es decir, cuando no hay caja.
+input bool SensorInicio, SensorFin, StartButton;
+
+// start ocurre cuando el PLC lee StartButton en 1.
+plant invariant Boton.u_start needs StartButton;
+
+// Un sensor convierte el flanco de subida de su senal (la caja termino de pasar)
+// en el evento u_sube. Empieza en Desconocido y toma el valor real de la senal
+// cuando se pulsa START: StartButton llega por la misma consulta Modbus que los
+// sensores, asi que en ese momento las entradas ya son validas.
+plant def Sensor(input bool senal; location arrancado; uncontrollable u_sube):
+  uncontrollable u_libre0, u_cortado0, u_cortado;
+
+  location Desconocido:
+    initial;
+    edge u_libre0   when arrancado and senal     goto Libre;
+    edge u_cortado0 when arrancado and not senal goto Cortado;
+
+  location Libre:
+    marked;
+    edge u_cortado when not senal goto Cortado;
+
+  location Cortado:
+    marked;
+    edge u_sube when senal goto Libre;
+end
+
+SInicio: Sensor(SensorInicio, Boton.Pulsado, Caja.u_inicio);
+SFin:    Sensor(SensorFin,    Boton.Pulsado, Caja.u_sale);
+
+// La banda no arranca antes de conocer el estado de los sensores.
+requirement Alimentador.c_on needs not SInicio.Desconocido and not SFin.Desconocido;
+
+// Salidas del PLC (ver banda_compuesta_io.csv).
+alg bool EmisorEncendido = Alimentador.Encendido;  // BandaEmisor y Emisor
+alg bool Arrancado       = Boton.Pulsado;          // BandaSalida y Remover, despues de START

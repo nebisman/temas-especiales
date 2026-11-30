@@ -1,0 +1,14 @@
+%IX100.1,,SensorCajaAlta,
+%IX100.2,,SensorPallet,
+%IX100.3,,SensorSeparador,
+%IX100.5,,SensorSaleIzq,
+%IX100.7,,SensorSaleDer,
+%QX100.0,,CargaEncendida,BandaEntrada
+%QX100.1,,CargaEncendida,CargarSeparador
+%QX100.3,,TransfiriendoIzq,TransferirIzq
+%QX100.4,,TransfiriendoDer,TransferirDer
+%QX100.5,,Arrancado,BandaIzq
+%QX100.6,,Arrancado,BandaDer
+%QX100.7,,CargaEncendida,Emisor
+%QX101.0,,Arrancado,RemoverIzq
+%QX101.1,,Arrancado,RemoverDer

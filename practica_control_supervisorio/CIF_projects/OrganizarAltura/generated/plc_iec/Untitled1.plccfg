@@ -1,0 +1,25 @@
+CONFIGURATION Untitled1
+    VAR_GLOBAL // INPUTS
+        in_SensorCajaAlta AT %IX100.1: BOOL;
+        in_SensorPallet AT %IX100.2: BOOL;
+        in_SensorSeparador AT %IX100.3: BOOL;
+        in_SensorSaleIzq AT %IX100.5: BOOL;
+        in_SensorSaleDer AT %IX100.7: BOOL;
+    END_VAR
+    VAR_GLOBAL // OUTPUTS
+        BandaEntrada AT %QX100.0: BOOL;
+        CargarSeparador AT %QX100.1: BOOL;
+        TransferirIzq AT %QX100.3: BOOL;
+        TransferirDer AT %QX100.4: BOOL;
+        BandaIzq AT %QX100.5: BOOL;
+        BandaDer AT %QX100.6: BOOL;
+        Emisor AT %QX100.7: BOOL;
+        RemoverIzq AT %QX101.0: BOOL;
+        RemoverDer AT %QX101.1: BOOL;
+    END_VAR
+    VAR_GLOBAL // TIMERS
+        ton_Temporizador_t: TON;
+    END_VAR
+    TASK PlcTask(INTERVAL := t#20ms, PRIORITY := 20);
+    PROGRAM MAIN WITH PlcTask: MAIN;
+END_CONFIGURATION

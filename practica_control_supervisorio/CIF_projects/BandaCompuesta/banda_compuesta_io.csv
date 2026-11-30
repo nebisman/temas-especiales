@@ -1,0 +1,7 @@
+%IX100.0,,SensorInicio,
+%IX100.1,,SensorFin,
+%IX100.2,,StartButton,
+%QX100.0,,Arrancado,BandaSalida
+%QX100.1,,EmisorEncendido,Emisor
+%QX100.2,,Arrancado,Remover
+%QX100.3,,EmisorEncendido,BandaEmisor

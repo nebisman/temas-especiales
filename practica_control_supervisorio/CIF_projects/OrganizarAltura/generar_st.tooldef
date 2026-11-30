@@ -1,0 +1,59 @@
+// Genera el programa en texto estructurado (IEC 61131-3) del supervisor monolitico de
+// organizar cajas por altura, para el PLC de Open Industry Project y para OpenPLC Runtime.
+// En Eclipse ESCET: clic derecho sobre este archivo > Execute ToolDef (o F10).
+// Resultado: generated/OrganizarAltura_cif.st
+//
+// Pasos:
+//   1. cifdatasynth: sintesis del modelo para el PLC (organizar_altura_plc.cif). Sin la
+//      simplificacion de las guardas respecto de las invariantes de estado, para que
+//      ESP_exclusion quede en las guardas del supervisor: el generador de codigo no
+//      acepta invariantes de estado. Sin alcance hacia adelante, que aqui da guardas
+//      mucho mas largas sin cambiar el supervisor.
+//   2. cifcontrollercheck: respuesta acotada y no bloqueo bajo control. Si alguna falla,
+//      el script se detiene aqui. La respuesta finita se omite: puede dar falsos
+//      negativos y la respuesta acotada ya la garantiza. La confluencia tambien se omite:
+//      como en el notebook, la planta deja que los eventos de sensor ocurran en cualquier
+//      orden, y en estados que en la linea no ocurren (una caja cargada antes de que
+//      arranque la banda) el supervisor permite arrancar la carga o transferir. El
+//      programa de DESlab elige al azar; el generado da siempre la primera en su orden.
+//   3. cifplcgen: codigo IEC 61131-3 del supervisor verificado mas el temporizador del
+//      arranque (organizar_altura_temporizador.cif), con las entradas y salidas de
+//      organizar_altura_io.csv y un ciclo de 20 ms.
+//   4. unir_st (../comun/st_openplc.tooldef): un solo .st para OpenPLC y OIP.
+
+from "lib:cif" import *;
+from "../comun/st_openplc.tooldef" import unir_st;
+
+chdir(dirname(scriptpath()));  // las rutas son relativas a la carpeta de este script
+
+string PLC = "generated/plc_iec";
+
+mkdir("generated", force=true);
+
+// 1. Sintesis
+cifdatasynth(
+    "organizar_altura_plc.cif",
+    "--bdd-simplify=-guards-state-req-invs",
+    "-o generated/organizar_altura_plc_sup.cif",
+);
+
+// 2. Propiedades del controlador
+cifcontrollercheck(
+    "generated/organizar_altura_plc_sup.cif",
+    "--finite-response-check=no",
+    "--confluence-check=no",
+    "-o generated/organizar_altura_plc_sup.checked.cif",
+);
+
+// 3. Codigo IEC 61131-3
+if exists(PLC): rmdir(PLC); end
+cifplcgen(
+    "organizar_altura_temporizador.cif",
+    "-t iec-61131-3",
+    "--task-time=20",
+    "--io-table-path=organizar_altura_io.csv",
+    "-o " + PLC,
+);
+
+// 4. Un solo archivo .st
+unir_st(PLC, "generated/OrganizarAltura_cif.st");

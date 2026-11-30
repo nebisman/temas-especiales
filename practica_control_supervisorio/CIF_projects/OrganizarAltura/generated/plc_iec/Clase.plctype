@@ -1,0 +1,3 @@
+TYPE Clase:
+    (NINGUNA, BAJA, ALTA);
+END_TYPE

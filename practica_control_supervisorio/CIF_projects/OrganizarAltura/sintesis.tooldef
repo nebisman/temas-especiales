@@ -1,0 +1,16 @@
+// Sintetiza el supervisor monolitico de organizar cajas por altura con la sintesis
+// basada en datos.
+// En Eclipse ESCET: clic derecho sobre este archivo > Execute ToolDef (o F10).
+// El resultado queda en generated/organizar_altura_supervisor.cif.
+
+from "lib:cif" import *;
+
+chdir(dirname(scriptpath()));  // las rutas son relativas a la carpeta de este script
+
+mkdir("generated", force=true);
+
+cifdatasynth(
+    "organizar_altura_requisitos.cif",
+    "--forward-reach=true",  // guardas mas simples: solo se restringen estados alcanzables
+    "-o generated/organizar_altura_supervisor.cif",
+);

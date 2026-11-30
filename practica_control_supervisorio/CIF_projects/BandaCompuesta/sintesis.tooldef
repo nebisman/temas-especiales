@@ -1,0 +1,15 @@
+// Sintetiza el supervisor de la banda compuesta con la sintesis basada en datos.
+// En Eclipse ESCET: clic derecho sobre este archivo > Execute ToolDef (o F10).
+// El resultado queda en generated/banda_compuesta_supervisor.cif.
+
+from "lib:cif" import *;
+
+chdir(dirname(scriptpath()));  // las rutas son relativas a la carpeta de este script
+
+mkdir("generated", force=true);
+
+cifdatasynth(
+    "banda_compuesta_requisitos.cif",
+    "--forward-reach=true",  //
+    "-o generated/banda_compuesta_supervisor.cif",
+);

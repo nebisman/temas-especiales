@@ -1,0 +1,52 @@
+// Genera el programa en texto estructurado (IEC 61131-3) de la banda compuesta, para el
+// PLC de Open Industry Project y para OpenPLC Runtime.
+// En Eclipse ESCET: clic derecho sobre este archivo > Execute ToolDef (o F10).
+// Resultado: generated/Banda_compuesta_cif.st
+//
+// Pasos:
+//   1. cifdatasynth: sintesis del modelo para el PLC (banda_compuesta_plc.cif).
+//   2. cifcontrollercheck: el generador de codigo exige respuesta acotada, no bloqueo bajo
+//      control y confluencia. Si alguna falla, el script se detiene aqui. La prueba de
+//      respuesta finita se omite: puede dar falsos negativos y la respuesta acotada ya la
+//      garantiza.
+//   3. cifplcgen: codigo IEC 61131-3 en una carpeta (tipos, programa y configuracion), con
+//      las entradas y salidas de banda_compuesta_io.csv y un ciclo de 20 ms.
+//   4. unir_st (../comun/st_openplc.tooldef): un solo .st con la configuracion que
+//      esperan OpenPLC y OIP.
+
+from "lib:cif" import *;
+from "../comun/st_openplc.tooldef" import unir_st;
+
+chdir(dirname(scriptpath()));  // las rutas son relativas a la carpeta de este script
+
+string PLC = "generated/plc_iec";
+string SALIDA = "generated/Banda_compuesta_cif.st";
+
+mkdir("generated", force=true);
+
+// 1. Sintesis
+cifdatasynth(
+    "banda_compuesta_plc.cif",
+    "--forward-reach=true",
+    "-o generated/banda_compuesta_plc_sup.cif",
+);
+
+// 2. Propiedades del controlador
+cifcontrollercheck(
+    "generated/banda_compuesta_plc_sup.cif",
+    "--finite-response-check=no",
+    "-o generated/banda_compuesta_plc_sup.checked.cif",
+);
+
+// 3. Codigo IEC 61131-3
+if exists(PLC): rmdir(PLC); end
+cifplcgen(
+    "generated/banda_compuesta_plc_sup.checked.cif",
+    "-t iec-61131-3",
+    "--task-time=20",
+    "--io-table-path=banda_compuesta_io.csv",
+    "-o " + PLC,
+);
+
+// 4. Un solo archivo .st
+unir_st(PLC, SALIDA);

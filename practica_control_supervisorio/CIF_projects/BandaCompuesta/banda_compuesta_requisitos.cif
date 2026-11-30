@@ -1,0 +1,40 @@
+// Banda compuesta: ESPECIFICACIONES (entrada de la sintesis).
+// Son ESP_tres_cajas y ESP_nueva_tanda del notebook notebooks/Banda_compuesta.ipynb.
+// Cada una se escribe como un contador (la memoria que necesita) y una invariante
+// de estado/evento (la restriccion).
+
+import "banda_compuesta_planta.cif";
+
+const int TANDA = 6;  // cajas por tanda
+
+// ESP_tres_cajas: el Alimentador se apaga cuando pasaron TANDA cajas por SensorInicio
+// desde el ultimo apagado. El contador se satura en TANDA, asi que nunca bloquea
+// Caja.u_inicio: hace el papel del autolazo de Deslab
+
+requirement ESP_tres_cajas:
+  disc int[0..TANDA] pasaron = 0;
+
+  location:
+    initial; marked;
+    edge Caja.u_inicio     do pasaron := if pasaron < TANDA: pasaron + 1 else TANDA end;
+    edge Alimentador.c_off do pasaron := 0;
+end
+
+requirement Alimentador.c_off needs ESP_tres_cajas.pasaron = TANDA;
+
+// ESP_nueva_tanda: el Alimentador se enciende al inicio y, despues, cuando salieron
+// TANDA cajas por SensorFin desde el ultimo encendido. El contador empieza en TANDA
+// para permitir el primer encendido y se satura en TANDA, asi que nunca bloquea
+// Caja.u_sale.
+
+requirement ESP_nueva_tanda:
+  disc int[0..TANDA] salieron = TANDA;
+
+  location:
+    initial; marked;
+    edge Caja.u_sale      do salieron := if salieron < TANDA: salieron + 1 else TANDA end;
+    edge Alimentador.c_on do salieron := 0;
+end
+
+
+requirement Alimentador.c_on needs ESP_nueva_tanda.salieron = TANDA;

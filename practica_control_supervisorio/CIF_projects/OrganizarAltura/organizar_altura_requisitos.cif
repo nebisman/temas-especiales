@@ -1,0 +1,78 @@
+// Organizar cajas por altura: ESPECIFICACIONES (entrada de la sintesis).
+// Son las cinco especificaciones del notebook notebooks/OrganizarAltura.ipynb. Cada
+// una se escribe como la memoria que necesita (una variable) y una invariante con la
+// restriccion. Las memorias aceptan siempre los eventos de sensor, asi que nunca
+// bloquean un evento no controlable: hacen el papel de los autolazos que el notebook
+// agrega con unconselfloops.
+
+import "organizar_altura_planta.cif";
+
+// R1 (ESP_carga): la carga se apaga cuando la caja esta cargada en el separador.
+requirement ESP_carga:
+  disc bool cargada = false;  // hubo Caja-cargada desde el ultimo apagado
+
+  location:
+    initial; marked;
+    edge Sensores.u_caja_cargada do cargada := true;
+    edge Carga.c_off             do cargada := false;
+end
+
+requirement Carga.c_off needs ESP_carga.cargada;
+
+// R2 y R3 (ESP_altura): la caja va a la derecha si el haz alto se corto mientras pasaba
+// su pallet, y a la izquierda si no. Es la especificacion de estado (P, R) que describe
+// el comentario del notebook: alta es P (el haz alto se corto desde que paso el pallet
+// anterior) y clase es R (la clase del ultimo pallet que termino de pasar).
+// Nota: la version de tres estados que tuvo el notebook (hasta el commit b4ab4d7) solo
+// reconoce una caja alta si el haz alto se corta despues de Pallet-pasa. En la escena los
+// dos haces se cortan y se liberan en el mismo ciclo, asi que con esa version todas las
+// cajas van a la izquierda.
+enum Clase = NINGUNA, BAJA, ALTA;
+
+requirement ESP_altura:
+  disc bool alta = false;
+  disc Clase clase = NINGUNA;
+
+  location:
+    initial; marked;
+    edge Sensores.u_alta_llega  do alta := true;
+    edge Sensores.u_pallet_pasa do clase := if alta: ALTA else BAJA end, alta := false;
+    edge Separador.c_izq_on, Separador.c_der_on do clase := NINGUNA;
+end
+
+requirement Separador.c_izq_on needs ESP_altura.clase = BAJA;
+requirement Separador.c_der_on needs ESP_altura.clase = ALTA;
+
+// R2 y R3 (ESP_transferencia): se transfiere la caja cargada, y la transferencia se
+// apaga cuando la caja llega al final de su banda.
+requirement ESP_transferencia:
+  disc bool cargada = false;  // hay una caja cargada esperando la transferencia
+  disc bool llego = false;    // la caja transferida llego al final de su banda
+
+  location:
+    initial; marked;
+    edge Sensores.u_caja_cargada do cargada := Separador.Quieto;
+    edge Sensores.u_sale_izq     do llego := llego or Separador.Izq;
+    edge Sensores.u_sale_der     do llego := llego or Separador.Der;
+    edge Separador.c_izq_on, Separador.c_der_on   do cargada := false;
+    edge Separador.c_izq_off, Separador.c_der_off do llego := false;
+end
+
+requirement {Separador.c_izq_on, Separador.c_der_on}   needs ESP_transferencia.cargada;
+requirement {Separador.c_izq_off, Separador.c_der_off} needs ESP_transferencia.llego;
+
+// R2, R3 y R4 (ESP_exclusion): la carga y la transferencia no ocurren a la vez.
+requirement invariant ESP_exclusion: not (Carga.Encendida and not Separador.Quieto);
+
+// R4 (ESP_nueva_caja): la carga arranca al inicio, y despues solo cuando la caja
+// salio por la izquierda o por la derecha.
+requirement ESP_nueva_caja:
+  disc bool salio = true;  // al inicio no hay ninguna caja en proceso
+
+  location:
+    initial; marked;
+    edge Sensores.u_sale_izq, Sensores.u_sale_der do salio := true;
+    edge Carga.c_on do salio := false;
+end
+
+requirement Carga.c_on needs ESP_nueva_caja.salio;

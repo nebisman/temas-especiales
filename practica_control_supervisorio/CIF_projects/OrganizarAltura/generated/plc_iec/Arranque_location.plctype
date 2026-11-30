@@ -1,0 +1,3 @@
+TYPE Arranque_location:
+    (Arranque_Esperando, Arranque_Listo);
+END_TYPE

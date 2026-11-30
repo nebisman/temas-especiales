@@ -1,0 +1,3 @@
+TYPE Boton_location:
+    (Boton_Espera, Boton_Pulsado);
+END_TYPE

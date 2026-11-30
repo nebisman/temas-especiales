@@ -1,0 +1,58 @@
+// Organizar cajas por altura: modelo de la PLANTA.
+// Es la planta G = BandaEntrada || Separador || Sensores del notebook
+// notebooks/OrganizarAltura.ipynb. El automata BandaEntrada del notebook se llama
+// aqui Carga (la banda de entrada, el emisor y los rodillos del separador), para que
+// el nombre BandaEntrada quede libre para la salida del PLC.
+//
+// Evento del notebook        Evento CIF                    Senal de la escena
+// BandaEntrada-on / -off     Carga.c_on / c_off            BandaEntrada (Coil 0), Emisor (Coil 7)
+//                                                          y CargarSeparador (Coil 1)
+// TransferirIzq-on / -off    Separador.c_izq_on / _off     TransferirIzq (Coil 3)
+// TransferirDer-on / -off    Separador.c_der_on / _off     TransferirDer (Coil 4)
+// Pallet-llega / -pasa       Sensores.u_pallet_llega/_pasa SensorPallet (Input 2), subida/bajada
+// Alta-llega / -pasa         Sensores.u_alta_llega/_pasa   SensorCajaAlta (Input 1), subida/bajada
+// Caja-cargada / -descargada Sensores.u_caja_cargada/...   SensorSeparador (Input 3), subida/bajada
+// SaleIzq / SaleDer          Sensores.u_sale_izq / _der    SensorSaleIzq / SensorSaleDer
+//                                                          (Inputs 5 y 7), flanco de bajada
+
+// La carga: el mismo evento enciende o apaga la banda de entrada, el emisor y los
+// rodillos del separador.
+plant Carga:
+  controllable c_on, c_off;
+
+  location Apagada:
+    initial; marked;
+    edge c_on goto Encendida;
+
+  location Encendida:
+    edge c_off goto Apagada;
+end
+
+// El separador (transferencia por cadenas): quieto o transfiriendo a un lado. Cada
+// transferencia se enciende con su evento _on y se apaga con su _off.
+plant Separador:
+  controllable c_izq_on, c_izq_off, c_der_on, c_der_off;
+
+  location Quieto:
+    initial; marked;
+    edge c_izq_on goto Izq;
+    edge c_der_on goto Der;
+
+  location Izq:
+    edge c_izq_off goto Quieto;
+
+  location Der:
+    edge c_der_off goto Quieto;
+end
+
+// Los sensores: cualquier evento de sensor puede ocurrir en cualquier momento.
+// Lo que el supervisor necesita saber de su orden lo dicen las especificaciones.
+plant Sensores:
+  uncontrollable u_pallet_llega, u_pallet_pasa, u_alta_llega, u_alta_pasa,
+                 u_caja_cargada, u_caja_descargada, u_sale_izq, u_sale_der;
+
+  location:
+    initial; marked;
+    edge u_pallet_llega, u_pallet_pasa, u_alta_llega, u_alta_pasa,
+         u_caja_cargada, u_caja_descargada, u_sale_izq, u_sale_der;
+end

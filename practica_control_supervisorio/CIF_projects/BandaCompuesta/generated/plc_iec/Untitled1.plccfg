@@ -1,0 +1,15 @@
+CONFIGURATION Untitled1
+    VAR_GLOBAL // INPUTS
+        in_SensorInicio AT %IX100.0: BOOL;
+        in_SensorFin AT %IX100.1: BOOL;
+        in_StartButton AT %IX100.2: BOOL;
+    END_VAR
+    VAR_GLOBAL // OUTPUTS
+        BandaSalida AT %QX100.0: BOOL;
+        Emisor AT %QX100.1: BOOL;
+        Remover AT %QX100.2: BOOL;
+        BandaEmisor AT %QX100.3: BOOL;
+    END_VAR
+    TASK PlcTask(INTERVAL := t#20ms, PRIORITY := 20);
+    PROGRAM MAIN WITH PlcTask: MAIN;
+END_CONFIGURATION

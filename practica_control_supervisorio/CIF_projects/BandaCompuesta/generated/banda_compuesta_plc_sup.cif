@@ -1,0 +1,98 @@
+input bool SensorInicio;
+input bool SensorFin;
+input bool StartButton;
+alg bool EmisorEncendido = Alimentador.Encendido;
+alg bool Arrancado = Boton.Pulsado;
+const int[6..6] TANDA = 6;
+const int[8..8] MAX_CAJAS = 8;
+plant automaton SInicio:
+  uncontrollable u_libre0;
+  uncontrollable u_cortado0;
+  uncontrollable u_cortado;
+  location Desconocido:
+    initial;
+    edge u_libre0 when Boton.Pulsado and SensorInicio goto Libre;
+    edge u_cortado0 when Boton.Pulsado and not SensorInicio goto Cortado;
+  location Libre:
+    marked;
+    edge u_cortado when not SensorInicio goto Cortado;
+  location Cortado:
+    marked;
+    edge Caja.u_inicio when SensorInicio goto Libre;
+end
+plant automaton SFin:
+  uncontrollable u_libre0;
+  uncontrollable u_cortado0;
+  uncontrollable u_cortado;
+  location Desconocido:
+    initial;
+    edge u_libre0 when Boton.Pulsado and SensorFin goto Libre;
+    edge u_cortado0 when Boton.Pulsado and not SensorFin goto Cortado;
+  location Libre:
+    marked;
+    edge u_cortado when not SensorFin goto Cortado;
+  location Cortado:
+    marked;
+    edge Caja.u_sale when SensorFin goto Libre;
+end
+supervisor automaton ESP_tres_cajas:
+  disc int[0..6] pasaron = 0;
+  location:
+    initial;
+    marked;
+    edge Caja.u_inicio do pasaron := if pasaron < TANDA: pasaron + 1 else TANDA end;
+    edge Alimentador.c_off do pasaron := 0;
+end
+supervisor automaton ESP_nueva_tanda:
+  disc int[0..6] salieron = TANDA;
+  location:
+    initial;
+    marked;
+    edge Caja.u_sale do salieron := if salieron < TANDA: salieron + 1 else TANDA end;
+    edge Alimentador.c_on do salieron := 0;
+end
+plant automaton Alimentador:
+  controllable c_on;
+  controllable c_off;
+  location Apagado:
+    initial;
+    marked;
+    edge c_on goto Encendido;
+  location Encendido:
+    edge c_off goto Apagado;
+end
+plant automaton Caja:
+  uncontrollable u_inicio;
+  uncontrollable u_sale;
+  disc int[0..8] n = 0;
+  location:
+    initial;
+    marked;
+    edge u_inicio when n < MAX_CAJAS do n := n + 1;
+    edge u_sale when n > 0 do n := n - 1;
+end
+plant automaton Boton:
+  uncontrollable u_start;
+  location Espera:
+    initial;
+    marked;
+    edge u_start goto Pulsado;
+  location Pulsado:
+    marked;
+end
+supervisor automaton sup:
+  alphabet Alimentador.c_on, Alimentador.c_off;
+  location:
+    initial;
+    marked;
+    edge Alimentador.c_off when true;
+    edge Alimentador.c_on when true;
+end
+plant invariant Boton.u_start needs StartButton;
+supervisor invariant Alimentador.c_on needs not SInicio.Desconocido and not SFin.Desconocido;
+supervisor invariant Alimentador.c_off needs ESP_tres_cajas.pasaron = TANDA;
+supervisor invariant Alimentador.c_on needs ESP_nueva_tanda.salieron = TANDA;
+plant invariant Alimentador.c_on needs Boton.Pulsado;
+plant invariant Alimentador.c_off needs Boton.Pulsado;
+plant invariant Caja.u_inicio needs Boton.Pulsado;
+plant invariant Caja.u_sale needs Boton.Pulsado;

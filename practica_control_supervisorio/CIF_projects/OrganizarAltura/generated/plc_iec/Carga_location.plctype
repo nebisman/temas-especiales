@@ -1,0 +1,3 @@
+TYPE Carga_location:
+    (Carga_Apagada, Carga_Encendida);
+END_TYPE

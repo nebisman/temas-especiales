@@ -1,0 +1,98 @@
+// Biblioteca de ToolDef compartida por los proyectos de CIF_projects.
+//
+// unir_st une la salida de "cifplcgen -t iec-61131-3" (una carpeta con un archivo por
+// tipo enumerado, el programa MAIN y la configuracion) en un solo archivo .st que
+// aceptan OpenPLC Runtime (compilador MatIEC) y el PLC de Open Industry Project.
+// Los cambios son de forma, no de comportamiento:
+//   1. Las variables globales de la configuracion pasan al programa. MatIEC exige
+//      declararlas tambien en el programa, y es mas simple declararlas solo alli. Las
+//      que tienen direccion (entradas y salidas) van en un bloque VAR aparte, porque
+//      MatIEC no acepta un bloque que mezcle variables con direccion y sin ella, y con
+//      un espacio antes de ':', que necesita el monitor de OpenPLC.
+//   2. Las conversiones de TIME de los temporizadores. cifplcgen pasa los segundos a
+//      TIME a traves de un entero de milisegundos (LINT_TO_TIME, TIME_TO_LINT). La
+//      norma no fija esa unidad: MatIEC la toma como segundos y OIP como milisegundos.
+//      Escalar por TIME_TO_LREAL(T#1s) da el mismo resultado en los dos.
+//   3. La configuracion que espera OpenPLC: un recurso con una tarea. MatIEC no acepta
+//      que la instancia se llame como el programa, por eso se llama instance0.
+//
+// Uso, desde un script de un proyecto:
+//   from "../comun/st_openplc.tooldef" import unir_st;
+//   unir_st("generated/plc_iec", "generated/Programa.st");
+
+// Reemplaza en el texto cada antes + X + despues por nuevo_antes + X + nuevo_despues.
+tool string envolver(string texto, string antes, string despues,
+                     string nuevo_antes, string nuevo_despues):
+    string resto = texto;
+    string hecho = "";
+    int i = indexof(resto, antes);
+    int j;
+    while i >= 0:
+        j = indexof(resto, despues, i + size(antes));
+        if j < 0:
+            errln("unir_st: falta '%s' despues de '%s'", despues, antes);
+            exit 1;
+        end
+        hecho = hecho + resto[:i] + nuevo_antes + resto[i + size(antes):j] + nuevo_despues;
+        resto = resto[j + size(despues):];
+        i = indexof(resto, antes);
+    end
+    return hecho + resto;
+end
+
+// Une la carpeta de cifplcgen en el archivo salida, con una tarea de tarea_ms milisegundos.
+tool unir_st(string carpeta, string salida, int tarea_ms = 20):
+    // Los tipos enumerados: las locaciones de los automatas y los enum del modelo.
+    list string st = [];
+    for archivo in sorted(find(carpeta, "*.plctype", recursive=false, dirs=false)):
+        st = st + readlines(pathjoin(carpeta, archivo));
+    end
+
+    // 1. Las variables globales de la configuracion.
+    list string con_direccion = [];
+    list string sin_direccion = [];
+    bool en_global = false;
+    string l;
+    for archivo in find(carpeta, "*.plccfg", recursive=false, dirs=false):
+        for linea in readlines(pathjoin(carpeta, archivo)):
+            l = trim(linea);
+            if startswith(l, "VAR_GLOBAL"):
+                en_global = true;
+            elif l == "END_VAR":
+                en_global = false;
+            elif en_global and contains(l, " AT %"):
+                con_direccion = con_direccion + ["    " + replace(l, ": ", " : ")];
+            elif en_global and l != "":
+                sin_direccion = sin_direccion + ["    " + l];
+            end
+        end
+    end
+    list string programa = readlines(pathjoin(carpeta, "MAIN.plcprog"));
+    if programa[0] != "PROGRAM MAIN" or programa[1] != "VAR":
+        errln("unir_st: MAIN.plcprog no empieza con PROGRAM MAIN y VAR");
+        exit 1;
+    end
+    st = st + [programa[0], "VAR"] + con_direccion + ["END_VAR", "VAR"] + sin_direccion + programa[2:];
+    string texto = join(st, "\n");
+
+    // 2. Las conversiones de TIME.
+    texto = envolver(texto, "LINT_TO_TIME(LREAL_TO_LINT(", " * 1000.0))",
+                     "LREAL_TO_TIME(", " * TIME_TO_LREAL(T#1s))");
+    texto = envolver(texto, "LINT_TO_LREAL(TIME_TO_LINT(", ")) / 1000.0",
+                     "TIME_TO_LREAL(", ") / TIME_TO_LREAL(T#1s)");
+    if contains(texto, "LINT_TO_TIME") or contains(texto, "TIME_TO_LINT") or contains(texto, "//"):
+        errln("unir_st: quedo una conversion de TIME o un comentario // sin adaptar");
+        exit 1;
+    end
+
+    // 3. La configuracion de OpenPLC.
+    texto = texto + "\n\nCONFIGURATION Config0\n"
+                  + "    RESOURCE Res0 ON PLC\n"
+                  + fmt("        TASK task0(INTERVAL := T#%dms, PRIORITY := 0);\n", tarea_ms)
+                  + "        PROGRAM instance0 WITH task0 : MAIN;\n"
+                  + "    END_RESOURCE\n"
+                  + "END_CONFIGURATION\n";
+
+    writefile(salida, texto);
+    outln("Programa guardado en %s (%d lineas).", salida, size(split(texto, "\n")));
+end

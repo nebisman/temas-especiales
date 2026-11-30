@@ -1,0 +1,66 @@
+// Organizar cajas por altura: modelo para el PLC.
+// Importa la planta y las especificaciones y les agrega lo que el PLC necesita: las
+// entradas, como se convierten en eventos, el arranque y las salidas.
+// La tabla de entradas y salidas esta en organizar_altura_io.csv.
+
+import "organizar_altura_requisitos.cif";
+
+// Entradas del PLC. La cortina de luz (SensorPallet, SensorCajaAlta) y el sensor
+// capacitivo (SensorSeparador) valen true mientras detectan. Los retrorreflectivos
+// (SensorSaleIzq, SensorSaleDer) valen true cuando no hay caja.
+input bool SensorPallet, SensorCajaAlta, SensorSeparador, SensorSaleIzq, SensorSaleDer;
+
+// Arranque. En OpenPLC las entradas de un dispositivo esclavo Modbus valen 0 hasta su
+// primera consulta, asi que nada empieza hasta 1 s despues de encender el PLC, cuando
+// ocurre u_listo. La sintesis no acepta variables continuas: aqui u_listo puede ocurrir
+// en cualquier momento, y el temporizador que lo retrasa 1 s se agrega despues, en
+// organizar_altura_temporizador.cif.
+plant Arranque:
+  uncontrollable u_listo;
+
+  location Esperando:
+    initial;
+    edge u_listo goto Listo;
+
+  location Listo:
+    marked;
+end
+
+requirement Carga.c_on needs Arranque.Listo;
+
+// Un sensor convierte los flancos de su senal en eventos: u_sube cuando pasa a true y
+// u_baja cuando pasa a false. Empieza en Desconocido y toma el valor real de la senal
+// al terminar el arranque.
+plant def Sensor(input bool senal; location listo; uncontrollable u_sube, u_baja):
+  uncontrollable u_alto0, u_bajo0;
+
+  location Desconocido:
+    initial;
+    edge u_alto0 when listo and senal     goto Alto;
+    edge u_bajo0 when listo and not senal goto Bajo;
+
+  location Alto:
+    marked;
+    edge u_baja when not senal goto Bajo;
+
+  location Bajo:
+    marked;
+    edge u_sube when senal goto Alto;
+end
+
+// Cortina de luz y sensor capacitivo: la llegada es el flanco de subida.
+SPallet:    Sensor(SensorPallet,    Arranque.Listo, Sensores.u_pallet_llega, Sensores.u_pallet_pasa);
+SAlta:      Sensor(SensorCajaAlta,  Arranque.Listo, Sensores.u_alta_llega,   Sensores.u_alta_pasa);
+SSeparador: Sensor(SensorSeparador, Arranque.Listo, Sensores.u_caja_cargada, Sensores.u_caja_descargada);
+
+// Retrorreflectivos: la llegada es el flanco de bajada; el de subida (la caja se fue)
+// no es un evento del modelo.
+uncontrollable u_libre_izq, u_libre_der;
+SSaleIzq: Sensor(SensorSaleIzq, Arranque.Listo, u_libre_izq, Sensores.u_sale_izq);
+SSaleDer: Sensor(SensorSaleDer, Arranque.Listo, u_libre_der, Sensores.u_sale_der);
+
+// Salidas del PLC (ver organizar_altura_io.csv).
+alg bool CargaEncendida   = Carga.Encendida;  // BandaEntrada, Emisor y CargarSeparador
+alg bool TransfiriendoIzq = Separador.Izq;    // TransferirIzq
+alg bool TransfiriendoDer = Separador.Der;    // TransferirDer
+alg bool Arrancado        = Arranque.Listo;   // BandaIzq, BandaDer y los removedores

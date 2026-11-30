@@ -1,0 +1,189 @@
+@@controller:properties(boundedResponse: true, uncontrollablesBound: 1, controllablesBound: 2, nonBlockingUnderControl: true)
+input bool SensorPallet;
+input bool SensorCajaAlta;
+input bool SensorSeparador;
+input bool SensorSaleIzq;
+input bool SensorSaleDer;
+uncontrollable u_libre_izq;
+uncontrollable u_libre_der;
+alg bool CargaEncendida = Carga.Encendida;
+alg bool TransfiriendoIzq = Separador.Izq;
+alg bool TransfiriendoDer = Separador.Der;
+alg bool Arrancado = Arranque.Listo;
+enum Clase = NINGUNA, BAJA, ALTA;
+plant automaton Arranque:
+  uncontrollable u_listo;
+  location Esperando:
+    initial;
+    edge u_listo goto Listo;
+  location Listo:
+    marked;
+end
+plant automaton SPallet:
+  uncontrollable u_alto0;
+  uncontrollable u_bajo0;
+  location Desconocido:
+    initial;
+    edge u_alto0 when Arranque.Listo and SensorPallet goto Alto;
+    edge u_bajo0 when Arranque.Listo and not SensorPallet goto Bajo;
+  location Alto:
+    marked;
+    edge Sensores.u_pallet_pasa when not SensorPallet goto Bajo;
+  location Bajo:
+    marked;
+    edge Sensores.u_pallet_llega when SensorPallet goto Alto;
+end
+plant automaton SAlta:
+  uncontrollable u_alto0;
+  uncontrollable u_bajo0;
+  location Desconocido:
+    initial;
+    edge u_alto0 when Arranque.Listo and SensorCajaAlta goto Alto;
+    edge u_bajo0 when Arranque.Listo and not SensorCajaAlta goto Bajo;
+  location Alto:
+    marked;
+    edge Sensores.u_alta_pasa when not SensorCajaAlta goto Bajo;
+  location Bajo:
+    marked;
+    edge Sensores.u_alta_llega when SensorCajaAlta goto Alto;
+end
+plant automaton SSeparador:
+  uncontrollable u_alto0;
+  uncontrollable u_bajo0;
+  location Desconocido:
+    initial;
+    edge u_alto0 when Arranque.Listo and SensorSeparador goto Alto;
+    edge u_bajo0 when Arranque.Listo and not SensorSeparador goto Bajo;
+  location Alto:
+    marked;
+    edge Sensores.u_caja_descargada when not SensorSeparador goto Bajo;
+  location Bajo:
+    marked;
+    edge Sensores.u_caja_cargada when SensorSeparador goto Alto;
+end
+plant automaton SSaleIzq:
+  uncontrollable u_alto0;
+  uncontrollable u_bajo0;
+  location Desconocido:
+    initial;
+    edge u_alto0 when Arranque.Listo and SensorSaleIzq goto Alto;
+    edge u_bajo0 when Arranque.Listo and not SensorSaleIzq goto Bajo;
+  location Alto:
+    marked;
+    edge Sensores.u_sale_izq when not SensorSaleIzq goto Bajo;
+  location Bajo:
+    marked;
+    edge u_libre_izq when SensorSaleIzq goto Alto;
+end
+plant automaton SSaleDer:
+  uncontrollable u_alto0;
+  uncontrollable u_bajo0;
+  location Desconocido:
+    initial;
+    edge u_alto0 when Arranque.Listo and SensorSaleDer goto Alto;
+    edge u_bajo0 when Arranque.Listo and not SensorSaleDer goto Bajo;
+  location Alto:
+    marked;
+    edge Sensores.u_sale_der when not SensorSaleDer goto Bajo;
+  location Bajo:
+    marked;
+    edge u_libre_der when SensorSaleDer goto Alto;
+end
+supervisor automaton ESP_carga:
+  disc bool cargada = false;
+  location:
+    initial;
+    marked;
+    edge Sensores.u_caja_cargada do cargada := true;
+    edge Carga.c_off do cargada := false;
+end
+supervisor automaton ESP_altura:
+  disc bool alta = false;
+  disc Clase clase = NINGUNA;
+  location:
+    initial;
+    marked;
+    edge Sensores.u_alta_llega do alta := true;
+    edge Sensores.u_pallet_pasa do clase := if alta: ALTA else BAJA end, alta := false;
+    edge Separador.c_izq_on, Separador.c_der_on do clase := NINGUNA;
+end
+supervisor automaton ESP_transferencia:
+  disc bool cargada = false;
+  disc bool llego = false;
+  location:
+    initial;
+    marked;
+    edge Sensores.u_caja_cargada do cargada := Separador.Quieto;
+    edge Sensores.u_sale_izq do llego := llego or Separador.Izq;
+    edge Sensores.u_sale_der do llego := llego or Separador.Der;
+    edge Separador.c_izq_on, Separador.c_der_on do cargada := false;
+    edge Separador.c_izq_off, Separador.c_der_off do llego := false;
+end
+supervisor automaton ESP_nueva_caja:
+  disc bool salio = true;
+  location:
+    initial;
+    marked;
+    edge Sensores.u_sale_izq, Sensores.u_sale_der do salio := true;
+    edge Carga.c_on do salio := false;
+end
+plant automaton Carga:
+  controllable c_on;
+  controllable c_off;
+  location Apagada:
+    initial;
+    marked;
+    edge c_on goto Encendida;
+  location Encendida:
+    edge c_off goto Apagada;
+end
+plant automaton Separador:
+  controllable c_izq_on;
+  controllable c_izq_off;
+  controllable c_der_on;
+  controllable c_der_off;
+  location Quieto:
+    initial;
+    marked;
+    edge c_izq_on goto Izq;
+    edge c_der_on goto Der;
+  location Izq:
+    edge c_izq_off goto Quieto;
+  location Der:
+    edge c_der_off goto Quieto;
+end
+plant automaton Sensores:
+  uncontrollable u_pallet_llega;
+  uncontrollable u_pallet_pasa;
+  uncontrollable u_alta_llega;
+  uncontrollable u_alta_pasa;
+  uncontrollable u_caja_cargada;
+  uncontrollable u_caja_descargada;
+  uncontrollable u_sale_izq;
+  uncontrollable u_sale_der;
+  location:
+    initial;
+    marked;
+    edge u_pallet_llega, u_pallet_pasa, u_alta_llega, u_alta_pasa, u_caja_cargada, u_caja_descargada, u_sale_izq, u_sale_der;
+end
+supervisor automaton sup:
+  alphabet Carga.c_on, Carga.c_off, Separador.c_izq_on, Separador.c_der_on, Separador.c_izq_off, Separador.c_der_off;
+  location:
+    initial;
+    marked;
+    edge Carga.c_off when true;
+    edge Carga.c_on when Separador.Quieto;
+    edge Separador.c_der_off when true;
+    edge Separador.c_der_on when Carga.Apagada;
+    edge Separador.c_izq_off when true;
+    edge Separador.c_izq_on when Carga.Apagada;
+end
+supervisor invariant Carga.c_on needs Arranque.Listo;
+supervisor invariant Carga.c_off needs ESP_carga.cargada;
+supervisor invariant Separador.c_izq_on needs ESP_altura.clase = BAJA;
+supervisor invariant Separador.c_der_on needs ESP_altura.clase = ALTA;
+supervisor invariant Separador.c_izq_on needs ESP_transferencia.cargada;
+supervisor invariant Separador.c_der_on needs ESP_transferencia.cargada;
+supervisor invariant Separador.c_izq_off needs ESP_transferencia.llego;
+supervisor invariant Separador.c_der_off needs ESP_transferencia.llego;
+supervisor invariant Carga.c_on needs ESP_nueva_caja.salio;
